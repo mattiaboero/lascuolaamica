@@ -1,5 +1,29 @@
 # Changelog Repo
 
+## 4.27.32 - 2026-12-04
+
+**Due violazioni WCAG 2.2 AA a 320px, trovate fuori dalla copertura di `a11y_smoke`.**
+
+### Fixed
+- /storia e /matematica: la tabella in `.seo-table-wrap` a 320px scorre di
+  lato ma non era raggiungibile da tastiera (axe
+  `scrollable-region-focusable`, WCAG 2.1.1). Ora ha `tabindex="0"`,
+  `role="region"` e il nome dalla didascalia, come `.tab-table-wrap` delle
+  tabelline.
+- Gioco di Nina: sotto i 380px di finestra (computer con zoom al 400%)
+  l'interfaccia scalata scendeva a un terzo e i pulsanti del titolo a
+  12-14px (axe `target-size`, WCAG 2.5.8). Il cartello «Gira il telefono»
+  ora compare anche lì, con il testo «o allarga la finestra», e il gioco
+  sotto il cartello è nascosto anche a Tab e screen reader
+  (`visibility: hidden`). Stessa media query in CSS e in
+  `js/gioco-tabelline.js`, che mette in pausa e rimanda il caricamento delle
+  immagini.
+
+### Verifiche
+- axe WCAG 2.2 AA su 28 viste (tutte le pagine, una tabellina-del-N, partita
+  di matematica) x Chromium e WebKit x 320 e 1280px x palette standard e
+  Okabe-Ito: 8 violazioni prima, 0 dopo. Nessuno scroll orizzontale a 320px.
+
 ## 4.27.31 - 2026-11-21
 
 **Focus delle finestre anche in Safari, controlli nel motore di Safari, testi rivisti.**

@@ -125,9 +125,10 @@
       el('button',{id:'back-title',class:'map-back'},'← TORNA A CASA')));
     screen.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{unlockAudio();play(Number(b.dataset.level));});bind('back-title',title);
   }
-  // Telefono: in verticale il gioco e' coperto dall'invito a girarlo (CSS). Se
-  // lo si gira in verticale durante la partita, la partita va in pausa.
-  const verticale=window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
+  // Telefono in verticale o finestra sotto i 380px: il gioco e' coperto
+  // dall'invito a girare il telefono (CSS, stessa media query). Se succede
+  // durante la partita, la partita va in pausa.
+  const verticale=window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px), (max-width: 379px)');
   verticale.addEventListener('change',e=>{if(e.matches){clearInput();if(mode==='play')pause();}});
   // La pagina ha sopra intestazione e briciole: all'inizio di un'isola il gioco
   // viene portato in cima allo schermo. Sul touch sempre; su desktop quando la
