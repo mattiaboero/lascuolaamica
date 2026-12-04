@@ -1132,15 +1132,22 @@
 
 /* Telefono in verticale: il gioco a 16:9 sarebbe largo 360 px. Si chiede di
    girarlo; js/gioco-tabelline.js mette in pausa se lo si gira a partita
-   iniziata. Tablet e computer non vedono mai questo riquadro. */
+   iniziata. Vale anche per le finestre sotto i 380px (computer con zoom al
+   400%): li' la scena scende a un terzo e i pulsanti sotto i 24px (axe
+   target-size). Il gioco sotto il cartello e' nascosto anche a Tab e screen
+   reader. Tablet e computer a larghezza normale non lo vedono mai. */
 .nina-game .ruota-telefono {
   display: none;
 }
 
-@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px), (max-width: 379px) {
   .nina-game {
     position: relative;
     min-height: 260px;
+  }
+
+  .nina-game .game-shell {
+    visibility: hidden;
   }
 
   .nina-game .ruota-telefono {

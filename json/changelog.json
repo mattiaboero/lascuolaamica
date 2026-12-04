@@ -1,5 +1,12 @@
 [
  {
+  "date": "4 dicembre 2026 · Release 4.27.32",
+  "items": [
+   "Nelle pagine di storia e matematica la tabella che scorre di lato si raggiunge con il tasto Tab e si fa scorrere con le frecce.",
+   "Nel gioco di Nina, se la finestra è più stretta di 380 punti (per esempio con lo zoom molto alto), compare l’invito ad allargarla o a girare il telefono: prima i pulsanti diventavano troppo piccoli da premere."
+  ]
+ },
+ {
   "date": "21 novembre 2026 · Release 4.27.27 – 4.27.31",
   "items": [
    "Tornando alla scelta della classe, per esempio con «Cambia ambito», la pagina riparte dall’inizio e non salta più al testo per i grandi.",
