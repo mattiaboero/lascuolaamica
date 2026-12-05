@@ -2,28 +2,36 @@
 'use strict';
 
 // Accessibilita' automatica (WCAG 2.2 AA con axe-core) e titoli senza emoji.
-// - axe su home, /matematica (scelta e partita), /tabelline,
-//   /tabellina-del-27, /bosco, /sistema-solare, /gioco-tabelline, /privacy,
-//   in tema chiaro e scuro: zero violazioni.
+// - axe su tutte le pagine (delle 25 tabellina-del-N solo la 27: escono
+//   dallo stesso modello, scripts/build_tabelline_pagine.py) piu' la partita
+//   di /matematica, a 320px (zoom al 400%) e a 1280px, in tema chiaro e scuro:
+//   zero violazioni. A 320 escono difetti che a 412 non si vedono (tabelle
+//   scorrevoli senza Tab, pulsanti scalati del gioco di Nina: 4.27.32).
 // - Su tutte le pagine pubbliche nessun H1 ha emoji nel nome accessibile
 //   (le emoji stanno in <span aria-hidden="true">).
 // axe non vede tutto (il contrasto sui gradienti lo misura
 // npm run check:contrast): conta come controllo minimo, non come verifica.
 //
 // Uso: node scripts/a11y_smoke.js   (E2E_BASE_URL come run_e2e.sh)
+//      QA_BROWSER=webkit: stessi controlli nel motore di Safari.
 
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+const MOTORE = process.env.QA_BROWSER || 'chromium';
+if (!['chromium', 'webkit'].includes(MOTORE)) throw new Error(`QA_BROWSER sconosciuto: ${MOTORE}`);
 
 const BASE = (process.env.E2E_BASE_URL || 'http://127.0.0.1:4173').replace(/\/+$/, '');
 const AXE = require.resolve('axe-core/axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const EMOJI = /\p{Extended_Pictographic}/u;
 
+const ROOT = path.join(__dirname, '..');
+const PAGINE = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
+const LARGHEZZE = [{ width: 320, height: 640 }, { width: 1280, height: 800 }];
+
 const PROVE = [
-  { nome: 'home', url: '/index.html' },
-  { nome: '/matematica (scelta)', url: '/matematica.html' },
+  ...PAGINE.filter((f) => !/^tabellina-del-/.test(f) || f === 'tabellina-del-27.html').map((f) => ({ nome: f, url: `/${f}` })),
   {
     nome: '/matematica (partita)',
     url: '/matematica.html',
@@ -33,13 +41,7 @@ const PROVE = [
       await page.locator('#answers .answer-btn').first().click();
       await page.waitForTimeout(300);
     }
-  },
-  { nome: '/tabelline', url: '/tabelline.html' },
-  { nome: '/tabellina-del-27', url: '/tabellina-del-27.html' },
-  { nome: '/bosco', url: '/bosco.html' },
-  { nome: '/sistema-solare', url: '/sistema-solare.html' },
-  { nome: '/gioco-tabelline', url: '/gioco-tabelline.html' },
-  { nome: '/privacy', url: '/privacy.html' }
+  }
 ];
 
 async function axe(page) {
@@ -51,26 +53,27 @@ async function axe(page) {
 }
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await playwright[MOTORE].launch();
   const errori = [];
   try {
-    for (const tema of ['light', 'dark']) {
-      for (const prova of PROVE) {
-        const context = await browser.newContext({ viewport: { width: 412, height: 823 }, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce' });
-        const page = await context.newPage();
-        await page.goto(`${BASE}${prova.url}`, { waitUntil: 'networkidle' });
-        if (prova.prima) await prova.prima(page);
-        const violazioni = await axe(page);
-        violazioni.forEach((v) => errori.push(`${prova.nome} (${tema}): ${v.id} [${v.impatto}] ${v.nodi.join(' | ')}`));
-        await context.close();
+    for (const viewport of LARGHEZZE) {
+      for (const tema of ['light', 'dark']) {
+        for (const prova of PROVE) {
+          const context = await browser.newContext({ viewport, colorScheme: tema, serviceWorkers: 'block', reducedMotion: 'reduce' });
+          const page = await context.newPage();
+          await page.goto(`${BASE}${prova.url}`, { waitUntil: 'networkidle' });
+          if (prova.prima) await prova.prima(page);
+          const violazioni = await axe(page);
+          violazioni.forEach((v) => errori.push(`${prova.nome} ${viewport.width}px (${tema}): ${v.id} [${v.impatto}] ${v.nodi.join(' | ')}`));
+          await context.close();
+        }
       }
     }
 
     // H1 di tutte le pagine pubbliche (radice del repo, *.html).
-    const pagine = fs.readdirSync(path.join(__dirname, '..')).filter((f) => f.endsWith('.html'));
     const context = await browser.newContext({ serviceWorkers: 'block' });
     const page = await context.newPage();
-    for (const f of pagine) {
+    for (const f of PAGINE) {
       await page.goto(`${BASE}/${f}`, { waitUntil: 'domcontentloaded' });
       const titoli = await page.getByRole('heading', { level: 1 }).evaluateAll((els) => els.map((e) => e.id || e.className));
       for (let i = 0; i < titoli.length; i++) {
@@ -82,7 +85,7 @@ async function main() {
   } finally {
     await browser.close();
   }
-  process.stdout.write(`${errori.length ? '[FAIL]' : '[OK]'} accessibilita': axe WCAG 2.2 AA su ${PROVE.length} viste x 2 temi, H1 senza emoji\n`);
+  process.stdout.write(`${errori.length ? '[FAIL]' : '[OK]'} accessibilita' (${MOTORE}): axe WCAG 2.2 AA su ${PROVE.length} viste x ${LARGHEZZE.length} larghezze x 2 temi, H1 senza emoji\n`);
   errori.forEach((e) => process.stdout.write(`  - ${e}\n`));
   return errori.length ? 1 : 0;
 }
