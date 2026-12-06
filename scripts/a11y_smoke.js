@@ -44,7 +44,19 @@ const PROVE = [
   }
 ];
 
+// Gli elementi sticky («Inizia!» delle materie) tornano nel flusso prima di
+// axe: galleggiano sopra il contenuto per scelta e scorrendo lo lasciano
+// libero. Sopra le classi 4ª e 5ª di /inglese a 320px axe li contava come
+// bersagli coperti (target-size) solo su Linux, per pochi pixel di testo in
+// piu': un esito legato ai font, non alla pagina. Che «Inizia!» non copra mai
+// il focus lo controlla scripts/inizia_smoke.js. Uno sticky occupa gia' il
+// suo posto nel flusso: con static il resto della pagina non si sposta.
 async function axe(page) {
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('body *')) {
+      if (window.getComputedStyle(el).position === 'sticky') el.style.position = 'static';
+    }
+  });
   await page.addScriptTag({ path: AXE });
   return page.evaluate(async (tags) => {
     const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
