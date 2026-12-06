@@ -54,6 +54,17 @@ jobs:
       - name: Layout di tutte le pagine e degli stati del quiz in WebKit (9 modi, regole con autotest)
         run: npm run test:e2e:qa:webkit
 
+      # a11y_smoke vuole il sito su 4173 (i QA sopra hanno un server loro).
+      - name: Start local server
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 4173 &
+          sleep 2
+
+      - name: Accessibilita' in WebKit (axe WCAG 2.2 AA, 320 e 1280px, due temi)
+        if: ${{ !cancelled() }}
+        run: npm run test:e2e:a11y:webkit
+
   smoke:
     # PR + push: solo mode perfect (smoke veloce)
     if: github.event_name != 'schedule'
@@ -187,7 +198,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run test:e2e:annunci
 
-      - name: Accessibilita' (axe WCAG 2.2 AA, due temi; H1 senza emoji)
+      - name: Accessibilita' (axe WCAG 2.2 AA, tutte le pagine a 320 e 1280px, due temi; H1 senza emoji)
         if: ${{ !cancelled() }}
         run: npm run test:e2e:a11y
 

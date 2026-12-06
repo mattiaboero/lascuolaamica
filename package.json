@@ -53,6 +53,7 @@
     "test:e2e:trusted-types": "node scripts/trusted_types_smoke.js",
     "test:e2e:annunci": "node scripts/annunci_smoke.js",
     "test:e2e:a11y": "node scripts/a11y_smoke.js",
+    "test:e2e:a11y:webkit": "QA_BROWSER=webkit npm run test:e2e:a11y",
     "test:e2e:classe1": "node scripts/subject_quiz_test_harness.js --page matematica --class 1 --mode perfect --bonus easy",
     "test:e2e:install": "playwright install --with-deps chromium",
     "check:math": "node scripts/check_math_explanations.js",
