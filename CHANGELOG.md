@@ -1,5 +1,21 @@
 # Changelog Repo
 
+## 4.28.0 - 2026-12-10
+
+**Home: giochi separati dalle materie, su consiglio delle maestre.**
+
+### Changed
+- Hero: accanto a «Scegli la materia» il bottone «Giochi e video» (giallo
+  granturco in modalità standard, arancio Okabe-Ito con testo nero nella
+  palette accessibile) che porta a `#giochi`.
+- Le card Tabelline, Sistema Solare 3D, Cervellino Spacca-Muri e Bosco delle
+  Lettere escono dalla griglia `#materie` e stanno nella nuova sezione
+  «Giochi e video educativi» (`h2` visibile, `scroll-margin-top`), seguita
+  dal riquadro di Nina, senza più l'occhiello «Nuovo gioco».
+- La griglia delle materie ha un titolo `h2` «Le materie» per i lettori di
+  schermo. Scorrimento morbido verso le ancore solo senza riduzione del
+  movimento.
+
 ## 4.27.32 - 2026-12-04
 
 **Due violazioni WCAG 2.2 AA a 320px, trovate fuori dalla copertura di `a11y_smoke`.**
