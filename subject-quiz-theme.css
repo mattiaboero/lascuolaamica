@@ -196,22 +196,19 @@ body {
 header {
   text-align: center;
   margin-bottom: 14px;
-  animation: popIn 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: popIn 400ms var(--ease-out);
 }
 
 /* Stesso motivo di bounceIn in index.css: partire da opacity 0 escludeva
    l'header dai candidati LCP e spostava la metrica in avanti di tutta la durata
-   dell'animazione. Il movimento e' invariato, cambia il punto di partenza. */
+   dell'animazione: si parte da opacity 0.35. Dalla 4.28.2 l'ingresso e' breve
+   (400 ms, da scale 0.94, senza rotazione). */
 @keyframes popIn {
-  0% {
-    transform: scale(0.72) rotate(-6deg);
+  from {
+    transform: scale(0.94);
     opacity: 0.35;
   }
-  70% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
-  100% {
+  to {
     transform: scale(1);
     opacity: 1;
   }
@@ -284,7 +281,7 @@ header {
   padding: 28px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 4px rgba(255, 255, 255, 0.22);
   width: 100%;
-  animation: slideUp 0.45s ease;
+  animation: slideUp 300ms var(--ease-out);
   position: relative;
   overflow: hidden;
 }
@@ -338,7 +335,7 @@ header {
 
 @keyframes slideUp {
   from {
-    transform: translateY(30px);
+    transform: translateY(16px);
     opacity: 0;
   }
   to {
@@ -1510,7 +1507,7 @@ body.subject-problemi .answer-btn {
 
 .result-card {
   text-align: center;
-  animation: resultBoom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: resultBoom 0.6s var(--ease-out);
 }
 
 .mascot-result {
@@ -1518,7 +1515,7 @@ body.subject-problemi .answer-btn {
   height: 188px;
   margin: 0 auto 4px;
   background: center / contain no-repeat;
-  animation: mascotResultIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: mascotResultIn 0.55s var(--ease-out) 0.3s both;
 }
 
 .mascot-result[data-state="neutral"] {
@@ -1556,7 +1553,7 @@ body.subject-problemi .answer-btn {
     url('assets/mascotte/cervellino-celebrate.png') type("image/png") 1x
   );
   animation:
-    mascotResultIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
+    mascotResultIn 0.55s var(--ease-out) 0.3s both,
     mascotResultCelebrate 0.6s ease 1s 2;
 }
 
@@ -2101,7 +2098,6 @@ html[data-motion="reduce"] .feedback.show {
   z-index: 9999;
   text-decoration: none;
   border: 3px solid #000;
-  transition: top 0.2s;
 }
 
 .skip-link:focus {

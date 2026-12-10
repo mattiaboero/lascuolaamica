@@ -53,6 +53,9 @@
   --subj-bosco-text: #55742f; /* stesso colore di 'a': gia' >=4.5:1 su bianco */
   --subj-breakout-text: #993377; /* stesso colore di 'a': gia' >=4.5:1 su bianco, nessuna variante scurita necessaria */
 
+  /* ---- Curva di uscita per le animazioni d'ingresso ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* ---- Scala raggi ---- */
   --radius-md: 18px;
   --radius-lg: 28px;

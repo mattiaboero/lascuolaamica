@@ -1,5 +1,26 @@
 # Changelog Repo
 
+## 4.28.2 - 2026-12-10
+
+**Animazioni più brevi e coerenti (audit design del 20/11, voci 13-19).**
+
+### Changed
+- `tokens.css`: token `--ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`), usato
+  al posto delle curve scritte a mano in `index.css`, `inglese.css` e
+  `subject-quiz-theme.css`.
+- Quiz: il titolo entra in 400 ms da `scale(0.94)`, senza rotazione (era
+  0,7 s da `scale(0.72) rotate(-6deg)`); l'opacità iniziale resta 0,35 per
+  l'LCP. Le schermate (`slideUp`) entrano in 300 ms da 16 px (erano 450 ms
+  da 30 px), anche in /inglese.
+- Home: le icone delle schede ondeggiano tre volte e si fermano nella
+  posizione di riposo (erano 12 animazioni infinite). Il pulsante delle
+  schede anima solo `transform` e `box-shadow` (era `transition: all`).
+- Home: la finestra di `shared.js` si apre senza animazione, come nelle
+  materie e nelle pagine per adulti.
+- Skip-link di home, quiz e 404 senza transizione su `top`.
+- /sistema-solare: la barra del viaggio si riempie con `scaleX` invece di
+  animare `width`.
+
 ## 4.28.1 - 2026-12-10
 
 **Testo di «Ultimi aggiornamenti» per la 4.28.0, e dipendenze di sviluppo.**
