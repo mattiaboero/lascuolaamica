@@ -836,7 +836,9 @@ body:not(.ss-immersivo) [data-pannello-apri] {
 .ss-viaggio-progresso span {
   display: block;
   height: 100%;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   background: var(--accent-3);
 }
 
@@ -847,8 +849,8 @@ body:not(.ss-immersivo) [data-pannello-apri] {
 }
 
 @keyframes ss-riempi {
-  from { width: 0; }
-  to { width: 100%; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* ---- Cartellino del corpo ---- */

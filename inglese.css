@@ -28,7 +28,7 @@
 .levels-wrap,
 .result-card,
 .lb-card {
-  animation: slideUp 0.45s ease;
+  animation: slideUp 300ms var(--ease-out);
 }
 
 .levels-wrap {
@@ -318,7 +318,7 @@
 }
 
 .result-card {
-  animation: resultBoom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: resultBoom 0.6s var(--ease-out);
 }
 
 @media (max-width: 600px) {

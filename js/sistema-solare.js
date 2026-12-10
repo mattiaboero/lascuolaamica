@@ -1133,11 +1133,9 @@
   function barraProgresso(ms) {
     const b = $('ssViaggioProgresso');
     b.classList.remove('ss-in-corso');
-    b.style.width = '0';
     if (!ms) return;
     void b.offsetWidth; // fa ripartire l'animazione
     b.style.animationDuration = ms + 'ms';
-    b.style.width = '';
     b.classList.add('ss-in-corso');
   }
 
