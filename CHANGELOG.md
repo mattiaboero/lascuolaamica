@@ -1,5 +1,16 @@
 # Changelog Repo
 
+## 4.28.1 - 2026-12-10
+
+**Testo di «Ultimi aggiornamenti» per la 4.28.0, e dipendenze di sviluppo.**
+
+### Changed
+- `json/changelog.json`: la voce sulla sezione «Giochi e video educativi»
+  ha il testo scelto da Mattia, senza «Su consiglio delle maestre».
+- Solo sviluppo (PR #186, nessun file in produzione): cross-spawn 7.1.2,
+  minimatch 11.0.12, basic-ftp 6.2.6 per gli avvisi Dependabot critico e
+  alti.
+
 ## 4.28.0 - 2026-12-10
 
 **Home: giochi separati dalle materie, su consiglio delle maestre.**
