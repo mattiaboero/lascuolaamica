@@ -731,6 +731,32 @@ html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .home-nav a{color:#
 html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .badge{color:#fff;}
 html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .hero-cta{background:#fff;color:var(--subj-math-a);}
 
+/* Secondo bottone dell'hero: porta alla sezione dei giochi, separata dalle
+   materie. Arancio Okabe-Ito con testo nero; in modalita standard giallo
+   granturco con testo nero caldo. */
+.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin-top:16px;}
+.hero-ctas .hero-cta{margin-top:0;}
+.hero-cta-giochi{background:#E69F00;color:#000;}
+html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .hero-cta-giochi{background:var(--ws-maize);color:var(--ws-slate-black);}
+
+/* Sezione "Giochi e video educativi" sotto le materie. */
+.home-giochi{width:100%;max-width:980px;margin:48px auto 0;scroll-margin-top:16px;}
+.home-section-title{
+  margin:0 0 20px;
+  font-family:'Fredoka One','Fredoka One Fallback',cursive;
+  font-size:clamp(1.6rem,4vw,2.2rem);
+  line-height:1.2;
+  color:var(--ws-slate-black);
+  text-align:center;
+  text-wrap:balance;
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth;}
+}
+@media (max-width:767px){
+  .home-giochi{margin-top:28px;}
+}
+
 /* Telefono (sotto i 768px): prima le materie, in due colonne, schede compatte
    con icona, nome e una riga di descrizione. Sopra i 768px resta la griglia
    di prima, con lo stesso ordine. */
