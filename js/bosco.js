@@ -1484,10 +1484,22 @@
     });
   }
 
+  // Raccolta, consegna e «La prossima parola» tolgono o nascondono il pulsante
+  // che ha il focus: senza questo il focus finiva su BODY. Si sposta sul
+  // comando che serve adesso.
+  function seguiIlFocus(prima) {
+    if (prima.isConnected && !prima.hidden && !prima.disabled) return;
+    const dopo = [dom.deliver, dom.next, dom.choices && dom.choices.querySelector('button')]
+      .find(function (b) { return b && !b.hidden && !b.disabled; });
+    if (dopo) dopo.focus();
+  }
+
   function render() {
     const r = round();
     const won = state.mode === 'solved';
     const done = state.mode === 'complete';
+    const prima = document.activeElement;
+    const eraSuUnComando = !!prima && ((dom.choices && dom.choices.contains(prima)) || prima === dom.deliver || prima === dom.next);
 
     renderWord();
     renderChoices();
@@ -1528,6 +1540,7 @@
     if (dom.wordAria) {
       dom.wordAria.textContent = state.solved + (state.solved === 1 ? ' parola completata' : ' parole completate') + ' su 3';
     }
+    if (eraSuUnComando) seguiIlFocus(prima);
     if (canvas) {
       canvas.dataset.playerX = state.player.x.toFixed(1);
       canvas.dataset.playerY = state.player.y.toFixed(1);

@@ -1387,7 +1387,12 @@
       button.addEventListener('click', function () {
         state.schoolClass = value;
         storageSet(KEY_CLASS, value);
-        renderClassGrid();
+        // Aggiorna i pulsanti esistenti: ridisegnarli faceva perdere il focus.
+        grid.querySelectorAll('.class-btn').forEach(function (b) {
+          const on = b === button;
+          b.classList.toggle('selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
       });
       grid.appendChild(button);
     });

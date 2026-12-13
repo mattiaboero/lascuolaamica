@@ -1,5 +1,25 @@
 # Changelog Repo
 
+## 4.28.5 - 2026-12-13
+
+**Focus perso quando un controllo viene ricreato (tema 2.2 dell'audit
+Modern Web Guidance del 13/12).**
+
+### Fixed
+- `subject-quiz-core.js`: «Mostra altri ambiti» si riusa invece di essere
+  ricreato a ogni clic, così tiene il focus; ha `aria-expanded` e
+  `aria-controls="areaGrid"`. Oggi nessuna materia supera il limite di 8
+  ambiti: provato abbassando il limite in locale.
+- `js/breakout.js`: la scelta della classe aggiorna i pulsanti esistenti
+  invece di ridisegnare la griglia, quindi il focus resta sulla classe scelta.
+- `js/bosco.js`: quando raccolta, consegna o «La prossima parola» tolgono il
+  pulsante che ha il focus, il focus va al comando che serve adesso (Al
+  tabellone, La prossima parola, la prima scelta) invece di finire su BODY.
+- `js/gioco-tabelline.js`: i pannelli di Nina mettono il focus dentro
+  (sul pulsante principale) e, quando un interruttore li ridisegna, sul
+  pulsante premuto; tornando al titolo o dalla mappa il focus va sul
+  pulsante da cui si era partiti.
+
 ## 4.28.4 - 2026-12-13
 
 **Finestre modali in `<dialog>` nativi (tema principale dell'audit Modern

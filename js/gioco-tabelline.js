@@ -39,7 +39,8 @@
   }
   async function play(index){if(await ensurePlayWindow())startLevel(index);}
   function clearInput(){held.clear();pressed.clear();released.clear();physical.clear();}
-  function setMode(next){mode=next;clearInput();accumulator=0;pendingBind=null;screen.replaceChildren();$('math-station').hidden=next!=='play';$('hud').hidden=!world||next==='title'||next==='map';$('touch-controls').classList.toggle('inactive',next!=='play');document.documentElement.classList.toggle('nina-in-gioco',next==='play'&&window.matchMedia('(pointer: coarse)').matches);musicVolume();}
+  let focusPrima='';
+  function setMode(next){mode=next;clearInput();accumulator=0;pendingBind=null;focusPrima=screen.contains(document.activeElement)?document.activeElement.id:'';screen.replaceChildren();$('math-station').hidden=next!=='play';$('hud').hidden=!world||next==='title'||next==='map';$('touch-controls').classList.toggle('inactive',next!=='play');document.documentElement.classList.toggle('nina-in-gioco',next==='play'&&window.matchMedia('(pointer: coarse)').matches);musicVolume();}
   function persist(){store.save(progress);updateFooter();}
   function updateFooter(){$('footer-status').textContent=store.warning|| (testMode?'Anteprima di collaudo · Progressi temporanei':'Tastiera, mouse o touch · Progressi salvati nel browser');}
   function toast(message,seconds=3){$('toast').textContent=message;$('toast').hidden=false;toastTime=seconds;}
@@ -125,10 +126,20 @@
     sprite(c.getContext('2d'),atlas,index,width/2,(height+h)/2,h);return c;
   }
   function addIcon(selector,atlas,index,w,h,cls=''){screen.querySelector(selector)?.append(icon(atlas,index,w,h,cls));}
+  // Il pannello si ridisegna a ogni interruttore: il focus torna sul pulsante con lo
+  // stesso id, altrimenti entra sul pulsante principale (prima restava fuori o su BODY).
   function dialog(title,body,cls=''){
-    screen.replaceChildren(el('div',{class:'shade'},el('section',{class:`panel dialog ${cls}`.trim(),role:'dialog','aria-modal':'true','aria-labelledby':'dialog-title'},el('h2',{id:'dialog-title'},title),body)));
+    const prevId=screen.contains(document.activeElement)?document.activeElement.id:focusPrima;
+    const panel=el('section',{class:`panel dialog ${cls}`.trim(),role:'dialog','aria-modal':'true','aria-labelledby':'dialog-title'},el('h2',{id:'dialog-title'},title),body);
+    screen.replaceChildren(el('div',{class:'shade'},panel));
+    const same=prevId&&document.getElementById(prevId);
+    const target=(same&&panel.contains(same)?same:null)||panel.querySelector('.primary')||panel.querySelector('button');
+    if(target)target.focus({preventScroll:true});
   }
-  function title(){
+  // Titolo e mappa si ridisegnano da zero: se il focus era nel pannello che sparisce
+  // torna sul pulsante da cui si era partiti (prima finiva su BODY).
+  function title(from){
+    const lost=screen.contains(document.activeElement);
     world=null;setMode('title');playMusic(0);updateFooter();
     screen.replaceChildren(el('section',{class:'title-screen'},
       el('span',{class:'eyebrow'},'UNA PICCOLA RIPARATRICE. UNA GRANDE AVVENTURA.'),
@@ -144,8 +155,10 @@
     addIcon('#hero-art','nina',0,160,211,'title-hero');addIcon('#island-art','props',0,307,128,'title-island');addIcon('#star-art','props',9,46,46,'title-star');
     if(store.warning){const warning=document.createElement('p');warning.className='save-warning';warning.textContent=store.warning;screen.firstChild.append(warning);}
     bind('start',()=>{unlockAudio();play(Math.min(progress.unlocked,C.NAMES.length-1));});bind('map',showMap);bind('options',()=>options('title'));bind('help',()=>help('title'));
+    if(lost)((typeof from==='string'&&$(from))||$('start')).focus({preventScroll:true});
   }
   function showMap(){
+    const lost=screen.contains(document.activeElement);
     world=null;setMode('map');
     screen.replaceChildren(el('section',{class:'map-screen'},
       el('h2',{},'Le nove isole delle tabelline'),
@@ -156,7 +169,8 @@
         el('p',{class:'island-progress'},r?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars)+` · ${r.coins} monete`:open?'Da esplorare':'Completa l’isola precedente'),
         el('button',{'data-level':i,'aria-label':`Esplora isola ${i+1}: ${lesson.label}`,disabled:!open},open?'ESPLORA →':'DA RAGGIUNGERE'));})),
       el('button',{id:'back-title',class:'map-back'},'← TORNA A CASA')));
-    screen.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{unlockAudio();play(Number(b.dataset.level));});bind('back-title',title);
+    screen.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{unlockAudio();play(Number(b.dataset.level));});bind('back-title',()=>title('map'));
+    if(lost)screen.querySelector('[data-level]:not(:disabled)')?.focus({preventScroll:true});
   }
   // Telefono in verticale o finestra sotto i 380px: il gioco e' coperto
   // dall'invito a girare il telefono (CSS, stessa media query). Se succede
@@ -175,14 +189,14 @@
     bind('resume',resume);bind('settings',()=>options('pause'));bind('help-pause',()=>help('pause'));bind('exit',()=>confirmExit());$('resume').focus();
   }
   function confirmExit(){setMode('confirm-exit');dialog('Tornare a casa?',[el('p',{},'Le stelle e le monete di questa isola non sono ancora salvate.',br(),'I risultati delle isole completate restano con te.'),el('div',{class:'actions'},el('button',{id:'stay',class:'primary'},'CONTINUA'),el('button',{id:'leave'},'TORNA AL TITOLO'))]);bind('stay',resume);bind('leave',title);}
-  function returnTo(where){if(where==='pause'){mode='play';pause();}else title();}
+  function returnTo(where,from){if(where==='pause'){mode='play';pause();}else title(from);}
   function options(back='title'){
     returnMenu=back;setMode('options');unlockAudio();
     dialog('Scegli il tuo vento',[el('div',{class:'course-explainer'},el('p',{},'Le isole 1–8 allenano, in ordine, le tabelline dal 2 al 9.'),el('p',{},'La nona isola è un ripasso misto.',br(),el('b',{},'Due domande finali in ogni isola.'))),el('button',{id:'practice',class:'settings-mode'},progress.practice?'ALLENAMENTO · puoi riprovare la risposta':'AVVENTURA · un errore riavvia l’isola'),el('div',{class:'settings-row'},el('button',{id:'music'},`MUSICA: ${progress.music?'SÌ':'NO'}`),el('button',{id:'sound'},`SUONI: ${progress.sound?'SÌ':'NO'}`)),el('div',{class:'settings-row settings-bottom'},el('button',{id:'keys'},'COMANDI'),el('button',{id:'done',class:'primary'},'FATTO →')),el('p',{class:'fine'},'Puoi rigiocare le isole sbloccate dalla mappa.')],'modal-wide');
     bind('practice',()=>{progress.practice=!progress.practice;if(world)world.practice=progress.practice;persist();options(back);});
     bind('music',()=>{progress.music=!progress.music;persist();options(back);playMusic(world?world.level.biome:0);});
     bind('sound',()=>{progress.sound=!progress.sound;persist();options(back);if(progress.sound)sound('coin');});
-    bind('keys',()=>bindings(back));bind('done',()=>returnTo(back));
+    bind('keys',()=>bindings(back));bind('done',()=>returnTo(back,'options'));
   }
   function bindings(back){
     setMode('bindings');returnMenu=back;
@@ -193,7 +207,7 @@
   function help(back){
     setMode('help');returnMenu=back;
     dialog('Una riparatrice tra le nuvole',[el('div',{id:'help-portrait'}),el('div',{class:'readable'},el('p',{},el('b',{},`${keyLabel('left')} · ${keyLabel('right')}`),' per camminare.',br(),el('b',{},keyLabel('jump')),' per saltare: premi di nuovo in aria per il doppio salto.'),el('p',{},el('b',{},keyLabel('shoot')),' o clic: un seme per pressione.',br(),el('b',{},keyLabel('interact')),': aiuto o baule vicino.',br(),el('b',{},keyLabel('pause')),': fai una pausa.'),el('p',{},'Raccogli scorte da 15 semi. Alla porta risolvi due domande della tabellina dell’isola: salta sotto i numeri giusti, poi entra. La nona isola è un ripasso dal 2 al 9.')),el('button',{id:'understood',class:'primary understood'},'PRONTA, NINA! →')],'modal-wide');
-    addIcon('#help-portrait','nina',15,115,145,'portrait');bind('understood',()=>returnTo(back));
+    addIcon('#help-portrait','nina',15,115,145,'portrait');bind('understood',()=>returnTo(back,'help'));
   }
   function updateMathStation(){
     const station=$('math-station');
