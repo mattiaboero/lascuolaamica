@@ -284,20 +284,35 @@ body.subject-breakout.is-playing .score-bar {
 }
 
 /* ---- Overlay domanda (usato dalla fase 3) ---- */
+/* <dialog> aperto con showModal(): il velo e' il dialog stesso, a tutto
+   schermo, la scheda sta dentro. */
 .question-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
   padding: 16px;
   background: rgba(31, 45, 61, 0.72);
   max-width: none;
   align-items: center;
   justify-content: center;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.question-overlay.active {
+.question-overlay[open] {
   display: flex;
+}
+
+.question-overlay::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .question-card {

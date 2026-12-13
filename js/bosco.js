@@ -1556,6 +1556,10 @@
     });
     dom.overlayBtn.textContent = buttonLabel;
     dom.overlay.classList.add('open');
+    // show(), non showModal(): la finestra copre solo la scena e il resto della
+    // pagina (testo sotto, intestazione) resta leggibile e navigabile. Inerti
+    // diventano solo i controlli sotto il velo.
+    if (!dom.overlay.open) dom.overlay.show();
     setBehindInert(true);
     // Il cancello si apre gia' al caricamento: senza preventScroll la pagina
     // salterebbe giu' fino al bosco prima che si sia letto il titolo.
@@ -1576,6 +1580,7 @@
     if (!dom.overlay) return;
     const wasOpen = dom.overlay.classList.contains('open');
     dom.overlay.classList.remove('open');
+    if (dom.overlay.open) dom.overlay.close();
     setBehindInert(false);
     if (!wasOpen) return;
     const active = document.activeElement;

@@ -154,7 +154,6 @@
   let rafId = 0;
   let muted = storageGet(KEY_MUTED) === '1';
   let tierColors = TIER_FALLBACK.slice();
-  let overlayReturnFocus = null;
   const paint = { field: '#fffdf7', ink: '#1f2d3d', paddle: '#2f8e86' };
 
   // Sprite pre-renderizzati (ricostruiti a ogni cambio palette, vedi readPalette):
@@ -342,11 +341,6 @@
         return;
       }
 
-      // Focus trap: il gioco resta sotto (aria-modal da solo non basta, il browser
-      // non impedisce a Tab di uscire dal dialog) e alla chiusura torna a chi aveva
-      // il focus prima, cosi' chi naviga solo da tastiera non lo perde nel canvas.
-      overlayReturnFocus = document.activeElement;
-
       titleNode.textContent = opts.title || 'Domanda';
       textNode.textContent = (opts.intro ? opts.intro + ' ' : '') + question.question;
       explanationNode.hidden = true;
@@ -381,9 +375,25 @@
         optionsNode.appendChild(btn);
       });
 
+      // <dialog> aperto con showModal(): il gioco sotto e' inerte (niente Tab
+      // fuori dalla domanda) e alla chiusura il browser rimette il focus dov'era,
+      // cosi' chi naviga solo da tastiera non lo perde nel canvas. La domanda va
+      // risposta: closedby="none" toglie Esc dove esiste, l'evento cancel lo
+      // ferma su Safari, e se un browser la chiudesse lo stesso si riapre.
+      let waiting = true;
+      const reopen = function () { if (waiting) overlay.showModal(); };
+      const keep = function (event) { event.preventDefault(); };
+      overlay.addEventListener('cancel', keep);
+      overlay.addEventListener('close', reopen);
+
       function closeOverlay(correct) {
-        overlay.classList.remove('active');
-        restoreOverlayFocus();
+        waiting = false;
+        overlay.removeEventListener('cancel', keep);
+        overlay.removeEventListener('close', reopen);
+        overlay.close();
+        // Se prima della domanda il focus era sulla pagina, WebKit lo lascia
+        // sul pulsante nascosto e lo Spazio non tornerebbe al gioco.
+        if (overlay.contains(document.activeElement)) document.activeElement.blur();
         resolve(correct);
       }
 
@@ -402,44 +412,10 @@
         continueBtn.addEventListener('click', onContinue);
       }
 
-      overlay.classList.add('active');
+      overlay.showModal();
       const firstOption = optionsNode.querySelector('button');
       if (firstOption) firstOption.focus();
     });
-  }
-
-  function restoreOverlayFocus() {
-    const target = overlayReturnFocus;
-    overlayReturnFocus = null;
-    if (target && document.contains(target) && typeof target.focus === 'function') target.focus();
-  }
-
-  // Tutti gli elementi con cui si puo' interagire nell'overlay attivo, nell'ordine
-  // in cui compaiono: serve per far girare Tab/Shift+Tab solo dentro al dialog.
-  function getOverlayFocusables() {
-    const overlay = document.getElementById('screenQuestionOverlay');
-    if (!overlay) return [];
-    return Array.prototype.filter.call(
-      overlay.querySelectorAll('button'),
-      function (node) { return !node.disabled && !node.hidden; }
-    );
-  }
-
-  function trapOverlayFocus(event) {
-    if (event.key !== 'Tab') return;
-    const overlay = document.getElementById('screenQuestionOverlay');
-    if (!overlay || !overlay.classList.contains('active')) return;
-    const focusables = getOverlayFocusables();
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
   }
 
   async function handleBallLostQuestion() {
@@ -1428,10 +1404,6 @@
 
   function bindInput() {
     window.addEventListener('keydown', function (event) {
-      // Tab deve restare intrappolato nel dialog anche a gioco bloccato: e' l'unico
-      // tasto che deve funzionare mentre state.locked e' true.
-      trapOverlayFocus(event);
-
       // Con una domanda aperta i tasti di gioco non devono interferire: lo spazio
       // deve restare libero di attivare il pulsante di risposta che ha il focus.
       if (state.locked) return;

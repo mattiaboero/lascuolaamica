@@ -1,5 +1,47 @@
 # Changelog Repo
 
+## 4.28.4 - 2026-12-13
+
+**Finestre modali in `<dialog>` nativi (tema principale dell'audit Modern
+Web Guidance del 13/12).**
+
+### Changed
+- `shared.js`: Info, Ultimi aggiornamenti, Il progetto educativo e gli
+  avvisi (`promptConfirm`, `promptAlert`) sono `<dialog>` aperti con
+  `showModal()`. Il velo `.modal-overlay` è il dialog stesso, a tutto
+  schermo, con la scheda `.modal-box` dentro: classi, id e misure restano
+  quelli di prima. Il browser rende inerte la pagina sotto, chiude con Esc
+  e con il gesto Indietro; tolti `trapFocus`, `releaseFocus`, la pila dei
+  modali e il gestore globale di Esc. L'evento `close` rimette in ordine
+  classe `.open`, scroll, focus e modale di partenza (Info → Versione).
+  Restano il ritorno del focus al titolo se il pulsante di apertura è
+  sparito e il blocco di Esc negli avvisi, che non deve arrivare ai tasti
+  dei giochi.
+- Clic fuori: `closedby="any"` non serve, perché il dialog copre tutta la
+  finestra e il `::backdrop` non si tocca mai, e Safari non lo conosce. Lo
+  gestisce `onVeilClick`, uguale in tutti i browser: pressione e rilascio
+  devono cadere sul velo (una selezione trascinata fuori dalla scheda non
+  chiude più).
+- `subject-quiz-core.js`: il riepilogo progressi è un `<dialog>` con
+  `showModal()`; tolti la trappola del Tab e il gestore di Esc.
+- /breakout: la domanda è un `<dialog closedby="none">` con `showModal()`.
+  Esc non la chiude (`cancel` fermato per Safari; se un browser la chiude lo
+  stesso, si riapre); tolti trappola del Tab e ritorno del focus a mano.
+  Se prima della domanda il focus era sulla pagina, alla chiusura non resta
+  su «Continua» nascosto (WebKit), così lo Spazio torna al gioco.
+- /bosco: la finestra del cancello è un `<dialog>` aperto con `show()`, non
+  modale: copre solo la scena e il testo sotto resta navigabile, come
+  prima. Tolto `aria-modal="true"`, che diceva il contrario.
+- CSS (`subject-quiz-theme.css`, `info-pages.css`, `index.css`,
+  `breakout.css`, `bosco.css`): azzerati margini, bordo e misure dei
+  `<dialog>`, `display` solo con `[open]`, `::backdrop` trasparente e
+  `overscroll-behavior: contain`. CSS critico rigenerato.
+- `scripts/qa_stati.js`: aspetta `#progressOverlay[open]` e la rimozione
+  del dialog, che arriva con l'evento `close` dopo il tasto Esc.
+- Non convertito: il gioco di Nina (`js/gioco-tabelline.js`). Le sue
+  finestre stanno nell'interfaccia 960×540 scalata con `transform`; nel
+  top layer di `showModal()` uscirebbero dalla scala e dalla scena.
+
 ## 4.28.3 - 2026-12-13
 
 **Bug trovati dall'audit Modern Web Guidance del 13/12 (18 voci verificate).**

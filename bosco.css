@@ -384,6 +384,14 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
 .bosco-overlay {
   position: absolute;
   inset: 0;
+  /* E' un <dialog> non modale: niente dimensioni, margini e bordo del browser. */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
   display: none;
   /* In alto, sopra la scena: lo stage comprende anche i pulsanti e il pannello
      sotto, e centrata la scheda finiva fuori dalla scena (768px) o sotto lo
@@ -396,7 +404,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
   z-index: 5;
 }
 
-.bosco-overlay.open {
+.bosco-overlay[open] {
   display: grid;
 }
 
