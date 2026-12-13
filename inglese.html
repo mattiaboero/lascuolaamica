@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/fredoka-v17-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-900.woff2" as="font" type="font/woff2" crossorigin>
-<!-- CSS-CRITICO:INIZIO sorgenti=303b5217bf187eea -->
+<!-- CSS-CRITICO:INIZIO sorgenti=f09c5dd5b7b064c2 -->
 <style>:root{--ws-cartridge-buff:#fbf4e6;--ws-olive-buff:#f1e6cf;--ws-ivory:#fffdf7;--ws-cinnamon-border:#e7d8be;--ws-slate-black:#2c2a28;--ws-hays-russet:#6e6357;--ws-verdigris:#2f8e86;--ws-hortense-blue:#3c6e9f;--ws-terracotta:#dd6347;--ws-terracotta-ink:#c8553d;--ws-cossack-green:#2e8455;--ws-jasper-red:#c4452f;--ws-yellow-ocher:#c8881a;--ws-maize:#f2c14e;--info-blue:#2d6cdf;--info-blue-rgb:45 108 223;--subj-math-a:#6e57a6;--subj-math-b:#7a61b8;--subj-math-dec:#f2c14e;--subj-ita-a:#b33c4d;--subj-ita-b:#ca374a;--subj-ita-dec:#e0a526;--subj-geo-a:#327249;--subj-geo-b:#417b56;--subj-geo-dec:#3c6e9f;--subj-sto-a:#885d3b;--subj-sto-b:#8f6841;--subj-sto-dec:#c4452f;--subj-sci-a:#23716c;--subj-sci-b:#377a73;--subj-sci-dec:#f2c14e;--subj-eng-a:#2c6a9f;--subj-eng-b:#3774a5;--subj-eng-dec:#dd6347;--subj-prob-a:#a34d20;--subj-prob-b:#b05615;--subj-prob-dec:#2c8c86;--subj-civ-a:#1d7359;--subj-civ-b:#317c63;--subj-civ-dec:#c8881a;--subj-breakout-a:#993377;--subj-breakout-b:#b03b89;--subj-breakout-dec:#2f8e86;--subj-tabelline-a:#96631a;--subj-tabelline-b:#96661a;--subj-tabelline-dec:#2e6fa6;--subj-tabelline-text:#96631a;--subj-bosco-a:#55742f;--subj-bosco-b:#5c7a2e;--subj-bosco-dec:#dd6347;--subj-bosco-text:#55742f;--subj-breakout-text:#993377;--ease-out:cubic-bezier(0.23, 1, 0.32, 1);--radius-md:18px;--radius-lg:28px;--shadow-card:0 14px 34px rgba(44 42 40 / 0.16)}
 *,
 *::before,
@@ -79,15 +79,16 @@ to{transform:scale(1);opacity:1}}
 .screen{display:none;width:100%;max-width:940px}
 .screen.active{display:flex;flex-direction:column;align-items:center;gap:14px}
 #contenuto-principale{width:100%}
+.schermate{display:flex;flex-direction:column;align-items:center}
 .card{background:linear-gradient(165deg, #fffefb 0%, var(--card-bg) 100%);border:3px solid rgba(255, 255, 255, 0.82);border-radius:30px;padding:28px;box-shadow:0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 4px rgba(255, 255, 255, 0.22);width:100%;animation:slideUp 300ms var(--ease-out);position:relative;overflow:hidden}
-#screenStart > .card{overflow:hidden;overflow:clip}
+#screenStart > .card{width:100%;overflow:hidden;overflow:clip}
 .levels-wrap{width:100%;background:linear-gradient(165deg, #fffefb 0%, var(--card-bg) 100%);border:3px solid rgba(255, 255, 255, 0.82);border-radius:30px;padding:28px;box-shadow:0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 4px rgba(255, 255, 255, 0.22);position:relative}
 .card::before{content:'';position:absolute;top:-90px;right:-70px;width:220px;height:220px;border-radius:50%;background:var(--accent-1);opacity:0.16}
 .card::after{content:'';position:absolute;bottom:-70px;left:-60px;width:190px;height:190px;border-radius:50%;background:var(--accent-2);opacity:0.12}
 .card > *{position:relative;z-index:1}
 @keyframes slideUp{from{transform:translateY(16px);opacity:0}
 to{transform:translateY(0);opacity:1}}
-.section-label{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;color:var(--accent-1);text-shadow:1px 1px 0 rgba(255, 255, 255, 0.7);font-size:1rem;margin-bottom:12px;text-align:center}
+.section-label{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-weight:400;color:var(--accent-1);text-shadow:1px 1px 0 rgba(255, 255, 255, 0.7);font-size:1rem;margin-top:0;margin-bottom:12px;text-align:center}
 .class-selector-label,
 .levels-title{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;color:var(--accent-2);font-size:1rem;margin:4px 0 12px;text-align:center}
 .intro-note{background:linear-gradient(135deg, #ffffff, #eef6ff);border:2px dashed rgba(42, 157, 143, 0.45);border-radius:16px;padding:12px 14px;color:#3c566f;font-weight:800;line-height:1.5;margin:0 0 14px;font-size:0.92rem;text-align:center;box-shadow:0 6px 14px rgba(0, 0, 0, 0.06)}
@@ -611,10 +612,11 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
     <div class="score-pill qn"><span aria-hidden="true">🧩</span> <span id="scoreQn">0</span>/<span id="scoreQnTotal">10</span><span class="sr-only"> domande completate</span></div>
   </div>
 
+  <main id="contenuto-principale" class="schermate">
   <div class="screen active" id="screenStart">
-    <main id="contenuto-principale" class="card" aria-labelledby="mainTitle">
-      <div class="section-label">Allenati con l'inglese</div>
-      <div class="section-label class-selector-label">Scegli la classe</div>
+    <div class="card">
+      <h2 class="section-label">Allenati con l'inglese</h2>
+      <h2 class="section-label class-selector-label">Scegli la classe</h2>
       <div class="class-grid" id="classGrid" aria-label="Selezione classe">
         <button type="button" class="class-btn" data-action="select-class" data-class="2" aria-pressed="false">
           <span class="a-icon" aria-hidden="true">2️⃣</span>
@@ -643,7 +645,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
         Ogni risposta corretta vale <strong>10 punti</strong>.<br>
         Alla fine puoi scegliere il bonus: <strong>x5 / x10 / x25</strong> oppure tenere il punteggio base.</span>
       </div>
-    </main>
+    </div>
     <noscript>
       <link rel="stylesheet" href="noscript.css">
       <div class="noscript-msg">
@@ -654,7 +656,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
       </div>
     </noscript>
 
-    <section class="seo-static" aria-label="Argomenti inglese scuola primaria">
+    <section class="seo-static">
       <h2>Domande in inglese per bambini: quiz ed esercizi per la scuola primaria</h2>
       <p>Questa pagina è pensata per chi cerca <strong>domande in inglese per bambini</strong>, <strong>quiz in inglese per bambini</strong> ed esercizi online gratis per la scuola primaria, dalla classe seconda alla quinta. Le domande sono costruite sulle Indicazioni Nazionali del 2012; la revisione sulle nuove Indicazioni (<a href="https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED" rel="noopener">DM 221/2025</a>) è in corso.</p>
       <ul>
@@ -666,7 +668,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
       <p>Ogni partita propone 10 domande con 4 opzioni. Le domande di inglese ruotano tra le sessioni per limitare ripetizioni e favorire allenamento reale.</p>
     </section>
 
-    <section class="seo-static seo-faq" aria-label="Domande frequenti sull'inglese per bambini">
+    <section class="seo-static seo-faq">
       <h2>Domande frequenti sull'inglese per bambini</h2>
       <details class="seo-faq-item">
         <summary>Quali domande in inglese per bambini si trovano in questa pagina?</summary>
@@ -702,7 +704,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
       </details>
     </section>
 
-    <section class="seo-static seo-100-domande" aria-label="100 domande in inglese per bambini">
+    <section class="seo-static seo-100-domande">
       <h2>100 domande in inglese per bambini: gli argomenti coperti</h2>
       <p>Questa pagina raccoglie <strong>oltre 1.000 domande in inglese per bambini</strong>, suddivise in argomenti fondamentali per la scuola primaria. Ogni sessione propone 10 domande del livello scelto, e le domande cambiano da una partita all'altra. Gli argomenti coprono il vocabolario di base insegnato dalla classe 2ª alla 5ª.</p>
       <ul>
@@ -763,7 +765,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
 
   <div class="screen" id="screenBonusPick">
     <div class="card">
-      <div class="section-label">Domanda Bonus Finale</div>
+      <h2 class="section-label">Domanda Bonus Finale</h2>
       <p class="bonus-base-note">Hai completato le 10 domande.<br>Punteggio base: <strong><span id="baseScoreLabel">0</span></strong> punti.</p>
       <div class="bonus-grid">
         <button type="button" class="bonus-btn easy" data-action="bonus-pick" data-bonus="easy">Easy · x5</button>
@@ -820,15 +822,16 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
       </div>
     </div>
   </div>
+  </main>
 </div>
 
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer">
   <a class="footer-link" href="/privacy">Privacy Policy</a>
   <a class="footer-link" href="/cookie">Cookie Policy</a>
   <a class="footer-link" href="https://www.youtube.com/@lascuolaamica">Video su YouTube</a>
   <span class="footer-link footer-version" data-app-version data-app-version-format="compact" hidden aria-hidden="true"></span>
   <button type="button" class="footer-link" data-open-modal="modalInfoHub" aria-haspopup="dialog">Info</button>
-  <a class="footer-link footer-support-cta" href="/supporta" data-support-cta="1" aria-label="Apri la pagina Supporta il progetto" title="Supporta il progetto"><span class="support-heart" aria-hidden="true">❤</span><span class="support-tag">Supporta il progetto</span></a>
+  <a class="footer-link footer-support-cta" href="/supporta" data-support-cta="1" aria-label="Apri la pagina Supporta il progetto"><span class="support-heart" aria-hidden="true">❤</span><span class="support-tag">Supporta il progetto</span></a>
   <div class="footer-social">
     <h2 class="footer-link footer-social-title" id="footerSocialTitle">Per genitori e insegnanti</h2>
     <ul class="footer-social-list" aria-labelledby="footerSocialTitle">

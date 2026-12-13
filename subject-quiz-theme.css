@@ -274,6 +274,17 @@ header {
   width: 100%;
 }
 
+/* Nelle pagine materia e nello Spacca-Muri <main> avvolge tutte le schermate
+   (prima solo la card iniziale: in partita la pagina non aveva landmark e lo
+   skip link puntava a un elemento nascosto). Si dispone come il .wrapper, cosi'
+   le schermate restano centrate. Solo con la classe: lo stesso id c'e' anche
+   in Nina, Bosco, Sistema Solare e FAQ, dove il flex restringeva la scena. */
+.schermate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .card {
   background: linear-gradient(165deg, #fffefb 0%, var(--card-bg) 100%);
   border: 3px solid rgba(255, 255, 255, 0.82);
@@ -290,6 +301,7 @@ header {
    un contenitore di scorrimento, cosi' «Inizia!» sticky si aggancia alla
    finestra. hidden prima, per i browser senza clip. */
 #screenStart > .card {
+  width: 100%;
   overflow: hidden;
   overflow: clip;
 }
@@ -344,11 +356,16 @@ header {
   }
 }
 
+/* Dalla 4.28.6 i titoli delle schermate sono h2: margine in alto e peso del
+   browser azzerati. Fredoka e' dichiarata 400 su un file 700: con il grassetto
+   di h2 il browser ne aggiungerebbe uno sintetico. */
 .section-label {
   font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
   color: var(--accent-1);
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
   font-size: 1rem;
+  margin-top: 0;
   margin-bottom: 12px;
   text-align: center;
 }
