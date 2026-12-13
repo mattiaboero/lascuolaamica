@@ -164,7 +164,7 @@
 
 <div class="wrapper">
   <div class="top-nav">
-    <a class="back-btn" href="/" aria-label="Torna al menu principale">← Menu</a>
+    <a class="back-btn" href="/"><span aria-hidden="true">←</span> Menu</a>
     <div></div>
   </div>
 
@@ -201,16 +201,16 @@
   <div class="score-bar is-visible">
     <div class="bosco-journey" role="group" aria-labelledby="boscoJourneyLabel">
       <span class="sr-only" id="boscoJourneyLabel">0 parole completate su 3</span>
-      <span class="bosco-step current" aria-label="Parola 1">1</span>
-      <span class="bosco-step" aria-label="Parola 2">2</span>
-      <span class="bosco-step" aria-label="Parola 3">3</span>
+      <span class="bosco-step current" aria-hidden="true">1</span>
+      <span class="bosco-step" aria-hidden="true">2</span>
+      <span class="bosco-step" aria-hidden="true">3</span>
     </div>
   </div>
 
   <main id="contenuto-principale" aria-labelledby="mainTitle">
     <div class="bosco-stage">
       <div class="bosco-scene">
-        <canvas class="bosco-canvas" id="boscoCanvas" width="800" height="500" tabindex="0"
+        <canvas class="bosco-canvas" id="boscoCanvas" width="800" height="500" tabindex="0" role="application"
                 aria-label="Bosco delle Lettere. Muoviti con le frecce o WASD, oppure tocca una destinazione. Porta al tabellone il cartello giusto; tornando sulla sua impronta a terra lo rimetti a posto. Puoi anche usare i pulsanti sotto la scena."></canvas>
         <button type="button" class="bosco-btn bosco-onstage" id="boscoDeliver" data-action="deliver" hidden>Al tabellone →</button>
         <button type="button" class="bosco-btn bosco-onstage" id="boscoNext" data-action="next-word" hidden>La prossima parola →</button>

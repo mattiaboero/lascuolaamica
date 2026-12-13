@@ -1,5 +1,30 @@
 # Changelog Repo
 
+## 4.28.7 - 2026-12-13
+
+**`aria-label` dove non conta (tema 2.4 dell'audit Modern Web Guidance del
+13/12).**
+
+### Fixed
+- Contenitori `div` con `aria-label` e senza ruolo (il nome veniva ignorato):
+  griglie di classi, ambiti, sottoambiti e risposte, livelli di /inglese,
+  riepiloghi del punteggio, `.actions` delle pagine info, azioni di /premi
+  hanno `role="group"` (56 nelle pagine, più le due griglie create dal
+  motore).
+- Canvas: `role="application"` sui due che ricevono il focus (Bosco, Nina),
+  `role="img"` su quello dello Spacca-Muri.
+- Bosco: le tappe 1-2-3 sono `aria-hidden` (il gruppo dice già «N parole
+  completate su 3»); la parola da completare si legge da uno `sr-only` con la
+  versione parlata («L spazio vuoto N A») invece che da un `aria-label` su un
+  `div`.
+- Versione del sito: tolto l'`aria-label` sugli `span` (`app-version.js`,
+  `shared.js`).
+- Nomi coerenti con il testo visibile: «Cancella dati locali» (prima
+  «Cancella tutti i dati locali…», WCAG 2.5.3); link in alto senza
+  `aria-label` diverso dal testo, freccia «←» nascosta (46 link nelle pagine
+  e il generatore delle tabellina-del-*); schede di /premi «Da sbloccare»
+  come il testo, non «Bloccato».
+
 ## 4.28.6 - 2026-12-13
 
 **Landmark e titoli (tema 2.3 dell'audit Modern Web Guidance del 13/12).**

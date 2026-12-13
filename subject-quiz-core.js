@@ -1170,6 +1170,7 @@
       grid = document.createElement('div');
       grid.id = 'classGrid';
       grid.className = 'class-grid';
+      grid.setAttribute('role', 'group');
       grid.setAttribute('aria-label', 'Selezione classe');
       if (areaGrid) card.insertBefore(grid, areaGrid);
       else card.appendChild(grid);
@@ -2934,6 +2935,7 @@
     const grid = document.createElement('div');
     grid.id = 'subareaGrid';
     grid.className = 'subarea-grid';
+    grid.setAttribute('role', 'group');
     grid.setAttribute('aria-label', 'Selezione sotto-ambito');
 
     const allBtn = document.createElement('button');

@@ -1456,15 +1456,21 @@
     if (!dom.word) return;
     dom.word.textContent = '';
     const spoken = [];
+    // Le lineette sono solo per l'occhio: il lettore di schermo legge la
+    // versione parlata (un aria-label su un div senza ruolo veniva ignorato).
     cellsOf(r).forEach(function (cell) {
       const span = document.createElement('span');
       const hidden = cell.hole && !done;
       span.textContent = hidden ? '_'.repeat(cell.units) : cell.text;
+      span.setAttribute('aria-hidden', 'true');
       if (cell.hole) span.className = 'missing';
       dom.word.appendChild(span);
       spoken.push(hidden ? 'spazio vuoto' : cell.text);
     });
-    dom.word.setAttribute('aria-label', spoken.join(' '));
+    const parlata = document.createElement('span');
+    parlata.className = 'sr-only';
+    parlata.textContent = spoken.join(' ');
+    dom.word.appendChild(parlata);
   }
 
   function renderChoices() {
@@ -1534,7 +1540,6 @@
     (dom.steps || []).forEach(function (node, i) {
       node.className = 'bosco-step' + (i < state.solved ? ' finished' : (i === state.solved ? ' current' : ''));
       node.textContent = i < state.solved ? '✓' : String(i + 1);
-      node.setAttribute('aria-label', 'Parola ' + (i + 1) + (i < state.solved ? ': completata' : ''));
     });
 
     if (dom.wordAria) {
