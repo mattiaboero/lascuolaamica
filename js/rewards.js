@@ -472,7 +472,7 @@
       const card = document.createElement('article');
       card.className = `reward-card${unlocked ? '' : ' is-locked'}`;
       card.tabIndex = 0;
-      card.setAttribute('aria-label', `${reward.name}. ${unlocked ? 'Sbloccato' : 'Bloccato'}. ${reward.description}`);
+      card.setAttribute('aria-label', `${reward.name}. ${unlocked ? 'Sbloccato' : 'Da sbloccare'}. ${reward.description}`);
 
       const imgWrap = document.createElement('div');
       imgWrap.className = 'reward-img-wrap';

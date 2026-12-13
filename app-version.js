@@ -1,9 +1,8 @@
 (function (global) {
   'use strict';
 
-  const APP_VERSION = '4.28.6';
+  const APP_VERSION = '4.28.7';
   const CACHE_NAME = `lascuolaamica-v${APP_VERSION.replace(/[^0-9]/g, '') || '1'}`;
-  const VERSION_LABEL = `Versione applicazione ${APP_VERSION}`;
 
   const SA = global.SA = global.SA || {};
   SA.version = APP_VERSION;
@@ -22,7 +21,6 @@
     root.querySelectorAll('[data-app-version], .footer-version').forEach((node) => {
       node.textContent = getVersionText(node, SA.version);
       node.setAttribute('data-version', SA.version);
-      node.setAttribute('aria-label', VERSION_LABEL);
     });
   }
 

@@ -517,7 +517,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
 
 <div class="wrapper">
   <div class="top-nav">
-    <a class="back-btn" href="/" aria-label="Torna al menu principale">← Menu</a>
+    <a class="back-btn" href="/"><span aria-hidden="true">←</span> Menu</a>
     <div></div>
   </div>
 
@@ -550,7 +550,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
            volta (3ª, Sessione mista): il motore li ricostruisce dopo il
            JSON della materia, ma lo spazio c'e' gia' al primo disegno. -->
       <h2 id="classSectionLabel" class="section-label class-selector-label">Scegli la classe</h2>
-      <div id="classGrid" class="class-grid" aria-label="Selezione classe">
+      <div id="classGrid" class="class-grid" role="group" aria-label="Selezione classe">
         <button type="button" class="class-btn" data-action="select-class" data-class="2" aria-pressed="false">
           <span class="a-icon" aria-hidden="true">2️⃣</span>
           <span class="a-title">Classe 2ª</span>
@@ -573,7 +573,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
         </button>
       </div>
       <h2 class="section-label">Scegli l'ambito della sessione</h2>
-      <div class="area-grid" id="areaGrid" aria-label="Selezione ambito">
+      <div class="area-grid" id="areaGrid" role="group" aria-label="Selezione ambito">
         <button type="button" class="area-btn selected" data-action="select-area" data-area="mixed" aria-pressed="true">
           <span class="a-icon" aria-hidden="true">🎯</span>
           <span class="a-title">Sessione mista</span>
@@ -721,7 +721,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
         <div class="q-content">
           <div class="q-meta" id="qMeta">Domanda 1 di 10</div>
           <div class="q-text" id="qText"></div>
-          <div class="answers-grid" id="answers" aria-label="Risposte disponibili"></div>
+          <div class="answers-grid" id="answers" role="group" aria-label="Risposte disponibili"></div>
         </div>
       </div>
     </div>
@@ -746,7 +746,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
       <div class="q-card">
         <div class="q-meta" id="bonusMeta">Bonus</div>
         <div class="q-text" id="bonusText"></div>
-        <div class="answers-grid" id="bonusAnswers" aria-label="Risposte bonus"></div>
+        <div class="answers-grid" id="bonusAnswers" role="group" aria-label="Risposte bonus"></div>
       </div>
     </div>
   </div>
@@ -757,12 +757,12 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
       <div class="result-emoji" id="resultEmoji" aria-hidden="true">🏁</div>
       <h2 class="result-title" id="resultTitle">Sessione completata!</h2>
       <p class="result-msg" id="resultMsg"></p>
-      <div class="score-final" aria-label="Riepilogo punti">
+      <div class="score-final" role="group" aria-label="Riepilogo punti">
         <div class="score-item"><div class="num" id="rBase">0</div><div class="lbl">Punteggio base</div></div>
         <div class="score-item"><div class="num" id="rBonus">x1</div><div class="lbl">Bonus</div></div>
         <div class="score-item"><div class="num" id="rFinal">0</div><div class="lbl">Punteggio finale</div></div>
       </div>
-      <div class="score-extra" aria-label="Riepilogo risposte">
+      <div class="score-extra" role="group" aria-label="Riepilogo risposte">
         <div class="score-item"><div class="num" id="rCorrect">0</div><div class="lbl">Risposte esatte</div></div>
         <div class="score-item"><div class="num" id="rWrong">0</div><div class="lbl">Risposte errate</div></div>
         <div class="score-item"><div class="num" id="rArea">Mista</div><div class="lbl">Ambito</div></div>

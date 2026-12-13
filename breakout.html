@@ -166,7 +166,7 @@
 
 <div class="wrapper">
   <div class="top-nav">
-    <a class="back-btn" href="/" aria-label="Torna al menu principale">← Menu</a>
+    <a class="back-btn" href="/"><span aria-hidden="true">←</span> Menu</a>
     <div></div>
   </div>
 
@@ -205,7 +205,7 @@
         Premi <strong>spazio</strong> o tocca lo schermo per lanciare la pallina.<br>
         Durante la partita <strong>spazio</strong> mette in pausa e fa riprendere.
       </div>
-      <div class="class-grid" id="classGrid" aria-label="Selezione classe">
+      <div class="class-grid" id="classGrid" role="group" aria-label="Selezione classe">
         <button type="button" class="class-btn" aria-pressed="false">Classe 2ª</button>
         <button type="button" class="class-btn" aria-pressed="false">Classe 3ª</button>
         <button type="button" class="class-btn" aria-pressed="false">Classe 4ª</button>
@@ -264,7 +264,7 @@
 
   <div class="screen" id="screenGame">
     <div class="game-container">
-      <canvas class="game-canvas" id="gameCanvas" width="900" height="600" aria-label="Area di gioco Cervellino Spacca‑Muri"></canvas>
+      <canvas class="game-canvas" id="gameCanvas" width="900" height="600" role="img" aria-label="Area di gioco Cervellino Spacca‑Muri"></canvas>
       <div class="game-controls">
         <button type="button" class="control-btn" id="pauseBtn" data-action="toggle-pause">⏸ Pausa</button>
         <button type="button" class="control-btn" data-action="play-again">↺ Ricomincia</button>
@@ -279,7 +279,7 @@
       <div class="result-emoji" id="resultEmoji" aria-hidden="true">🏁</div>
       <h2 class="result-title" id="resultTitle">Partita finita!</h2>
       <p class="result-msg" id="resultMsg"></p>
-      <div class="score-final" aria-label="Riepilogo partita">
+      <div class="score-final" role="group" aria-label="Riepilogo partita">
         <div class="score-item"><div class="num" id="rFinal">0</div><div class="lbl">Punteggio</div></div>
         <div class="score-item"><div class="num" id="rHighscore">0</div><div class="lbl">Record</div></div>
         <div class="score-item"><div class="num" id="rBricks">0</div><div class="lbl">Mattoni</div></div>

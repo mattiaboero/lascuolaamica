@@ -1130,7 +1130,6 @@
     document.querySelectorAll('.footer-version').forEach((node) => {
       node.textContent = versionText;
       node.setAttribute('data-version', APP_VERSION);
-      node.setAttribute('aria-label', `Versione applicazione ${APP_VERSION}`);
     });
   }
 
@@ -1307,7 +1306,7 @@
     clearDataBtn.type = 'button';
     clearDataBtn.className = 'info-hub-btn info-hub-btn-danger';
     clearDataBtn.textContent = 'Cancella dati locali';
-    clearDataBtn.setAttribute('aria-label', 'Cancella tutti i dati locali salvati sul dispositivo');
+    clearDataBtn.setAttribute('aria-label', 'Cancella dati locali salvati sul dispositivo');
     clearDataBtn.addEventListener('click', async () => {
       const shouldClear = await promptConfirm(
         'Verranno cancellati progressi, classifiche e preferenze salvate su questo dispositivo. Continuare?',
