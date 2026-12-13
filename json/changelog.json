@@ -1,8 +1,8 @@
 [
  {
-  "date": "13 dicembre 2026 · Release 4.28.3 – 4.28.5",
+  "date": "13 dicembre 2026 · Release 4.28.3 – 4.28.6",
   "items": [
-   "Nei quiz, tornando all’inizio, la tastiera e il lettore di schermo ripartono da «Scegli la classe»; nello Spacca-Muri, nel Bosco delle Lettere e nel gioco di Nina restano sul pulsante giusto quando un menu cambia.",
+   "Per chi usa la tastiera o un lettore di schermo: nei quiz, tornando all’inizio, si riparte da «Scegli la classe»; nei giochi si resta sul pulsante giusto quando un menu cambia; titoli e zone della pagina vengono annunciati anche durante la partita.",
    "Le finestre (Info, avvisi, riepilogo dei progressi, domande dello Spacca-Muri) sono finestre vere del browser: il tasto Tab resta dentro e il lettore di schermo le annuncia come finestre.",
    "Nel quiz di inglese le domande bonus scritte in italiano vengono lette con la voce italiana.",
    "Nel Cervellino Spacca-Muri i bonus non si consumano più durante la pausa o mentre rispondi alla domanda.",

@@ -1159,7 +1159,7 @@
 
     let label = $('classSectionLabel');
     if (!label && areaGrid) {
-      label = document.createElement('div');
+      label = document.createElement('h2');
       label.id = 'classSectionLabel';
       label.className = 'section-label class-selector-label';
       label.textContent = 'Scegli la classe';
@@ -2606,9 +2606,8 @@
     // il focus, e la pagina, su «Per genitori e insegnanti»; fino alla 4.28.2
     // su «Esplora altre materie» (.related-subjects), in fondo. Sulla schermata
     // iniziale si torna in cima e il focus va su «Scegli la classe».
-    const heading = Array.from(target.querySelectorAll('h1,h2')).find((h) => !h.closest('.seo-static, .related-subjects'))
-      || target.querySelector('.class-selector-label')
-      || target.querySelector('.section-label');
+    const heading = target.querySelector('.class-selector-label')
+      || Array.from(target.querySelectorAll('h1,h2')).find((h) => !h.closest('.seo-static, .related-subjects'));
     const isStart = id === 'screenStart';
     if (heading) {
       heading.setAttribute('tabindex', '-1');

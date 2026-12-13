@@ -1,5 +1,32 @@
 # Changelog Repo
 
+## 4.28.6 - 2026-12-13
+
+**Landmark e titoli (tema 2.3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Pagine materia e Spacca-Muri: `<main id="contenuto-principale">` avvolge
+  tutte le schermate. Prima avvolgeva solo la card iniziale: in partita la
+  pagina non aveva landmark e lo skip link puntava a un elemento nascosto.
+  `#contenuto-principale` si dispone in colonna come il `.wrapper`; misure
+  della schermata iniziale identiche alla produzione.
+- Titoli finti `div.section-label` («Scegli la classe», «Scegli l'ambito
+  della sessione», «Domanda Bonus Finale», 25 in 9 pagine, più quello creato
+  dal motore) diventano `h2`. `.section-label` ha `font-weight: 400` (Fredoka
+  è dichiarata 400 su un file 700: niente grassetto sintetico) e
+  `margin-top: 0`. Il focus di ritorno sulla schermata iniziale cerca prima
+  `.class-selector-label`, così resta su «Scegli la classe» anche dove un
+  altro `h2` la precede (/inglese, /problemi).
+- `<section>` con nome ma solo testo e un titolo non sono più landmark
+  `region`: tolto `aria-label` in 16 pagine (38 sezioni) e
+  `aria-labelledby` nelle pagine info, in /tabelline, nelle tabellina-del-*
+  (`build_tabelline_pagine.py`) e nei riquadri generati del Sistema Solare
+  (`build_sistema_solare.py`). Restano con nome le zone dell'app: gioco e
+  passaggio di Nina, bacheca e riepilogo di /premi, pannelli del Sistema
+  Solare, sezioni della home.
+- Footer: tolti `role="contentinfo"` (ridondante su `<footer>` figlio di
+  `body`, 51 pagine) e `title` sul link Supporta (50 pagine).
+
 ## 4.28.5 - 2026-12-13
 
 **Focus perso quando un controllo viene ricreato (tema 2.2 dell'audit

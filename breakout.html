@@ -194,9 +194,10 @@
     <div class="score-pill record"><span aria-hidden="true">🏅</span> <span id="scoreHighscore">0</span><span class="sr-only"> record</span></div>
   </div>
 
+  <main id="contenuto-principale">
   <div class="screen active" id="screenStart">
-    <main id="contenuto-principale" class="card" aria-labelledby="mainTitle">
-      <div class="section-label">Scegli la classe</div>
+    <div class="card">
+      <h2 class="section-label">Scegli la classe</h2>
       <div class="intro-note">
         Abbatti il muro di mattoni con la pallina, senza farla cadere.<br>
         Hai <strong>3 palline</strong>: i mattoni in alto valgono più punti.<br>
@@ -212,7 +213,7 @@
       </div>
       <button type="button" class="start-btn" data-action="start-game">Inizia!</button>
       <p class="intro-note intro-note-small">Nessuna registrazione e nessun login: il record resta su questo dispositivo.</p>
-    </main>
+    </div>
     <noscript>
       <link rel="stylesheet" href="noscript.css">
       <div class="noscript-msg">
@@ -223,7 +224,7 @@
       </div>
     </noscript>
 
-    <section class="seo-static" aria-label="Il gioco Cervellino Spacca-Muri">
+    <section class="seo-static">
       <h2>Cervellino Spacca-Muri: il gioco arcade con le domande della scuola primaria</h2>
       <img src="/screenshots/breakout-gioco-662x440.webp" width="662" height="440" loading="lazy" decoding="async" alt="Schermata di gioco di Cervellino Spacca-Muri: muro di mattoni colorati, barra e pallina pronti al lancio">
       <p>Cervellino Spacca-Muri è il <strong>gioco arcade di La Scuola Amica</strong> ispirato ai classici rompi-mattoni: si muove una barra in basso per rimbalzare la pallina e distruggere il muro di mattoni colorati, senza farla cadere oltre la barra.</p>
@@ -236,7 +237,7 @@
       <p>Il gioco funziona su computer con le frecce della tastiera, e su tablet e smartphone trascinando il dito. Sbloccando i traguardi si guadagnano trofei dedicati, visibili nella bacheca premi insieme a quelli dei quiz.</p>
     </section>
 
-    <section class="seo-static seo-faq" aria-label="Domande frequenti su Cervellino Spacca-Muri">
+    <section class="seo-static seo-faq">
       <h2>Domande frequenti su Cervellino Spacca-Muri</h2>
       <details class="seo-faq-item">
         <summary>Come si gioca a Cervellino Spacca-Muri?</summary>
@@ -299,15 +300,16 @@
       <button type="button" class="btn-replay question-continue" id="questionContinue" hidden>Continua</button>
     </div>
   </dialog>
+  </main>
 </div>
 
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer">
   <a class="footer-link" href="/privacy">Privacy Policy</a>
   <a class="footer-link" href="/cookie">Cookie Policy</a>
   <a class="footer-link" href="https://www.youtube.com/@lascuolaamica">Video su YouTube</a>
   <span class="footer-link footer-version" data-app-version data-app-version-format="compact" hidden aria-hidden="true"></span>
   <button type="button" class="footer-link" data-open-modal="modalInfoHub" aria-haspopup="dialog">Info</button>
-  <a class="footer-link footer-support-cta" href="/supporta" data-support-cta="1" aria-label="Apri la pagina Supporta il progetto" title="Supporta il progetto"><span class="support-heart" aria-hidden="true">❤</span><span class="support-tag">Supporta il progetto</span></a>
+  <a class="footer-link footer-support-cta" href="/supporta" data-support-cta="1" aria-label="Apri la pagina Supporta il progetto"><span class="support-heart" aria-hidden="true">❤</span><span class="support-tag">Supporta il progetto</span></a>
   <div class="footer-social">
     <h2 class="footer-link footer-social-title" id="footerSocialTitle">Per genitori e insegnanti</h2>
     <ul class="footer-social-list" aria-labelledby="footerSocialTitle">
