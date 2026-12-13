@@ -137,7 +137,8 @@ html:not([data-palette="okabe-ito"]) body.subject-spazio {
 }
 
 .ss-btn:hover,
-.ss-btn[aria-pressed="true"] {
+.ss-btn[aria-pressed="true"],
+.ss-btn[data-attivo="true"] {
   background: var(--accent-1);
   color: #fff;
 }
@@ -635,7 +636,8 @@ body:not(.ss-immersivo) .ss-solo-immersivo {
 }
 
 .ss-hud-btn:hover,
-.ss-hud-btn[aria-pressed="true"] {
+.ss-hud-btn[aria-pressed="true"],
+.ss-hud-btn[data-attivo="true"] {
   background: #fff;
   color: var(--ss-spazio);
 }
@@ -1291,17 +1293,24 @@ body.ss-immersivo .ss-pannello:not(.ss-attivo) {
 .ss-c-arancio:hover { background: var(--ss-arancio); }
 .ss-c-giallo:hover { background: var(--ss-giallo); }
 
-/* Premuto (es. «Ascolta» mentre legge, «Ferma il viaggio»): anello giallo. */
+/* Premuto (es. «Ascolta» mentre legge, «Ferma il viaggio»): anello giallo.
+   data-attivo per i pulsanti la cui etichetta cambia gia' (niente aria-pressed). */
 .ss-c-verde[aria-pressed="true"],
 .ss-c-blu[aria-pressed="true"],
 .ss-c-viola[aria-pressed="true"],
-.ss-c-arancio[aria-pressed="true"] {
+.ss-c-arancio[aria-pressed="true"],
+.ss-c-verde[data-attivo="true"],
+.ss-c-blu[data-attivo="true"],
+.ss-c-viola[data-attivo="true"],
+.ss-c-arancio[data-attivo="true"] {
   color: #fff;
   box-shadow: 0 0 0 3px var(--ss-giallo);
 }
 
-.ss-c-verde[aria-pressed="true"] { background: var(--ss-verde); }
-.ss-c-viola[aria-pressed="true"] { background: var(--ss-viola); }
+.ss-c-verde[aria-pressed="true"],
+.ss-c-verde[data-attivo="true"] { background: var(--ss-verde); }
+.ss-c-viola[aria-pressed="true"],
+.ss-c-viola[data-attivo="true"] { background: var(--ss-viola); }
 
 .ss-grande {
   min-height: 52px;
@@ -1332,8 +1341,8 @@ body.ss-immersivo .ss-pannello:not(.ss-attivo) {
   gap: 6px;
 }
 
-[aria-pressed="false"] > .ss-alterna > :last-child,
-[aria-pressed="true"] > .ss-alterna > :first-child {
+[data-attivo="false"] > .ss-alterna > :last-child,
+[data-attivo="true"] > .ss-alterna > :first-child {
   visibility: hidden;
 }
 

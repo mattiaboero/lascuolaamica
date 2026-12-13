@@ -1,5 +1,19 @@
 # Changelog Repo
 
+## 4.28.10 - 2026-12-13
+
+**Pulsanti con etichetta che cambia e `aria-pressed` (tema 2.7 dell'audit
+Modern Web Guidance del 13/12).**
+
+### Fixed
+- Sistema Solare: tolto `aria-pressed` dai pulsanti la cui etichetta cambia
+  già (Ferma/Muovi, Parti/Ferma il viaggio, Aspetta/Continua nel viaggio e
+  nel film, Ascolta/Pausa/Riprendi): VoiceOver leggeva «Muovi,
+  selezionato». Lo stato resta solo visivo con `data-attivo`, affiancato ad
+  `aria-pressed` nei selettori di `sistema-solare.css` (sfondo, anello
+  giallo, alternanza Ferma/Muovi). Restano `aria-pressed` i pulsanti con
+  etichetta fissa (Schermo intero, chip di scelta, voci del dock).
+
 ## 4.28.9 - 2026-12-13
 
 **Regioni live (tema 2.6 dell'audit Modern Web Guidance del 13/12).**

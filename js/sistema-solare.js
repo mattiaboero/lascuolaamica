@@ -298,7 +298,9 @@
       const st = mio ? ascolto.stato : 'fermo';
       const [icona, parola] = (st === 'in-corso' ? '⏸ Pausa' : (st === 'pausa' ? '▶ Riprendi' : '🔈 Ascolta')).split(' ');
       b.replaceChildren(document.createTextNode(icona + ' '), el('span', { classe: 'ss-btn-testo', testo: parola }));
-      b.setAttribute('aria-pressed', st === 'in-corso' ? 'true' : 'false');
+      // Stato solo visivo (data-attivo): l'etichetta cambia gia', e con anche
+      // aria-pressed VoiceOver leggeva «Pausa, selezionato».
+      b.dataset.attivo = st === 'in-corso' ? 'true' : 'false';
       b.setAttribute('aria-label', st === 'in-corso' ? 'Metti in pausa la lettura' : (st === 'pausa' ? 'Riprendi la lettura' : 'Ascolta la scheda'));
     });
   }
@@ -1110,7 +1112,7 @@
 
   function impostaPulsanteViaggio(attivo) {
     const b = document.querySelector('[data-ss="viaggio"]');
-    b.setAttribute('aria-pressed', attivo ? 'true' : 'false');
+    b.dataset.attivo = attivo ? 'true' : 'false';
     b.replaceChildren(document.createTextNode(attivo ? '✋ ' : '🚀 '), el('span', { classe: 'ss-lungo', testo: attivo ? 'Ferma il viaggio' : 'Parti per il viaggio' }),
       el('span', { classe: 'ss-corto', 'aria-hidden': 'true', testo: 'Viaggio' }));
   }
@@ -1195,7 +1197,7 @@
   function pausaViaggio() {
     viaggio.pausa = !viaggio.pausa;
     const b = document.querySelector('[data-ss="viaggio-pausa"]');
-    b.setAttribute('aria-pressed', viaggio.pausa ? 'true' : 'false');
+    b.dataset.attivo = viaggio.pausa ? 'true' : 'false';
     b.textContent = viaggio.pausa ? '▶ Continua' : '⏸ Aspetta';
     motore.giroLento(!viaggio.pausa && !movimentoRidotto());
     if (viaggio.pausa) {
@@ -1303,7 +1305,7 @@
       $('ssViaggioBarra').hidden = false;
       const b = document.querySelector('[data-ss="viaggio-pausa"]');
       b.textContent = '⏸ Aspetta';
-      b.setAttribute('aria-pressed', 'false');
+      b.dataset.attivo = 'false';
       // Si parte dalla Terra il giorno prima del primo lancio.
       motore.setJd(jdDi(FILM.capitoli[0].data) - 1);
       annuncia('Il viaggio delle Voyager: ' + FILM.capitoli.length + ' capitoli. Vado avanti da solo.');
@@ -1420,7 +1422,7 @@
   function pausaFilm() {
     film.pausa = !film.pausa;
     const b = document.querySelector('[data-ss="viaggio-pausa"]');
-    b.setAttribute('aria-pressed', film.pausa ? 'true' : 'false');
+    b.dataset.attivo = film.pausa ? 'true' : 'false';
     b.textContent = film.pausa ? '▶ Continua' : '⏸ Aspetta';
     if (film.pausa) {
       window.clearTimeout(film.timer);
@@ -1908,7 +1910,8 @@
   function impostaPausa(p) {
     inPausa = p;
     const b = document.querySelector('[data-ss="pausa"]');
-    b.setAttribute('aria-pressed', p ? 'true' : 'false');
+    // Etichetta che cambia: niente aria-pressed (vedi aggiornaPulsantiAscolto).
+    b.dataset.attivo = p ? 'true' : 'false';
     b.setAttribute('aria-label', p ? 'Muovi i pianeti' : 'Ferma il movimento dei pianeti');
     velocitaAttuale = null;
     applicaVelocita();
