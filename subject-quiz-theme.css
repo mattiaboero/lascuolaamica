@@ -1991,19 +1991,38 @@ html[data-motion="reduce"] .feedback.show {
   opacity: 0.95;
 }
 
+/* <dialog> aperto con showModal(): il velo e' il dialog stesso, a tutto
+   schermo, e la scheda (.modal-box) sta dentro. Dimensioni, margini e bordo
+   tolgono quelli che il browser da' ai <dialog>. */
 .modal-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
   background: rgba(0, 0, 0, 0.45);
   z-index: 500;
   display: none;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overscroll-behavior: contain;
 }
 
-.modal-overlay.open {
+.modal-overlay[open] {
   display: flex;
+}
+
+/* Il velo c'e' gia': il ::backdrop resta trasparente e non fa scorrere la
+   pagina sotto. */
+.modal-overlay::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modal-box {
@@ -2622,16 +2641,36 @@ html:not([data-palette="okabe-ito"]) .subarea-btn.selected {
 /* ==========================================================================
    F4 — C1: Progress overlay
    ========================================================================== */
+/* <dialog> aperto con showModal(), come .modal-overlay: velo a tutto schermo,
+   riquadro dentro. */
 .progress-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
   background: rgba(0, 0, 0, 0.55);
   z-index: 500;
-  display: flex;
+  display: none;
   align-items: flex-start;
   justify-content: center;
   padding: 2rem 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.progress-overlay[open] {
+  display: flex;
+}
+
+.progress-overlay::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .progress-modal-inner {

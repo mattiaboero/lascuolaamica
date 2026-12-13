@@ -2973,18 +2973,17 @@
       || 'Materia';
 
     $('progressOverlay')?.remove();
-    const opener = document.activeElement;
-    const overlay = document.createElement('div');
+    // <dialog> aperto con showModal(): il Tab resta dentro, Esc chiude e il
+    // focus torna a chi l'aveva aperto (fino alla 4.27.26 il Tab usciva dietro
+    // il velo, Esc non chiudeva e il focus finiva su BODY). Il velo e' il
+    // dialog stesso, il riquadro sta dentro.
+    const overlay = document.createElement('dialog');
     overlay.id = 'progressOverlay';
     overlay.className = 'progress-overlay';
+    overlay.setAttribute('aria-labelledby', 'progressTitle');
 
-    // Finestra di dialogo vera: fino alla 4.27.26 il Tab usciva dietro il
-    // velo, Esc non chiudeva e il focus finiva su BODY.
     const inner = document.createElement('div');
     inner.className = 'progress-modal-inner';
-    inner.setAttribute('role', 'dialog');
-    inner.setAttribute('aria-modal', 'true');
-    inner.setAttribute('aria-labelledby', 'progressTitle');
 
     const h2 = document.createElement('h2');
     h2.id = 'progressTitle';
@@ -3100,32 +3099,13 @@
     inner.appendChild(actions);
 
     overlay.appendChild(inner);
-    const close = () => {
-      overlay.remove();
-      if (opener && opener.isConnected) opener.focus();
-    };
+    // Chiudi, clic sul velo o Esc: il browser chiude e rimette il focus dov'era.
     overlay.addEventListener('click', (e) => {
-      if (e.target === overlay || e.target.id === 'progressCloseBtn') close();
+      if (e.target === overlay || e.target.id === 'progressCloseBtn') overlay.close();
     });
-    overlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        close();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      const items = Array.from(inner.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])'));
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
+    overlay.addEventListener('close', () => overlay.remove());
     document.body.appendChild(overlay);
+    overlay.showModal();
     closeBtn.focus();
   }
 

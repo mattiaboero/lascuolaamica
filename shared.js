@@ -8,14 +8,11 @@
   // ormai aria-hidden e il browser lo scaricava su <body>: chi naviga da
   // tastiera o con screen reader tornava in cima al documento.
   const focusReturn = new Map();
-  // Modali aperti, dal piu' vecchio al piu' recente: Esc chiude solo l'ultimo.
-  const modalStack = [];
   // Modale aperto da dentro un altro (Info -> Versione): chiudendolo si torna
   // nel primo, sul pulsante che l'aveva aperto.
   const nestedParent = new Map();
   let promptFinalize = null;
   const promptQueue = [];
-  const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
   // Timer di gioco facoltativo, spento di default: lo accende un adulto dal
   // pannello Info. Acceso, la sessione di 30 minuti parte da sola alla prima
   // partita, poi 60 minuti di pausa. Spento, il record della sessione non
@@ -533,36 +530,22 @@
   }
 
 
-  // I focusabili si contano a ogni Tab e solo se visibili: negli avvisi
-  // «Annulla» e' nascosto, e da ultimo della lista faceva uscire il Tab
-  // dalla finestra.
-  function trapFocus(el) {
-    el._trapHandler = function (e) {
-      if (e.key !== 'Tab') return;
-      const nodes = Array.from(el.querySelectorAll(FOCUSABLE))
-        .filter((n) => n.getClientRects().length > 0 && !n.closest('[hidden]'));
-      if (!nodes.length) return;
-      const first = nodes[0];
-      const last = nodes[nodes.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else if (document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    el.addEventListener('keydown', el._trapHandler);
-  }
-
-  function releaseFocus(el) {
-    if (el._trapHandler) {
-      el.removeEventListener('keydown', el._trapHandler);
-      delete el._trapHandler;
-    }
+  // Le finestre sono <dialog> aperti con showModal(): il browser rende inerte
+  // il resto della pagina (niente Tab dietro il velo) e chiude con Esc o con
+  // il gesto Indietro. Il velo e' il <dialog> stesso, a tutto schermo, e la
+  // scheda (.modal-box) sta dentro: un clic sul velo ha come bersaglio il
+  // <dialog>. closedby="any" qui non servirebbe (il dialog copre tutta la
+  // finestra, il ::backdrop non si tocca mai) e Safari non lo conosce: il clic
+  // fuori lo gestiamo noi, uguale in tutti i browser. Pressione e rilascio
+  // devono cadere entrambi sul velo: una selezione di testo trascinata fuori
+  // dalla scheda non chiude.
+  function onVeilClick(dialog, handler) {
+    let downOnVeil = false;
+    dialog.addEventListener('pointerdown', (e) => { downOnVeil = e.target === dialog; });
+    dialog.addEventListener('click', (e) => {
+      if (downOnVeil && e.target === dialog) handler(e);
+      downOnVeil = false;
+    });
   }
 
   // Scorre solo il contenuto: la X resta ferma in alto anche a fine testo.
@@ -590,11 +573,8 @@
     if (!overlay) return;
 
     focusReturn.set(id, document.activeElement);
-    const at = modalStack.indexOf(id);
-    if (at !== -1) modalStack.splice(at, 1);
-    modalStack.push(id);
     overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
+    if (!overlay.open) overlay.showModal();
     if (window.SADom && typeof window.SADom.lockScroll === 'function') {
       window.SADom.lockScroll(true);
     } else {
@@ -602,9 +582,7 @@
     }
 
     const target = focusEl || overlay.querySelector('.modal-close');
-    if (target) setTimeout(() => target.focus(), 50);
-
-    trapFocus(overlay);
+    if (target) target.focus();
   }
 
   // Il focus torna all'elemento che aveva aperto il modale. Se non c'e' piu'
@@ -626,12 +604,9 @@
   function closeModal(id, options) {
     const overlay = document.getElementById(id);
     if (!overlay) return;
-    const at = modalStack.indexOf(id);
-    if (at !== -1) modalStack.splice(at, 1);
 
-    releaseFocus(overlay);
     overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
+    if (overlay.open) overlay.close();
 
     if (!document.querySelector('.modal-overlay.open')) {
       if (window.SADom && typeof window.SADom.lockScroll === 'function') {
@@ -657,15 +632,20 @@
   function ensurePromptModal() {
     if (document.getElementById(PROMPT_MODAL_ID)) return;
 
-    const overlay = document.createElement('div');
+    const overlay = document.createElement('dialog');
     overlay.className = 'modal-overlay';
     overlay.id = PROMPT_MODAL_ID;
     overlay.dataset.sharedModalBound = '1';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'sharedPromptTitle');
     overlay.setAttribute('aria-describedby', 'sharedPromptMessage');
-    overlay.setAttribute('aria-hidden', 'true');
+    // Velo ed Esc li gestisce runPromptDialog: devono risolvere la promessa.
+    onVeilClick(overlay, () => { if (promptFinalize) promptFinalize(false); });
+    // Chiuso dal browser senza passare da Esc (gesto Indietro su Android):
+    // vale come Annulla. Se intanto si e' gia' aperto il dialogo successivo
+    // della coda, l'evento e' quello vecchio e non conta.
+    overlay.addEventListener('close', () => {
+      if (!overlay.open && promptFinalize) promptFinalize(false);
+    });
 
     const box = document.createElement('div');
     box.className = 'modal-box';
@@ -776,7 +756,6 @@
         confirmBtn.removeEventListener('click', onConfirm);
         cancelBtn.removeEventListener('click', onCancel);
         closeBtn.removeEventListener('click', onCancel);
-        overlay.removeEventListener('click', onOverlayClick);
         document.removeEventListener('keydown', onEscCapture, true);
       };
 
@@ -799,9 +778,9 @@
 
       const onConfirm = () => finalize(true);
       const onCancel = () => finalize(false);
-      const onOverlayClick = (event) => {
-        if (event.target === overlay) onCancel();
-      };
+      // Esc lo fermiamo qui (e non con l'evento cancel del <dialog>) perche'
+      // non deve arrivare ai tasti dei giochi: nel Bosco e nello Spacca-Muri
+      // Esc mette in pausa.
       const onEscCapture = (event) => {
         if (event.key !== 'Escape') return;
         event.preventDefault();
@@ -813,7 +792,6 @@
       confirmBtn.addEventListener('click', onConfirm);
       cancelBtn.addEventListener('click', onCancel);
       closeBtn.addEventListener('click', onCancel);
-      overlay.addEventListener('click', onOverlayClick);
       document.addEventListener('keydown', onEscCapture, true);
       openModal(PROMPT_MODAL_ID, options && options.focusMessage ? messageEl : null);
     });
@@ -851,13 +829,15 @@
 
   function bindModalEvents() {
     document.querySelectorAll('.modal-overlay').forEach((overlay) => {
-      if (!overlay.classList.contains('open')) {
-        overlay.setAttribute('aria-hidden', 'true');
-      }
       if (overlay.dataset.sharedModalBound === '1') return;
 
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeModal(overlay.id);
+      onVeilClick(overlay, () => closeModal(overlay.id));
+      // Esc o gesto Indietro: il browser ha gia' chiuso il <dialog>, qui si
+      // rimette in ordine il resto (classe, scroll, focus, modale di partenza).
+      // L'evento arriva dopo: se intanto il dialog e' stato riaperto (Info
+      // chiusa da Versione e riaperta tornando indietro) e' vecchio e non conta.
+      overlay.addEventListener('close', () => {
+        if (overlay.classList.contains('open') && !overlay.open) closeModal(overlay.id);
       });
 
       overlay.dataset.sharedModalBound = '1';
@@ -874,16 +854,6 @@
       btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
       btn.dataset.sharedCloseBound = '1';
     });
-
-    if (!SA_FLAGS.sharedEscHandlerBound) {
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        const top = modalStack[modalStack.length - 1];
-        if (top) closeModal(top);
-        else document.querySelectorAll('.modal-overlay.open').forEach((modal) => closeModal(modal.id));
-      });
-      SA_FLAGS.sharedEscHandlerBound = true;
-    }
   }
 
   // La CSP ha require-trusted-types-for 'script': service worker registration e'
@@ -1046,13 +1016,10 @@
   function ensureUpdatesModal() {
     if (document.getElementById(UPDATES_MODAL_ID)) return;
 
-    const overlay = document.createElement('div');
+    const overlay = document.createElement('dialog');
     overlay.className = 'modal-overlay';
     overlay.id = UPDATES_MODAL_ID;
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'titleUpdates');
-    overlay.setAttribute('aria-hidden', 'true');
 
     const box = document.createElement('div');
     box.className = 'modal-box';
@@ -1082,13 +1049,10 @@
   function ensureProjectModal() {
     if (document.getElementById(PROJECT_MODAL_ID)) return;
 
-    const overlay = document.createElement('div');
+    const overlay = document.createElement('dialog');
     overlay.className = 'modal-overlay';
     overlay.id = PROJECT_MODAL_ID;
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'titleProject');
-    overlay.setAttribute('aria-hidden', 'true');
 
     const box = document.createElement('div');
     box.className = 'modal-box';
@@ -1255,13 +1219,10 @@
   function ensureInfoHubModal(ids) {
     if (document.getElementById(INFO_HUB_MODAL_ID)) return;
 
-    const overlay = document.createElement('div');
+    const overlay = document.createElement('dialog');
     overlay.className = 'modal-overlay';
     overlay.id = INFO_HUB_MODAL_ID;
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'titleInfoHub');
-    overlay.setAttribute('aria-hidden', 'true');
 
     const box = document.createElement('div');
     box.className = 'modal-box';

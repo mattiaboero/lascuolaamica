@@ -178,11 +178,13 @@ async function giro(browser, base, materia, modo, seme) {
     // Progressi con le partite appena giocate: dialogo con focus dentro,
     // Esc chiude, il focus torna al pulsante.
     await page.locator('#progressBtn').click();
-    await page.waitForSelector('#progressOverlay [role="dialog"]', { timeout: 5000 });
+    await page.waitForSelector('#progressOverlay[open]', { timeout: 5000 });
     await guarda('progressi-pieni');
     const dentro = await page.evaluate(() => Boolean(document.activeElement && document.activeElement.closest('#progressOverlay')));
     if (!dentro) trovati.push({ stato, regola: 'focus', dove: '#progressOverlay', dettaglio: 'all\'apertura il focus non e\' nel dialogo' });
     await page.keyboard.press('Escape');
+    // Il <dialog> si toglie dal DOM all'evento close, che arriva dopo il tasto.
+    await page.waitForFunction(() => !document.getElementById('progressOverlay'), null, { timeout: 2000 }).catch(() => {});
     const chiuso = await page.evaluate(() => !document.getElementById('progressOverlay') && document.activeElement && document.activeElement.id === 'progressBtn');
     if (!chiuso) trovati.push({ stato, regola: 'focus', dove: '#progressOverlay', dettaglio: 'Esc non chiude o il focus non torna a Progressi' });
 

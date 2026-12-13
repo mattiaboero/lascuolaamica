@@ -1,9 +1,9 @@
 [
  {
-  "date": "13 dicembre 2026 · Release 4.28.3",
+  "date": "13 dicembre 2026 · Release 4.28.3 – 4.28.4",
   "items": [
    "Nei quiz, tornando all’inizio, la tastiera e il lettore di schermo ripartono da «Scegli la classe» e non più da «Esplora altre materie» in fondo alla pagina.",
-   "Nelle finestre di avviso il tasto Tab resta dentro la finestra.",
+   "Le finestre (Info, avvisi, riepilogo dei progressi, domande dello Spacca-Muri) sono finestre vere del browser: il tasto Tab resta dentro e il lettore di schermo le annuncia come finestre.",
    "Nel quiz di inglese le domande bonus scritte in italiano vengono lette con la voce italiana.",
    "Nel Cervellino Spacca-Muri i bonus non si consumano più durante la pausa o mentre rispondi alla domanda.",
    "Nel gioco di Nina i pulsanti si premono anche con Invio e Spazio, e su iPhone e iPad il volume di musica ed effetti è quello giusto.",
