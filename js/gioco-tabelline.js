@@ -13,7 +13,7 @@
   const store=new C.ProgressStore(storage);let progress=store.load();
   let world=null, mode='loading', returnMenu='title', pendingBind=null;
   let toastTime=0, lastFrame=0, accumulator=0, animationTime=0, music=null, musicBiome=-1, audioUnlocked=false;
-  let particles=[], hudCache='', mathCache='', effects=[];
+  let particles=[], hudCache='', mathCache='', lastNote='', effects=[];
   const labels={left:'Vai a sinistra',right:'Vai a destra',jump:'Salto / doppio salto',shoot:'Lanciasemi',interact:'Interagisci',pause:'Pausa'};
   const keyName=code=>({Space:'Spazio',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Escape:'Esc',Enter:'Invio',Backspace:'⌫'}[code]||code.replace(/^Key|^Digit/,''));
   const keys=action=>progress.bindings[action]?[progress.bindings[action]]:C.DEFAULT_KEYS[action];
@@ -43,7 +43,13 @@
   function setMode(next){mode=next;clearInput();accumulator=0;pendingBind=null;focusPrima=screen.contains(document.activeElement)?document.activeElement.id:'';screen.replaceChildren();$('math-station').hidden=next!=='play';$('hud').hidden=!world||next==='title'||next==='map';$('touch-controls').classList.toggle('inactive',next!=='play');document.documentElement.classList.toggle('nina-in-gioco',next==='play'&&window.matchMedia('(pointer: coarse)').matches);musicVolume();}
   function persist(){store.save(progress);updateFooter();}
   function updateFooter(){$('footer-status').textContent=store.warning|| (testMode?'Anteprima di collaudo · Progressi temporanei':'Tastiera, mouse o touch · Progressi salvati nel browser');}
-  function toast(message,seconds=3){$('toast').textContent=message;$('toast').hidden=false;toastTime=seconds;}
+  // Unica regione live del gioco (#annuncio, sempre presente): il toast e la
+  // nota della domanda sono solo da vedere. Un role="status" ricreato o
+  // mostrato insieme al testo spesso non veniva letto.
+  // Gli annunci dello stesso istante (toast e nota) si uniscono.
+  let annuncioTimer=0,inAttesa='';
+  function annuncia(text){const a=$('annuncio');clearTimeout(annuncioTimer);inAttesa=inAttesa?`${inAttesa} ${text}`:text;a.textContent='';annuncioTimer=setTimeout(()=>{a.textContent=inAttesa;inAttesa='';},30);}
+  function toast(message,seconds=3){$('toast').textContent=message;$('toast').hidden=false;toastTime=seconds;annuncia(message);}
   // Larghezza della scena in punti di gioco. L'altezza e' sempre 540. Su
   // computer e tablet la scena e' 960x540 (16:9); sul telefono in orizzontale
   // il riquadro e' piu' largo e la scena si allarga con lui, fino a 1500 punti:
@@ -181,7 +187,7 @@
   // viene portato in cima allo schermo. Sul touch sempre; su desktop quando la
   // scena esce dalla finestra.
   const touch=window.matchMedia('(pointer: coarse)');
-  function startLevel(index){if(touch.matches||stage.getBoundingClientRect().bottom>window.innerHeight)document.querySelector('.nina-game').scrollIntoView({block:'start'});world=new C.World(index,{practice:progress.practice});world.viewWidth=VW;particles=[];hudCache='';mathCache='';setMode('play');playMusic(world.level.biome);canvas.focus();toast(index===0?'Tabellina del 2 · ↑ salta, premi ancora ↑ per il doppio salto':`${index+1}. ${world.level.name} · ${world.level.lesson}`,3.5);updateHUD();}
+  function startLevel(index){if(touch.matches||stage.getBoundingClientRect().bottom>window.innerHeight)document.querySelector('.nina-game').scrollIntoView({block:'start'});world=new C.World(index,{practice:progress.practice});world.viewWidth=VW;particles=[];hudCache='';mathCache='';lastNote='';setMode('play');playMusic(world.level.biome);canvas.focus();toast(index===0?'Tabellina del 2 · ↑ salta, premi ancora ↑ per il doppio salto':`${index+1}. ${world.level.name} · ${world.level.lesson}`,3.5);updateHUD();}
   function resume(){setMode('play');canvas.focus();}
   function pause(){
     if(!world||mode!=='play')return;setMode('pause');
@@ -217,11 +223,13 @@
     const cache=`${world.questionRevision}/${locked}/${world.gateOpen}/${enabled}/${world.practice}`;
     if(cache===mathCache)return;mathCache=cache;
     const q=world.question;
+    const note=world.gateOpen?'Cammina dentro la porta →':locked?'Usa i semi oppure salta sul custode.':world.answerFeedback||'Salta sotto il numero giusto ↑';
+    if(note!==lastNote){lastNote=note;annuncia(note.replace(/\s*[→↑]$/,''));}
     station.replaceChildren(
       el('h3',{},world.gateOpen?'IL PASSAGGIO È APERTO':world.lastAnswer===q.answer?`GIUSTO · ${world.solved} / ${world.level.questions}`:locked?'CALMA PRIMA IL CUSTODE':`${world.level.lesson.toUpperCase()} · ${world.solved+1}/${world.level.questions}`),
       el('p',{class:'question-line'},`${q.a} × ${q.b} = ${world.gateOpen||world.lastAnswer===q.answer?q.answer+' ✓':'?'}`),
       el('div',{class:'answer-blocks'},world.choices.map((n,i)=>{const b=el('button',{'data-answer':n,class:`answer-block ${world.lastAnswer===n?(n===q.answer?'correct':'incorrect'):''}`.trim(),disabled:!enabled,'aria-label':`Risposta ${n}. Salta sotto questo blocco o premi qui.`},n);b.style.left=`${88+i*82}px`;return b;})),
-      el('p',{class:'math-note',role:'status'},world.gateOpen?'Cammina dentro la porta →':locked?'Usa i semi oppure salta sul custode.':world.answerFeedback||'Salta sotto il numero giusto ↑'),
+      el('p',{class:'math-note'},note),
       el('span',{class:'math-mode'},world.practice?'ALLENAMENTO · PUOI RIPROVARE':'AVVENTURA · UN ERRORE RIAVVIA L’ISOLA'));
     station.querySelectorAll('[data-answer]').forEach(button=>button.onclick=e=>{e.stopPropagation();if(world.answer(Number(button.dataset.answer))){handleEvents();updateMathStation();}canvas.focus();});
   }

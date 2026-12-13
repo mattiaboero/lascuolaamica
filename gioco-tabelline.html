@@ -180,12 +180,13 @@
           <canvas id="game" width="960" height="540" tabindex="0" role="application" aria-label="Area di gioco. Frecce per muoversi, freccia su per salto e doppio salto, Spazio o X per il lanciasemi. Salta sotto i blocchi numerati per rispondere alla tabellina."></canvas>
           <div id="interface">
             <canvas id="player-overlay" width="960" height="540" aria-hidden="true"></canvas>
+            <p id="annuncio" class="sr-only" role="status"></p>
             <div id="hud" hidden>
               <div class="panel health-panel"><strong id="lesson-label">TABELLINA DEL 2</strong><div id="hearts" role="img" aria-label="Tre cuori"></div><span id="level-counter">ISOLA 1 / 9</span></div>
               <div class="panel rewards"><span class="asset-icon coin-icon" title="Monete"></span><span id="coin-counter">00</span><span class="asset-icon star-icon" title="Stelle"></span><span id="star-counter">0/3</span><span class="asset-icon ammo-icon" title="Semi disponibili"></span><span id="ammo-counter">0</span></div>
               <div class="panel score-panel"><span>PUNTI</span><strong id="score-counter">0</strong></div>
               <button type="button" id="pause-button">Ⅱ PAUSA</button>
-              <div id="toast" class="panel" role="status" hidden></div>
+              <div id="toast" class="panel" aria-hidden="true" hidden></div>
               <div id="context-hint" class="panel"></div>
             </div>
             <section id="math-station" class="world-math panel" aria-label="Passaggio delle tabelline" hidden></section>

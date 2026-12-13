@@ -749,6 +749,11 @@
       if (!ok) return;
       storageRemove(STORAGE_KEY);
       renderBoard(board);
+      // La bacheca non e' piu' una regione live (ridisegnata, faceva leggere
+      // tutte le schede): si annuncia solo l'esito, dalla regione del toast
+      // (sempre presente, trasparente finche' non arriva un premio).
+      const stato = ensureRewardToast();
+      if (stato) stato.textContent = `Premi azzerati: 0 premi sbloccati su ${REWARDS.length}.`;
     });
   }
 
