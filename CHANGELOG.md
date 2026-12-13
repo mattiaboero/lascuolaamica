@@ -1,5 +1,24 @@
 # Changelog Repo
 
+## 4.28.8 - 2026-12-13
+
+**Lingua inglese (tema 2.5 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Risposte in inglese: il pulsante non è più `lang="en"` con un
+  `aria-label` italiano (la voce inglese leggeva anche «Risposta in
+  inglese»). Il prefisso italiano sta in uno `sr-only`, la risposta in uno
+  `span lang="en"`; l'esito «(risposta corretta/sbagliata)» si aggiunge come
+  `sr-only`. «Ascolta», la ricerca della risposta giusta da evidenziare e
+  l'harness E2E leggono testo e lingua da `data-voce`/`data-lingua`, senza
+  prefisso.
+- /inglese: `lang="en"` su «English Adventure» nel titolo, su Easy, Medium e
+  Hard (pulsanti del bonus e riga «Bonus … · Moltiplicatore», con il campo
+  di config `bonusLabelsLang`, senza rami per materia) e sulle domande di
+  esempio della sezione informativa («buongiorno» resta `lang="it"`).
+- Non toccati i titoli e sottotitoli degli ambiti di `js/inglese-page.js`:
+  /inglese sceglie per livelli e non mostra la griglia degli ambiti.
+
 ## 4.28.7 - 2026-12-13
 
 **`aria-label` dove non conta (tema 2.4 dell'audit Modern Web Guidance del
