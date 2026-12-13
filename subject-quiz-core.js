@@ -1350,18 +1350,24 @@
 
     grid.appendChild(frag);
 
-    const existingToggle = $('areaMoreBtn');
-    if (existingToggle) existingToggle.remove();
-    if (hasOverflow) {
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.id = 'areaMoreBtn';
-      toggle.className = 'area-more-btn';
-      toggle.dataset.action = 'toggle-areas';
+    // Il pulsante si riusa: ricrearlo a ogni clic faceva perdere il focus.
+    let toggle = $('areaMoreBtn');
+    if (!hasOverflow) {
+      toggle?.remove();
+    } else {
+      if (!toggle) {
+        toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.id = 'areaMoreBtn';
+        toggle.className = 'area-more-btn';
+        toggle.dataset.action = 'toggle-areas';
+        toggle.setAttribute('aria-controls', 'areaGrid');
+        grid.insertAdjacentElement('afterend', toggle);
+      }
+      toggle.setAttribute('aria-expanded', showAllAreas ? 'true' : 'false');
       toggle.textContent = showAllAreas
         ? 'Mostra meno ambiti'
         : `Mostra altri ${availableAreas.length - AREA_VISIBLE_LIMIT} ambiti`;
-      grid.insertAdjacentElement('afterend', toggle);
     }
   }
 
