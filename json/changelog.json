@@ -1,8 +1,8 @@
 [
  {
-  "date": "13 dicembre 2026 · Release 4.28.3 – 4.28.11",
+  "date": "13 dicembre 2026 · Release 4.28.3 – 4.28.12",
   "items": [
-   "Per chi usa la tastiera o un lettore di schermo: nei quiz, tornando all’inizio, si riparte da «Scegli la classe»; nei giochi si resta sul pulsante giusto quando un menu cambia; titoli, zone della pagina e gruppi di pulsanti vengono annunciati con il nome giusto, anche durante la partita; nel Sistema Solare, nel gioco di Nina e in Premi gli avvisi arrivano uno per volta, senza perderne.",
+   "Per chi usa la tastiera o un lettore di schermo: nei quiz, tornando all’inizio, si riparte da «Scegli la classe»; nei giochi si resta sul pulsante giusto quando un menu cambia; titoli, zone della pagina e gruppi di pulsanti vengono annunciati con il nome giusto, anche durante la partita; nel Sistema Solare, nel gioco di Nina e in Premi gli avvisi arrivano uno per volta, senza perderne; le briciole di pane in cima alle pagine si leggono come un percorso ordinato.",
    "Le finestre (Info, avvisi, riepilogo dei progressi, domande dello Spacca-Muri) sono finestre vere del browser: il tasto Tab resta dentro e il lettore di schermo le annuncia come finestre.",
    "Nel quiz di inglese il lettore di schermo usa la voce giusta: italiana per le domande bonus scritte in italiano, inglese per il titolo, le risposte in inglese e i livelli Easy, Medium e Hard.",
    "Nel Cervellino Spacca-Muri i bonus non si consumano più durante la pausa o mentre rispondi alla domanda; nel gioco di Nina i pulsanti si premono anche con Invio e Spazio, e su iPhone e iPad il volume di musica ed effetti è quello giusto.",

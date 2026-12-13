@@ -471,6 +471,6 @@ html[data-palette="okabe-ito"] .bosco-step.current {
 }
 
 /* Link Home delle briciole: #55742f sul fondo verde chiaro era 4,3:1. */
-html:not([data-palette="okabe-ito"]) body.subject-bosco .breadcrumbs a {
+html:not([data-palette="okabe-ito"]) body.subject-bosco .breadcrumbs a:not([aria-current]) {
   color: #506d2c;
 }
