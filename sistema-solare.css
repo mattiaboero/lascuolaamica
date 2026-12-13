@@ -845,13 +845,13 @@ body:not(.ss-immersivo) [data-pannello-apri] {
 }
 
 .ss-viaggio-progresso span.ss-in-corso {
-  animation-name: ss-riempi;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
   /* La barra misura il tempo della tappa, non e' un movimento decorativo:
-     la durata deve battere l'azzeramento di «riduci animazioni» (tokens.css,
-     * con !important), altrimenti la barra si riempiva subito mentre il
+     deve battere animation: none !important di «meno animazioni» (tokens.css),
+     altrimenti con la preferenza attiva la barra restava vuota mentre il
      viaggio continuava. Questa regola e' piu' specifica. */
+  animation-name: ss-riempi !important;
+  animation-timing-function: linear !important;
+  animation-fill-mode: forwards !important;
   animation-duration: var(--ss-durata, 0s) !important;
 }
 

@@ -2344,8 +2344,11 @@
 
   function draw() {
     const c = ctx;
-    const t = state.time;
     const calm = motionReduced();
+    // Con meno animazioni il tempo delle decorazioni resta fermo: cartelli,
+    // «?», freccia, polline, coda e stelle non oscillano. 1 e non 0: a t = 0
+    // il gufo avrebbe gli occhi sempre chiusi (owl, battito a inizio ciclo).
+    const t = calm ? 1 : state.time;
 
     if (!scene.background) scene.background = paintBackground();
     if (!scene.foreground) scene.foreground = paintForeground();
