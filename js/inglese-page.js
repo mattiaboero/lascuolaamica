@@ -23,6 +23,8 @@ __sa.subjectConfig = {
   mixedRepeatLimit: 2,
   softmaxTemperature: 1.2,
   softmaxTopK: 6,
+  // Easy, Medium e Hard sono parole inglesi: il motore le marca lang="en".
+  bonusLabelsLang: 'en',
   bonusLabels: {
     easy: 'Easy',
     medium: 'Medium',

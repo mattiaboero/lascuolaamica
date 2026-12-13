@@ -703,7 +703,8 @@ async function readDomOptions(page, rootSelector) {
   const count = await buttons.count();
   const out = [];
   for (let index = 0; index < count; index++) {
-    out.push(normalize(await buttons.nth(index).textContent()));
+    // data-voce: il testo della risposta senza il prefisso nascosto «Risposta in inglese: ».
+    out.push(normalize(await buttons.nth(index).evaluate((b) => b.dataset.voce ?? b.textContent)));
   }
   return out;
 }
@@ -713,11 +714,10 @@ async function readDomOptionMeta(page, rootSelector) {
   const count = await buttons.count();
   const out = [];
   for (let index = 0; index < count; index++) {
-    const button = buttons.nth(index);
-    out.push({
-      text: normalize(await button.textContent()),
-      lang: normalize(await button.getAttribute('lang'))
-    });
+    out.push(await buttons.nth(index).evaluate((b) => ({
+      text: String(b.dataset.voce ?? b.textContent).replace(/\s+/g, ' ').trim(),
+      lang: String(b.dataset.lingua || b.getAttribute('lang') || '').trim()
+    })));
   }
   return out;
 }

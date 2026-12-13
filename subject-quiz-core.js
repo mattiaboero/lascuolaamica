@@ -168,6 +168,7 @@
   const POINTS_PER_Q = Number(cfg.pointsPerQ || 10);
   const BONUS_FACTORS = cfg.bonusFactors || { easy: 5, medium: 10, hard: 25 };
   const BONUS_LABELS = cfg.bonusLabels || { easy: 'Facile', medium: 'Media', hard: 'Difficile' };
+  const BONUS_LABELS_LANG = cfg.bonusLabelsLang || '';
   const FEEDBACK_OK = cfg.feedbackOk || ['Esatto!', 'Ottimo!', 'Complimenti!', 'Continua così!'];
   const FEEDBACK_KO = cfg.feedbackKo || ['Non è questa', 'Ecco la giusta', 'Guarda qui sotto 👇'];
   // B1: streak-aware feedback — milestone thresholds show a special message + celebrate mascot
@@ -593,14 +594,22 @@
     button.textContent = '';
     button.removeAttribute('lang');
     button.removeAttribute('aria-label');
+    // Testo e lingua per «Ascolta», che non deve leggere il prefisso nascosto.
+    button.dataset.voce = value;
+    button.dataset.lingua = 'it';
 
+    // Il prefisso italiano sta in uno sr-only e la risposta in uno span
+    // lang="en": con l'aria-label italiano sul pulsante (lang="en") la voce
+    // inglese del lettore di schermo leggeva anche «Risposta in inglese».
     if (RENDER_MODE === 'bilingual' && answerLang === 'en') {
+      const prefix = document.createElement('span');
+      prefix.className = 'sr-only';
+      prefix.textContent = 'Risposta in inglese: ';
       const span = document.createElement('span');
       span.lang = 'en';
       span.textContent = value;
-      button.appendChild(span);
-      button.lang = 'en';
-      button.setAttribute('aria-label', `Risposta in inglese: ${value}`);
+      button.append(prefix, span);
+      button.dataset.lingua = 'en';
       return;
     }
 
@@ -2107,8 +2116,18 @@
     // aria-label (impostato da renderAnswerButtonText per ogni bottone, incluso il
     // caso bilingue) sovrascrive sempre il nome accessibile: il checkmark/croce
     // CSS (::after) resta invisibile agli screen reader se non lo rispecchiamo qui.
-    const label = btn.getAttribute('aria-label') || btn.textContent;
-    btn.setAttribute('aria-label', `${label}${isCorrect ? ' (risposta corretta)' : ' (risposta sbagliata)'}`);
+    const esito = isCorrect ? ' (risposta corretta)' : ' (risposta sbagliata)';
+    const label = btn.getAttribute('aria-label');
+    if (label) {
+      btn.setAttribute('aria-label', `${label}${esito}`);
+      return;
+    }
+    // Risposta in inglese senza aria-label: l'esito si aggiunge come testo
+    // nascosto, cosi' lo span lang="en" resta.
+    const nota = document.createElement('span');
+    nota.className = 'sr-only';
+    nota.textContent = esito;
+    btn.appendChild(nota);
   }
 
   function checkAnswer(chosen, correctAnswer, btn) {
@@ -2142,7 +2161,7 @@
       wrong += 1;
       streak = 0;
       buttons.forEach((b) => {
-        if (answersMatch(b.textContent, correctAnswer)) markAnswerState(b, true);
+        if (answersMatch(b.dataset.voce ?? b.textContent, correctAnswer)) markAnswerState(b, true);
       });
       playKo();
       setMascot('sad');
@@ -2241,7 +2260,10 @@
     bonusFactor = BONUS_FACTORS[type] || 1;
     const q = shuffle(pool.slice())[0];
 
-    $('bonusMeta').textContent = `Bonus ${BONUS_LABELS[type] || type} · Moltiplicatore x${bonusFactor}`;
+    const bonusLabel = document.createElement('span');
+    bonusLabel.textContent = BONUS_LABELS[type] || type;
+    if (BONUS_LABELS_LANG) bonusLabel.lang = BONUS_LABELS_LANG;
+    $('bonusMeta').replaceChildren('Bonus ', bonusLabel, ` · Moltiplicatore x${bonusFactor}`);
     renderPrompt($('bonusText'), q);
     annuncia('quizStato', `${$('bonusMeta').textContent}. ${$('bonusText').textContent}`);
     setMascot('neutral');
@@ -2282,7 +2304,7 @@
     } else {
       markAnswerState(btn, false);
       buttons.forEach((b) => {
-        if (answersMatch(b.textContent, correctAnswer)) markAnswerState(b, true);
+        if (answersMatch(b.dataset.voce ?? b.textContent, correctAnswer)) markAnswerState(b, true);
       });
       playKo();
       setMascot('sad');
@@ -3254,7 +3276,7 @@
     if (!textEl || !answersEl) return;
     const parts = [];
     textEl.childNodes.forEach((node) => parts.push([node.textContent, node.lang || textEl.lang]));
-    answersEl.querySelectorAll('.answer-btn').forEach((btn) => parts.push([btn.textContent, btn.lang]));
+    answersEl.querySelectorAll('.answer-btn').forEach((btn) => parts.push([btn.dataset.voce ?? btn.textContent, btn.dataset.lingua]));
     stopSpeaking();
     parts.forEach(([text, lang]) => {
       SA.voice.speak(toSpokenText(text).trim(), { lang: lang === 'en' ? 'en' : 'it', rate: 0.9, queue: true });
@@ -3270,7 +3292,7 @@
     const parts = [[noEmoji(ultimoEsito), 'it']];
     if (!isOk && correctBtn) {
       parts.push(['La risposta giusta è', 'it']);
-      parts.push([correctBtn.textContent, correctBtn.lang]);
+      parts.push([correctBtn.dataset.voce ?? correctBtn.textContent, correctBtn.dataset.lingua]);
     }
     if (explanation) parts.push([explanation, 'it']);
     stopSpeaking();
