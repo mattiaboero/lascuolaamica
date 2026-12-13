@@ -100,27 +100,41 @@ p {
   text-wrap: pretty;
 }
 
-/* Riduzione del movimento, in un posto solo. Il blocco @media era in index.css,
-   inglese.css e subject-quiz-theme.css ma NON in faq.css e info-pages.css:
-   /faq e le 10 pagine info ignoravano la preferenza di sistema, e qualunque
-   animazione aggiunta li' non l'avrebbe ereditata. Il gemello html[data-motion]
-   (il toggle del sito) era a sua volta copiato in quattro file. */
+/* Riduzione del movimento (preferenza di sistema o toggle «Meno animazioni»).
+   Fino alla 4.28.10 qui c'era animation-duration: 0.01ms su tutto: portava
+   ogni animazione di colpo all'ultimo fotogramma (il feedback finiva a
+   opacita' 0), lasciava gli animation-delay e spegneva anche le transizioni di
+   colore. Ora:
+   - nessuna animazione: ogni elemento resta nel suo stato normale, che e'
+     quello finale (le eccezioni che portano un'informazione, come la barra del
+     viaggio del Sistema Solare, lo dichiarano con !important);
+   - le transizioni restano solo per cio' che non si muove (colori, ombre,
+     opacita'); spostamenti e ingrandimenti avvengono senza animazione. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, filter !important;
     scroll-behavior: auto !important;
   }
 }
 
+html[data-motion="reduce"],
 html[data-motion="reduce"] *,
 html[data-motion="reduce"] *::before,
 html[data-motion="reduce"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, filter !important;
   scroll-behavior: auto !important;
+}
+
+/* WCAG 2.2.2: le decorazioni che si muovono da sole (nuvole, icone che
+   salgono, forme, bolle) si fermano dopo 5 secondi; la classe la mette
+   shared.js. Sole, mascotte e icone delle materie finiscono prima da sole. */
+.ambiente-fermo .cloud,
+.ambiente-fermo .float-el,
+.ambiente-fermo .shape,
+.ambiente-fermo .game-bubble {
+  animation-play-state: paused;
 }

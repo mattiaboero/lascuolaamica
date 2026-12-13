@@ -527,6 +527,10 @@
   function initMotionMode() {
     const activeMode = loadMotionPreference() || MOTION_MODE.AUTO;
     setMotionMode(activeMode);
+    // WCAG 2.2.2: nuvole, forme e bolle di sfondo si fermano dopo 5 secondi
+    // (regola .ambiente-fermo in tokens.css), cosi' non serve un pulsante di
+    // pausa per un movimento che dura.
+    setTimeout(() => document.documentElement.classList.add('ambiente-fermo'), 5000);
   }
 
 
@@ -1637,12 +1641,12 @@
       html[data-palette="okabe-ito"] .motion-toggle-label{
         color:#4f6174;
       }
+      html[data-motion="reduce"],
       html[data-motion="reduce"] *,
       html[data-motion="reduce"] *::before,
       html[data-motion="reduce"] *::after{
-        animation-duration:0.01ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:0.01ms !important;
+        animation:none !important;
+        transition-property:color,background-color,border-color,outline-color,box-shadow,opacity,filter !important;
         scroll-behavior:auto !important;
       }
       .info-hub-body{

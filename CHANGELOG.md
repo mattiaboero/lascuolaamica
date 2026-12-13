@@ -1,5 +1,29 @@
 # Changelog Repo
 
+## 4.28.11 - 2026-12-13
+
+**Movimento ridotto caso per caso (tema 2.8 dell'audit Modern Web Guidance
+del 13/12).**
+
+### Fixed
+- `tokens.css`: con la preferenza di sistema o il toggle «Meno animazioni»
+  non c'è più `animation-duration: 0.01ms` su tutto (portava ogni animazione
+  di colpo all'ultimo fotogramma, ignorava gli `animation-delay` e spegneva
+  anche le transizioni di colore). Ora `animation: none`: ogni elemento resta
+  nel suo stato normale; le transizioni restano per colori, ombre e opacità,
+  mentre spostamenti e ingrandimenti avvengono senza animazione. Stessa regola
+  nella copia di `shared.js`; il toggle ora vale anche per `html`
+  (`scroll-behavior`). La barra del viaggio del Sistema Solare resta
+  un'eccezione dichiarata.
+- WCAG 2.2.2: sole, mascotte e icone delle materie in home si muovono una
+  volta sola (entro 5 secondi); nuvole, icone che salgono, forme delle pagine
+  materia e bolle dello Spacca-Muri si fermano dopo 5 secondi
+  (`.ambiente-fermo`, messa da `shared.js`).
+- Bosco: con meno animazioni il tempo delle decorazioni resta fermo
+  (cartelli, «?», freccia, polline, coda, stelle).
+- Nina: con meno animazioni niente particelle e niente oscillazione di
+  monete, stelle e semi.
+
 ## 4.28.10 - 2026-12-13
 
 **Pulsanti con etichetta che cambia e `aria-pressed` (tema 2.7 dell'audit

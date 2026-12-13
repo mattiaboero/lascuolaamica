@@ -1883,9 +1883,9 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   }
 }
 
-/* Con il movimento ridotto la regola globale porta l'animazione subito
-   all'ultimo fotogramma (opacita' 0) e la scritta non si vedrebbe mai:
-   qui resta ferma e visibile finche' il JS non la toglie. */
+/* Con il movimento ridotto non c'e' animazione (tokens.css) e .feedback
+   resterebbe a opacita' 0, il suo stato di partenza: qui resta ferma e
+   visibile finche' il JS non la toglie. */
 @media (prefers-reduced-motion: reduce) {
   .feedback.show {
     animation: none;

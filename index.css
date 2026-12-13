@@ -19,7 +19,8 @@ body{
   position:relative;
 }
 
-/* SUN */
+/* SUN. Sole, mascotte e icone delle materie si muovono una volta sola, entro
+   5 secondi (WCAG 2.2.2); nuvole e icone che salgono le ferma shared.js. */
 .sun{
   position:fixed;top:-30px;right:60px;
   width:130px;height:130px;
@@ -28,7 +29,7 @@ body{
   box-shadow:0 0 60px 20px rgba(255,214,10,.45);
   will-change:transform;
   z-index:0;
-  animation:sunPulse 4s ease-in-out infinite;
+  animation:sunPulse 4s ease-in-out;
 }
 @keyframes sunPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
 
@@ -144,7 +145,7 @@ header{text-align:center;margin-bottom:48px;}
   30%{transform:translateY(-6px) rotate(-3deg)}
   70%{transform:translateY(-4px) rotate(3deg)}
 }
-.mascot-home.idle{animation:mascotHomeIdle 3s ease-in-out infinite;}
+.mascot-home.idle{animation:mascotHomeIdle 3s ease-in-out;}
 
 .badge{
   display:block;
@@ -312,7 +313,7 @@ header{text-align:center;margin-bottom:48px;}
 }
 .card-spazio .tag{background:rgba(255,255,255,.1);}
 
-.card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out 3;}
+.card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
 .subject-card:nth-child(3) .card-icon{animation-delay:.8s;}

@@ -187,6 +187,10 @@
   // viene portato in cima allo schermo. Sul touch sempre; su desktop quando la
   // scena esce dalla finestra.
   const touch=window.matchMedia('(pointer: coarse)');
+  // Meno animazioni (toggle del sito o preferenza di sistema): niente
+  // particelle e niente oscillazione di monete, stelle e semi. Il gioco resta
+  // uguale.
+  function calma(){return !!(window.SA&&SA.motion&&SA.motion.isReduced());}
   function startLevel(index){if(touch.matches||stage.getBoundingClientRect().bottom>window.innerHeight)document.querySelector('.nina-game').scrollIntoView({block:'start'});world=new C.World(index,{practice:progress.practice});world.viewWidth=VW;particles=[];hudCache='';mathCache='';lastNote='';setMode('play');playMusic(world.level.biome);canvas.focus();toast(index===0?'Tabellina del 2 · ↑ salta, premi ancora ↑ per il doppio salto':`${index+1}. ${world.level.name} · ${world.level.lesson}`,3.5);updateHUD();}
   function resume(){setMode('play');canvas.focus();}
   function pause(){
@@ -255,7 +259,7 @@
     for(const event of world.events.splice(0)){
       const {type,x,y}=event;
       if(['jump','double_jump','seed','coin','star','hit','enemy','checkpoint'].includes(type))sound(type);
-      if(['coin','star','enemy','defeated','boss_clear','chest','checkpoint','block','ammo'].includes(type))for(let i=0;i<(type==='star'?18:7);i++)particles.push({x,y,vx:(Math.random()-.5)*160,vy:-Math.random()*130-20,life:.5+Math.random()*.4,color:type==='enemy'?'#9ac081':'#f2c164'});
+      if(!calma()&&['coin','star','enemy','defeated','boss_clear','chest','checkpoint','block','ammo'].includes(type))for(let i=0;i<(type==='star'?18:7);i++)particles.push({x,y,vx:(Math.random()-.5)*160,vy:-Math.random()*130-20,life:.5+Math.random()*.4,color:type==='enemy'?'#9ac081':'#f2c164'});
       if(type==='checkpoint')toast('Punto di ripartenza attivato.');
       if(type==='star')toast(`Stella del vento! +25 punti · ${world.stars} / 3`,2);
       if(type==='chest'){sound('star');toast(`Premio raccolto: +${event.coins} monete${event.hearts?' · +1 cuore':''}!`,4);}
@@ -314,9 +318,10 @@
       const y=block.y-Math.sin(block.bump/.22*Math.PI)*5;
       sprite(ctx,'rewards-v3',block.remaining?0:1,block.x+block.w/2,y+block.h,block.h,false,1,block.w);
     }
-    for(const coin of w.level.coins)if(!coin.taken)sprite(ctx,'props',6+Math.floor(w.time*7)%3,coin.x,coin.y+12+Math.sin(w.time*3+coin.x)*2,23);
-    for(const star of w.level.stars)if(!star.taken)sprite(ctx,'props',9,star.x,star.y+17+Math.sin(w.time*2+star.x)*3,34);
-    for(const a of w.level.ammo)if(!a.taken)sprite(ctx,'rewards-v3',2,a.x,a.y+17+Math.sin(w.time*2+a.x)*2,34);
+    const onda=calma()?0:1;
+    for(const coin of w.level.coins)if(!coin.taken)sprite(ctx,'props',6+Math.floor(w.time*7)%3,coin.x,coin.y+12+onda*Math.sin(w.time*3+coin.x)*2,23);
+    for(const star of w.level.stars)if(!star.taken)sprite(ctx,'props',9,star.x,star.y+17+onda*Math.sin(w.time*2+star.x)*3,34);
+    for(const a of w.level.ammo)if(!a.taken)sprite(ctx,'rewards-v3',2,a.x,a.y+17+onda*Math.sin(w.time*2+a.x)*2,34);
     if(!w.secretRevealed){
       const r=w.level.secret;
       // A silhouette of foliage hides the chest; no opaque rectangle behind it.
