@@ -94,10 +94,20 @@
     return e;
   }
 
-  function annuncia(testo) {
+  // Unica regione live della pagina (#ssStato): toast, esito della missione
+  // e calcolatore «Tu su…» passano da qui. Con piu' regioni polite che
+  // cambiavano insieme il lettore di schermo ne perdeva qualcuna.
+  // Gli annunci che arrivano nello stesso istante (nome del corpo, esito
+  // della missione, timbro) si uniscono; quello con attesa (il calcolatore)
+  // sostituisce il precedente.
+  let annuncioTimer = 0;
+  let inAttesa = '';
+  function annuncia(testo, attesa) {
     const s = $('ssStato');
+    window.clearTimeout(annuncioTimer);
+    inAttesa = !attesa && inAttesa ? inAttesa + ' ' + testo : testo;
     s.textContent = '';
-    window.setTimeout(() => { s.textContent = testo; }, 30);
+    annuncioTimer = window.setTimeout(() => { s.textContent = inAttesa; inAttesa = ''; }, attesa || 30);
   }
 
   function movimentoRidotto() {
@@ -469,7 +479,7 @@
     const g = s.gravita_superficie_ms2;
     const anno = c.genitore === 'sole' ? s.periodo_orbitale_giorni : null;
     if ((!g || c.id === 'terra') && !anno) return null;
-    const ris = el('ul', { classe: 'ss-tu-risultati', 'aria-live': 'polite' });
+    const ris = el('ul', { classe: 'ss-tu-risultati' });
     const peso = el('input', { type: 'number', min: '1', max: '200', step: '1', value: String(pesoTerra), inputmode: 'numeric', id: 'ssPeso' });
     const eta = el('input', { type: 'number', min: '1', max: '120', step: '1', value: String(etaTerra), inputmode: 'numeric', id: 'ssEta' });
     function calcola() {
@@ -485,6 +495,8 @@
         righe.push('🎂 Avresti ' + (anni < 1 ? 'meno di 1 anno (' + fmt(anni, 2) + ')' : fmt(anni, anni < 10 ? 1 : 0) + ' anni'));
       }
       ris.replaceChildren(...righe.map((t) => el('li', { testo: t })));
+      // Annuncio dopo una pausa nella digitazione, non a ogni cifra.
+      if (document.activeElement === peso || document.activeElement === eta) annuncia(righe.join('. '), 700);
       if (!$('ssCartellino').hidden) mostraFatti(c);
     }
     peso.addEventListener('input', calcola);
@@ -1564,6 +1576,7 @@
       storageSet(KEY_MISSIONI, JSON.stringify([...missioni.fatte]));
       esito.textContent = '🎉 Esatto! ' + c.nome + ': ' + m.mostra(c) + '.';
       mostraToast('🎉 Missione compiuta!');
+      annuncia(esito.textContent + ' Missione compiuta!');
       document.querySelector('[data-ss="missione-prossima"]').hidden = false;
       apriMissione(true);
       $('ssMissione').classList.add('ss-missione-ok');
@@ -1571,8 +1584,10 @@
       aggiornaContoMissioni();
     } else if (c.tipo !== m.tipo) {
       esito.textContent = c.nome + ' non è fra ' + NOME_GRUPPO[m.tipo] + ': cerca lì!';
+      annuncia(esito.textContent);
     } else {
       esito.textContent = 'Non è ' + c.nome + ' (' + m.mostra(c) + '). Prova ancora!';
+      annuncia(esito.textContent);
     }
   }
 
@@ -1600,6 +1615,7 @@
     if (!t || !avviato) return;
     t.textContent = testo;
     t.hidden = false;
+    annuncia(testo);
     t.classList.remove('ss-toast-via');
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => { t.hidden = true; }, durata || 3200);

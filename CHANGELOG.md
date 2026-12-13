@@ -1,5 +1,22 @@
 # Changelog Repo
 
+## 4.28.9 - 2026-12-13
+
+**Regioni live (tema 2.6 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Sistema Solare: da 4 regioni `polite` a una (`#ssStato`). Toast
+  `aria-hidden` (prima testo e `hidden` cambiavano insieme), esito della
+  missione e calcolatore «Tu su…» annunciati da `#ssStato`; gli annunci
+  dello stesso istante (corpo scelto, esito, timbro) si uniscono; il
+  calcolatore annuncia dopo 700 ms senza digitare, non a ogni cifra.
+- Nina: regione fissa `#annuncio`; il `role="status"` della nota della
+  domanda veniva ricreato a ogni aggiornamento e il toast aveva lo stesso
+  problema del Sistema Solare (ora `aria-hidden`).
+- /premi: la bacheca non è più `aria-live` (dopo l'azzeramento faceva
+  leggere tutte le 59 schede); l'esito «Premi azzerati» passa dalla regione
+  del toast dei premi, sempre presente.
+
 ## 4.28.8 - 2026-12-13
 
 **Lingua inglese (tema 2.5 dell'audit Modern Web Guidance del 13/12).**
