@@ -270,11 +270,16 @@ header {
   align-items: center;  gap: 14px;
 }
 
-/* <main> avvolge tutte le schermate (prima solo la card iniziale: in partita
-   la pagina non aveva landmark e lo skip link puntava a un elemento nascosto).
-   Si dispone come il .wrapper, cosi' le schermate restano centrate. */
 #contenuto-principale {
   width: 100%;
+}
+
+/* Nelle pagine materia e nello Spacca-Muri <main> avvolge tutte le schermate
+   (prima solo la card iniziale: in partita la pagina non aveva landmark e lo
+   skip link puntava a un elemento nascosto). Si dispone come il .wrapper, cosi'
+   le schermate restano centrate. Solo con la classe: lo stesso id c'e' anche
+   in Nina, Bosco, Sistema Solare e FAQ, dove il flex restringeva la scena. */
+.schermate {
   display: flex;
   flex-direction: column;
   align-items: center;
