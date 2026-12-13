@@ -8,8 +8,10 @@
 - Pagine materia e Spacca-Muri: `<main id="contenuto-principale">` avvolge
   tutte le schermate. Prima avvolgeva solo la card iniziale: in partita la
   pagina non aveva landmark e lo skip link puntava a un elemento nascosto.
-  `#contenuto-principale` si dispone in colonna come il `.wrapper`; misure
-  della schermata iniziale identiche alla produzione.
+  Il nuovo `<main>` ha la classe `schermate`, che si dispone in colonna come
+  il `.wrapper` (solo la classe: con il flex su `#contenuto-principale` la
+  scena di Nina su iPhone in orizzontale restava a 960 punti); misure della
+  schermata iniziale identiche alla produzione.
 - Titoli finti `div.section-label` («Scegli la classe», «Scegli l'ambito
   della sessione», «Domanda Bonus Finale», 25 in 9 pagine, più quello creato
   dal motore) diventano `h2`. `.section-label` ha `font-weight: 400` (Fredoka
