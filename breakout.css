@@ -311,7 +311,7 @@ body.subject-breakout.is-playing .score-bar {
 }
 
 .question-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.3rem;
   margin-bottom: 10px;
   color: var(--accent-1);

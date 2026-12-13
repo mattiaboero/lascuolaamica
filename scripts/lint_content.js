@@ -1491,7 +1491,7 @@ function checkQuestion(subject, classNum, area, question, options, answer, expla
     if (/scritt[ao]\s+(?:in modo\s+)?corrett/i.test(String(question || ''))) {
       const e = String(explanation || '');
       const altra = options.filter((o) => typeof o === 'string' && o.trim().toLowerCase() !== answer.trim().toLowerCase())
-        .find((o) => new RegExp(`${o.trim()}['’]?\\s*(?:e\\s+['‘]?[a-zà-ù]+['’]?\\s*)?son[oe]\\s+scritt[ei]\\s+corrett`, 'i').test(e));
+        .find((o) => new RegExp(`${o.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['’]?\\s*(?:e\\s+['‘]?[a-zà-ù]+['’]?\\s*)?son[oe]\\s+scritt[ei]\\s+corrett`, 'i').test(e));
       if (altra) {
         errors.push({ level: 'error', field: 'options', msg: `la spiegazione dice che anche "${altra}" e' scritta correttamente: la domanda ha piu' di una risposta` });
       }

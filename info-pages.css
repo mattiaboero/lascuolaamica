@@ -193,7 +193,7 @@ body.info-page .card {
 }
 
 body.info-page .title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: clamp(1.9rem, 7vw, 2.8rem);
   line-height: 1.1;
   margin-bottom: 14px;
@@ -454,7 +454,7 @@ body.info-page .skip-link:focus {
 }
 
 .modal-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.7rem;
   margin-bottom: 4px;
   padding-right: 44px; /* non sotto la ✕ */
@@ -468,7 +468,7 @@ body.info-page .skip-link:focus {
 }
 
 .modal-body h3 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.08rem;
   margin: 14px 0 6px;
   color: var(--page-link-strong, var(--info-light-link-strong));

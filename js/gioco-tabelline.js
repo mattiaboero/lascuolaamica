@@ -66,18 +66,51 @@
   // il pulsante li' non farebbe nulla, quindi non si mostra.
   if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
   bind('fullscreen',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.game-shell').requestFullscreen();}catch(e){$('footer-status').textContent='Schermo intero non disponibile in questo browser.';}});
-  function unlockAudio(){audioUnlocked=true;playMusic(world?world.level.biome:0);}
-  function musicVolume(){if(music)music.volume=progress.music?(mode==='play'?.24:.13):0;}
+  // Su iPhone e iPad HTMLMediaElement.volume e' di sola lettura: musica ed
+  // effetti suonavano sempre al massimo. Il volume passa da Web Audio
+  // (GainNode), come in Breakout e nel Bosco; senza Web Audio resta il
+  // vecchio Audio() con .volume.
+  const SFX=['checkpoint','coin','double_jump','enemy','gate','hit','jump','seed','star','win','wrong'];
+  let audioCtx=null, musicGain=null;
+  const sfxBuffers=new Map();
+  function audioContext(){
+    if(audioCtx)return audioCtx;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    try{audioCtx=new AC();}catch(e){audioCtx=null;}
+    return audioCtx;
+  }
+  function loadSfx(name){
+    const c=audioCtx;if(!c||sfxBuffers.has(name))return;
+    sfxBuffers.set(name,null);
+    fetch(`/assets/gioco-tabelline/audio/${name}.wav`).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+      .then(b=>new Promise((res,rej)=>c.decodeAudioData(b,res,rej))).then(buf=>sfxBuffers.set(name,buf)).catch(()=>sfxBuffers.delete(name));
+  }
+  function unlockAudio(){
+    audioUnlocked=true;
+    const c=audioContext();
+    if(c){if(c.state!=='running')c.resume().catch(()=>{});SFX.forEach(loadSfx);}
+    playMusic(world?world.level.biome:0);
+  }
+  function musicVolume(){const v=progress.music?(mode==='play'?.24:.13):0;if(musicGain)musicGain.gain.value=v;else if(music)music.volume=v;}
   function playMusic(biome){
     if(!audioUnlocked)return;
-    if(musicBiome!==biome){if(music)music.pause();music=new Audio(`/assets/gioco-tabelline/audio/theme_${biome}.m4a`);music.loop=true;musicBiome=biome;}
+    if(musicBiome!==biome){
+      if(music)music.pause();
+      music=new Audio(`/assets/gioco-tabelline/audio/theme_${biome}.m4a`);music.loop=true;musicBiome=biome;musicGain=null;
+      const c=audioContext();
+      if(c){try{const src=c.createMediaElementSource(music);musicGain=c.createGain();src.connect(musicGain);musicGain.connect(c.destination);}catch(e){musicGain=null;}}
+    }
+    if(audioCtx&&audioCtx.state!=='running')audioCtx.resume().catch(()=>{});
     musicVolume();if(progress.music&&music.paused)music.play().catch(()=>{$('footer-status').textContent='Premi un pulsante per attivare la musica.';});
     if(!progress.music)music.pause();
   }
   function sound(name){
     if(!audioUnlocked||!progress.sound)return;
+    const vol=name==='coin'?.2:.34, buf=audioCtx&&sfxBuffers.get(name);
+    if(buf){const src=audioCtx.createBufferSource(),g=audioCtx.createGain();src.buffer=buf;g.gain.value=vol;src.connect(g);g.connect(audioCtx.destination);src.start();return;}
+    if(audioCtx&&sfxBuffers.has(name))return;
     effects=effects.filter(a=>!a.ended&&!a.paused);if(effects.length>9){effects.shift().pause();}
-    const a=new Audio(`/assets/gioco-tabelline/audio/${name}.wav`);a.volume=name==='coin'?.2:.34;effects.push(a);a.play().catch(()=>{});
+    const a=new Audio(`/assets/gioco-tabelline/audio/${name}.wav`);a.volume=vol;effects.push(a);a.play().catch(()=>{});
   }
   function sprite(context,atlas,index,x,y,height,flip=false,alpha=1,width=null){
     const rect=window.NINA_ATLAS[atlas][index], image=images[atlas];if(!image||!rect)return;
@@ -309,6 +342,10 @@
       progress.bindings[pendingBind]=e.code;pendingBind=null;persist();bindings(returnMenu);return;
     }
     if(e.metaKey||e.ctrlKey||e.altKey)return;
+    // Invio e Spazio su un pulsante o un link li attivano: in pausa (e sui
+    // pulsanti Pausa e Schermo intero) il gioco li prendeva per «interagisci»
+    // e «spara» e i pulsanti non si premevano da tastiera.
+    if((e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&e.target instanceof Element&&e.target.closest('button,a[href],input,select,textarea'))return;
     if(mode==='math'||mode==='options'||mode==='bindings'||mode==='help'||mode==='confirm-exit'||mode==='wrong'||mode==='complete'||mode==='ko'||mode==='map'||mode==='title')return;
     const actions=Object.keys(labels).filter(k=>keys(k).includes(e.code));if(!actions.length)return;e.preventDefault();
     if(e.repeat||physical.has(e.code))return;physical.add(e.code);

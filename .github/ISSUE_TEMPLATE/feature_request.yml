@@ -1,5 +1,5 @@
 name: Feature request
-about: Proponi una nuova funzionalità o miglioramento
+description: Proponi una nuova funzionalità o miglioramento
 labels: ["enhancement"]
 body:
   - type: textarea

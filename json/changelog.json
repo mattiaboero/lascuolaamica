@@ -1,5 +1,17 @@
 [
  {
+  "date": "13 dicembre 2026 · Release 4.28.3",
+  "items": [
+   "Nei quiz, tornando all’inizio, la tastiera e il lettore di schermo ripartono da «Scegli la classe» e non più da «Esplora altre materie» in fondo alla pagina.",
+   "Nelle finestre di avviso il tasto Tab resta dentro la finestra.",
+   "Nel quiz di inglese le domande bonus scritte in italiano vengono lette con la voce italiana.",
+   "Nel Cervellino Spacca-Muri i bonus non si consumano più durante la pausa o mentre rispondi alla domanda.",
+   "Nel gioco di Nina i pulsanti si premono anche con Invio e Spazio, e su iPhone e iPad il volume di musica ed effetti è quello giusto.",
+   "Nel Sistema Solare 3D il pulsante «Aspetta» ferma davvero il film; se la scena 3D si interrompe compare il pulsante per ricaricarla; con le animazioni ridotte la barra del viaggio segue il tempo della tappa.",
+   "La pagina «non trovata» si vede bene a qualsiasi indirizzo, e l’app installata si può girare anche in orizzontale."
+  ]
+ },
+ {
   "date": "10 dicembre 2026 · Release 4.28.2",
   "items": [
    "In prima pagina i giochi sono separati dalle materie: accanto a «Scegli la materia» c’è il bottone «Giochi e video», che porta alla nuova sezione «Giochi e video educativi» con Tabelline, Sistema Solare 3D, Cervellino Spacca-Muri, Bosco delle Lettere e il gioco di Nina.",

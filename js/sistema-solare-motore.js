@@ -1842,8 +1842,9 @@ void main() {
         if (!T) return null;
         return [T.punti[0], T.punti[T.punti.length - 4]];
       },
-      perdita(cb) {
+      perdita(cb, ripristino) {
         canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cb(); });
+        if (ripristino) canvas.addEventListener('webglcontextrestored', ripristino);
       }
     };
   }

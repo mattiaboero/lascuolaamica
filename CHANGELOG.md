@@ -1,5 +1,47 @@
 # Changelog Repo
 
+## 4.28.3 - 2026-12-13
+
+**Bug trovati dall'audit Modern Web Guidance del 13/12 (18 voci verificate).**
+
+### Fixed
+- `subject-quiz-core.js`: tornando a `#screenStart` il focus andava su
+  «Esplora altre materie» (`.related-subjects`), in fondo alla pagina, in
+  tutte le otto materie. Ora va su «Scegli la classe». `scripts/qa_stati.js`
+  controlla anche dove sta il focus dopo «Inizio».
+- `subject-quiz-core.js`: `ensureClassData` mette in fila le richieste; due
+  cambi di classe ravvicinati con la rete lenta lasciavano una classe
+  segnata come caricata senza domande.
+- /inglese: le 13 domande bonus sono in italiano (`language: "it"` in
+  `json/inglese.json`); il testo non viene più marcato `lang="en"`.
+- `shared.js`: la trappola del focus conta i pulsanti visibili a ogni Tab.
+  Negli avvisi «Annulla» è nascosto e da ultimo della lista faceva uscire
+  il Tab dalla finestra.
+- `js/rewards.js`: la regione live del premio esiste vuota dal caricamento,
+  così il primo premio viene annunciato.
+- `404.html`: percorsi assoluti. Servita sotto `/01-Progetto/...` e simili
+  (`_redirects`) caricava CSS, font e script da percorsi sbagliati.
+- `manifest.json`: tolto `orientation: portrait-primary`.
+- `js/breakout.js`: i bonus contano sul tempo di gioco, che si ferma in
+  pausa e con la domanda aperta.
+- `js/gioco-tabelline.js`: Invio e Spazio su un pulsante lo premono (il
+  gioco li prendeva per «interagisci» e «spara»); musica ed effetti passano
+  da Web Audio con un `GainNode`, perché su iOS `volume` è di sola lettura.
+- /sistema-solare: «Aspetta» ferma il film anche durante il viaggio (prima
+  l'inizio avanzava di 16 ms a fotogramma, sbagliato a 30 e a 120 Hz);
+  contesto WebGL perso = messaggio vero e pulsante «Ricarica la scena»;
+  con «riduci animazioni» la barra del viaggio rispetta la durata della
+  tappa (`--ss-durata`).
+- Font: il fallback di Fredoka è `sans-serif`, non più `cursive` (su
+  Android senza Arial il titolo usciva in corsivo).
+- `scripts/build_css_critico.js`: il testo delle regole viene dal sorgente
+  (postcss), non da `cssText`, che perdeva le dichiarazioni di riserva
+  (`overflow: hidden` prima di `clip`, `url()` prima di `image-set()`).
+- `scripts/lint_content.js`: l'opzione nella regex della regola «scritte
+  correttamente» è escapata; `scripts/revisione_domande.js`: niente crash
+  con un id del registro non più nel banco.
+- Template delle issue: `description` al posto di `about`.
+
 ## 4.28.2 - 2026-12-10
 
 **Animazioni più brevi e coerenti (audit design del 20/11, voci 13-19).**

@@ -96,6 +96,10 @@
     waiting: false,
     locked: false,
     now: 0,
+    // Orologio di gioco in ms: avanza solo in update(), cioe' non in pausa,
+    // con la domanda aperta o con la scheda nascosta. I bonus contano su
+    // questo, non su state.now, che segue il tempo vero.
+    gameTime: 0,
     schoolClass: storageGet(KEY_CLASS) || '',
     score: 0,
     lives: START_LIVES,
@@ -589,7 +593,7 @@
   function activateBonus(type) {
     const isNewBonusType = !!(state.bonusTypesUsedThisGame && !state.bonusTypesUsedThisGame.has(type));
     if (state.bonusTypesUsedThisGame) state.bonusTypesUsedThisGame.add(type);
-    const until = state.now + BONUS_DURATION_MS;
+    const until = state.gameTime + BONUS_DURATION_MS;
     if (type === 'wide') {
       state.bonuses.wide.active = true;
       state.bonuses.wide.until = until;
@@ -742,7 +746,8 @@
   /* ------------------------------------------------------------- simulazione */
 
   function update(dt) {
-    expireBonuses(state.now);
+    state.gameTime += dt * 1000;
+    expireBonuses(state.gameTime);
     updateEffects(dt);
     updateCapsule(dt);
     movePaddle(dt);
@@ -1183,7 +1188,7 @@
     ctx.textBaseline = 'top';
     ctx.font = '700 14px "Nunito", "Nunito Fallback", sans-serif';
     active.forEach(function (item, i) {
-      const remaining = Math.max(0, Math.ceil((item.until - state.now) / 1000));
+      const remaining = Math.max(0, Math.ceil((item.until - state.gameTime) / 1000));
       const text = item.label + ' ' + remaining + 's';
       const y = 10 + i * 24;
       const width = ctx.measureText(text).width + 16;
