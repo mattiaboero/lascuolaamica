@@ -111,6 +111,9 @@
       d: distractors,
       // Serve a getBonusPool: anche il bonus rispetta la regola della 1ª.
       grade: normalizeGrade(row && row.class),
+      // Lingua del testo della domanda: i bonus di inglese sono in italiano.
+      // Campo a parte: il ripasso usa language 'it' anche per le domande inglesi.
+      promptLang: row && row.language ? String(row.language).trim().toLowerCase() : null,
       answerLang: row && row.answerLang ? String(row.answerLang).trim().toLowerCase() : null
     };
   }
@@ -357,7 +360,17 @@
     return out;
   }
 
-  async function ensureClassData(classKey) {
+  // Una richiesta alla volta: due cambi di classe ravvicinati, con la rete
+  // lenta, facevano sostituire le banche a chi finiva per ultimo, e una
+  // classe restava segnata come caricata senza domande.
+  let classDataChain = Promise.resolve(true);
+  function ensureClassData(classKey) {
+    const run = () => loadClassData(classKey);
+    classDataChain = classDataChain.then(run, run);
+    return classDataChain;
+  }
+
+  async function loadClassData(classKey) {
     if (!loadsQuestions) return true;
     const missing = gradesForClass(classKey).filter((g) => !loadedGrades.has(g));
     if (!missing.length) return true;
@@ -565,7 +578,8 @@
   function renderPrompt(target, question) {
     if (!target) return;
     const text = question && question.q ? question.q : '';
-    if (RENDER_MODE === 'bilingual') {
+    // Una domanda in italiano (i bonus di inglese) non va letta con la voce inglese.
+    if (RENDER_MODE === 'bilingual' && !(question && question.promptLang === 'it')) {
       renderPromptBilingual(target, text);
       return;
     }
@@ -2583,9 +2597,11 @@
     document.documentElement.dataset.screen = id;
     // Il titolo della schermata, mai quello del testo per adulti in fondo
     // (.seo-static): fino alla 4.27.26 «Cambia ambito» e «Inizio» portavano
-    // il focus, e la pagina, su «Per genitori e insegnanti». Sulla schermata
+    // il focus, e la pagina, su «Per genitori e insegnanti»; fino alla 4.28.2
+    // su «Esplora altre materie» (.related-subjects), in fondo. Sulla schermata
     // iniziale si torna in cima e il focus va su «Scegli la classe».
-    const heading = Array.from(target.querySelectorAll('h1,h2')).find((h) => !h.closest('.seo-static'))
+    const heading = Array.from(target.querySelectorAll('h1,h2')).find((h) => !h.closest('.seo-static, .related-subjects'))
+      || target.querySelector('.class-selector-label')
       || target.querySelector('.section-label');
     const isStart = id === 'screenStart';
     if (heading) {

@@ -215,7 +215,7 @@ header {
 }
 
 .title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: clamp(2rem, 6vw, 3.2rem);
   color: #fff;
   text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2), 8px 8px 24px rgba(0, 0, 0, 0.13);
@@ -345,7 +345,7 @@ header {
 }
 
 .section-label {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   color: var(--accent-1);
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
   font-size: 1rem;
@@ -355,7 +355,7 @@ header {
 
 .class-selector-label,
 .levels-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   color: var(--accent-2);
   font-size: 1rem;
   margin: 4px 0 12px;
@@ -441,7 +441,7 @@ body > .seo-static + .seo-static {
 }
 
 .seo-static h2 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1rem;
   line-height: 1.25;
   color: var(--accent-2);
@@ -471,7 +471,7 @@ body > .seo-static + .seo-static {
    uscivano nel font di sistema, in nero, attaccati al paragrafo sopra; la
    tabella delle tabelline a 390 px aveva i numeri attaccati (10121416...). */
 .seo-static h3 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 0.95rem;
   line-height: 1.25;
   color: var(--accent-2);
@@ -608,7 +608,7 @@ body > .seo-static + .seo-static {
 }
 
 .related-subjects h2 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1rem;
   color: var(--accent-2);
   margin: 0 0 8px;
@@ -890,7 +890,7 @@ body > .seo-static + .seo-static {
   border: none;
   border-radius: 50px;
   padding: 14px 44px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.42rem;
   letter-spacing: 0.4px;
   cursor: pointer;
@@ -1312,7 +1312,7 @@ html[data-classe="1"] #qMeta {
 }
 
 body.subject-civica .answer-btn {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
 }
 
 body.subject-problemi .intro-list {
@@ -1334,7 +1334,7 @@ body.subject-problemi .intro-pill {
 }
 
 body.subject-problemi .answer-btn {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.3rem;
 }
 
@@ -1434,7 +1434,7 @@ body.subject-problemi .answer-btn {
   color: #fff;
   cursor: pointer;
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1rem;
   transition: transform 0.15s, box-shadow 0.15s;
 }
@@ -1563,7 +1563,7 @@ body.subject-problemi .answer-btn {
 }
 
 .result-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 2.1rem;
   margin: 10px 0 8px;
 }
@@ -1597,7 +1597,7 @@ body.subject-problemi .answer-btn {
 }
 
 .score-item .num {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 2rem;
   color: var(--accent-1);
 }
@@ -1707,7 +1707,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   border: none;
   border-radius: 50px;
   padding: 13px 30px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.2rem;
   cursor: pointer;
   box-shadow: 0 5px 0 #2258b8;
@@ -1720,7 +1720,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   border: 3px solid var(--accent-1);
   border-radius: 50px;
   padding: 12px 28px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.1rem;
   cursor: pointer;
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.13);
@@ -1747,7 +1747,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
 }
 
 .lb-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 2rem;
   text-align: center;
   margin-bottom: 6px;
@@ -1772,7 +1772,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
 }
 
 .lb-table th {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 0.95rem;
   color: #5f6b7a;
   padding: 6px 8px;
@@ -1823,7 +1823,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   left: 50%;
   transform: translate(-50%, 0) scale(0.9);
   opacity: 0;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: clamp(2rem, 9vw, 3.5rem);
   line-height: 1.15;
   z-index: 100;
@@ -2046,7 +2046,7 @@ html[data-motion="reduce"] .feedback.show {
 }
 
 .modal-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.7rem;
   margin-bottom: 4px;
   /* Spazio per .modal-close (48px a 12px dal bordo): senza, un titolo lungo ci finisce sotto. */
@@ -2060,7 +2060,7 @@ html[data-motion="reduce"] .feedback.show {
 }
 
 .modal-body h3 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.08rem;
   margin: 14px 0 6px;
   color: var(--accent-1);
@@ -2762,7 +2762,7 @@ html:not([data-palette="okabe-ito"]) .subarea-btn.selected {
   border: 3px solid #4361ee;
   border-radius: 50px;
   color: #2c44cc;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.1rem;
   cursor: pointer;
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.13);

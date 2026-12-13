@@ -1135,7 +1135,7 @@
     b.classList.remove('ss-in-corso');
     if (!ms) return;
     void b.offsetWidth; // fa ripartire l'animazione
-    b.style.animationDuration = ms + 'ms';
+    b.style.setProperty('--ss-durata', ms + 'ms');
     b.classList.add('ss-in-corso');
   }
 
@@ -1318,17 +1318,20 @@
     if (durata > 0 && a > da) {
       motore.seleziona(r.segui, false, distanzaSeguito(a));
       const inizio = performance.now();
-      film.inViaggio = { da, a, inizio, durata };
+      film.inViaggio = { da, a, inizio, durata, pausaDa: 0, passo: null };
+      // In pausa il ciclo si ferma: pausaFilm sposta l'inizio del tempo
+      // passato in pausa e lo riavvia. Prima l'inizio avanzava di 16 ms a
+      // fotogramma: a 30 Hz il film non si fermava, a 120 Hz saltava al 2050.
       const passo = (t) => {
-        if (!film.attivo || !film.inViaggio) return;
-        if (film.pausa) { film.inViaggio.inizio += 16; film.raf = requestAnimationFrame(passo); return; }
-        const x = Math.min(1, (t - film.inViaggio.inizio) / durata);
+        if (!film.attivo || !film.inViaggio || film.pausa) return;
+        const x = Math.max(0, Math.min(1, (t - film.inViaggio.inizio) / durata));
         const e = x * x * (3 - 2 * x);
         motore.setJd(da + (a - da) * e);
         aggiornaDataFilm(ch);
         if (x < 1) film.raf = requestAnimationFrame(passo);
         else { film.inViaggio = null; sostaFilm(ch, r); }
       };
+      film.inViaggio.passo = passo;
       film.raf = requestAnimationFrame(passo);
     } else {
       motore.setJd(a);
@@ -1411,9 +1414,18 @@
       window.clearTimeout(film.timer);
       fermaAudio();
       barraProgresso(0);
+      if (film.inViaggio) {
+        film.inViaggio.pausaDa = performance.now();
+        cancelAnimationFrame(film.raf);
+      }
     } else if (!film.inViaggio) {
       const ch = FILM.capitoli[film.i];
       programmaSostaFilm(ch, REGIA[ch.id] || { sosta: 11 });
+    } else if (film.inViaggio.passo) {
+      const v = film.inViaggio;
+      if (v.pausaDa) { v.inizio += performance.now() - v.pausaDa; v.pausaDa = 0; }
+      cancelAnimationFrame(film.raf);
+      film.raf = requestAnimationFrame(v.passo);
     }
   }
 
@@ -2264,10 +2276,22 @@
       await motore.preparaGeometria(cedi);
       costruisciEtichette();
       collegaInput(canvas);
+      // Contesto WebGL perso (memoria, GPU, Safari a lungo in background):
+      // la scena non si ricostruisce da sola. Messaggio vero e pulsante per
+      // ricaricare; se il browser ridà il contesto, si ricarica da sé.
       motore.perdita(() => {
         canvas.hidden = true;
-        $('ssNoWebgl').hidden = false;
-      });
+        const box = $('ssNoWebgl');
+        const p = document.createElement('p');
+        p.textContent = 'La scena 3D si è interrotta. Ricaricala per riprendere: le schede con i dati funzionano lo stesso.';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ss-btn';
+        b.textContent = 'Ricarica la scena';
+        b.addEventListener('click', () => window.location.reload());
+        box.replaceChildren(p, b);
+        box.hidden = false;
+      }, () => window.location.reload());
       if (document.documentElement.requestFullscreen) document.querySelector('[data-ss="schermo-intero"]').hidden = false;
       misuraBasso();
       velocitaScelta = 'auto';

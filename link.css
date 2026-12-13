@@ -31,7 +31,7 @@ body {
 }
 
 h1 {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-weight: 400;
   font-size: 2rem;
   line-height: 1.15;

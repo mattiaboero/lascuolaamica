@@ -1,5 +1,5 @@
 name: Bug report
-about: Segnala un problema tecnico o contenutistico
+description: Segnala un problema tecnico o contenutistico
 labels: ["bug"]
 body:
   - type: textarea

@@ -417,7 +417,7 @@ function cmdRapporto() {
   const perId = new Map(tutte(caricaDomande()).map((q) => [q.id, q]));
   const reg = leggiRegistro();
   const ids = opz.materia
-    ? Object.keys(reg).filter((id) => perId.get(id).subject === opz.materia)
+    ? Object.keys(reg).filter((id) => perId.get(id)?.subject === opz.materia)
     : lista(opz.lotti).flatMap((nome) => leggi(path.join(LOTTI, nome, 'maestra.json')).map((x) => x.id));
   const blocco = (q) => [
     q.question,

@@ -511,6 +511,27 @@
     if (gamesEl) gamesEl.textContent = String(safeInt(state.games, 0));
   }
 
+  // La regione live esiste vuota fin dal caricamento: creata e riempita
+  // nello stesso momento, il lettore di schermo poteva non annunciare il
+  // primo premio (Breakout, Bosco, /premi). Non nelle pagine materia: li'
+  // gli annunci passano da #quizStato e il toast resta solo da vedere.
+  function prepareRewardToast() {
+    if (!document.getElementById('quizStato')) ensureRewardToast();
+  }
+
+  function ensureRewardToast() {
+    let toast = document.querySelector('[data-reward-toast]');
+    if (!toast && document.body) {
+      toast = document.createElement('div');
+      toast.className = 'reward-toast';
+      toast.setAttribute('data-reward-toast', '1');
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    return toast;
+  }
+
   let toastTimer = 0;
   function showRewardToast(id, extraCount) {
     const reward = rewardById.get(id);
@@ -526,18 +547,11 @@
       if (annunciaQuiz) annunciaQuiz(inline.textContent.trim());
       return;
     }
-    let toast = document.querySelector('[data-reward-toast]');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'reward-toast';
-      toast.setAttribute('data-reward-toast', '1');
-      if (annunciaQuiz) {
-        toast.setAttribute('aria-hidden', 'true');
-      } else {
-        toast.setAttribute('role', 'status');
-        toast.setAttribute('aria-live', 'polite');
-      }
-      document.body.appendChild(toast);
+    const toast = ensureRewardToast();
+    if (annunciaQuiz) {
+      toast.removeAttribute('role');
+      toast.removeAttribute('aria-live');
+      toast.setAttribute('aria-hidden', 'true');
     }
     toast.textContent = '';
     const img = document.createElement('img');
@@ -753,9 +767,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       injectRewardsLink();
       bindRewardsPage();
+      prepareRewardToast();
     }, { once: true });
   } else {
     injectRewardsLink();
     bindRewardsPage();
+    prepareRewardToast();
   }
 })();

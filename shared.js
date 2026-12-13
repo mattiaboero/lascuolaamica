@@ -533,15 +533,17 @@
   }
 
 
+  // I focusabili si contano a ogni Tab e solo se visibili: negli avvisi
+  // «Annulla» e' nascosto, e da ultimo della lista faceva uscire il Tab
+  // dalla finestra.
   function trapFocus(el) {
-    const nodes = Array.from(el.querySelectorAll(FOCUSABLE));
-    if (!nodes.length) return;
-
-    const first = nodes[0];
-    const last = nodes[nodes.length - 1];
-
     el._trapHandler = function (e) {
       if (e.key !== 'Tab') return;
+      const nodes = Array.from(el.querySelectorAll(FOCUSABLE))
+        .filter((n) => n.getClientRects().length > 0 && !n.closest('[hidden]'));
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
       if (e.shiftKey) {
         if (document.activeElement === first) {
           e.preventDefault();

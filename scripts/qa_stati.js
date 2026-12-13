@@ -6,7 +6,7 @@
 // bonus, risultato, ripasso degli errori, finestre Info (con Privacy, Cookie,
 // Ultimi aggiornamenti, Il Progetto), Progressi e Classifica vuoti e pieni,
 // ritorno alla schermata iniziale («Cambia ambito»: la pagina deve tornare in
-// cima, non sul testo per adulti). Finestra Progressi: Esc chiude e il focus
+// cima, non sul testo per adulti, e il focus su «Scegli la classe»). Finestra Progressi: Esc chiude e il focus
 // torna al pulsante. Piu' le finestre di home e /premi. Otto materie in
 // cinque modi (telefono 360, tablet 768, desktop 1280, Okabe-Ito 360, zoom al
 // 200%). In ogni stato le regole di scripts/lib/qa_regole.js, piu' errori
@@ -202,6 +202,16 @@ async function giro(browser, base, materia, modo, seme) {
     });
     if (ritorno.top === null || ritorno.top < 0 || ritorno.top > ritorno.h) {
       trovati.push({ stato: 'ritorno-start', regola: 'ritorno-start', dove: '#screenStart', dettaglio: `scrollY ${ritorno.y}, «Scegli la classe» a ${ritorno.top}px su ${ritorno.h}` });
+    }
+    // Il focus va su «Scegli la classe», in cima: fino alla 4.28.2 finiva su
+    // «Esplora altre materie», in fondo alla pagina.
+    const focusRitorno = await page.evaluate(() => {
+      const el = document.activeElement;
+      const ok = Boolean(el && el.closest('#screenStart') && !el.closest('.seo-static, .related-subjects'));
+      return { ok, testo: el ? (el.textContent || el.tagName).trim().slice(0, 40) : 'nessuno' };
+    });
+    if (!focusRitorno.ok) {
+      trovati.push({ stato: 'ritorno-start', regola: 'ritorno-start-focus', dove: '#screenStart', dettaglio: `focus su «${focusRitorno.testo}»` });
     }
     visti.add('ritorno-start');
 

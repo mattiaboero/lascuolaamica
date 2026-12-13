@@ -112,27 +112,63 @@ function regoleUsate(fogli) {
   return chiavi;
 }
 
-// Nel browser: il testo delle regole scelte, @media e simili compresi.
-function testoRegole([fogli, scelte]) {
-  const set = new Set(scelte);
-  const scrivi = (regole, prefisso) => Array.from(regole).map((r, i) => {
+// Nel browser: la struttura delle regole (chiave, tipo, selettore o testa),
+// per riconoscerle nel sorgente.
+function alberoRegole(fogli) {
+  const albero = (regole, prefisso) => Array.from(regole).map((r, i) => {
     const k = `${prefisso}/${i}`;
-    if (r.cssRules && r.type !== window.CSSRule.STYLE_RULE) {
-      const dentro = scrivi(r.cssRules, k).filter(Boolean).join('\n');
-      if (!dentro) return '';
-      const testa = r.cssText.slice(0, r.cssText.indexOf('{')).trim();
-      return `${testa} {\n${dentro}\n}`;
-    }
-    return set.has(k) ? r.cssText : '';
-  }).filter(Boolean);
+    if (r.type === window.CSSRule.STYLE_RULE) return { k, tipo: 'regola', chiave: r.selectorText };
+    if (r.type === window.CSSRule.KEYFRAME_RULE) return { k, tipo: 'regola', chiave: r.keyText };
+    const testa = r.cssText.slice(0, r.cssText.indexOf('{')).trim();
+    if (r.cssRules) return { k, tipo: 'gruppo', chiave: testa, figli: albero(r.cssRules, k) };
+    return { k, tipo: 'altro', chiave: testa || r.cssText };
+  });
   return fogli.map((f, n) => {
     const s = Array.from(document.styleSheets).find((x) => x.href && new URL(x.href).pathname === '/' + f);
-    return s ? scrivi(s.cssRules, String(n)).join('\n') : '';
-  }).filter(Boolean).join('\n');
+    return s ? albero(s.cssRules, String(n)) : [];
+  });
+}
+
+// Il testo delle regole scelte viene dal sorgente, non da cssText: il CSSOM
+// tiene una sola dichiarazione per proprieta' e perdeva i fallback
+// (overflow: hidden prima di clip, url() prima di image-set(), content
+// senza testo alternativo). Le regole che il browser scarta (pseudo che non
+// conosce) mancano nel CSSOM: nel sorgente si saltano.
+const norm = (t) => String(t).toLowerCase().replace(/\s+/g, '').replace(/'/g, '"').replace(/::/g, ':').replace(/\*(?=[:.\[#])/g, '')
+  .replace(/^from$/, '0%').replace(/^to$/, '100%');
+const chiaveSorgente = (n) => (n.type === 'rule' ? n.selector : `@${n.name}${n.params ? ' ' + n.params : ''}`);
+
+function dichiarazioni(nodo) {
+  return nodo.nodes.filter((d) => d.type === 'decl')
+    .map((d) => `${d.prop}:${d.value}${d.important ? ' !important' : ''}`).join(';');
+}
+
+function testoDaSorgente(sorgente, cssom, scelte, dove) {
+  const nodi = sorgente.filter((n) => n.type !== 'comment');
+  const fuori = [];
+  let j = 0;
+  nodi.forEach((n) => {
+    const c = cssom[j];
+    if (!c) return;
+    const chiave = norm(chiaveSorgente(n));
+    const c2 = norm(c.chiave);
+    if (!(chiave === c2 || (n.type === 'atrule' && c2.startsWith(norm('@' + n.name)) && c.tipo !== 'gruppo'))) return;
+    j += 1;
+    if (c.tipo === 'gruppo') {
+      const dentro = testoDaSorgente(n.nodes || [], c.figli, scelte, `${dove} ${c.chiave}`);
+      if (dentro) fuori.push(`${chiaveSorgente(n)}{${dentro}}`);
+    } else if (scelte.has(c.k)) {
+      fuori.push(n.nodes ? `${chiaveSorgente(n)}{${dichiarazioni(n)}}` : `${chiaveSorgente(n)};`);
+    }
+  });
+  if (j !== cssom.length) throw new Error(`${dove}: regola del CSSOM non trovata nel sorgente: ${cssom[j].chiave}`);
+  return fuori.join('\n');
 }
 
 async function genera() {
   const { chromium } = require('playwright');
+  // postcss arriva con stylelint (devDependencies).
+  const postcss = require('postcss');
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch();
@@ -155,7 +191,8 @@ async function genera() {
           await page.waitForLoadState('networkidle');
           (await page.evaluate(regoleUsate, fogli)).forEach((k) => usate.add(k));
         }
-        testo = await page.evaluate(testoRegole, [fogli, Array.from(usate)]);
+        const alberi = await page.evaluate(alberoRegole, fogli);
+        testo = fogli.map((f, n) => testoDaSorgente(postcss.parse(leggi(f)).nodes, alberi[n], usate, f)).filter(Boolean).join('\n');
         await context.close();
       }
       const blocco = `<!-- CSS-CRITICO:INIZIO sorgenti=${impronta(fogli)} -->\n<style>${testo}</style>\n<!-- CSS-CRITICO:FINE -->\n`;

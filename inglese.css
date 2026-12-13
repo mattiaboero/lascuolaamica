@@ -72,7 +72,7 @@
 }
 
 .levels-title {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   color: var(--accent-2);
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
   font-size: 1rem;
@@ -111,7 +111,7 @@
 }
 
 .class-selector-label {
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   color: var(--accent-2);
   text-align: center;
   margin: 4px 0 6px;
@@ -231,7 +231,7 @@
   color: var(--accent-1);
   border-radius: 50px;
   padding: 5px 10px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 0.85rem;
 }
 

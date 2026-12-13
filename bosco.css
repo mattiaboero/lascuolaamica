@@ -225,7 +225,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
 .bosco-word {
   display: flex;
   gap: 8px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: clamp(1.6rem, 6vw, 2.3rem);
   line-height: 1.1;
   color: var(--text-main);
@@ -256,7 +256,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
   border-radius: 18px;
   background: var(--bg-3, #fff8da);
   color: var(--text-main);
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.7rem;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, transform 0.15s;
@@ -362,7 +362,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
   border: 3px solid var(--accent-1);
   background: var(--card-bg);
   color: var(--accent-1);
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1rem;
 }
 
@@ -414,7 +414,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
 
 .bosco-overlay-card h2 {
   margin-bottom: 10px;
-  font-family: 'Fredoka One', 'Fredoka One Fallback', cursive;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   font-size: 1.5rem;
   color: var(--accent-1);
 }
