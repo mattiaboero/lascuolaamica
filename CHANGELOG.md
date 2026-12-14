@@ -1,5 +1,33 @@
 # Changelog Repo
 
+## 4.28.24 - 2026-12-14
+
+**Figure dei percorsi di 1ª (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Le righe interne della griglia di `c1-percorso-*` erano `#d9d2c5` su
+  bianco: 1,50:1 misurato nel browser (1,39:1 a 260px su schermo 1x),
+  sotto il 3:1 di WCAG 1.4.11, e servono per contare le caselle. Ora sono
+  `#7d746b`: 4,58:1, almeno 3,26:1 con l'antialiasing. Dieci figure nuove
+  `c1-percorso-…-v2` (gli asset sono `immutable`), quindici domande attive
+  aggiornate e rilette (risolutore alla cieca e maestra, con la figura
+  renderizzata).
+
+### Changed
+- `verifica_figure_classe_prima.py` entra in `verify:dati`, quindi anche
+  in CI, come `check:figure-c1`: prima non lo lanciava nessuno. Blocca una
+  domanda attiva con un percorso in grigio chiaro; ai 40 SVG fatti a mano
+  applica cartoncino, palette, testo e divieti (non la geometria: i loro
+  path usano archi).
+- `revisione_domande.js lotto --ids` prende anche le domande già promosse:
+  l'impronta non copre la figura, e cambiarla chiede una rilettura.
+
+### Non cambiato
+- Croce dei quadranti, pavimento delle posizioni e separatori
+  dell'ideogramma restano in grigio chiaro: sono decorazioni, le lettere
+  A-D e le gambe del tavolo bastano a rispondere.
+- Le figure vecchie restano pubblicate per il ripasso salvato nel browser.
+
 ## 4.28.23 - 2026-12-14
 
 **Service worker (sezione 3 dell'audit Modern Web Guidance del 13/12).**

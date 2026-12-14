@@ -12,6 +12,8 @@ Controlla anche le regole di docs/figure-nel-quiz.md (peso, radice, niente
 style/script/link, cartoncino, colori della palette, testo >= 16 unita', tutto
 dentro il viewBox, etichette che non si sovrappongono) e che ogni domanda di
 json/matematica.json con una figura c1-* abbia il figureAlt del manifest.
+Agli SVG fatti a mano (assets/figure/ senza c1-) applica le stesse regole
+tranne quelle geometriche: i loro path usano archi che qui non si leggono.
 
   python3 scripts/verifica_figure_classe_prima.py      # esce con 1 se qualcosa non torna
 """
@@ -28,10 +30,11 @@ FIG_DIR = ROOT / 'assets' / 'figure'
 MANIFEST = ROOT / 'scripts' / 'data' / 'figure-classe-prima.json'
 NS = '{http://www.w3.org/2000/svg}'
 CARD = {'x': '1', 'y': '1', 'width': '318', 'height': '238', 'rx': '14', 'fill': '#fff', 'stroke': '#d9d2c5', 'stroke-width': '2'}
-PALETTE = {'#fff', '#d9d2c5', '#2c2a28', '#0072b2', '#d55e00', '#eef4f9', 'none'}
+PALETTE = {'#fff', '#d9d2c5', '#7d746b', '#2c2a28', '#0072b2', '#d55e00', '#eef4f9', 'none'}
 TEXT_FILLS = {'#2c2a28', '#0072b2'}  # il vermiglio e' 3,9:1 su bianco: mai testo
 FORBIDDEN = re.compile(r'<style|\sstyle\s*=|<script|<foreignObject|<image\b|href\s*=|\son[a-z]+\s*=|url\(', re.I)
 DARK, BLUE, VERM, LIGHT = '#2c2a28', '#0072b2', '#d55e00', '#d9d2c5'
+GRID = '#7d746b'  # righe da contare: 4,6:1 sul bianco; LIGHT e' 1,5:1, solo decorazione
 
 
 class Bad(Exception):
@@ -450,7 +453,7 @@ READERS = {'conta': r_conta, 'confronto': r_confronto, 'retta': r_retta, 'decine
 
 # ------------------------------------------------------------ regole comuni
 
-def common(raw):
+def common(raw, geometria=True):
     check(len(raw.encode()) <= 6144, f'{len(raw.encode())} byte, massimo 6144')
     check(raw.startswith('<svg'), 'deve cominciare con <svg')
     check(not FORBIDDEN.search(raw), 'style/script/link/immagini non ammessi')
@@ -464,14 +467,17 @@ def common(raw):
         check(len(e) == 0, 'niente gruppi annidati')
         for attr in ('fill', 'stroke'):
             check(e.get(attr) is None or e.get(attr) in PALETTE, f'colore {e.get(attr)} fuori palette')
+        if tag(e) == 'text':
+            check(f(e, 'font-size') >= 16, 'testo sotto 16 unita\'')
+            check((e.get('font-family') or '').startswith('Arial') and e.get('font-weight') == '700', 'font')
+            check(e.get('fill') in TEXT_FILLS, f'testo in {e.get("fill")}')
+        if not geometria:
+            continue
         b = bbox(e)
         pad = f(e, 'stroke-width', 0) / 2
         check(b[0] - pad >= 3 and b[1] - pad >= 3 and b[2] + pad <= 317 and b[3] + pad <= 237,
               f'<{tag(e)}> esce dal cartoncino: {[round(v) for v in b]}')
         if tag(e) == 'text':
-            check(f(e, 'font-size') >= 16, 'testo sotto 16 unita\'')
-            check((e.get('font-family') or '').startswith('Arial') and e.get('font-weight') == '700', 'font')
-            check(e.get('fill') in TEXT_FILLS, f'testo in {e.get("fill")}')
             for other in boxes:
                 check(not overlap(b, other), f'etichette sovrapposte: "{e.text}"')
             boxes.append(b)
@@ -495,6 +501,12 @@ def main():
             check(20 <= len(alt) <= 300 and alt.endswith('.'), 'alt: 20-300 caratteri, chiuso dal punto')
         except (Bad, StopIteration, KeyError, ValueError, ET.ParseError) as e:
             errors.append(f'{fid}: {type(e).__name__ if not isinstance(e, Bad) else ""}{e}')
+    mano = sorted(p for p in FIG_DIR.glob('*.svg') if not p.name.startswith('c1-'))
+    for p in mano:
+        try:
+            common(p.read_text(encoding='utf-8'), geometria=False)
+        except (Bad, ValueError, ET.ParseError) as e:
+            errors.append(f'{p.stem}: {e}')
     data = json.loads((ROOT / 'json' / 'matematica.json').read_text(encoding='utf-8'))
     used = 0
     for q in data['questions']:
@@ -505,11 +517,15 @@ def main():
                 errors.append(f'{q["id"]}: figura {fid} non generata')
             elif q.get('figureAlt') != manifest[fid]['alt']:
                 errors.append(f'{q["id"]}: figureAlt diverso da quello del generatore per {fid}')
+            elif q.get('active', True) and manifest[fid]['modello'] == 'percorso':
+                griglia = next(e for e in ET.fromstring(files[fid].read_text(encoding='utf-8')) if tag(e) == 'path')
+                if griglia.get('stroke') != GRID:
+                    errors.append(f'{q["id"]}: griglia di {fid} sotto 3:1 (WCAG 1.4.11), serve l\'id -v2')
             if q.get('class') != 1:
                 errors.append(f'{q["id"]}: figura di 1ª su una domanda di classe {q.get("class")}')
     for e in errors:
         print('ERRORE', e)
-    print(f'{len(files)} figure c1 verificate, {used} domande che le usano, {len(errors)} errori')
+    print(f'{len(files)} figure c1 e {len(mano)} fatte a mano verificate, {used} domande che le usano, {len(errors)} errori')
     return 1 if errors else 0
 
 

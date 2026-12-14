@@ -787,7 +787,39 @@
   },
   "alt": "Una griglia di 3 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 2 caselle più a destra e 1 casella più in alto."
  },
+ "c1-percorso-3x3-d2a1-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    2
+   ],
+   "arrivo": [
+    2,
+    1
+   ],
+   "passi_minimi": 3,
+   "frecce": []
+  },
+  "alt": "Una griglia di 3 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 2 caselle più a destra e 1 casella più in alto."
+ },
  "c1-percorso-3x4-a3": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    3
+   ],
+   "arrivo": [
+    0,
+    0
+   ],
+   "passi_minimi": 3,
+   "frecce": []
+  },
+  "alt": "Una griglia di 3 colonne e 4 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più in alto."
+ },
+ "c1-percorso-3x4-a3-v2": {
   "modello": "percorso",
   "fatti": {
    "partenza": [
@@ -819,6 +851,22 @@
   },
   "alt": "Una griglia di 4 colonne e 2 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra."
  },
+ "c1-percorso-4x2-d3-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    1
+   ],
+   "arrivo": [
+    3,
+    1
+   ],
+   "passi_minimi": 3,
+   "frecce": []
+  },
+  "alt": "Una griglia di 4 colonne e 2 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra."
+ },
  "c1-percorso-4x3-a2d3": {
   "modello": "percorso",
   "fatti": {
@@ -835,7 +883,45 @@
   },
   "alt": "Una griglia di 4 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra e 2 caselle più in alto."
  },
+ "c1-percorso-4x3-a2d3-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    2
+   ],
+   "arrivo": [
+    3,
+    0
+   ],
+   "passi_minimi": 5,
+   "frecce": []
+  },
+  "alt": "Una griglia di 4 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra e 2 caselle più in alto."
+ },
  "c1-percorso-4x4-a2d2a1-frecce": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    3
+   ],
+   "arrivo": [
+    2,
+    0
+   ],
+   "passi_minimi": 5,
+   "frecce": [
+    "alto",
+    "alto",
+    "destra",
+    "destra",
+    "alto"
+   ]
+  },
+  "alt": "Una griglia di 4 colonne e 4 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 2 caselle più a destra e 3 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: alto, alto, destra, destra, alto."
+ },
+ "c1-percorso-4x4-a2d2a1-frecce-v2": {
   "modello": "percorso",
   "fatti": {
    "partenza": [
@@ -880,6 +966,29 @@
   },
   "alt": "Una griglia di 5 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 4 caselle più a destra e 2 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: destra, destra, alto, alto, destra, destra."
  },
+ "c1-percorso-5x3-d2a2d2-frecce-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    2
+   ],
+   "arrivo": [
+    4,
+    0
+   ],
+   "passi_minimi": 6,
+   "frecce": [
+    "destra",
+    "destra",
+    "alto",
+    "alto",
+    "destra",
+    "destra"
+   ]
+  },
+  "alt": "Una griglia di 5 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 4 caselle più a destra e 2 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: destra, destra, alto, alto, destra, destra."
+ },
  "c1-percorso-5x3-d4a2": {
   "modello": "percorso",
   "fatti": {
@@ -896,7 +1005,46 @@
   },
   "alt": "Una griglia di 5 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 4 caselle più a destra e 2 caselle più in alto."
  },
+ "c1-percorso-5x3-d4a2-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    2
+   ],
+   "arrivo": [
+    4,
+    0
+   ],
+   "passi_minimi": 6,
+   "frecce": []
+  },
+  "alt": "Una griglia di 5 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 4 caselle più a destra e 2 caselle più in alto."
+ },
  "c1-percorso-5x4-a3d2b1-frecce": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    3
+   ],
+   "arrivo": [
+    2,
+    1
+   ],
+   "passi_minimi": 4,
+   "frecce": [
+    "alto",
+    "alto",
+    "alto",
+    "destra",
+    "destra",
+    "basso"
+   ]
+  },
+  "alt": "Una griglia di 5 colonne e 4 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 2 caselle più a destra e 2 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: alto, alto, alto, destra, destra, basso."
+ },
+ "c1-percorso-5x4-a3d2b1-frecce-v2": {
   "modello": "percorso",
   "fatti": {
    "partenza": [
@@ -941,7 +1089,51 @@
   },
   "alt": "Una griglia di 5 colonne e 4 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra e 2 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: destra, destra, destra, alto, alto."
  },
+ "c1-percorso-5x4-d3a2-frecce-v2": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    3
+   ],
+   "arrivo": [
+    3,
+    1
+   ],
+   "passi_minimi": 5,
+   "frecce": [
+    "destra",
+    "destra",
+    "destra",
+    "alto",
+    "alto"
+   ]
+  },
+  "alt": "Una griglia di 5 colonne e 4 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 3 caselle più a destra e 2 caselle più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: destra, destra, destra, alto, alto."
+ },
  "c1-percorso-6x3-d4a1-frecce": {
+  "modello": "percorso",
+  "fatti": {
+   "partenza": [
+    0,
+    2
+   ],
+   "arrivo": [
+    4,
+    1
+   ],
+   "passi_minimi": 5,
+   "frecce": [
+    "destra",
+    "destra",
+    "destra",
+    "destra",
+    "alto"
+   ]
+  },
+  "alt": "Una griglia di 6 colonne e 3 righe. Il pallino blu è nella casella in basso a sinistra, la stella è 4 caselle più a destra e 1 casella più in alto. Dal pallino alla stella c'è una freccia per ogni casella, verso: destra, destra, destra, destra, alto."
+ },
+ "c1-percorso-6x3-d4a1-frecce-v2": {
   "modello": "percorso",
   "fatti": {
    "partenza": [

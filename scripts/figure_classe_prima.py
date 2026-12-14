@@ -24,7 +24,8 @@ Modelli (id -> disegno):
   c1-decine-<d>-<u>                 d bastoncini da 10 (0-5) e u cubetti (0-9)
   c1-forme-<4 lettere>              figure A-D: c cerchio, q quadrato, r rettangolo, t triangolo
   c1-posizione-<tavolo|scatola>-<rel>   palla sopra/sotto/destra/sinistra del tavolo; dentro/destra/sinistra della scatola
-  c1-percorso-<C>x<R>-<mosse>[-frecce]  griglia, partenza in basso a sinistra; mosse d3a2 = 3 a destra, 2 in alto (d s a b)
+  c1-percorso-<C>x<R>-<mosse>[-frecce]-v2  griglia, partenza in basso a sinistra; mosse d3a2 = 3 a destra, 2 in alto (d s a b)
+                                    (senza -v2: righe interne a 1,5:1, solo per i file gia' pubblicati)
   c1-linee-<4 lettere>              linee A-D: a aperta, c chiusa
   c1-regione-<4 lettere>            punti A-D rispetto a una linea chiusa: i dentro, f fuori, s sulla linea
   c1-ritmo-<motivo>-<n>             n figure (al massimo 7) che ripetono il motivo (c q t), poi "?"
@@ -50,6 +51,7 @@ BLUE = '#0072b2'
 VERM = '#d55e00'
 LIGHT = '#d9d2c5'
 TINT = '#eef4f9'
+GRID = '#7d746b'  # righe da contare: 4,6:1 sul bianco (WCAG 1.4.11 chiede 3:1)
 FONT = 'Arial, Helvetica, sans-serif'
 NUMERI = ['zero', 'una', 'due', 'tre', 'quattro', 'cinque']
 
@@ -374,7 +376,7 @@ def arrow(p1, p2):
             polygon([tip, (base[0] - uy * 9, base[1] + ux * 9), (base[0] + uy * 9, base[1] - ux * 9)], f'fill="{DARK}"')]
 
 
-def t_percorso(cols, rows, moves, frecce):
+def t_percorso(cols, rows, moves, frecce, v2):
     assert 2 <= cols <= 6 and 2 <= rows <= 4
     x0, y0 = 160 - cols * 24, 120 - rows * 24
     cells = [(0, rows - 1)]
@@ -392,7 +394,7 @@ def t_percorso(cols, rows, moves, frecce):
     grid = ''.join(f'M{x0 + 48 * c} {y0}V{y0 + 48 * rows}' for c in range(1, cols)) + \
         ''.join(f'M{x0} {y0 + 48 * r}H{x0 + 48 * cols}' for r in range(1, rows))
     body = [f'<rect id="griglia" x="{x0}" y="{y0}" width="{48 * cols}" height="{48 * rows}" fill="#fff" stroke="{DARK}" stroke-width="3"/>',
-            f'<path d="{grid}" stroke="{LIGHT}" stroke-width="2"/>']
+            f'<path d="{grid}" stroke="{GRID if v2 else LIGHT}" stroke-width="2"/>']
     if frecce:
         for a, b in zip(cells, cells[1:]):
             body += arrow(center(a), center(b))
@@ -574,7 +576,7 @@ PATTERNS = [
     (r'c1-decine-(\d)-(\d)', lambda m: t_decine(int(m[1]), int(m[2]))),
     (r'c1-forme-([cqrt]{4})', lambda m: t_forme(m[1])),
     (r'c1-posizione-(tavolo|scatola)-(sopra|sotto|dentro|destra|sinistra)', lambda m: t_posizione(m[1], m[2])),
-    (r'c1-percorso-(\d)x(\d)-((?:[dsab]\d)+)(-frecce)?', lambda m: t_percorso(int(m[1]), int(m[2]), m[3], bool(m[4]))),
+    (r'c1-percorso-(\d)x(\d)-((?:[dsab]\d)+)(-frecce)?(-v2)?', lambda m: t_percorso(int(m[1]), int(m[2]), m[3], bool(m[4]), bool(m[5]))),
     (r'c1-linee-([ac]{4})', lambda m: t_linee(m[1])),
     (r'c1-regione-([ifs]{4})', lambda m: t_regione(m[1])),
     (r'c1-ritmo-([cqt]{2,3})-(\d)', lambda m: t_ritmo(m[1], int(m[2]))),
