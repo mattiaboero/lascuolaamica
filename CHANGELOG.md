@@ -1,5 +1,23 @@
 # Changelog Repo
 
+## 4.28.12 - 2026-12-13
+
+**Briciole di pane e liste su Safari (tema 2.9 dell'audit Modern Web
+Guidance del 13/12).**
+
+### Fixed
+- Briciole di pane di 49 pagine (e del generatore
+  `build_tabelline_pagine.py`): `<nav aria-label="Percorso">` con una lista
+  ordinata; la pagina corrente è un link con `aria-current="page"` invece di
+  uno `span`; i separatori `›` nascono dal CSS con testo alternativo vuoto
+  (`content: "›" / ""`, regole comuni in `utilities.css`). Prima VoiceOver
+  leggeva «Percorso di navigazione, navigazione» e i `›` del markup.
+  Aspetto invariato: la pagina corrente resta nel colore del testo, senza
+  sottolineatura (`info-pages.css`, `faq.css`, `bosco.css`).
+- `role="list"` su `.footer-social-list` (51 pagine) e sulle liste
+  «Esplora altre materie»: con `list-style: none` fuori da `<nav>` Safari e
+  VoiceOver non le annunciavano come liste.
+
 ## 4.28.11 - 2026-12-13
 
 **Movimento ridotto caso per caso (tema 2.8 dell'audit Modern Web Guidance

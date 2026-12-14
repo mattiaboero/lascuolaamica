@@ -173,7 +173,7 @@ html:not([data-palette="okabe-ito"]) .faq-note {
 }
 
 /* Contrasto AA: il verdigris #2f8e86 come testo sul crema era 3,2-3,9:1. */
-html:not([data-palette="okabe-ito"]) body.page-faq .breadcrumbs a,
+html:not([data-palette="okabe-ito"]) body.page-faq .breadcrumbs a:not([aria-current]),
 html:not([data-palette="okabe-ito"]) body.page-faq .top-nav .back-btn,
 html:not([data-palette="okabe-ito"]) body.page-faq #faqTitle {
   color: #256f69;

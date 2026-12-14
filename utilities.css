@@ -197,3 +197,28 @@ html[data-palette="okabe-ito"] .footer-support-cta .support-tag {
     height: 104px;
   }
 }
+
+/* Briciole di pane (pagine materia, info e tabellina). */
+/* Lista ordinata: l'ordine e' la gerarchia. Il separatore e' solo visivo
+   (testo alternativo vuoto dopo la barra); senza supporto per l'alternativo
+   resta la prima dichiarazione. */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  content: "›" / "";
+}
