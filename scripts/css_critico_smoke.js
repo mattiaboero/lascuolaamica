@@ -52,6 +52,22 @@ async function apri(b, p, vp, scheme, completi) {
   await page.goto(`${BASE}/${p}.html?x=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
+  // Un ridisegno completo prima delle foto, uguale nelle due pagine. Dalla
+  // 4.28.11 il movimento ridotto e' animation: none (prima 0.01ms): senza le
+  // animazioni lampo del caricamento, il primo disegno di header e pulsanti
+  // non si rifa' piu', e gli angoli arrotondati di «Audio» e «Classifica»
+  // uscivano diversi di 1-3/255 fra due caricamenti identici (matematica
+  // 1280, circa 1 volta su 4; civica 375, 2/255). Misurato: senza questo
+  // passo 2 confronti diversi su 8 col solo CSS critico da entrambe le parti,
+  // con questo 0 su 12.
+  await page.evaluate(() => new Promise((ok) => {
+    const html = document.documentElement;
+    html.style.opacity = '0.99';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      html.style.opacity = '';
+      requestAnimationFrame(() => requestAnimationFrame(ok));
+    }));
+  }));
   // Il confronto vale solo se i fogli sono davvero spenti da una parte e accesi dall'altra.
   const media = await page.evaluate(() => [...document.querySelectorAll('link[data-css-completo]')].map((l) => l.media));
   if (!media.length || media.some((m) => m !== (completi ? 'all' : 'print'))) {
