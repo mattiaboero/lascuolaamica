@@ -37,6 +37,7 @@ body.info-page {
   background: var(--page-bg);
   color: var(--page-text);
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 body.page-chi-siamo {
@@ -113,6 +114,7 @@ body.page-supporta {
 
 body.info-page .wrapper {
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -446,6 +448,7 @@ body.info-page .skip-link:focus {
   width: 100%;
   max-width: 620px;
   max-height: 85vh;
+  max-height: 85dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;

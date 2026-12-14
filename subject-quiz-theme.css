@@ -78,22 +78,11 @@ body.subject-inglese {
   --card-bg: #fff9f1;
 }
 
-/* Il cerchio decorativo di .q-card-main::before sporge 26px a destra della card:
-   con il solo overflow-x: hidden sul body (propagato al viewport) la pagina di
-   gioco restava larga 7px piu' del viewport e scorreva in orizzontale sui
-   telefoni. clip su html impedisce la propagazione e clip sul body taglia al
-   bordo del viewport senza creare un contenitore di scroll; hidden resta come
-   fallback per i browser senza clip. */
-html {
-  overflow-x: clip;
-}
-
 body {
   font-family: 'Nunito', 'Nunito Fallback', sans-serif;
   background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
   min-height: 100vh;
-  overflow-x: hidden;
-  overflow-x: clip;
+  min-height: 100svh;
   position: relative;
   color: var(--text-main);
 }
@@ -124,6 +113,7 @@ body {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -717,7 +707,8 @@ body > .seo-static + .seo-static {
 
 .class-btn.selected {
   border-color: var(--accent-1);
-  border-width: 4px;
+  /* Bordo fermo a 3px (prima 4px): la scheda scelta non sposta piu' le
+     altre. Si riconosce da colore del bordo, anello e sollevamento. */
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 9px 0 rgba(0, 0, 0, 0.15), 0 0 0 4px rgba(42, 157, 143, 0.25), 0 16px 24px rgba(42, 157, 143, 0.25);
   filter: brightness(0.95) saturate(1.1);
@@ -876,7 +867,8 @@ body > .seo-static + .seo-static {
 
 .area-btn.selected {
   border-color: var(--accent-1);
-  border-width: 4px;
+  /* Bordo fermo a 3px (prima 4px): la scheda scelta non sposta piu' le
+     altre. Si riconosce da colore del bordo, anello e sollevamento. */
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 9px 0 rgba(0, 0, 0, 0.15), 0 0 0 4px rgba(42, 157, 143, 0.25), 0 16px 24px rgba(42, 157, 143, 0.25);
   filter: brightness(0.95) saturate(1.1);
@@ -1033,23 +1025,30 @@ html:has(#screenStart.active) {
   overflow: hidden;
 }
 
+/* Cerchio decorativo in alto a destra. Era un ::before di 128px a -36px/-26px
+   che sporgeva dalla card (.q-card-main ha overflow: visible): la pagina di
+   gioco scorreva di 7px in orizzontale, e lo nascondeva overflow-x: clip su
+   html e body, che pero' nascondeva anche gli sconfinamenti veri (WCAG
+   1.4.10). Ora il box resta dentro la card e il cerchio, stesso centro e
+   raggio, e' disegnato nel box. Non e' uno sfondo della card: il controllo
+   dei contrasti lo leggerebbe sotto tutto il testo. */
+.q-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 102px;
+  height: 92px;
+  background: radial-gradient(circle 64px at 64px 28px, rgba(42, 157, 143, 0.12) 64px, transparent 64px);
+  pointer-events: none;
+}
+
 .q-card-main {
   display: flex;
   align-items: flex-start;
   gap: 14px;
   padding: 20px 22px 24px 18px;
   overflow: visible;
-}
-
-.q-card::before {
-  content: '';
-  position: absolute;
-  top: -36px;
-  right: -26px;
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  background: rgba(42, 157, 143, 0.12);
 }
 
 .mascot-q {
@@ -1832,7 +1831,7 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   pointer-events: none;
   text-align: center;
   width: max-content;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100% - 32px);
 }
 
 .feedback.show {
@@ -2033,6 +2032,7 @@ html[data-motion="reduce"] .feedback.show {
   width: 100%;
   max-width: 620px;
   max-height: 85vh;
+  max-height: 85dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;

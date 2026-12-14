@@ -1,5 +1,36 @@
 # Changelog Repo
 
+## 4.28.14 - 2026-12-14
+
+**Unità e layout (tema 2.11 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- `min-height: 100vh` → anche `100svh` (8 regole: corpo delle pagine
+  materia, info, home, `/link`, 404): sui telefoni la pagina non è più
+  alta della parte visibile sotto la barra degli indirizzi. Finestre
+  `max-height: 85vh` → anche `85dvh` (home, info, materie). `vh` resta
+  come prima dichiarazione per i browser più vecchi.
+- `calc(100vw - Npx)` → `calc(100% - Npx)` (`rewards.css` ×2, feedback del
+  quiz): con la barra di scorrimento visibile sforava della sua larghezza.
+- Tolti `overflow-x: clip` su `html` e `body` delle pagine materia: il
+  cerchio decorativo della card della domanda (`.q-card::before`, sporgeva
+  di 33 px sopra e 23 px a destra con `.q-card-main` a `overflow: visible`)
+  ha ora un box tutto dentro la card e il cerchio, stesso centro e raggio, è
+  disegnato nel box (come strato dello sfondo della card il controllo dei
+  contrasti lo leggeva sotto tutto il testo).
+  Gli sconfinamenti veri tornano visibili ai controlli (WCAG 1.4.10):
+  `qa` 468 giri e 50 partite senza scroll orizzontale.
+- Classe e argomento scelti: niente più bordo da 3 a 4 px che spostava le
+  schede vicine. La scelta resta riconoscibile da colore del bordo, anello,
+  sollevamento e ✓ (classe). Un `outline` interno al posto del quarto pixel
+  è stato provato e tolto: `css-critico` lo vedeva diverso di 1-3/255 su 4
+  pixel fra CSS critico e fogli completi (anche in CI).
+- Bosco: `touch-action: manipulation` sul canvas (usa solo tocchi singoli:
+  la pagina ora scorre anche partendo dal disegno); pulsanti delle scelte
+  con `min-height` invece di `height`.
+- `link.css`: `font-size: 17px` → `1.0625rem`, segue la dimensione del testo
+  scelta nel browser.
+
 ## 4.28.13 - 2026-12-13
 
 **Testo nel CSS `content` (tema 2.10 dell'audit Modern Web Guidance del

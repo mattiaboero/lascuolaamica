@@ -15,7 +15,7 @@
 .rewards-shell {
   position: relative;
   z-index: 1;
-  width: min(1120px, calc(100vw - 28px));
+  width: min(1120px, calc(100% - 28px));
   margin: 0 auto;
   padding: 24px 0 124px;
 }
@@ -315,7 +315,7 @@
   left: 50%;
   bottom: 82px;
   z-index: 2200;
-  width: min(420px, calc(100vw - 28px));
+  width: min(420px, calc(100% - 28px));
   transform: translate(-50%, 24px);
   opacity: 0;
   pointer-events: none;
