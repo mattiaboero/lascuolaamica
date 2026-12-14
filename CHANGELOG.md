@@ -1,5 +1,21 @@
 # Changelog Repo
 
+## 4.28.19 - 2026-12-14
+
+**Parti comuni (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- «Ultimi aggiornamenti»: una risposta d'errore di `changelog.json` (404,
+  500) non resta più in memoria come elenco vuoto; si controlla `res.ok`
+  e alla prossima apertura si riprova.
+- Contrasto elevato di Windows (`forced-colors`): i pulsanti attivi di
+  palette, testo e animazioni hanno un contorno `Highlight`, perché lì lo
+  sfondo colorato sparisce.
+- Pannello Info: pulsanti alti almeno 44 px (WCAG 2.5.5, prima 38).
+- Bacheca dei premi: il salvataggio usa `canvas.toBlob` e un URL di
+  oggetto (revocato dopo 10 s) invece di `toDataURL`, che codificava
+  1600 px tenendo ferma la pagina. Provati PNG e JPEG.
+
 ## 4.28.18 - 2026-12-14
 
 **Quiz (sezione 3 dell'audit Modern Web Guidance del 13/12).**
