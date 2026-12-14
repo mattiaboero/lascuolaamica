@@ -1,5 +1,28 @@
 # Changelog Repo
 
+## 4.28.17 - 2026-12-14
+
+**Pagine (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- `/storia`, tabella dei periodi: il nome del periodo è `<th scope="row">`,
+  come nelle tabelle di `/matematica` (stesso stile delle intestazioni).
+- `tabellina-del-N` (25 pagine, generatore `build_tabelline_pagine.py`): le
+  due tabelle a due colonne perdono `tabindex="0"` e `role="region"`. Non
+  scorrono mai (misurate a 320, 375 e 768 px): erano due fermate di Tab
+  vuote. Resta tutto sulla tabella 2-10 di `/tabelline`, che scorre.
+- Calcolatore di `/tabelline`: `enterkeyhint="go"`, l'Invio mostra la
+  tabellina.
+
+### Removed
+- `.sr-only` dichiarata due volte sulle pagine materia: resta quella di
+  `utilities.css`.
+
+### Non cambiato
+- Skip link verso `<main>` senza `tabindex="-1"`: i browser spostano già il
+  punto di partenza del focus; con `tabindex="-1"` un clic dentro `<main>`
+  lo riporterebbe all'inizio (guida accessibilità di Modern Web Guidance).
+
 ## 4.28.16 - 2026-12-14
 
 **Lavoro a vuoto (tema 2.13 dell'audit Modern Web Guidance del 13/12).**
