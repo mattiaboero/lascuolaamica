@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/fredoka-v17-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-900.woff2" as="font" type="font/woff2" crossorigin>
-<!-- CSS-CRITICO:INIZIO sorgenti=ea597a3f821190cf -->
+<!-- CSS-CRITICO:INIZIO sorgenti=d573041a71a1daa0 -->
 <style>:root{--ws-cartridge-buff:#fbf4e6;--ws-olive-buff:#f1e6cf;--ws-ivory:#fffdf7;--ws-cinnamon-border:#e7d8be;--ws-slate-black:#2c2a28;--ws-hays-russet:#6e6357;--ws-verdigris:#2f8e86;--ws-hortense-blue:#3c6e9f;--ws-terracotta:#dd6347;--ws-terracotta-ink:#c8553d;--ws-cossack-green:#2e8455;--ws-jasper-red:#c4452f;--ws-yellow-ocher:#c8881a;--ws-maize:#f2c14e;--info-blue:#2d6cdf;--info-blue-rgb:45 108 223;--subj-math-a:#6e57a6;--subj-math-b:#7a61b8;--subj-math-dec:#f2c14e;--subj-ita-a:#b33c4d;--subj-ita-b:#ca374a;--subj-ita-dec:#e0a526;--subj-geo-a:#327249;--subj-geo-b:#417b56;--subj-geo-dec:#3c6e9f;--subj-sto-a:#885d3b;--subj-sto-b:#8f6841;--subj-sto-dec:#c4452f;--subj-sci-a:#23716c;--subj-sci-b:#377a73;--subj-sci-dec:#f2c14e;--subj-eng-a:#2c6a9f;--subj-eng-b:#3774a5;--subj-eng-dec:#dd6347;--subj-prob-a:#a34d20;--subj-prob-b:#b05615;--subj-prob-dec:#2c8c86;--subj-civ-a:#1d7359;--subj-civ-b:#317c63;--subj-civ-dec:#c8881a;--subj-breakout-a:#993377;--subj-breakout-b:#b03b89;--subj-breakout-dec:#2f8e86;--subj-tabelline-a:#96631a;--subj-tabelline-b:#96661a;--subj-tabelline-dec:#2e6fa6;--subj-tabelline-text:#96631a;--subj-bosco-a:#55742f;--subj-bosco-b:#5c7a2e;--subj-bosco-dec:#dd6347;--subj-bosco-text:#55742f;--subj-breakout-text:#993377;--ease-out:cubic-bezier(0.23, 1, 0.32, 1);--radius-md:18px;--radius-lg:28px;--shadow-card:0 14px 34px rgba(44 42 40 / 0.16)}
 *,
 *::before,
@@ -94,15 +94,13 @@ to{transform:translateY(0);opacity:1}}
 .seo-static :is(p, li){max-width:75ch}
 .seo-static:last-child,
 .related-subjects:last-child{margin-bottom:14px}
-.seo-static::before{content:'Per genitori e insegnanti';display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(var(--info-blue-rgb) / 0.12);color:var(--info-blue);font-weight:900;font-size:0.82rem;letter-spacing:0.2px}
+.seo-static .seo-etichetta{display:inline-block;margin:0 0 6px;line-height:inherit;padding:3px 10px;border-radius:999px;background:rgba(var(--info-blue-rgb) / 0.12);color:#2f5b85;font-weight:900;font-size:0.82rem;letter-spacing:0.2px}
 .seo-static h2{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-size:1rem;line-height:1.25;color:var(--accent-2);margin-bottom:8px}
 .seo-static p{font-size:0.9rem;line-height:1.45;color:#35506b;margin:0 0 8px}
 .seo-static ul{margin:0 0 8px 18px;color:#35506b;font-size:0.88rem;line-height:1.4}
 .seo-static li + li{margin-top:4px}
 .seo-static a,
 .faq-answer a{color:var(--accent-2);font-weight:800;text-underline-offset:2px}
-.seo-faq::before{content:'Domande frequenti'}
-.seo-esempi::before{content:'Esempi risolti'}
 .seo-faq-item,
 .seo-example-item{border-top:1px solid rgba(var(--info-blue-rgb) / 0.16);padding:0}
 .seo-faq-item summary,
@@ -578,6 +576,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
     </noscript>
 
     <section class="seo-static">
+      <p class="seo-etichetta">Per genitori e insegnanti</p>
               <h2>Problemi di matematica primaria: ragionamento e scelta dell'operazione</h2>
               <p>Questa pagina aiuta chi cerca problemi di matematica per la scuola primaria con testi brevi, dati utili e 4 risposte possibili per ogni domanda. Le domande sono costruite sulle Indicazioni Nazionali del 2012; la revisione sulle nuove Indicazioni (<a href="https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED" rel="noopener">DM 221/2025</a>) è in corso.</p>
               <ul>
@@ -590,6 +589,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
             </section>
 
     <section class="seo-static seo-faq">
+      <p class="seo-etichetta">Domande frequenti</p>
       <h2>Domande frequenti sui problemi di matematica</h2>
       <details class="seo-faq-item">
         <summary>Come si risolvono i problemi di matematica della scuola primaria?</summary>
@@ -622,6 +622,7 @@ html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
     </section>
 
     <section class="seo-static seo-esempi">
+      <p class="seo-etichetta">Esempi risolti</p>
       <h2>Esempi di problemi di matematica risolti per la scuola primaria</h2>
       <p>Risolvere un <strong>problema di matematica per la scuola primaria</strong> significa leggere il testo con attenzione, individuare i dati utili, scegliere l'operazione giusta e controllare il risultato. Ecco 4 esempi, uno per classe, con soluzione.</p>
       <details class="seo-example-item">
