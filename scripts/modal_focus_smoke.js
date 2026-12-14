@@ -26,7 +26,7 @@ const focusDentro = (page, sel) => page.waitForFunction(
 );
 
 // Apre con la tastiera (focus + Invio), chiude con Esc, controlla il focus.
-async function caso(browser, { nome, url, width = 1280, prepara, opener, prima, apertoSu, atteso }) {
+async function caso(browser, { nome, url, width = 1280, prepara, opener, prima, dopoApertura, apertoSu, atteso }) {
   const mobile = width < 768;
   const context = await browser.newContext({ viewport: { width, height: 800 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block' });
   if (prepara) await context.addInitScript(prepara);
@@ -42,8 +42,13 @@ async function caso(browser, { nome, url, width = 1280, prepara, opener, prima, 
     await page.keyboard.press('Enter');
     await page.waitForSelector(apertoSu, { timeout: 5000 });
     await focusDentro(page, apertoSu);
+    if (dopoApertura) await dopoApertura(page);
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(400);
+    // Esc passa dal close watcher del browser, asincrono: si aspetta che il
+    // modale sia chiuso e il focus uscito da <body> (fino a 3 s), invece di
+    // un'attesa fissa di 400 ms che con la macchina carica falliva a caso.
+    await page.waitForFunction((sel) => !document.querySelector(sel)
+      && document.activeElement && document.activeElement !== document.body, apertoSu, { timeout: 3000 }).catch(() => {});
     const esito = await page.evaluate((sel) => {
       const a = document.activeElement;
       return {
@@ -109,6 +114,10 @@ async function main() {
         opener: '.header-info-btn',
         apertoSu: '#modalInfoHub.open',
         atteso: 'titolo',
+        // Esc solo quando il pulsante e' davvero sparito: con la macchina
+        // carica Esc arrivava prima del setTimeout che lo toglie, il browser
+        // gli ridava il focus e poi lo perdeva (5 rossi su 12 in parallelo).
+        dopoApertura: (page) => page.waitForFunction(() => !document.querySelector('.header-info-btn'), null, { timeout: 5000 }),
         prima: async (page) => {
           await page.evaluate(() => {
             const btn = document.querySelector('.header-info-btn');
