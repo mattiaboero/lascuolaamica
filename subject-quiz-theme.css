@@ -434,14 +434,20 @@ body > .seo-static + .seo-static {
   margin-bottom: 14px;
 }
 
-.seo-static::before {
-  content: 'Per genitori e insegnanti';
+/* Etichetta della sezione: nel markup (<p class="seo-etichetta">) e non in
+   ::before, cosi' si seleziona, si traduce e il controllo dei contrasti la
+   misura (WCAG F87). */
+.seo-static .seo-etichetta {
   display: inline-block;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
+  line-height: inherit;
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba(var(--info-blue-rgb) / 0.12);
-  color: var(--info-blue);
+  /* --info-blue sul suo stesso fondo chiaro era 3,97:1 (Bosco, Spacca-Muri,
+     Nina; --ws-hortense-blue 4,37:1): ora che l'etichetta e' nel markup il
+     controllo dei contrasti la misura. Blu hortense piu' scuro. */
+  color: #2f5b85;
   font-weight: 900;
   font-size: 0.82rem;
   letter-spacing: 0.2px;
@@ -549,33 +555,12 @@ body > .seo-static + .seo-static {
   text-align: center;
 }
 
-.seo-faq::before {
-  content: 'Domande frequenti';
-}
 
-.seo-regioni::before {
-  content: 'Regioni e paesaggi';
-}
 
-.seo-argomenti::before {
-  content: 'Argomenti per classe';
-}
 
-.seo-periodi::before {
-  content: 'Periodi storici';
-}
 
-.seo-calcolo::before {
-  content: 'Tabelline e calcolo';
-}
 
-.seo-esempi::before {
-  content: 'Esempi risolti';
-}
 
-.seo-grammatica::before {
-  content: 'Grammatica ed esempi';
-}
 
 .seo-faq-item,
 .seo-example-item {
@@ -1412,6 +1397,7 @@ body.subject-problemi .answer-btn {
 
 .answer-btn.correct::after {
   content: '✓';
+  content: '✓' / '';
   position: absolute;
   top: 6px;
   right: 10px;
@@ -1427,6 +1413,7 @@ body.subject-problemi .answer-btn {
 
 .answer-btn.wrong::after {
   content: '✕';
+  content: '✕' / '';
   position: absolute;
   top: 6px;
   right: 10px;

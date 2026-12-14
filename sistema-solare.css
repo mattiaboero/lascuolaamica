@@ -500,6 +500,7 @@ html:not([data-palette="okabe-ito"]) body.subject-spazio {
 
 .ss-timbro-si::before {
   content: "✓ ";
+  content: "✓ " / "";
 }
 
 .ss-timbro-nuovo {
@@ -515,6 +516,7 @@ html:not([data-palette="okabe-ito"]) body.subject-spazio {
 /* Corpo gia' visitato nella barra di navigazione. */
 .ss-voce.ss-visitato:not([aria-pressed="true"])::after {
   content: " ✓";
+  content: " ✓" / "";
   color: var(--accent-1);
 }
 
@@ -1399,11 +1401,13 @@ body.ss-immersivo .ss-pannello:not(.ss-attivo) {
 
 .ss-missione-freccia::before {
   content: '▾';
+  content: '▾' / '';
   font-size: 1.1rem;
 }
 
 .ss-missione-chiusa .ss-missione-freccia::before {
   content: '▸';
+  content: '▸' / '';
 }
 
 .ss-missione-chiusa .ss-missione-conto,
@@ -1554,6 +1558,7 @@ body.ss-immersivo .ss-cassetto.ss-aperto ~ .ss-zoom,
 
 .ss-pianetino.ss-visitato .ss-pianetino-nome::after {
   content: " ✓";
+  content: " ✓" / "";
   color: var(--ss-giallo);
 }
 
@@ -2121,11 +2126,13 @@ body.ss-in-film .ss-poster-nota {
   .ss-missione-freccia::before,
   .ss-missione-chiusa .ss-missione-freccia::before {
     content: '▴';
+    content: '▴' / '';
     font-size: 1.05rem;
   }
 
   .ss-missione-chiusa .ss-missione-freccia::before {
     content: '▾';
+    content: '▾' / '';
   }
 
   .ss-missione-testo {

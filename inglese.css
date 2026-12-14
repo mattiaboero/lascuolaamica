@@ -99,9 +99,6 @@
   padding-left: 18px;
 }
 
-.seo-100-domande::before {
-  content: '100 domande in inglese';
-}
 
 .seo-faq-item p {
   margin: 6px 0 0;
@@ -366,7 +363,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static {
   color: var(--ws-hays-russet);
 }
 
-html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static::before {
+html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static .seo-etichetta {
   background: rgba(60,110,159,.1);
   color: var(--ws-hortense-blue);
 }

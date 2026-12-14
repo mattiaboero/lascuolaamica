@@ -55,6 +55,7 @@
 
 .faq-question::after {
   content: '+';
+  content: '+' / '';
   position: absolute;
   right: 14px;
   top: 50%;
@@ -66,6 +67,7 @@
 
 .faq-item[open] .faq-question::after {
   content: '-';
+  content: '-' / '';
 }
 
 .faq-answer {

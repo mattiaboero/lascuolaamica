@@ -499,6 +499,7 @@ def scrivi_pagina(uscita, faq, controlla):
     ]
     agg = uscita.get('aggiornato')
     b = ['  <section class="seo-static ss-atlante">\n',
+         '    <p class="seo-etichetta">Per genitori e insegnanti</p>\n',
          '    <h2 id="ssAtlanteTitolo">Le schede del Sistema Solare</h2>\n',
          f'    <p>Le stesse schede che si aprono nella scena 3D, con i dati e le fonti di ogni corpo. Dati aggiornati al {data_it(agg)}.</p>\n' if agg else '']
     b += [articolo(c, nomi) for c in principali]
@@ -521,6 +522,7 @@ def scrivi_pagina(uscita, faq, controlla):
     domande = (faq or {}).get('domande', [])
     if domande:
         b += ['\n  <section class="seo-static seo-faq">\n',
+              '    <p class="seo-etichetta">Domande frequenti</p>\n',
               '    <h2 id="ssFaqTitolo">Domande frequenti sul Sistema Solare</h2>\n']
         for q in domande:
             b += ['    <details class="seo-faq-item">\n', f'      <summary>{e(q["domanda"])}</summary>\n',
@@ -530,6 +532,7 @@ def scrivi_pagina(uscita, faq, controlla):
     crediti = [(nomi[c['id']], c['tex_credito']) for c in uscita['corpi'] if c.get('tex_credito')]
     foto = list(((uscita.get('film') or {}).get('foto') or {}).values())
     b += ['\n  <section class="seo-static ss-crediti">\n',
+          '    <p class="seo-etichetta">Per genitori e insegnanti</p>\n',
           '    <h2 id="ssCreditiTitolo">Crediti delle immagini e dei modelli 3D</h2>\n',
           '    <p>Le superfici sono mappe costruite con le fotografie delle sonde; dove nessuna sonda è arrivata il corpo resta di un colore uniforme.</p>\n',
           '    <ul class="ss-atlante-elenco">\n']

@@ -1,5 +1,27 @@
 # Changelog Repo
 
+## 4.28.13 - 2026-12-13
+
+**Testo nel CSS `content` (tema 2.10 dell'audit Modern Web Guidance del
+13/12).**
+
+### Fixed
+- Le etichette dei riquadri `.seo-static` («Per genitori e insegnanti»,
+  «Domande frequenti», «Tabelline e calcolo»…) sono nel markup
+  (`<p class="seo-etichetta">`, 33 sezioni in 13 pagine e nel generatore
+  `build_sistema_solare.py`) invece che in `::before`: si selezionano, si
+  traducono e `check_contrasti` le misura (WCAG F87). Posizioni invariate
+  (misurate contro la produzione a 375 e 1280 px). Misurata, l'etichetta era
+  sotto AA su Bosco, Spacca-Muri e Nina (`--info-blue` 3,97:1 sul suo fondo):
+  ora è `#2f5b85`; `check_contrasti` passa da 8128 a 8241 testi, tutti AA.
+- `qa_regole.js`: `.seo-etichetta` è un occhiello sopra il titolo, come
+  `.home-reward-kicker`, ed è esclusa da «testo-attaccato» (6 px, per scelta).
+- Glifi decorativi con testo alternativo vuoto (`content: "✓" / ""`): `+`/`-`
+  dei `<summary>` della FAQ, `✓` dei corpi visitati e dei timbri e frecce
+  della missione nel Sistema Solare, `✓`/`✕` sulle risposte del quiz (l'esito
+  è già nel testo nascosto). La prima dichiarazione resta per i browser senza
+  testo alternativo.
+
 ## 4.28.12 - 2026-12-13
 
 **Briciole di pane e liste su Safari (tema 2.9 dell'audit Modern Web

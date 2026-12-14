@@ -174,7 +174,7 @@ function controlla(opzioni) {
     let prima = el.previousElementSibling;
     while (prima && (!vis(prima) || ['absolute', 'fixed'].includes(cs(prima).position))) prima = prima.previousElementSibling;
     if (!prima || !prima.matches(BLOCCHI) || !testo(prima) || !testo(el)) continue;
-    if (prima.matches('.home-reward-kicker')) continue; // occhiello sopra il titolo, per scelta
+    if (prima.matches('.home-reward-kicker, .seo-etichetta')) continue; // occhiello sopra il titolo, per scelta
     const titolo = /^H[1-4]$/.test(el.tagName);
     const dopoTitolo = /^H[1-4]$/.test(prima.tagName);
     if (titolo && dopoTitolo) continue;
