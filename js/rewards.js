@@ -713,10 +713,17 @@
       wrapCanvasText(ctx, reward.name, x + cell / 2, y + cell - 24, cell - 24, 17, 2);
     });
 
-    const a = document.createElement('a');
-    a.download = `bacheca-premi-la-scuola-amica.${ext}`;
-    a.href = canvas.toDataURL(mime, .92);
-    a.click();
+    // toBlob non blocca la pagina come toDataURL (1600 px codificati in un
+    // colpo solo) e non crea una stringa base64 di qualche MB.
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = `bacheca-premi-la-scuola-amica.${ext}`;
+      a.href = url;
+      a.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }, mime, 0.92);
   }
 
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {

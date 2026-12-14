@@ -76,11 +76,13 @@
 
   async function loadUpdateLog() {
     if (updateLogCache) return updateLogCache;
+    // Un errore (offline, 404) non si memorizza: alla prossima apertura riprova.
     try {
       const res = await fetch(urlVersione('/json/changelog.json'));
+      if (!res.ok) throw new Error(String(res.status));
       updateLogCache = await res.json();
     } catch (e) {
-      updateLogCache = [];
+      return [];
     }
     return updateLogCache;
   }
@@ -1584,6 +1586,15 @@
         border-color:#2d6cdf;
         color:#fff;
       }
+      /* Con i colori forzati (Contrasto elevato di Windows) lo sfondo pieno
+         sparisce: la scelta attiva resta riconoscibile dal contorno. */
+      @media (forced-colors: active){
+        .palette-toggle-btn.is-active,
+        .motion-toggle-btn.is-active{
+          outline:3px solid Highlight;
+          outline-offset:2px;
+        }
+      }
       /* Il dialogo condiviso viene creato al primo uso, quindi finisce nel DOM
          prima della modale Info (creata dopo): a parita' di z-index vinceva
          l'Info hub, che copriva il dialogo e ne intercettava i click. Con
@@ -1671,6 +1682,10 @@
         color:#5a6877;
         border-radius:12px;
         padding:9px 10px;
+        min-height:44px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
         font-size:.82rem;
         line-height:1.2;
         font-weight:900;

@@ -1,12 +1,13 @@
 [
  {
-  "date": "14 dicembre 2026 · Release 4.28.14 – 4.28.18",
+  "date": "14 dicembre 2026 · Release 4.28.14 – 4.28.19",
   "items": [
    "Su telefono le pagine riempiono lo schermo senza scorrere sotto la barra del browser e le finestre stanno nello spazio visibile; scegliendo classe o argomento le schede vicine non si spostano più; nel Bosco la pagina scorre anche partendo dal disegno e i pulsanti si allargano con il testo ingrandito.",
    "Il browser non apre più connessioni in anticipo verso il sito stesso né risolve i domini dei social nei link prima che tu li tocchi.",
    "Meno batteria: Bosco, Spacca-Muri, Nina e Sistema Solare smettono di ridisegnare quando la scena è ferma (pausa, menu, domanda aperta) o fuori dallo schermo, e ripartono da dove erano.",
    "Nelle pagine delle tabelline il tasto Tab non si ferma più su tabelle che non scorrono; nella tabella dei periodi di storia ogni riga ha la sua intestazione; sulla tastiera del telefono il calcolatore mostra «Vai».",
-   "Nel quiz i pallini dell'avanzamento mostrano ✓ e ✕, non solo il colore; nella classifica il dettaglio del punteggio si legge sotto il numero."
+   "Nel quiz i pallini dell'avanzamento mostrano ✓ e ✕, non solo il colore; nella classifica il dettaglio del punteggio si legge sotto il numero.",
+   "Con il contrasto elevato di Windows la scelta attiva di colori e animazioni resta riconoscibile; i pulsanti del pannello Info sono più facili da toccare; salvare la bacheca dei premi non blocca più la pagina."
   ]
  },
  {
