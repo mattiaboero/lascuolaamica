@@ -1,5 +1,27 @@
 # Changelog Repo
 
+## 4.28.18 - 2026-12-14
+
+**Quiz (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Pallini dell'avanzamento: ✓ e ✕ dentro il pallino (`::after` con testo
+  alternativo vuoto, contenitore `aria-hidden`), non solo verde e rosso
+  (WCAG 1.4.1). Stesso segno nelle due palette; colori invariati.
+- Livello bloccato: il motivo («Livello non disponibile per…») si legge
+  sulla scheda al posto degli argomenti, non più solo nel `title`.
+- Classifica: «Base · Bonus · classe» sotto il punteggio, non più solo nel
+  `title` della cella (lo vedeva solo chi usa il mouse).
+- Le due tabelle (classifica, ultime partite) hanno un `<caption>`
+  visivamente nascosto.
+
+### Removed
+- `aria-disabled` accanto a `disabled` sulle schede dei livelli: ridondante.
+
+### Non cambiato
+- `textContent = ''` + `appendChild` → `replaceChildren`: nessun effetto
+  per chi gioca, si cambia quando si tocca quella funzione.
+
 ## 4.28.17 - 2026-12-14
 
 **Pagine (sezione 3 dell'audit Modern Web Guidance del 13/12).**
