@@ -172,8 +172,6 @@ def pagina(n: int, pubblicata: str, modificata: str) -> str:
         '<head>',
         '<meta charset="UTF-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        '<link rel="dns-prefetch" href="https://lascuolaamica.it">',
-        '<link rel="preconnect" href="https://lascuolaamica.it" crossorigin>',
         '<meta name="referrer" content="strict-origin-when-cross-origin">',
         f'<title>{t}</title>',
         f'<meta name="description" content="{d}">',
