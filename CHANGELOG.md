@@ -1,5 +1,21 @@
 # Changelog Repo
 
+## 4.28.15 - 2026-12-14
+
+**Hint di rete (tema 2.12 dell'audit Modern Web Guidance del 13/12).**
+
+### Removed
+- `<link rel="dns-prefetch">` e `<link rel="preconnect" crossorigin>` verso
+  `https://lascuolaamica.it` in 45 pagine e nel generatore
+  `build_tabelline_pagine.py`: puntavano all'origine stessa della pagina,
+  senza effetto in produzione; sulle anteprime `*.pages.dev` aprivano una
+  connessione inutile verso la produzione.
+
+### Changed
+- `_headers`: `X-DNS-Prefetch-Control: off` (era `on`). Il browser non
+  risolve più in anticipo i domini dei link esterni (Instagram, Facebook,
+  YouTube) di chi non li tocca.
+
 ## 4.28.14 - 2026-12-14
 
 **Unità e layout (tema 2.11 dell'audit Modern Web Guidance del 13/12).**
