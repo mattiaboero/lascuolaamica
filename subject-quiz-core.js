@@ -1245,7 +1245,6 @@
       btn.dataset.action = 'start-level';
       btn.dataset.level = level.key;
       btn.disabled = !level.available;
-      btn.setAttribute('aria-disabled', level.available ? 'false' : 'true');
 
       const icon = document.createElement('span');
       icon.className = 'level-icon';
@@ -1266,6 +1265,10 @@
       const topics = document.createElement('div');
       topics.className = 'level-topics';
       topics.textContent = level.topics || 'Domande selezionate per livello';
+      const classLabelText = CLASS_LABELS[selectedClass] || `Classe ${selectedClass}ª`;
+      const reason = `Livello non disponibile per ${classLabelText}`;
+      // Il motivo si legge sulla scheda, non solo nel title (mouse soltanto).
+      if (!level.available) topics.textContent = reason;
 
       info.appendChild(name);
       info.appendChild(subtitle);
@@ -1280,10 +1283,7 @@
       btn.appendChild(info);
       btn.appendChild(badge);
 
-      const classLabelText = CLASS_LABELS[selectedClass] || `Classe ${selectedClass}ª`;
       if (!level.available) {
-        const reason = `Livello non disponibile per ${classLabelText}`;
-        btn.title = reason;
         btn.setAttribute('aria-label', `${level.label}, bloccato. ${reason}`);
       } else {
         btn.setAttribute('aria-label', `${level.label}, disponibile per ${classLabelText}`);
@@ -2565,6 +2565,10 @@
 
     const table = document.createElement('table');
     table.className = 'lb-table';
+    const caption = document.createElement('caption');
+    caption.className = 'sr-only';
+    caption.textContent = 'Top 15 punteggi finali';
+    table.appendChild(caption);
 
     const thead = document.createElement('thead');
     const hr = document.createElement('tr');
@@ -2588,8 +2592,13 @@
       cells.forEach((v, idx) => {
         const td = document.createElement('td');
         td.textContent = String(v);
+        // Il dettaglio del punteggio si vede sotto il numero: nel title lo
+        // trovava solo chi usa il mouse.
         if (idx === 1) {
-          td.title = `Base ${e.base} · Bonus ${e.bonus} · ${e.cls || '-'}`;
+          const dettaglio = document.createElement('span');
+          dettaglio.className = 'lb-dettaglio';
+          dettaglio.textContent = `Base ${e.base} · Bonus ${e.bonus}${e.cls ? ` · ${e.cls}` : ''}`;
+          td.appendChild(dettaglio);
         }
         tr.appendChild(td);
       });
@@ -3061,6 +3070,10 @@
       h3g.textContent = 'Ultime partite';
       inner.appendChild(h3g);
       const table = document.createElement('table');
+      const caption = document.createElement('caption');
+      caption.className = 'sr-only';
+      caption.textContent = 'Ultime partite';
+      table.appendChild(caption);
       const thead = document.createElement('thead');
       const headerRow = document.createElement('tr');
       // Su telefono «Esatte» ed «Errate» diventano ✓ e ✕ (la parola resta

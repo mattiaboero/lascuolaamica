@@ -1020,6 +1020,28 @@ html:has(#screenStart.active) {
   border-color: #cc4444;
 }
 
+/* L'esito non e' solo colore (WCAG 1.4.1): ✓ e ✕ dentro il pallino, come nei
+   pallini del risultato. Il contenitore e' aria-hidden. */
+.dot.ok::after,
+.dot.ko::after {
+  display: block;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 12px;
+  text-align: center;
+}
+
+.dot.ok::after {
+  content: "✓";
+  content: "✓" / "";
+}
+
+.dot.ko::after {
+  content: "✕";
+  content: "✕" / "";
+}
+
 .q-card {
   background: linear-gradient(165deg, #ffffff, #f8fbff);
   border: 3px solid rgba(255, 255, 255, 0.9);
@@ -1785,6 +1807,12 @@ html[data-palette="okabe-ito"] .result-dot.ko {
   padding: 6px 8px;
   text-align: left;
   border-bottom: 2px solid #ececec;
+}
+
+.lb-dettaglio {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .lb-table td {
