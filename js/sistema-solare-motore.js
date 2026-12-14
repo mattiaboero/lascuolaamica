@@ -593,6 +593,21 @@ void main() {
       h: 1
     };
 
+    // Il ciclo dei fotogrammi gira solo quando c'e' qualcosa da muovere o da
+    // ridisegnare: ogni stato.sporco = true (API, input, dimensioni) lo sveglia.
+    // fermo resta true fino ad avvia().
+    let fermo = true;
+    let rafId = 0;
+    function sveglia() {
+      if (!fermo && !rafId) rafId = requestAnimationFrame(fotogramma);
+    }
+    let sporco = stato.sporco;
+    Object.defineProperty(stato, 'sporco', {
+      get: () => sporco,
+      set: (v) => { sporco = v; if (v) sveglia(); }
+    });
+    if (window.ResizeObserver) new window.ResizeObserver(() => { stato.sporco = true; }).observe(canvas);
+
     /* ---------------------------------------------------- texture */
 
     // Mappe in due livelli: prima la bassa (512x256, pochi KB, in basse/),
@@ -629,9 +644,10 @@ void main() {
       texInArrivo++;
       const url = (opz.cartellaTexture || '') + (grande ? '' : 'basse/') + c.dati.tex;
       decodifica(url)
-        .then((img) => { texInArrivo--; codaTexture.push({ c, img, grande }); })
+        .then((img) => { texInArrivo--; codaTexture.push({ c, img, grande }); sveglia(); })
         .catch(() => {
           texInArrivo--;
+          sveglia();
           c[k] = 'errore';
           // Senza la bassa si ripiega sulla grande.
           if (!grande) caricaTexture(c, true);
@@ -1578,8 +1594,6 @@ void main() {
       stato.h = canvas.clientHeight || 1;
     }
 
-    let fermo = false;
-    let rafId = 0;
     function fotogramma(t) {
       rafId = 0;
       if (fermo) return;
@@ -1622,7 +1636,14 @@ void main() {
         }
         if (opz.dopoDisegno) opz.dopoDisegno();
       }
-      rafId = requestAnimationFrame(fotogramma);
+      // A scena ferma niente fotogrammi (prima uno ogni 16 ms, con una lettura
+      // di clientWidth): si riparte con sveglia().
+      const inMoto = stato.sporco || stato.transizione || stato.giroLento || codaTexture.length
+        || ((stato.estetico || stato.film) && stato.fattoreEstetico)
+        || (!stato.estetico && stato.velocita !== 0 && !stato.confronto);
+      // !rafId: un stato.sporco = true durante il fotogramma ha gia' chiesto il
+      // prossimo (sveglia), e due catene di fotogrammi raddoppierebbero il lavoro.
+      if (inMoto && !rafId) rafId = requestAnimationFrame(fotogramma);
     }
 
     // Gli elementi di Standish valgono fra il 1800 e il 2050.

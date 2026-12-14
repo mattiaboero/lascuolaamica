@@ -1712,6 +1712,7 @@
           : 'Esplora la radura e scegli il gruppo mancante.'));
     }
     render();
+    ridisegna();
   }
 
   function toggleHelp() {
@@ -1965,6 +1966,7 @@
     aggiornaRipasso();
     setMessage('Esplora la radura e scegli il gruppo mancante.');
     render();
+    ridisegna();
   }
 
   /* --------------------------------------------------------------- update */
@@ -2425,11 +2427,23 @@
     }
   }
 
+  // In pausa (anche davanti a «Entra nel bosco») la scena non cambia, e fuori
+  // schermo non si vede: un fotogramma e poi niente, finche' ridisegna() non
+  // riparte. Prima erano 60 disegni uguali al secondo dall'apertura.
+  let visibile = true;
   function frame(now) {
+    raf = 0;
     const dt = Math.min(0.04, (now - (state.last || now)) / 1000);
     state.last = now;
     if (!state.paused) update(dt);
     draw();
+    if (!state.paused && visibile) raf = requestAnimationFrame(frame);
+  }
+
+  // raf -1 dopo SA.bosco.stop(): non riparte piu'.
+  function ridisegna() {
+    if (raf) return;
+    state.last = 0;
     raf = requestAnimationFrame(frame);
   }
 
@@ -2455,11 +2469,20 @@
       state.hover = TILE_POSITIONS.findIndex(function (q, i) {
         return onTile(i, p.x, p.y) || Math.hypot(q.x - p.x, q.y - p.y) < 39;
       });
+      ridisegna();
     });
 
     canvas.addEventListener('pointerleave', function () {
       state.hover = -1;
+      ridisegna();
     });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        visibile = voci[voci.length - 1].isIntersecting;
+        if (visibile) ridisegna();
+      }).observe(canvas);
+    }
 
     window.addEventListener('keydown', function (event) {
       const target = event.target;
@@ -2604,7 +2627,7 @@
     restart();
     // shared.js arriva dopo questo file: SA.voice esiste solo da questo evento.
     document.addEventListener('sa:voices-change', render);
-    raf = requestAnimationFrame(frame);
+    ridisegna();
   }
 
   SA.bosco = {
@@ -2650,6 +2673,7 @@
     scadenza: onPlayWindowExpired,
     stop: function () {
       cancelAnimationFrame(raf);
+      raf = -1;
     }
   };
 

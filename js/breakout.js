@@ -437,6 +437,7 @@
     }
     const correct = await showQuestion(question, { title: 'Bonus!', intro: meta.intro });
     state.locked = false;
+    sveglia();
     if (correct) {
       activateBonus(type);
     } else {
@@ -921,6 +922,7 @@
       .then(function (saved) {
         state.waiting = false;
         state.locked = false;
+        sveglia();
         if (!state.running) return;
         if (saved) {
           state.ballSaves += 1;
@@ -1189,13 +1191,21 @@
     ctx.fillText(text, VIEW.w / 2, VIEW.h / 2 + (typeof offsetY === 'number' ? offsetY : 120), VIEW.w - 40);
   }
 
+  // In pausa, con una domanda aperta o fuori schermo la scena non cambia: un
+  // fotogramma e poi niente, finche' sveglia() non riparte.
+  let visibile = true;
   function frame(timestamp) {
-    rafId = requestAnimationFrame(frame);
+    const attivo = state.running && !state.paused && !state.waiting && !state.locked;
+    rafId = attivo && visibile ? requestAnimationFrame(frame) : 0;
     const dt = Math.min((timestamp - state.last) / 1000, 1 / 30);
     state.last = timestamp;
     state.now = timestamp;
-    if (state.running && !state.paused && !state.waiting && !state.locked) update(dt);
+    if (attivo) update(dt);
     render();
+  }
+
+  function sveglia() {
+    if (state.running) startLoop();
   }
 
   function startLoop() {
@@ -1354,6 +1364,7 @@
     if (!state.running || state.locked) return;
     state.paused = typeof force === 'boolean' ? force : !state.paused;
     setPauseLabel();
+    sveglia();
     if (state.paused) announce('Gioco in pausa.');
   }
 
@@ -1466,7 +1477,17 @@
       onPlayWindowExpired();
     });
 
-    window.addEventListener('resize', fitCanvas);
+    window.addEventListener('resize', function () {
+      fitCanvas();
+      sveglia();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        visibile = voci[voci.length - 1].isIntersecting;
+        if (visibile) sveglia();
+      }).observe(canvas);
+    }
 
     new MutationObserver(readPalette).observe(document.documentElement, {
       attributes: true,

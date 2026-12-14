@@ -1,5 +1,31 @@
 # Changelog Repo
 
+## 4.28.16 - 2026-12-14
+
+**Lavoro a vuoto (tema 2.13 dell'audit Modern Web Guidance del 13/12).**
+
+### Changed
+- Bosco, Spacca-Muri e Nina: con la scena ferma (pausa, «Entra nel bosco»,
+  menu, domanda aperta) o con il canvas fuori schermo (`IntersectionObserver`)
+  un fotogramma e poi niente, finché un cambio di stato non riparte. Prima
+  60 disegni uguali al secondo: il Bosco dall'apertura della pagina.
+  Misurato con Playwright in 1,5 s: 0 fotogrammi da fermi (prima ~90), ~90
+  in gioco e alla ripresa; fuori schermo il gioco resta dov'era e riparte
+  quando torna visibile.
+- Motore del Sistema Solare: il ciclo dei fotogrammi gira solo con qualcosa
+  da muovere o ridisegnare; ogni `stato.sporco = true` (API, input, mappe
+  arrivate, `ResizeObserver` sul canvas) lo risveglia. A scena ferma, 2 s:
+  0 fotogrammi (produzione 120, ciascuno con una lettura di `clientWidth`);
+  in moto uguale alla produzione.
+- Sistema Solare: il riquadro «📡 Il …» si riscrive solo se il testo cambia,
+  e il controllo di ogni secondo salta con la scheda nascosta.
+- Nina: `touchmove` con `passive: false` registrato solo durante il gioco;
+  posizione della stazione delle domande e suggerimento in basso riscritti
+  solo se cambiano (prima a ogni fotogramma).
+- Misurato e lasciato com'è: `paintBackground()` del Bosco è un solo task
+  all'apertura (sotto i 50 ms, 64 ms a CPU 4x); non si ripete, la palette si
+  legge solo all'avvio.
+
 ## 4.28.15 - 2026-12-14
 
 **Hint di rete (tema 2.12 dell'audit Modern Web Guidance del 13/12).**

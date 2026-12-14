@@ -12,7 +12,7 @@
   const storage=testMode?{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}:{getItem:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},setItem:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){/* memoria piena o navigazione privata */}}};
   const store=new C.ProgressStore(storage);let progress=store.load();
   let world=null, mode='loading', returnMenu='title', pendingBind=null;
-  let toastTime=0, lastFrame=0, accumulator=0, animationTime=0, music=null, musicBiome=-1, audioUnlocked=false;
+  let ferma=false, visibile=true, toastTime=0, lastFrame=0, accumulator=0, animationTime=0, music=null, musicBiome=-1, audioUnlocked=false;
   let particles=[], hudCache='', mathCache='', lastNote='', effects=[];
   const labels={left:'Vai a sinistra',right:'Vai a destra',jump:'Salto / doppio salto',shoot:'Lanciasemi',interact:'Interagisci',pause:'Pausa'};
   const keyName=code=>({Space:'Spazio',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Escape:'Esc',Enter:'Invio',Backspace:'⌫'}[code]||code.replace(/^Key|^Digit/,''));
@@ -40,7 +40,7 @@
   async function play(index){if(await ensurePlayWindow())startLevel(index);}
   function clearInput(){held.clear();pressed.clear();released.clear();physical.clear();}
   let focusPrima='';
-  function setMode(next){mode=next;clearInput();accumulator=0;pendingBind=null;focusPrima=screen.contains(document.activeElement)?document.activeElement.id:'';screen.replaceChildren();$('math-station').hidden=next!=='play';$('hud').hidden=!world||next==='title'||next==='map';$('touch-controls').classList.toggle('inactive',next!=='play');document.documentElement.classList.toggle('nina-in-gioco',next==='play'&&window.matchMedia('(pointer: coarse)').matches);musicVolume();}
+  function setMode(next){mode=next;clearInput();accumulator=0;pendingBind=null;focusPrima=screen.contains(document.activeElement)?document.activeElement.id:'';screen.replaceChildren();$('math-station').hidden=next!=='play';$('hud').hidden=!world||next==='title'||next==='map';$('touch-controls').classList.toggle('inactive',next!=='play');document.documentElement.classList.toggle('nina-in-gioco',next==='play'&&window.matchMedia('(pointer: coarse)').matches);document[next==='play'?'addEventListener':'removeEventListener']('touchmove',bloccaScorrimento,{passive:false});musicVolume();sveglia();}
   function persist(){store.save(progress);updateFooter();}
   function updateFooter(){$('footer-status').textContent=store.warning|| (testMode?'Anteprima di collaudo · Progressi temporanei':'Tastiera, mouse o touch · Progressi salvati nel browser');}
   // Unica regione live del gioco (#annuncio, sempre presente): il toast e la
@@ -222,7 +222,7 @@
   function updateMathStation(){
     const station=$('math-station');
     if(!world||mode!=='play'||world.level.math.x-world.camera>VW+240||world.level.math.x-world.camera<-250){station.hidden=true;return;}
-    station.hidden=false;station.style.left=`${world.level.math.x-world.camera-200}px`;
+    station.hidden=false;const left=`${world.level.math.x-world.camera-200}px`;if(station.style.left!==left)station.style.left=left;
     const locked=world.bossAlive(),enabled=world.canAnswer();
     const cache=`${world.questionRevision}/${locked}/${world.gateOpen}/${enabled}/${world.practice}`;
     if(cache===mathCache)return;mathCache=cache;
@@ -282,7 +282,7 @@
     let hint=`${keyName(keys('left')[0])} ${keyName(keys('right')[0])}  MUOVI     ${keyName(keys('jump')[0])} × 2  DOPPIO SALTO     ${keyName(keys('shoot')[0])} / X  LANCIA SEMI`;
     if(world.player.x>world.level.math.x-600)hint=world.gateOpen?'PORTA APERTA → cammina dentro':world.bossAlive()?'CALMA IL CUSTODE: semi o salti sulla testa':world.solved?'SALTA SOTTO IL NUMERO GIUSTO ↑ — manca una risposta':'SALTA SOTTO IL NUMERO GIUSTO ↑ — servono due risposte';
     else if(world.chestOpen&&Math.abs(p.x-world.level.chest.x)<115&&Math.abs(p.y-world.level.chest.y)<100)hint='FORZIERE VUOTO · Hai già raccolto il premio.';
-    $('context-hint').textContent=hint;updateMathStation();
+    const ctx2=$('context-hint');if(ctx2.textContent!==hint)ctx2.textContent=hint;updateMathStation();
   }
   function background(name,camera=0){
     ctx.imageSmoothingEnabled=true;const im=images[name];
@@ -357,8 +357,15 @@
       particles=particles.filter(a=>a.life>0);for(const a of particles){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=180*dt;}
       if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').hidden=true;}updateHUD();
     }
-    playerCtx.clearRect(0,0,VW,540);background(world?world.level.background:'valley',world?world.camera:0);if(world)drawWorld();requestAnimationFrame(frame);
+    playerCtx.clearRect(0,0,VW,540);background(world?world.level.background:'valley',world?world.camera:0);if(world)drawWorld();
+    if(anima())requestAnimationFrame(frame);else ferma=true;
   }
+  // Menu, pausa e domande: la scena non cambia, e fuori schermo non si vede. Un
+  // fotogramma e poi niente, finche' sveglia() non riparte (cambio di modo).
+  function anima(){return visibile&&(mode==='play'||mode==='complete'||mode==='ko'||!!(world&&world.player.hp<=0));}
+  function sveglia(){if(!ferma)return;ferma=false;lastFrame=performance.now();requestAnimationFrame(frame);}
+  // Lo scorrimento col dito si blocca solo durante il gioco.
+  function bloccaScorrimento(e){if(e.cancelable)e.preventDefault();}
   function actionDown(action){if(mode!=='play')return;if(!held.has(action))pressed.add(action);held.add(action);}
   function actionUp(action){if(held.has(action))released.add(action);held.delete(action);}
   document.addEventListener('keydown',e=>{
@@ -396,7 +403,7 @@
   controls.addEventListener('contextmenu',e=>e.preventDefault());
   // Durante la partita la pagina non scorre e non si ingrandisce: su iPhone e
   // iPad touch-action da solo non basta quando il dito parte fuori da un pulsante.
-  document.addEventListener('touchmove',e=>{if(mode==='play'&&e.cancelable)e.preventDefault();},{passive:false});
+  if('IntersectionObserver' in window)new IntersectionObserver(v=>{visibile=v[v.length-1].isIntersecting;if(visibile)sveglia();}).observe(stage);
   document.addEventListener('gesturestart',e=>{if(mode==='play')e.preventDefault();});
   bind('pause-button',pause);
   window.addEventListener('blur',()=>{clearInput();if(mode==='play')pause();});
