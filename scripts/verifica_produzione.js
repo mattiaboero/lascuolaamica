@@ -59,6 +59,12 @@ async function main() {
   for (const h of HEADER) {
     if (!home.headers.has(h)) errore(`header di /`, h, 'header assente');
   }
+  // Non solo presente: la CSP servita e' quella di _headers.
+  const riga = fs.readFileSync(path.join(__dirname, '..', '_headers'), 'utf8').split('\n')
+    .map((r) => r.trim()).find((r) => r.startsWith('Content-Security-Policy:'));
+  const attesa = riga ? riga.slice('Content-Security-Policy:'.length).trim() : '';
+  const servita = home.headers.get('content-security-policy') || '';
+  if (servita !== attesa) errore('CSP di /', attesa.slice(0, 80) + '…', servita.slice(0, 80) + '…');
 
   const sitemap = await scarica('/sitemap.xml');
   if (sitemap.status !== 200) errore('/sitemap.xml', 'HTTP 200', `HTTP ${sitemap.status}`);

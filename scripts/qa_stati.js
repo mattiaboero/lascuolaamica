@@ -20,7 +20,8 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { fileServito } = require('./lib/percorso_sicuro.js');
+const { fileServito, cspLocale } = require('./lib/percorso_sicuro.js');
+const CSP = cspLocale(path.join(__dirname, '..'));
 const { controlla, attendiRender } = require('./lib/qa_regole.js');
 // QA_BROWSER=webkit fa girare gli stessi controlli nel motore di Safari.
 const playwright = require('playwright');
@@ -53,7 +54,8 @@ function serve() {
       res.end();
       return;
     }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(trovato.file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    const ext = path.extname(trovato.file);
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...(ext === '.html' && CSP ? { 'Content-Security-Policy': CSP } : {}) });
     fs.createReadStream(trovato.file).pipe(res);
   });
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
