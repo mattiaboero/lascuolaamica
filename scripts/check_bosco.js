@@ -53,7 +53,7 @@ function checkRounds(game) {
     const len = entry.hole[1];
     assert.ok(start >= 0 && len >= 1 && start + len <= entry.word.length, `${where}: buco fuori dalla parola`);
 
-    const answer = entry.word.substr(start, len);
+    const answer = entry.word.slice(start, start + len);
     assert.equal(entry.errate.length, 2, `${where}: servono esattamente due distrattori (i supporti nella radura sono tre)`);
     assert.equal(new Set(entry.errate).size, entry.errate.length, `${where}: distrattori ripetuti`);
 
@@ -81,7 +81,7 @@ function checkRounds(game) {
 */
 function checkConfusability(game) {
   game.parole.forEach(function (entry) {
-    const answer = entry.word.substr(entry.hole[0], entry.hole[1]);
+    const answer = entry.word.slice(entry.hole[0], entry.hole[0] + entry.hole[1]);
     const famiglia = game.confusioni[entry.skill];
 
     if (famiglia) {
@@ -130,7 +130,7 @@ function checkCells(game) {
 function checkTileHitArea(game) {
   const gruppi = new Set();
   game.parole.forEach(function (entry) {
-    gruppi.add(entry.word.substr(entry.hole[0], entry.hole[1]));
+    gruppi.add(entry.word.slice(entry.hole[0], entry.hole[0] + entry.hole[1]));
     entry.errate.forEach(function (wrong) { gruppi.add(wrong); });
     // Nella caccia al suono sul cartello va la parola intera, non il gruppo.
     gruppi.add(entry.word);

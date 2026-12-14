@@ -635,7 +635,7 @@
     const word = round.word;
     for (let i = 0; i < word.length;) {
       if (i === round.hole[0]) {
-        cells.push({ text: word.substr(i, round.hole[1]), hole: true, units: round.hole[1] });
+        cells.push({ text: word.slice(i, i + round.hole[1]), hole: true, units: round.hole[1] });
         i += round.hole[1];
       } else {
         cells.push({ text: word[i], hole: false, units: 1 });
@@ -656,7 +656,7 @@
   }
 
   function buildRound(entry) {
-    const answer = entry.word.substr(entry.hole[0], entry.hole[1]);
+    const answer = entry.word.slice(entry.hole[0], entry.hole[0] + entry.hole[1]);
     return Object.assign({}, entry, {
       answer: answer,
       choices: shuffle([answer].concat(entry.errate))
@@ -676,7 +676,7 @@
     return {
       tipo: 'suono',
       skill: entry.skill,
-      target: entry.word.substr(entry.hole[0], entry.hole[1]),
+      target: entry.word.slice(entry.hole[0], entry.hole[0] + entry.hole[1]),
       word: entry.word,
       cls: entry.cls,
       diff: entry.diff,
@@ -696,7 +696,7 @@
         return usati.indexOf(w.skill) === -1 && (giro === 0 ? w.diff <= 2 : true);
       }));
       const scelta = pescaPesata(candidati.length ? candidati : shuffle(rest), dati);
-      const target = scelta.word.substr(scelta.hole[0], scelta.hole[1]);
+      const target = scelta.word.slice(scelta.hole[0], scelta.hole[0] + scelta.hole[1]);
       usati.push(scelta.skill);
 
       const altri = shuffle(eleggibili.filter(function (w) {
@@ -2488,6 +2488,8 @@
       const target = event.target;
       const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      // Con Cmd, Ctrl o Alt il tasto e' del browser (Ctrl+A, Cmd+S, Cmd+D).
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
 
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
 
@@ -2505,6 +2507,10 @@
         return;
       }
       if (state.paused) return;
+      // Frecce, WASD e 1-3 muovono il gioco, ma non da un link, un pulsante o
+      // un riepilogo fuori dalla radura (WCAG 2.1.4): li' le frecce scorrono
+      // la pagina come sempre.
+      if (target && target.closest && !target.closest('.bosco-stage') && target.closest('a[href], button, summary')) return;
 
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].includes(key)) {
         // Un primo passo immediato: una pressione molto breve cadrebbe altrimenti

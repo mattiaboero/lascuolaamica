@@ -373,6 +373,17 @@ body.subject-breakout.is-playing .score-bar {
   color: #fff;
 }
 
+/* L'esito non e' solo colore (WCAG 1.4.1). */
+.question-option.correct::after {
+  content: " ✓";
+  content: " ✓" / "";
+}
+
+.question-option.wrong::after {
+  content: " ✕";
+  content: " ✕" / "";
+}
+
 .question-continue {
   display: block;
   margin: 16px auto 0;
