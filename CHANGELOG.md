@@ -146,8 +146,10 @@
   Gli sconfinamenti veri tornano visibili ai controlli (WCAG 1.4.10):
   `qa` 468 giri e 50 partite senza scroll orizzontale.
 - Classe e argomento scelti: niente più bordo da 3 a 4 px che spostava le
-  schede vicine; il quarto pixel è un `outline` interno (anche con Okabe-Ito,
-  e lascia l'anello di `:focus-visible`).
+  schede vicine. La scelta resta riconoscibile da colore del bordo, anello,
+  sollevamento e ✓ (classe). Un `outline` interno al posto del quarto pixel
+  è stato provato e tolto: `css-critico` lo vedeva diverso di 1-3/255 su 4
+  pixel fra CSS critico e fogli completi (anche in CI).
 - Bosco: `touch-action: manipulation` sul canvas (usa solo tocchi singoli:
   la pagina ora scorre anche partendo dal disegno); pulsanti delle scelte
   con `min-height` invece di `height`.
