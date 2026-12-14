@@ -748,10 +748,11 @@
     const minuti = d / LUCE_KMS / 60;
     const quando = fmtData.format(motore.dataDaJd(motore.jd));
     const luce = minuti < 1 ? fmt(minuti * 60) + ' secondi' : (minuti < 120 ? fmt(minuti) + ' minuti' : fmt(minuti / 60, 1) + ' ore');
-    box.replaceChildren(
-      el('h3', { testo: '📡 Il ' + quando }),
-      el('p', { testo: (c.genitore !== 'sole' && c.id !== 'sole' ? c.nome + ' e ' + rif.nome + ' sono' : c.nome + ' è') + ' a circa ' + distanzaKm(d) + ' dalla Terra. La luce, la cosa più veloce che esista, impiega circa ' + luce + ' per fare questo viaggio.' })
-    );
+    const titolo = '📡 Il ' + quando;
+    const testo = (c.genitore !== 'sole' && c.id !== 'sole' ? c.nome + ' e ' + rif.nome + ' sono' : c.nome + ' è') + ' a circa ' + distanzaKm(d) + ' dalla Terra. La luce, la cosa più veloce che esista, impiega circa ' + luce + ' per fare questo viaggio.';
+    // Gira ogni secondo: il riquadro si riscrive solo se il testo cambia.
+    if (box.textContent === titolo + testo) return;
+    box.replaceChildren(el('h3', { testo: titolo }), el('p', { testo }));
   }
 
   function mostraScheda(tipoTesto, nome, parti) {
@@ -2346,7 +2347,7 @@
       }
       muovi();
       document.addEventListener('visibilitychange', muovi);
-      window.setInterval(aggiornaOggi, 1000);
+      window.setInterval(() => { if (!document.hidden) aggiornaOggi(); }, 1000);
     }
 
     const chiave = chiaveDaHash() || 'c:sole';
