@@ -1,5 +1,26 @@
 # Changelog Repo
 
+## 4.28.22 - 2026-12-14
+
+**CSP e server dei test (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Security
+- CSP: `img-src 'self'` e `font-src 'self'` senza `data:` (il sito non usa
+  URI `data:`, controllato anche sull'`export/` minificato), `base-uri
+  'none'` (nessuna pagina ha `<base>`).
+
+### Changed
+- I server locali di `qa_pagine`, `qa_stati` e `inizia_smoke` mandano la
+  CSP di `_headers` sulle pagine HTML (senza `upgrade-insecure-requests`,
+  sono http): una violazione diventa un errore di console, che i test
+  raccolgono, invece di vedersi solo in produzione. Provato al contrario:
+  un'immagine `data:` aggiunta a mano viene bloccata e segnalata.
+- `verifica_produzione.js` confronta il valore della CSP servita con
+  `_headers`, non solo la presenza dell'header.
+
+### Non cambiato
+- Popup «Ultimi aggiornamenti»: solo la data, la modifica non si vede.
+
 ## 4.28.21 - 2026-12-14
 
 **Sistema Solare (sezione 3 dell'audit Modern Web Guidance del 13/12).**
