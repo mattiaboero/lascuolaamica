@@ -94,13 +94,13 @@ function regoleUsate(fogli) {
     // un giro all'altro e ogni variante ha gia' posizione e misura.
     if (/^\.float-v\d+$/.test(sel.trim())) return true;
     const base = sel.replace(PSEUDO, '').replace(/(^|,)\s*(?=,|$)/g, '$1*');
-    try { return !!document.querySelector(base || '*'); } catch (_) { return true; }
+    try { return !!document.querySelector(base || '*'); } catch { return true; }
   };
   const chiavi = [];
   const visita = (regole, prefisso) => {
     Array.from(regole).forEach((r, i) => {
       const k = `${prefisso}/${i}`;
-      if (r.type === window.CSSRule.STYLE_RULE) { if (usata(r.selectorText)) chiavi.push(k); return; }
+      if (r instanceof window.CSSStyleRule) { if (usata(r.selectorText)) chiavi.push(k); return; }
       if (r.cssRules) { visita(r.cssRules, k); return; }
       chiavi.push(k); // @font-face, @keyframes, @property...
     });
@@ -117,8 +117,8 @@ function regoleUsate(fogli) {
 function alberoRegole(fogli) {
   const albero = (regole, prefisso) => Array.from(regole).map((r, i) => {
     const k = `${prefisso}/${i}`;
-    if (r.type === window.CSSRule.STYLE_RULE) return { k, tipo: 'regola', chiave: r.selectorText };
-    if (r.type === window.CSSRule.KEYFRAME_RULE) return { k, tipo: 'regola', chiave: r.keyText };
+    if (r instanceof window.CSSStyleRule) return { k, tipo: 'regola', chiave: r.selectorText };
+    if (r instanceof window.CSSKeyframeRule) return { k, tipo: 'regola', chiave: r.keyText };
     const testa = r.cssText.slice(0, r.cssText.indexOf('{')).trim();
     if (r.cssRules) return { k, tipo: 'gruppo', chiave: testa, figli: albero(r.cssRules, k) };
     return { k, tipo: 'altro', chiave: testa || r.cssText };

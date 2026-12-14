@@ -30,7 +30,7 @@ async function nuovaPagina(browser, voci, storage) {
   const context = await browser.newContext();
   await context.addInitScript(({ voci: list, storage: items }) => {
     Object.entries(items).forEach(([k, v]) => {
-      try { window.localStorage.setItem(k, v); } catch (_) {}
+      try { window.localStorage.setItem(k, v); } catch {}
     });
     window.__parlato = [];
     // Il setter di utterance.voice vuole una SpeechSynthesisVoice vera: con

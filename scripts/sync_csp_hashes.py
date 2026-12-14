@@ -48,9 +48,11 @@ def _hash(body: str) -> str:
 
 
 # Type di <script> effettivamente ESEGUITI dal browser e quindi soggetti a
-# CSP script-src. Tutto il resto (es. application/ld+json, application/json,
-# speculationrules) e' un "data block" inerte: il browser non lo esegue, CSP
-# non lo blocca e NON serve alcun hash. Hasharli creava fragilita' inutile:
+# CSP script-src. application/ld+json e application/json sono "data block"
+# inerti: il browser non li esegue, CSP non li blocca e NON serve alcun hash.
+# speculationrules invece E' soggetto a script-src (serve un hash o
+# 'inline-speculation-rules'): oggi nessuna pagina lo usa; se arriva, va
+# aggiunto qui sotto. Hasharli creava fragilita' inutile:
 # ogni modifica a date/conteggi/FAQ nei blocchi JSON-LD rompeva la CSP.
 JS_EXECUTABLE_TYPES = {
     "",  # nessun type => classic script eseguibile

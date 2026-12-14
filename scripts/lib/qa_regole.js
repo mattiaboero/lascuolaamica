@@ -73,18 +73,18 @@ function controlla(opzioni) {
   const regole = [];
   const raccogli = (lista) => {
     for (const r of lista) {
-      if (r.type === window.CSSRule.STYLE_RULE) regole.push(r);
-      else if (r.type === window.CSSRule.MEDIA_RULE) { if (window.matchMedia(r.conditionText || r.media.mediaText).matches) raccogli(r.cssRules); }
+      if (r instanceof window.CSSStyleRule) regole.push(r);
+      else if (r instanceof window.CSSMediaRule) { if (window.matchMedia(r.conditionText || r.media.mediaText).matches) raccogli(r.cssRules); }
       else if (r.cssRules) raccogli(r.cssRules);
     }
   };
   for (const s of document.styleSheets) {
-    try { raccogli(s.cssRules); } catch (_) { /* foglio non leggibile */ }
+    try { raccogli(s.cssRules); } catch { /* foglio non leggibile */ }
   }
   const haRegola = (e, proprieta) => regole.some((r) => {
     if (!proprieta.some((p) => r.style.getPropertyValue(p) !== '')) return false;
     const sel = r.selectorText.split(',').map((x) => x.trim()).filter((x) => !/^(\*|html|body|:root|:where\([^)]*\))$/.test(x) && !/^\*::?/.test(x));
-    return sel.some((x) => { try { return e.matches(x); } catch (_) { return false; } });
+    return sel.some((x) => { try { return e.matches(x); } catch { return false; } });
   });
 
   const tutti = [...document.body.querySelectorAll('*')].filter((e) => !SALTA_TAG.has(e.tagName.toUpperCase()) && !e.closest('[aria-hidden="true"], [inert]') && !escluso(e) && vis(e));

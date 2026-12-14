@@ -38,7 +38,7 @@ function controlla(nome, crea, errori) {
   });
   RIFIUTATI.forEach((u) => {
     let rifiutato = false;
-    try { crea(u); } catch (_) { rifiutato = true; }
+    try { crea(u); } catch { rifiutato = true; }
     if (!rifiutato) errori.push(`${nome}: «${u}» accettato`);
   });
 }

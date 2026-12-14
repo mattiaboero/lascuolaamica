@@ -12,7 +12,9 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC_DIR="$REPO_ROOT/docs/wiki"
-WIKI_DIR="/tmp/lascuolaamica.wiki"
+# Cartella nuova a ogni giro (mktemp): niente nome fisso in /tmp su cui fare
+# rm -rf, che poteva essere di un altro utente o un link.
+WIKI_DIR="$(mktemp -d "${TMPDIR:-/tmp}/lascuolaamica-wiki.XXXXXX")"
 WIKI_REMOTE="https://github.com/mattiaboero/lascuolaamica.wiki.git"
 WIKI_BRANCH="master"
 
@@ -20,9 +22,6 @@ if [[ ! -d "$SRC_DIR" ]]; then
   echo "[ERROR] $SRC_DIR not found"
   exit 1
 fi
-
-echo "[INFO] cleaning $WIKI_DIR"
-rm -rf "$WIKI_DIR"
 
 echo "[INFO] cloning wiki repo"
 git clone --quiet "$WIKI_REMOTE" "$WIKI_DIR"

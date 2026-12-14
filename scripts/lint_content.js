@@ -692,7 +692,7 @@ function checkQuestion(subject, classNum, area, question, options, answer, expla
       if (m) lati = [Number(m[1]), Number(m[2]), Number(m[2])];
     }
     if (lati) {
-      const [a, b, c] = [...lati].sort((x, y) => x - y);
+      const [a, b, c] = lati.toSorted((x, y) => x - y);
       if (a + b <= c) {
         errors.push({ level: 'error', field: 'question', msg: `triangolo impossibile: con i lati ${lati.join(', ')} la figura non si chiude` });
       }

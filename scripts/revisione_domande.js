@@ -167,7 +167,7 @@ function opzioniInSerie(domande) {
   for (const q of domande) {
     const n = q.options.map(numero);
     if (n.some((x) => x === null)) continue;
-    const s = [...n].sort((a, b) => a - b);
+    const s = n.toSorted((a, b) => a - b);
     if (s[1] - s[0] !== 1 || s[2] - s[1] !== 1 || s[3] - s[2] !== 1) continue;
     const g = gruppi[`${q.subject} ${q.class}ª`] = gruppi[`${q.subject} ${q.class}ª`] || { tot: 0, max: 0, min: 0 };
     g.tot += 1;
@@ -207,8 +207,7 @@ function scegliPerMateria(sospese, k) {
   for (const materia of [...new Set(sospese.map((q) => q.subject))].sort()) {
     const gruppo = sospese.filter((q) => q.subject === materia);
     const prese = gruppo.filter((q) => forzate.has(q.id));
-    const perClasse = {};
-    mescola(gruppo.filter((q) => !forzate.has(q.id)), rnd).forEach((q) => (perClasse[q.class] = perClasse[q.class] || []).push(q));
+    const perClasse = Object.groupBy(mescola(gruppo.filter((q) => !forzate.has(q.id)), rnd), (q) => q.class);
     const classi = Object.keys(perClasse).sort();
     for (let i = 0; prese.length < k && classi.some((c) => perClasse[c].length); i += 1) {
       const q = perClasse[classi[i % classi.length]].shift();
