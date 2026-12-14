@@ -106,7 +106,9 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
   border-radius: 20px;
   background: var(--bosco-ground);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
-  touch-action: none;
+  /* Solo tocchi singoli (pointerdown): la pagina deve poter scorrere anche
+     partendo dal canvas. */
+  touch-action: manipulation;
   /* Il pixel art e' disegnato a 800x500 e ingrandito: nessuna interpolazione. */
   image-rendering: pixelated;
 }
@@ -251,7 +253,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
   /* I gruppi arrivano a quattro caratteri (SCIE): larghezza minima, non fissa. */
   min-width: 64px;
   padding: 0 14px;
-  height: 64px;
+  min-height: 64px;
   border: 3px solid var(--accent-1);
   border-radius: 18px;
   background: var(--bg-3, #fff8da);
@@ -455,7 +457,7 @@ html:not([data-palette="okabe-ito"]) body.subject-bosco {
 
   .bosco-choices button {
     min-width: 72px;
-    height: 72px;
+    min-height: 72px;
   }
 }
 
