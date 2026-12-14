@@ -116,9 +116,11 @@ def json_ld(dati: dict) -> str:
     return '<script type="application/ld+json">\n' + json.dumps(dati, ensure_ascii=False, indent=2) + '\n</script>'
 
 
-def tabella(n: int, da_k: int, a_k: int, id_titolo: str) -> list[str]:
+# Due colonne: non scorrono mai (misurate fino a 320 px), quindi niente
+# tabindex e role="region" come la tabella 2-10 di /tabelline, che scorre.
+def tabella(n: int, da_k: int, a_k: int) -> list[str]:
     righe = [
-        f'      <div class="tab-table-wrap" tabindex="0" role="region" aria-labelledby="{id_titolo}">',
+        '      <div class="tab-table-wrap">',
         '        <table class="tab-table">',
         f'          <caption>La tabellina {di(n)} {da(n * da_k)} {a(n * a_k)}.</caption>',
         '          <thead>',
@@ -242,13 +244,13 @@ def pagina(n: int, pubblicata: str, modificata: str) -> str:
         '',
         '    <section class="section">',
         f'      <h2 id="tabellaTitle">Tabellina {di(n)} da × 1 a × 10</h2>',
-        *tabella(n, 1, 10, 'tabellaTitle'),
+        *tabella(n, 1, 10),
         '    </section>',
         '',
         '    <section class="section">',
         f'      <h2 id="tabella20Title">Tabellina {di(n)} da × 11 a × 20</h2>',
         f'      <p class="text">Si continua allo stesso modo: {elenco(n, 11, 20)}.</p>',
-        *tabella(n, 11, 20, 'tabella20Title'),
+        *tabella(n, 11, 20),
         '    </section>',
         '',
         '    <section class="section">',
