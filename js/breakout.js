@@ -365,10 +365,11 @@
             if (order[idx] === question.answerIndex) node.classList.add('correct');
             else if (node === btn) node.classList.add('wrong');
           });
-          if (question.explanation) {
-            explanationNode.textContent = question.explanation;
-            explanationNode.hidden = false;
-          }
+          // L'esito in parole, non solo nel colore dei pulsanti: «Continua»
+          // prende il focus e lo legge (aria-describedby).
+          const esito = correct ? 'Giusto!' : 'Non è questa: la risposta giusta è «' + question.options[question.answerIndex] + '».';
+          explanationNode.textContent = question.explanation ? esito + ' ' + question.explanation : esito;
+          explanationNode.hidden = false;
           beep(correct ? 720 : 220, correct ? 0.18 : 0.25, correct ? 'triangle' : 'sawtooth', 0.05);
           finish(correct);
         });

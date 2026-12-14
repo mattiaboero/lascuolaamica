@@ -1,5 +1,27 @@
 # Changelog Repo
 
+## 4.28.20 - 2026-12-14
+
+**Giochi (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Spacca-Muri: dopo la risposta compare sempre l'esito in parole
+  («Giusto!» o «Non è questa: la risposta giusta è «…».») prima della
+  spiegazione; «Continua», che prende il focus, lo annuncia con
+  `aria-describedby`. ✓ e ✕ sulle opzioni, non solo verde e rosso.
+- Nina e le Nuvole: Tab durante l'assegnazione di un tasto la annulla
+  invece di restare intrappolato; Esc chiude pannelli e conferme; Tab non
+  è più un comando del gioco. «1 cuore» al singolare; icone del pannello
+  `aria-hidden` con etichetta nascosta; barra di caricamento con nome;
+  comandi touch come `role="group"` invece di un secondo `<nav>`.
+- Bosco: Ctrl, Cmd e Alt con un tasto non vengono più presi dal gioco
+  (Cmd+R, Ctrl+F tornano al browser); i tasti del gioco non scattano
+  mentre il focus è su un link o un pulsante fuori dalla scena.
+
+### Changed
+- `String.prototype.substr` (deprecato) → `slice` nel Bosco e in
+  `check_bosco.js`.
+
 ## 4.28.19 - 2026-12-14
 
 **Parti comuni (sezione 3 dell'audit Modern Web Guidance del 13/12).**

@@ -182,7 +182,7 @@
             <p id="annuncio" class="sr-only" role="status"></p>
             <div id="hud" hidden>
               <div class="panel health-panel"><strong id="lesson-label">TABELLINA DEL 2</strong><div id="hearts" role="img" aria-label="Tre cuori"></div><span id="level-counter">ISOLA 1 / 9</span></div>
-              <div class="panel rewards"><span class="asset-icon coin-icon" title="Monete"></span><span id="coin-counter">00</span><span class="asset-icon star-icon" title="Stelle"></span><span id="star-counter">0/3</span><span class="asset-icon ammo-icon" title="Semi disponibili"></span><span id="ammo-counter">0</span></div>
+              <div class="panel rewards"><span class="asset-icon coin-icon" title="Monete" aria-hidden="true"></span><span class="sr-only">Monete: </span><span id="coin-counter">00</span><span class="asset-icon star-icon" title="Stelle" aria-hidden="true"></span><span class="sr-only">Stelle: </span><span id="star-counter">0/3</span><span class="asset-icon ammo-icon" title="Semi disponibili" aria-hidden="true"></span><span class="sr-only">Semi disponibili: </span><span id="ammo-counter">0</span></div>
               <div class="panel score-panel"><span>PUNTI</span><strong id="score-counter">0</strong></div>
               <button type="button" id="pause-button">Ⅱ PAUSA</button>
               <div id="toast" class="panel" aria-hidden="true" hidden></div>
@@ -190,13 +190,13 @@
             </div>
             <section id="math-station" class="world-math panel" aria-label="Passaggio delle tabelline" hidden></section>
             <div id="screen"></div>
-            <div id="loading" class="loading"><div class="loading-star" aria-hidden="true">✦</div><p class="loading-titolo">Il vento si sta svegliando…</p><p>Preparo le isole di Nina</p><progress id="load-progress" max="7" value="0"></progress></div>
+            <div id="loading" class="loading"><div class="loading-star" aria-hidden="true">✦</div><p class="loading-titolo">Il vento si sta svegliando…</p><p>Preparo le isole di Nina</p><progress id="load-progress" max="7" value="0" aria-label="Caricamento del gioco"></progress></div>
           </div>
         </div>
-        <nav id="touch-controls" aria-label="Comandi touch">
+        <div id="touch-controls" role="group" aria-label="Comandi touch">
           <div><button type="button" data-action="left" aria-label="Vai a sinistra">←</button><button type="button" data-action="right" aria-label="Vai a destra">→</button></div>
           <div><button type="button" data-action="interact" aria-label="Interagisci">E</button><button type="button" data-action="shoot" aria-label="Lancia un seme">X</button><button type="button" data-action="jump" class="primary" aria-label="Salta">↑</button></div>
-        </nav>
+        </div>
         <div class="nina-footer"><span>UN'AVVENTURA TRA NUMERI E NUVOLE</span><span id="footer-status">Tastiera, mouse o touch · Progressi salvati nel browser</span></div>
       </div>
     </section>

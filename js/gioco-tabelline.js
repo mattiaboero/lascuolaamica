@@ -278,7 +278,7 @@
   }
   function updateHUD(){
     if(!world)return;const p=world.player,key=`${p.hp}-${world.coins}-${world.stars}-${world.ammo}-${world.score}-${world.level.index}`;
-    if(key!==hudCache){hudCache=key;$('lesson-label').textContent=world.level.lesson.toUpperCase();$('hearts').replaceChildren(...Array.from({length:3},(_,i)=>icon('props',10,23,22,`heart ${i<p.hp?'':'empty'}`)));$('hearts').setAttribute('aria-label',`${p.hp} cuori`);$('coin-counter').textContent=String(world.coins).padStart(2,'0');$('star-counter').textContent=`${world.stars}/3`;$('ammo-counter').textContent=world.ammo;$('score-counter').textContent=world.score;$('level-counter').textContent=`ISOLA ${world.level.index+1} / ${C.NAMES.length}`;}
+    if(key!==hudCache){hudCache=key;$('lesson-label').textContent=world.level.lesson.toUpperCase();$('hearts').replaceChildren(...Array.from({length:3},(_,i)=>icon('props',10,23,22,`heart ${i<p.hp?'':'empty'}`)));$('hearts').setAttribute('aria-label',`${p.hp} ${p.hp===1?'cuore':'cuori'}`);$('coin-counter').textContent=String(world.coins).padStart(2,'0');$('star-counter').textContent=`${world.stars}/3`;$('ammo-counter').textContent=world.ammo;$('score-counter').textContent=world.score;$('level-counter').textContent=`ISOLA ${world.level.index+1} / ${C.NAMES.length}`;}
     let hint=`${keyName(keys('left')[0])} ${keyName(keys('right')[0])}  MUOVI     ${keyName(keys('jump')[0])} × 2  DOPPIO SALTO     ${keyName(keys('shoot')[0])} / X  LANCIA SEMI`;
     if(world.player.x>world.level.math.x-600)hint=world.gateOpen?'PORTA APERTA → cammina dentro':world.bossAlive()?'CALMA IL CUSTODE: semi o salti sulla testa':world.solved?'SALTA SOTTO IL NUMERO GIUSTO ↑ — manca una risposta':'SALTA SOTTO IL NUMERO GIUSTO ↑ — servono due risposte';
     else if(world.chestOpen&&Math.abs(p.x-world.level.chest.x)<115&&Math.abs(p.y-world.level.chest.y)<100)hint='FORZIERE VUOTO · Hai già raccolto il premio.';
@@ -369,6 +369,9 @@
   function actionDown(action){if(mode!=='play')return;if(!held.has(action))pressed.add(action);held.add(action);}
   function actionUp(action){if(held.has(action))released.add(action);held.delete(action);}
   document.addEventListener('keydown',e=>{
+    // Tab non si assegna: serve per uscire dal gioco da tastiera (prima si
+    // poteva, ed era una trappola). Annulla la scelta e sposta il focus.
+    if(pendingBind&&e.code==='Tab'){pendingBind=null;$('binding-status').textContent='Scelta annullata: Tab serve per muoversi tra i pulsanti.';return;}
     if(pendingBind){e.preventDefault();if(e.code==='Escape'){pendingBind=null;$('binding-status').textContent='Scelta annullata.';return;}
       if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/^(Shift|Control|Alt|Meta)/.test(e.code))return;
       const conflict=Object.keys(labels).find(k=>k!==pendingBind&&keys(k).includes(e.code));
@@ -380,7 +383,10 @@
     // pulsanti Pausa e Schermo intero) il gioco li prendeva per «interagisci»
     // e «spara» e i pulsanti non si premevano da tastiera.
     if((e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&e.target instanceof Element&&e.target.closest('button,a[href],input,select,textarea'))return;
+    // Esc chiude i pannelli come il loro pulsante di uscita.
+    if(e.code==='Escape'){const esci=$({options:'done',bindings:'back-settings',help:'understood','confirm-exit':'stay'}[mode]||'');if(esci){e.preventDefault();esci.click();return;}}
     if(mode==='math'||mode==='options'||mode==='bindings'||mode==='help'||mode==='confirm-exit'||mode==='wrong'||mode==='complete'||mode==='ko'||mode==='map'||mode==='title')return;
+    if(e.code==='Tab')return;
     const actions=Object.keys(labels).filter(k=>keys(k).includes(e.code));if(!actions.length)return;e.preventDefault();
     if(e.repeat||physical.has(e.code))return;physical.add(e.code);
     if(actions.includes('pause')){if(mode==='play')pause();else if(mode==='pause')resume();return;}
