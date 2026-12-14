@@ -220,7 +220,8 @@ function scegliPerMateria(sospese, k) {
 
 function cmdLotto() {
   const reg = leggiRegistro();
-  let sospese = tutte(caricaDomande()).filter((q) => q.active !== false && !promossa(reg, q));
+  const attive = tutte(caricaDomande()).filter((q) => q.active !== false);
+  let sospese = attive.filter((q) => !promossa(reg, q));
   if (opz.materia) sospese = sospese.filter((q) => q.subject === opz.materia);
   if (opz.classe) sospese = sospese.filter((q) => q.class === Number(opz.classe));
   // Le bocciate aspettano lo scrittore e le riscritte aspettano la rilettura:
@@ -232,8 +233,10 @@ function cmdLotto() {
     scelte = sospese.filter((q) => (reg[q.id] || {}).esito === 'in revisione');
     quanti = Infinity;
   } else if (opz.ids) {
+    // Anche le promosse: l'impronta non copre la figura, e chi elenca gli id
+    // chiede una rilettura (figura nuova sulla stessa domanda).
     const ids = new Set(lista(opz.ids));
-    scelte = sospese.filter((q) => ids.has(q.id));
+    scelte = attive.filter((q) => ids.has(q.id));
     quanti = Infinity;
   } else if (opz['per-materia']) {
     scelte = scegliPerMateria(sospese, Number(opz['per-materia']));

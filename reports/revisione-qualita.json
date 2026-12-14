@@ -1680,7 +1680,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Con quanti passi al minimo arrivi alla stella?",
    "options": [
@@ -186629,7 +186629,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Quanti passi servono per arrivare alla stella?",
    "options": [
@@ -186656,7 +186656,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Quante caselle a destra deve andare il pallino?",
    "options": [
@@ -186683,7 +186683,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-percorsi-209": {
@@ -186694,7 +186694,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-percorsi-210": {
@@ -186705,7 +186705,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "In quanti passi il pallino arriva alla stella?",
    "options": [
@@ -186732,7 +186732,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Quante caselle in alto deve salire il pallino?",
    "options": [
@@ -186759,7 +186759,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Il pallino va solo a destra: quante caselle?",
    "options": [
@@ -186786,7 +186786,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Il pallino va solo in alto: quante caselle?",
    "options": [
@@ -186813,7 +186813,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-percorsi-215": {
@@ -186824,7 +186824,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-posizioni-216": {
@@ -188345,7 +188345,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-percorsi-287": {
@@ -188356,7 +188356,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-1-percorsi-288": {
@@ -188367,7 +188367,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "prima": {
    "question": "Dove va l'ultima freccia?",
    "options": [
@@ -188394,7 +188394,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 1,
+  "giri": 2,
   "esito": "ok"
  },
  "mat-2-tabelline-001": {

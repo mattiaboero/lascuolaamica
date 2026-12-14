@@ -1,6 +1,6 @@
 {
   "name": "lascuolaamica",
-  "version": "4.28.23",
+  "version": "4.28.24",
   "private": true,
   "description": "Piattaforma quiz primaria italiana",
   "scripts": {
@@ -25,7 +25,7 @@
     "lint:css": "stylelint *.css",
     "lint": "npm run lint:js && npm run lint:css",
     "verify": "npm run verify:dati && npm run check:static-grids && npm run check:prepublish && npm run export && npm run check:export-canale",
-    "verify:dati": "npm run check:materialized && npm run lint && npm run audit:json && npm run lint:content && npm run check:math && npm run check:plausibility && npm run check:revisione && npm run check:leggibilita && npm run check:bosco && npm run check:sistema-solare && npm run check:gioco-tabelline && npm run check:balance && npm run check:counts && npm run check:json-classi && npm run check:css-critico && npm run check:indexnow && npm run check:tabelline-pagine && npm run check:titoli && npm run check:percorso-sicuro",
+    "verify:dati": "npm run check:materialized && npm run lint && npm run audit:json && npm run lint:content && npm run check:math && npm run check:plausibility && npm run check:revisione && npm run check:leggibilita && npm run check:bosco && npm run check:sistema-solare && npm run check:gioco-tabelline && npm run check:balance && npm run check:counts && npm run check:json-classi && npm run check:css-critico && npm run check:indexnow && npm run check:tabelline-pagine && npm run check:titoli && npm run check:percorso-sicuro && npm run check:figure-c1",
     "lighthouse": "lhci autorun",
     "perf:locale": "lhci collect --config=lighthouserc.locale.json && lhci assert --config=lighthouserc.locale.json",
     "test:e2e:perfect": "bash scripts/run_e2e.sh perfect",
@@ -77,6 +77,7 @@
     "verifica:produzione": "node scripts/verifica_produzione.js",
     "check:indexnow": "node scripts/check_indexnow.js",
     "check:titoli": "node scripts/check_titoli.js",
+    "check:figure-c1": "python3 scripts/verifica_figure_classe_prima.py",
     "check:tabelline-pagine": "python3 scripts/build_tabelline_pagine.py --check"
   },
   "devDependencies": {
