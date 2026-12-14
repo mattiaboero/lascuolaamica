@@ -1,5 +1,19 @@
 # Changelog Repo
 
+## 4.28.21 - 2026-12-14
+
+**Sistema Solare (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Foto del viaggio delle Voyager: `width` e `height` nel markup e, a ogni
+  capitolo, impostati dal JS prima di `src` (misure nuove in
+  `docs/sistema-solare/voyager-foto.json`): il pannello tiene lo spazio
+  invece di saltare quando la foto arriva. CSS `height: auto`; a 1280 px
+  il riquadro resta 384×220 come prima.
+- `misuraBasso` riscrive `--ss-basso`, `--ss-alto` e `--ss-destra` solo
+  quando cambiano: un valore uguale riscritto invalidava il layout a ogni
+  misura.
+
 ## 4.28.20 - 2026-12-14
 
 **Giochi (sezione 3 dell'audit Modern Web Guidance del 13/12).**

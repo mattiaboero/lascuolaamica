@@ -1973,6 +1973,7 @@ body.ss-in-film .ss-poster-nota {
 .ss-film-foto img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 220px;
   object-fit: contain;
   border-radius: 10px;

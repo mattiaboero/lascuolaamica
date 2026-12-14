@@ -1372,6 +1372,10 @@
     $('ssFilmTesto').textContent = ch.testo;
     const f = FILM.foto && FILM.foto[r.foto || ch.id];
     if (f) {
+      // Larghezza e altezza prima della foto: il pannello tiene lo spazio
+      // giusto invece di saltare quando la foto arriva.
+      $('ssFilmImg').width = f.w;
+      $('ssFilmImg').height = f.h;
       $('ssFilmImg').src = '/assets/sistema-solare/' + f.file;
       $('ssFilmImg').alt = f.titolo;
       $('ssFilmDidascalia').textContent = f.titolo + '. ' + f.credito + '.';
@@ -1964,10 +1968,16 @@
     const alto = document.querySelector('.ss-hud-alto');
     const barra = $('ssViaggioBarra');
     const fondo = Math.max(alto.offsetTop + alto.offsetHeight, barra.hidden ? 0 : barra.offsetTop + barra.offsetHeight);
+    const destra = document.querySelector('.ss-hud-destra').offsetWidth;
     const scena = $('ssScena');
-    scena.style.setProperty('--ss-basso', h + 'px');
-    scena.style.setProperty('--ss-alto', fondo + 'px');
-    scena.style.setProperty('--ss-destra', document.querySelector('.ss-hud-destra').offsetWidth + 'px');
+    // Si scrive solo cio' che cambia: un valore uguale riscritto invalida il
+    // layout, e le letture qui sotto lo ricalcolerebbero ogni volta.
+    const imposta = (nome, valore) => {
+      if (scena.style.getPropertyValue(nome) !== valore) scena.style.setProperty(nome, valore);
+    };
+    imposta('--ss-basso', h + 'px');
+    imposta('--ss-alto', fondo + 'px');
+    imposta('--ss-destra', destra + 'px');
     if (!motore) return;
     // Il corpo scelto va al centro del cielo che resta libero. Il cartellino
     // largo (telefono in verticale) toglie spazio sotto, quello stretto (a
