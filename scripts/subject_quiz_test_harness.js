@@ -86,8 +86,11 @@ async function main() {
     }
 
     await page.locator('[data-action="start-game"]').click();
-    try {
-      await page.waitForSelector('#screenLevels.active', { timeout: 3000 });
+    // Materie senza livelli: la schermata non compare e si va al gioco. Solo
+    // questo si salta; un livello che manca e' un errore vero (prima lo
+    // inghiottiva lo stesso catch).
+    const conLivelli = await page.waitForSelector('#screenLevels.active', { timeout: 3000 }).then(() => true, () => false);
+    if (conLivelli) {
       let levelKey = options.level;
       if (!levelKey) {
         levelKey = await page.locator('#screenLevels [data-action="start-level"]:not([disabled])').first().getAttribute('data-level') || '';
@@ -96,8 +99,6 @@ async function main() {
         throw new Error('No available level found for current class');
       }
       await page.locator(`#screenLevels [data-action="start-level"][data-level="${levelKey}"]`).click();
-    } catch (_) {
-      // Non-level subject or levels screen skipped by current flow.
     }
     await page.waitForSelector('#screenGame.active', { timeout: 15000 });
 
@@ -260,6 +261,18 @@ async function checkDialogFocusAndQueue(page) {
   await infoBtn.waitFor({ timeout: 10000 });
   await infoBtn.click();
   await page.waitForSelector('#modalInfoHub.open', { timeout: 5000 });
+
+  // Finestra modale vera e sfondo inerte: un pulsante fuori non prende il
+  // focus nemmeno chiamando focus() (showModal rende inerte il resto).
+  const modale = await page.evaluate(() => {
+    const d = document.getElementById('modalInfoHub');
+    const fuori = [...document.querySelectorAll('button, a[href]')].find((e) => !d.contains(e) && e.offsetParent);
+    if (fuori) fuori.focus();
+    return { modal: d.matches(':modal'), fuori: !!fuori, focusDentro: d.contains(document.activeElement) };
+  });
+  if (!modale.modal || !modale.fuori || !modale.focusDentro) {
+    throw new Error(`Info non e' una finestra modale con sfondo inerte: ${JSON.stringify(modale)}`);
+  }
 
   const clearBtn = page.locator('#modalInfoHub .info-hub-btn-danger');
   await clearBtn.click();

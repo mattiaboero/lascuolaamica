@@ -151,7 +151,7 @@ const seedOld = (p) => seed(OLD, p);
   const parti = ['c1', 'c2', 'c3', 'c4', 'c5', 'bonus'].map((n) => `/json/italiano/${n}.json`);
   parti.forEach((p) => assert.strictEqual(inNew(p) && inNew(p).body, 'rete', `${p} dopo il file intero di prima`));
   assert.strictEqual(inNew('/json/italiano.json'), undefined, 'il file intero non serve piu\'');
-  assert.deepStrictEqual(fetched.slice().sort(), parti.slice().sort(), 'solo le parti della materia');
+  assert.deepStrictEqual(fetched.toSorted(), parti.toSorted(), 'solo le parti della materia');
 
   // activate senza rete: niente copia, e l'attivazione va comunque in fondo.
   await seedOld('/json/civica/c4.json');
