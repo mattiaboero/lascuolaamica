@@ -1,5 +1,26 @@
 # Changelog Repo
 
+## 4.28.23 - 2026-12-14
+
+**Service worker (sezione 3 dell'audit Modern Web Guidance del 13/12).**
+
+### Fixed
+- Pagine salvate col solo percorso: `/storia?fbclid=…` (link dai social),
+  `?utm_…` o `?palette=…` erano una copia in più della stessa pagina,
+  riportata a ogni versione per sempre. Ora la chiave è senza query, e
+  offline la pagina si apre con qualunque query. Le copie con query delle
+  versioni precedenti non si portano più nella cache nuova.
+- Immagini e font (cache stabile) salvati senza query.
+- `cache.put` dentro `event.waitUntil`: il browser poteva fermare il
+  worker subito dopo la risposta e perdere il salvataggio.
+- Nome della cache con i trattini (`lascuolaamica-v4-28-23`): togliendo i
+  punti, 4.31.0 e 4.3.10 davano lo stesso nome (`lascuolaamica-v4310`). Le
+  cache col vecchio formato si cancellano come ogni versione precedente.
+
+### Non cambiato
+- CSS e JS restano con la loro `?v=` nella cache della versione.
+- Popup «Ultimi aggiornamenti»: solo la data.
+
 ## 4.28.22 - 2026-12-14
 
 **CSP e server dei test (sezione 3 dell'audit Modern Web Guidance del 13/12).**

@@ -267,6 +267,10 @@ async function carryVisitedHtml(oldKeys) {
   for (const key of oldKeys.slice().reverse()) {
     const oldCache = await caches.open(key);
     for (const request of await oldCache.keys()) {
+      // Le pagine salvate con la query (?fbclid dai social, ?palette, utm)
+      // fino alla 4.28.x: non si portano piu', ognuna era una copia in piu'
+      // riportata a ogni versione per sempre.
+      if (new URL(request.url).search) continue;
       if (await cache.match(request)) continue;
       const response = await oldCache.match(request);
       if (response && (response.headers.get('content-type') || '').includes('text/html')) {
@@ -442,21 +446,21 @@ self.addEventListener('fetch', event => {
   // Così l'utente vede sempre la versione più aggiornata se online,
   // ma il sito funziona comunque offline.
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirstWithFallback(request));
+    event.respondWith(networkFirstWithFallback(request, event));
     return;
   }
 
   // Reward assets: niente precache, solo runtime cache on-demand.
   // Dopo la prima visita a /premi restano disponibili offline.
   if (REWARD_ASSET_RE.test(url.pathname)) {
-    event.respondWith(cacheFirst(request, REWARDS_CACHE_NAME));
+    event.respondWith(cacheFirst(request, REWARDS_CACHE_NAME, event));
     return;
   }
 
   // Asset statici della stessa origine: Cache First, nella cache che compete
   // al tipo di file (versionata per css/js/json, stabile per font e immagini).
   if (isSameOriginStaticAsset(url)) {
-    event.respondWith(cacheFirst(request, cacheNameForPath(url.pathname)));
+    event.respondWith(cacheFirst(request, cacheNameForPath(url.pathname), event));
   }
 });
 
@@ -476,16 +480,34 @@ async function matchCurrent(request) {
   return undefined;
 }
 
+// Salva senza far aspettare la risposta, ma dentro la vita dell'evento: un
+// cache.put lasciato a se' stesso puo' essere interrotto quando il browser
+// ferma il worker subito dopo la risposta.
+function salva(event, cacheName, chiave, response) {
+  const fatto = caches.open(cacheName).then((cache) => cache.put(chiave, response)).catch(() => {});
+  if (event) event.waitUntil(fatto);
+}
+
+// Chiave senza query: la stessa pagina o la stessa immagine con un ?qualcosa
+// non diventa una copia in piu'.
+function senzaQuery(request) {
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  return url.href;
+}
+
 // Cache First: serve dalla cache, se non c'è va in rete e salva
-async function cacheFirst(request, cacheName = CACHE_NAME) {
+async function cacheFirst(request, cacheName = CACHE_NAME, event) {
   const cached = await matchCurrent(request);
   if (cached) return cached;
 
   try {
     const response = await fetch(request);
     if (canCacheResponse(response)) {
-      const cache = await caches.open(cacheName);
-      cache.put(request, response.clone());
+      // CSS e JS restano con la loro ?v= (cache della versione); immagini e
+      // font, nella cache che non cambia nome, si salvano senza query.
+      salva(event, cacheName, cacheName === CACHE_NAME ? request : senzaQuery(request), response.clone());
     }
     return response;
   } catch {
@@ -503,17 +525,17 @@ async function cacheFirst(request, cacheName = CACHE_NAME) {
 }
 
 // Network First: prova la rete, se fallisce usa la cache
-async function networkFirstWithFallback(request) {
+async function networkFirstWithFallback(request, event) {
   try {
     const response = await fetch(request);
     if (canCacheResponse(response)) {
-      const cache = await caches.open(CACHE_NAME);
-      cache.put(request, response.clone());
+      // La pagina si salva col solo percorso: la query non cambia l'HTML.
+      salva(event, CACHE_NAME, senzaQuery(request), response.clone());
     }
     return response;
   } catch {
-    // Prova prima la URL esatta richiesta (es. /storia)
-    let cached = await matchCurrent(request);
+    // Prova prima la URL esatta richiesta (es. /storia), poi senza query
+    let cached = await matchCurrent(request) || await matchCurrent(senzaQuery(request));
     // Se non trovata, prova la variante senza .html (es. /storia.html → /storia)
     if (!cached) {
       const reqUrl = new URL(request.url);
