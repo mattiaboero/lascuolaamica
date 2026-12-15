@@ -1,5 +1,18 @@
 # Changelog Repo
 
+## 4.28.27 - 2026-12-15
+
+**Hub `/tabelline`: le righe con una pagina propria portano solo alla pagina.**
+
+### Changed
+- `/tabelline`, elenco dall'11 al 100: per i 25 numeri con una pagina
+  `/tabellina-del-N` la riga ha solo il link, senza i dieci multipli; la
+  risposta della FAQ «Qual è la tabellina del 27?» (testo e JSON-LD) rimanda
+  alla pagina invece di elencarli. Dal 05-08/11 Google mostrava l'hub (pos.
+  ~6, CTR 0,03%) al posto di 14 di quelle pagine per «tabellina del N»
+  (audit SEO del 15/12). Generatore: `scripts/build_tabelline.py`.
+- `tabelline_smoke.js`: le righe con link non devono avere i multipli.
+
 ## 4.28.26 - 2026-12-15
 
 **Contrasto di anelli di focus, campi e testo nei pseudo-elementi.**

@@ -11,7 +11,8 @@ Scrive fra i marcatori <!-- TABELLINE-11-100:INIZIO --> e
 
 PAGINE_SINGOLE: le tabelline che hanno anche una pagina propria
 (/tabellina-del-27, scritta da build_tabelline_pagine.py). Qui la riga
-porta alla pagina; l'elenco lo leggono anche il generatore delle pagine e
+porta alla pagina e non ripete i multipli: dal 05/11/2026 Google mostrava
+questa pagina al posto di 14 delle 25 per «tabellina del N». L'elenco lo leggono anche il generatore delle pagine e
 generate_sitemap.py. Per aggiungere una pagina basta un numero qui.
 """
 
@@ -64,10 +65,11 @@ def blocco() -> str:
         righe.append(f'<h3 class="section-title" id="tabelline-{inizio}-{fine}" tabindex="-1">Tabelline {da(inizio)} {a(fine)}</h3>')
         righe.append('<ul class="tab-oltre" role="list">')
         for n in range(inizio, fine + 1):
-            multipli = ', '.join(str(n * k) for k in range(1, 11))
             nome = f'Tabellina {di(n)}'
             if n in PAGINE_SINGOLE:
-                nome = f'<a href="/tabellina-del-{n}">{nome}</a>'
+                righe.append(f'  <li id="tabellina-{n}"><strong><a href="/tabellina-del-{n}">{nome}</a></strong></li>')
+                continue
+            multipli = ', '.join(str(n * k) for k in range(1, 11))
             righe.append(f'  <li id="tabellina-{n}"><strong>{nome}:</strong> {multipli}</li>')
         righe.append('</ul>')
     return '\n'.join(RIENTRO + r for r in righe)
