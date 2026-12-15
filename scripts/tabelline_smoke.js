@@ -38,7 +38,11 @@ async function check(browser, javaScriptEnabled) {
     for (let n = 11; n <= 100; n += 1) {
       const riga = righe.find(([id]) => id === `tabellina-${n}`);
       const art = n === 11 || (n >= 80 && n <= 89) ? "dell'" : 'del ';
-      const attesa = `Tabellina ${art}${n}: ${Array.from({ length: 10 }, (_, k) => n * (k + 1)).join(', ')}`;
+      // Dalla 4.28.27 le righe con una pagina propria hanno solo il link (l'elenco lo controlla paginaSingola).
+      const conPagina = await main.locator(`#tabellina-${n} a`).count();
+      const attesa = conPagina
+        ? `Tabellina ${art}${n}`
+        : `Tabellina ${art}${n}: ${Array.from({ length: 10 }, (_, k) => n * (k + 1)).join(', ')}`;
       if (!riga) errors.push(`manca #tabellina-${n}`);
       else if (riga[1].trim() !== attesa) errors.push(`#tabellina-${n}: «${riga[1].trim()}»`);
     }
