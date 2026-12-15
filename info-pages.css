@@ -801,7 +801,8 @@ body.page-tabelline .tab-calc-input {
   width: 8em;
   min-height: 44px;
   padding: 8px 12px;
-  border: 2px solid var(--page-button-border);
+  /* Il campo e' bianco su bianco: il bordo deve staccare 3:1 (WCAG 1.4.11). */
+  border: 2px solid var(--page-muted);
   border-radius: 12px;
   background: var(--page-card-bg);
   color: var(--page-text);

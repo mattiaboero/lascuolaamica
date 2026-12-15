@@ -109,6 +109,11 @@
   outline-offset: 4px;
 }
 
+/* Sul fondo beige della bacheca il giallo non stacca (1,14:1). */
+.reward-card:focus-visible {
+  outline-color: #2c2a28;
+}
+
 .reward-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

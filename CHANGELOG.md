@@ -1,5 +1,31 @@
 # Changelog Repo
 
+## 4.28.26 - 2026-12-15
+
+**Contrasto di anelli di focus, campi e testo nei pseudo-elementi.**
+
+### Fixed
+- Anelli di focus sotto 3:1 (WCAG 1.4.11): con la palette Okabe-Ito
+  l'arancione `#E69F00` sugli sfondi chiari staccava 1,1-2,2:1 (skip link,
+  Indietro, briciole, risposte del quiz, footer); ora ha attorno un anello
+  scuro da 2 px (`box-shadow: 0 0 0 2px var(--dark)`), e l'arancione resta.
+  In palette standard: link dell'header della home con anello bianco sul
+  gradiente (era blu, 1,16:1), carte dei premi con anello scuro sul beige
+  (era giallo, 1,14:1).
+- Campo del calcolatore delle tabelline: bordo `var(--page-muted)` al posto
+  di `#c8daef`, che sul campo bianco dentro il riquadro bianco staccava
+  1,40:1.
+
+### Changed
+- `check_contrasti.js` misura anche: testo e simboli in `::before` e
+  `::after` (lettere come testo, ✓ ✕ + - a 3:1); valore e segnaposto dei
+  campi, e il bordo quando lo sfondo del campo non stacca da quello attorno;
+  a 1280 px l'anello di focus di ogni elemento raggiunto con Tab, a
+  transizione finita, contro lo sfondo sotto (un secondo anello pieno in
+  `box-shadow` conta). L'anello del browser (`outline-style: auto`) non si
+  misura. Col CSS della 4.28.25 il controllo torna rosso su tutti i casi
+  corretti qui.
+
 ## 4.28.25 - 2026-12-15
 
 **Opzioni delle domande sui percorsi di 1ª (seguito della 4.28.24).**

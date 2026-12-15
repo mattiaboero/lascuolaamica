@@ -19,6 +19,12 @@
 // Vale il contrasto peggiore. I colori passano da un canvas 1x1, cosi'
 // rgb(), color(srgb ...) e oklch() arrivano tutti in sRGB a 8 bit.
 //
+// Oltre al testo nel DOM misura: il testo di ::before e ::after (con lettere
+// o cifre come testo, un simbolo come ✓ o ✕ a 3:1); valore e segnaposto dei
+// campi, e il loro bordo quando lo sfondo del campo non stacca da quello
+// attorno (3:1); a 1280, l'anello di focus (outline) di ogni elemento che si
+// raggiunge con Tab, contro cio' che ha sotto (3:1, WCAG 1.4.11).
+//
 // Su /premi controlla anche che l'hero abbia la stessa struttura nelle due
 // palette: pannello con gradiente, stessi padding, raggio e larghezza, titolo
 // bianco.
@@ -58,7 +64,7 @@ function serve() {
 }
 
 // Gira nella pagina: un elemento per testo, con il rapporto peggiore.
-function misuraTesti() {
+function misuraTesti(modo) {
   const cv = document.createElement('canvas');
   cv.width = 1;
   cv.height = 1;
@@ -189,6 +195,34 @@ function misuraTesti() {
     return parti.join(' > ');
   };
 
+  // modo 'focus': solo l'anello dell'elemento col focus da tastiera. Deve
+  // staccare 3:1 da cio' che ha sotto (WCAG 1.4.11): con outline-offset
+  // negativo sta dentro l'elemento, altrimenti sopra il genitore. Un secondo
+  // anello pieno fatto con box-shadow conta come l'outline. Senza outline
+  // proprio (anello del browser, solo box-shadow o bordo) non si misura.
+  if (modo === 'focus') {
+    const el = document.activeElement;
+    if (!el || el === document.body || !el.matches(':focus-visible')) return null;
+    const cs = window.getComputedStyle(el);
+    // outline-style auto e' l'anello del browser, a due colori: il colore
+    // calcolato non e' quello disegnato, quindi non si misura.
+    if (/^(none|auto)$/.test(cs.outlineStyle) || parseFloat(cs.outlineWidth) === 0) return { selettore: selettore(el), senza: true };
+    const c = rgba(cs.outlineColor);
+    const fuori = sfondo(el.parentElement);
+    const sotto = parseFloat(cs.outlineOffset) < 0 ? sfondo(el) : fuori;
+    const contro = (col, bgs) => Math.min(...bgs.map((b) => rapporto(fondi(col, b), b)));
+    // Anello a due colori: un box-shadow pieno senza sfocatura (0 0 0 Npx)
+    // attorno all'elemento. Basta che uno dei due anelli stacchi 3:1.
+    const anelli = cs.boxShadow === 'none' ? [] : dividi(cs.boxShadow).flatMap((strato) => {
+      const colore = strato.match(COLORE);
+      const n = strato.replace(COLORE, '').trim().split(/\s+/);
+      if (!colore || n.includes('inset') || n.length < 4 || n.slice(0, 3).some((v) => parseFloat(v) !== 0) || parseFloat(n[3]) < 2) return [];
+      const col = rgba(colore[0]);
+      return col[3] === 1 ? [contro(col, fuori)] : [];
+    });
+    return { selettore: selettore(el), tipo: 'focus', testo: 'anello di focus', rapporto: Math.max(contro(c, sotto), ...anelli), soglia: 3 };
+  }
+
   const testi = [];
   document.querySelectorAll('body *').forEach((el) => {
     const proprio = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim();
@@ -211,8 +245,61 @@ function misuraTesti() {
     const peggiore = Math.min(...(fisso ? sottoFisso(el) : sfondo(el)).map((bg) => rapporto(fondi(colore, bg), bg)));
     testi.push({ selettore: selettore(el), testo: proprio.slice(0, 30), rapporto: peggiore, soglia: grande ? 3 : 4.5 });
   });
+
+  // Opacita' di tutti gli antenati, per pseudo-elementi e campi.
+  const opacitaDi = (el) => {
+    let o = 1;
+    for (let n = el; n; n = n.parentElement) o *= parseFloat(window.getComputedStyle(n).opacity);
+    return o;
+  };
+  const visibile = (el) => el.checkVisibility({ checkVisibilityCSS: true }) && !nascosto(el)
+    && !el.closest(':disabled, [aria-disabled="true"]') && opacitaDi(el) >= 0.1;
+  const misura = (el, cs, testo, sfondi, soglia) => {
+    const colore = rgba(cs.color);
+    colore[3] *= opacitaDi(el);
+    const fs = parseFloat(cs.fontSize);
+    const grande = fs >= 24 || (fs >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
+    testi.push({ selettore: selettore(el), tipo: testo.split(' ')[0], testo, rapporto: Math.min(...sfondi.map((bg) => rapporto(fondi(colore, bg), bg))), soglia: soglia || (grande ? 3 : 4.5) });
+  };
+
+  // Testo in ::before e ::after (non e' un nodo del DOM). Con lettere o cifre
+  // vale la soglia del testo; un simbolo che porta un esito (✓, ✕, +, -) e'
+  // un oggetto grafico: 3:1 (WCAG 1.4.11). Emoji escluse: hanno i loro colori.
+  document.querySelectorAll('body *').forEach((el) => {
+    ['::before', '::after'].forEach((pseudo) => {
+      const cs = window.getComputedStyle(el, pseudo);
+      if (cs.display === 'none' || cs.visibility !== 'visible') return;
+      const stringhe = cs.content.split('/')[0].match(/"(?:[^"\\]|\\.)*"/g);
+      if (!stringhe) return;
+      const testo = stringhe.map((t) => JSON.parse(t)).join('').replace(/\p{Extended_Pictographic}/gu, '').trim();
+      if (!testo || !visibile(el)) return;
+      const bg = rgba(cs.backgroundColor);
+      const sfondi = bg[3] === 1 ? [bg] : sfondo(el).map((b) => (bg[3] > 0 ? fondi(bg, b) : b));
+      misura(el, cs, `${pseudo} ${testo.slice(0, 26)}`, sfondi, LETTERE.test(testo) ? 0 : 3);
+    });
+  });
+
+  // Valore e segnaposto dei campi: il testo digitato non e' un nodo figlio.
+  // Se lo sfondo del campo si confonde con quello attorno (sotto 3:1), il
+  // bordo deve staccare almeno 3:1 (WCAG 1.4.11).
+  document.querySelectorAll('input, textarea, select').forEach((el) => {
+    if (/^(hidden|checkbox|radio|range|color|file|button|submit|reset|image)$/.test(el.type) || !visibile(el)) return;
+    const sfondi = sfondo(el);
+    misura(el, window.getComputedStyle(el), 'valore del campo', sfondi);
+    if (el.placeholder) misura(el, window.getComputedStyle(el, '::placeholder'), `segnaposto ${el.placeholder.slice(0, 20)}`, sfondi);
+    const attorno = sfondo(el.parentElement);
+    if (Math.min(...sfondi.flatMap((a) => attorno.map((b) => rapporto(a, b)))) >= 3) return;
+    const cs = window.getComputedStyle(el);
+    const bordi = ['Top', 'Right', 'Bottom', 'Left'].filter((l) => parseFloat(cs[`border${l}Width`]) > 0 && cs[`border${l}Style`] !== 'none');
+    const peggiore = bordi.length ? Math.min(...bordi.flatMap((l) => {
+      const c = rgba(cs[`border${l}Color`]);
+      return attorno.map((b) => rapporto(fondi(c, b), b));
+    })) : 1;
+    testi.push({ selettore: selettore(el), tipo: 'bordo', testo: 'bordo del campo', rapporto: peggiore, soglia: 3 });
+  });
   return testi;
 }
+
 
 async function giro(browser, base, pagina, palette, viewport) {
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
@@ -245,6 +332,30 @@ async function giro(browser, base, pagina, palette, viewport) {
       || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(300);
     const misure = await page.evaluate(misuraTesti);
+    // Anelli di focus: Tab fino a 40 volte (solo a 1280, uguali a 375), finche'
+    // il focus non torna su un elemento gia' visto.
+    let senzaOutline = 0;
+    if (viewport.width === 1280) {
+      const visti = new Set();
+      for (let i = 0; i < 40; i += 1) {
+        await page.keyboard.press('Tab');
+        // Colore dell'outline e ombre passano con una transizione: si misura
+        // a transizione finita.
+        await page.evaluate(() => Promise.all((document.activeElement || document.body).getAnimations()
+          .filter((a) => a instanceof window.CSSTransition).map((a) => a.finished.catch(() => {}))));
+        const f = await page.evaluate(misuraTesti, 'focus');
+        if (!f) continue;
+        const chiave = await page.evaluate(() => {
+          const el = document.activeElement;
+          return `${el.tagName}#${el.id}.${el.className}@${Math.round(el.getBoundingClientRect().top + window.scrollY)}`;
+        });
+        if (visti.has(chiave)) break;
+        visti.add(chiave);
+        if (f.senza) senzaOutline += 1;
+        else misure.push(f);
+      }
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    }
     // Pagine materia: anche dopo la risposta (giusta e sbagliata colorate,
     // spiegazione). Fino alla 4.27.28 si misurava solo la domanda: l'esito in
     // Okabe-Ito, con testo bianco su grigio, non lo vedeva nessuno.
@@ -269,7 +380,7 @@ async function giro(browser, base, pagina, palette, viewport) {
         'h1#mainTitle color': window.getComputedStyle(document.getElementById('mainTitle')).color,
       };
     }) : null;
-    return { misure, struttura };
+    return { misure, struttura, senzaOutline };
   } finally {
     await context.close();
   }
@@ -282,6 +393,7 @@ async function main() {
   const errori = [];
   let testi = 0;
   let giri = 0;
+  const senza = [];
   const strutture = {};
   try {
     for (const pagina of PAGINE) {
@@ -289,15 +401,17 @@ async function main() {
         for (const viewport of LARGHEZZE) {
           giri += 1;
           try {
-            const { misure, struttura } = await giro(browser, base, pagina, palette, viewport);
+            const { misure, struttura, senzaOutline } = await giro(browser, base, pagina, palette, viewport);
             if (struttura) strutture[`${viewport.width} ${palette}`] = struttura;
             testi += misure.length;
+            if (senzaOutline) senza.push(`${pagina} ${palette}: ${senzaOutline}`);
             // Una riga per selettore: il caso peggiore e quante volte si ripete.
             const casi = new Map();
             misure.filter((m) => m.rapporto < m.soglia).forEach((m) => {
-              const caso = casi.get(m.selettore);
-              if (!caso) casi.set(m.selettore, { ...m, volte: 1 });
-              else casi.set(m.selettore, { ...(m.rapporto < caso.rapporto ? m : caso), volte: caso.volte + 1 });
+              const chiave = `${m.selettore} ${m.tipo || ''}`;
+              const caso = casi.get(chiave);
+              if (!caso) casi.set(chiave, { ...m, volte: 1 });
+              else casi.set(chiave, { ...(m.rapporto < caso.rapporto ? m : caso), volte: caso.volte + 1 });
             });
             casi.forEach((m) => {
               errori.push(`ERRORE contrasto: ${pagina} ${palette} ${viewport.width} ${m.selettore} "${m.testo}" ${m.rapporto.toFixed(2)}:1 (minimo ${m.soglia})${m.volte > 1 ? ` (x${m.volte})` : ''}`);
@@ -331,7 +445,8 @@ async function main() {
     errori.forEach((e) => process.stdout.write(`${e}\n`));
     process.exit(1);
   }
-  process.stdout.write(`OK contrasti: ${testi} testi in ${giri} giri\n`);
+  if (senza.length) process.stdout.write(`Focus senza outline proprio (anello del browser o box-shadow, non misurati): ${senza.join(', ')}\n`);
+  process.stdout.write(`OK contrasti: ${testi} misure in ${giri} giri\n`);
 }
 
 main().catch((err) => {

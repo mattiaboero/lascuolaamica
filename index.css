@@ -493,6 +493,10 @@ footer{
   box-shadow:none;
 }
 /* Sul fondo crema della modalita' standard l'anello bianco non si vedeva. */
+/* Link dell'header sul gradiente blu-verde: il blu #0050ef non stacca (1,16:1), il bianco si' */
+html:not([data-palette="okabe-ito"]) header a:focus-visible{
+  outline-color:#fff;
+}
 html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .subject-card:focus-visible{
   outline-color:var(--ws-slate-black);
 }
