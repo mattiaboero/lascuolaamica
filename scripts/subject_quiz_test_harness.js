@@ -3,6 +3,12 @@
 
 const { createRequire } = require('module');
 
+// Aspetta che la condizione sia vera nella pagina, al massimo 5 s. Se scade
+// non lancia: il controllo che segue riporta lo stato trovato.
+function attendi(page, condizione, arg) {
+  return page.waitForFunction(condizione, arg, { timeout: 5000 }).catch(() => {});
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
@@ -278,7 +284,7 @@ async function checkDialogFocusAndQueue(page) {
   await clearBtn.click();
   await page.waitForSelector('#modalPromptShared.open', { timeout: 5000 });
   await page.locator('#sharedPromptCancel').click();
-  await page.waitForTimeout(400);
+  await attendi(page, () => (document.activeElement.textContent || '').trim().startsWith('Cancella dati locali'));
 
   const afterNested = await page.evaluate(() => {
     const el = document.activeElement;
@@ -289,7 +295,7 @@ async function checkDialogFocusAndQueue(page) {
   }
 
   await page.locator('#modalInfoHub .modal-close').click();
-  await page.waitForTimeout(400);
+  await attendi(page, () => (document.activeElement.textContent || '').trim().startsWith('Info'));
   const afterOuter = await page.evaluate(() => (document.activeElement.textContent || '').trim().slice(0, 40));
   if (afterOuter !== 'Info') {
     throw new Error(`Focus perso alla chiusura della modale esterna: atteso "Info", trovato "${afterOuter}"`);
@@ -306,7 +312,8 @@ async function checkDialogFocusAndQueue(page) {
   // dopo, altrimenti quel setTimeout arriva a modale gia' chiuso.
   await page.waitForFunction(() => document.querySelector('#modalUpdates.open').contains(document.activeElement), null, { timeout: 5000 });
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(400);
+  await attendi(page, () => !document.querySelector('#modalUpdates.open')
+    && (document.activeElement.textContent || '').trim().startsWith('Versione'));
   const afterEscNested = await page.evaluate(() => ({
     text: (document.activeElement.textContent || '').trim().slice(0, 40),
     hubOpen: !!document.querySelector('#modalInfoHub.open')
@@ -315,7 +322,7 @@ async function checkDialogFocusAndQueue(page) {
     throw new Error(`Esc sul modale annidato: atteso Info aperto e focus su "Versione", trovato "${afterEscNested.text}" (Info aperto: ${afterEscNested.hubOpen})`);
   }
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(400);
+  await attendi(page, () => !document.querySelector('#modalInfoHub.open'));
   const afterEscOuter = await page.evaluate(() => (document.activeElement.textContent || '').trim().slice(0, 40));
   if (afterEscOuter !== 'Info') {
     throw new Error(`Secondo Esc: atteso focus su "Info", trovato "${afterEscOuter}"`);
@@ -327,19 +334,21 @@ async function checkDialogFocusAndQueue(page) {
     window.SA.ui.confirm('PRIMO').then((v) => window.__saQueue.push('primo:' + v));
     window.SA.ui.confirm('SECONDO').then((v) => window.__saQueue.push('secondo:' + v));
   });
-  await page.waitForTimeout(400);
+  await attendi(page, () => !!document.querySelector('#modalPromptShared.open')
+    && document.getElementById('sharedPromptMessage').textContent.trim() !== '');
   const firstMsg = await page.locator('#sharedPromptMessage').textContent();
   if (firstMsg.trim() !== 'PRIMO') {
     throw new Error(`Il secondo dialogo ha scavalcato il primo: mostrato "${firstMsg.trim()}"`);
   }
   await page.locator('#sharedPromptConfirm').click();
-  await page.waitForTimeout(600);
+  await attendi(page, () => window.__saQueue.length === 1 && !!document.querySelector('#modalPromptShared.open')
+    && document.getElementById('sharedPromptMessage').textContent.trim() !== 'PRIMO');
   const secondMsg = await page.locator('#sharedPromptMessage').textContent();
   if (secondMsg.trim() !== 'SECONDO') {
     throw new Error(`Il dialogo in coda non e' stato mostrato: trovato "${secondMsg.trim()}"`);
   }
   await page.locator('#sharedPromptConfirm').click();
-  await page.waitForTimeout(300);
+  await attendi(page, () => window.__saQueue.length === 2);
   const resolved = await page.evaluate(() => window.__saQueue);
   if (resolved.join(',') !== 'primo:true,secondo:true') {
     throw new Error(`Risoluzioni inattese dei dialoghi: ${resolved.join(',')}`);
@@ -372,7 +381,7 @@ async function checkClearLocalData(page) {
   await page.locator('#modalInfoHub .info-hub-btn-danger').click();
   await page.waitForSelector('#modalPromptShared.open', { timeout: 5000 });
   await page.locator('#sharedPromptConfirm').click();
-  await page.waitForTimeout(1000);
+  await attendi(page, (keys) => keys.every((k) => localStorage.getItem(k) === null), seeded);
 
   const rimaste = await page.evaluate((keys) => keys.filter((k) => localStorage.getItem(k) !== null), seeded);
   if (rimaste.length) {
@@ -437,6 +446,8 @@ async function checkPendingTimerCleared(page) {
   await page.locator('#answers .answer-btn:not([disabled])').first().click();
   await page.locator('[data-action="show-leaderboard"]').first().click();
   await page.waitForSelector('#screenLeaderboard.active', { timeout: 5000 });
+  // Attesa fissa voluta: prova che in 3 s non succede niente (il vecchio
+  // timer di avanzamento scattava a 2200 ms). Un'assenza non ha condizione.
   await page.waitForTimeout(3000);
   const active = await page.evaluate(() => document.querySelector('.screen.active')?.id || '');
   if (active !== 'screenLeaderboard') {
