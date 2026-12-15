@@ -1673,14 +1673,14 @@
   "esito": "riscritta"
  },
  "mat-1-percorsi-290": {
-  "hash": "1eaf45afcd40",
+  "hash": "a94d238dd88f",
   "bambino": {
    "risposta": 3
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 5,
   "prima": {
    "question": "Con quanti passi al minimo arrivi alla stella?",
    "options": [
@@ -1697,6 +1697,9 @@
     "parole difficili: al minimo",
     "nota alla cieca: «Al minimo» è difficile per la 1ª; non è detto che si muova solo in orizzontale e verticale.",
     "maestra: riscrivi R1, R3. «Con quanti passi al minimo» è una formula difficile a 6 anni e non dice come ci si muove: se i passi in diagonale valgono, la risposta è 4, che è tra le opzioni. Va detto che ci si sposta di una casella alla volta, a destra o in alto (dalla sola descrizione della figura non si capisce se è già chiaro)."
+   ],
+   [
+    "maestra: riscrivi R5. R5: 4 = solo i passi a destra, 5 = conta le caselle in mezzo senza la stella, 7 = conta anche la casella di partenza; tre errori veri. Lotto intero: 11 domande numeriche su 12 hanno quattro numeri consecutivi e la giusta non è mai la più piccola né la più grande (8 volte su 12 è la seconda più grande): chi sceglie a occhio indovina spesso. Qui si può mettere la giusta in cima con soli errori veri, per esempio 2 (solo i passi in alto) al posto di 7."
    ]
   ],
   "esito": "riscritta"
@@ -186622,14 +186625,14 @@
   "esito": "ok"
  },
  "mat-1-percorsi-206": {
-  "hash": "a3e112272f4a",
+  "hash": "cc8542a31967",
   "bambino": {
    "risposta": 1
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 5,
   "prima": {
    "question": "Quanti passi servono per arrivare alla stella?",
    "options": [
@@ -186644,6 +186647,9 @@
   "storia": [
    [
     "maestra: riscrivi R2, R3. Non dice chi si muove né che un passo è una casella a destra o in alto: andando in diagonale i passi sono 3, che è tra le opzioni."
+   ],
+   [
+    "maestra: riscrivi R5. R5: 3 = solo i passi a destra, 4 = conta le caselle tra pallino e stella senza la stella, 6 = conta anche la casella di partenza; sono tre errori veri. Lotto intero: 11 domande numeriche su 12 hanno quattro numeri consecutivi e la giusta non è mai la più piccola né la più grande (8 volte su 12 è la seconda più grande): chi sceglie a occhio indovina spesso. Qui si può mettere la giusta in fondo alla serie con soli errori veri, per esempio 2 (solo i passi in alto) al posto di 6."
    ]
   ],
   "esito": "riscritta"
@@ -186656,7 +186662,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "Quante caselle a destra deve andare il pallino?",
    "options": [
@@ -186676,26 +186682,64 @@
   "esito": "riscritta"
  },
  "mat-1-percorsi-208": {
-  "hash": "e9b89420af64",
+  "hash": "b8f129dbc55d",
   "bambino": {
    "risposta": 2
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
-  "esito": "ok"
+  "giri": 5,
+  "prima": {
+   "question": "Qual è la prima freccia dal pallino?",
+   "options": [
+    "Alto",
+    "Sinistra",
+    "Destra",
+    "Basso"
+   ],
+   "answerIndex": 2,
+   "explanation": "La prima freccia disegnata parte dal pallino e va verso destra."
+  },
+  "storia": [
+   [
+    "maestra: riscrivi R1. «Qual è la prima freccia dal pallino?» chiede quale freccia, ma le opzioni sono direzioni senza preposizione («Alto», «Destra»): allineare alla forma della 288, «Verso dove punta la prima freccia?» con «In alto», «A destra»… Distrattori buoni (Sinistra = confusione destra/sinistra, Alto = l'altra direzione del percorso)."
+   ],
+   [
+    "maestra: riscrivi R2. «la prima freccia» non dice da dove si conta: leggendo dall'alto, la prima freccia che il bambino incontra è quella in alto sotto la stella; scrivere «la prima freccia dopo il pallino». Figura, risposta e spiegazione coerenti; opzioni non numeriche (le quattro direzioni)."
+   ]
+  ],
+  "esito": "riscritta"
  },
  "mat-1-percorsi-209": {
-  "hash": "d86b9f63d028",
+  "hash": "25b6a1efaacd",
   "bambino": {
    "risposta": 0
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
-  "esito": "ok"
+  "giri": 5,
+  "prima": {
+   "question": "Quante frecce vanno verso l'alto?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "answerIndex": 0,
+   "explanation": "Le ultime due frecce del percorso vanno verso l'alto."
+  },
+  "storia": [
+   [
+    "maestra: riscrivi R5. R5: serie 1-2-3-4 dove solo 3 è un errore vero (conta le frecce a destra); 1 e 4 non vengono da nessun conteggio sbagliato. Manca l'errore più probabile, 5 = conta tutte le frecce."
+   ],
+   [
+    "maestra: riscrivi R5. Figura coerente, risposta 2 giusta. Distrattori: 5 = conta tutte le frecce; 3 = conta le frecce a destra; 0 non regge: nella figura le frecce in alto si vedono, nessun errore di conteggio dà 0 (meglio 1 = conta solo la freccia che tocca la stella)."
+   ]
+  ],
+  "esito": "riscritta"
  },
  "mat-1-percorsi-210": {
   "hash": "fbbd0f4d65ea",
@@ -186705,7 +186749,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "In quanti passi il pallino arriva alla stella?",
    "options": [
@@ -186732,7 +186776,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "Quante caselle in alto deve salire il pallino?",
    "options": [
@@ -186759,7 +186803,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "Il pallino va solo a destra: quante caselle?",
    "options": [
@@ -186786,7 +186830,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "Il pallino va solo in alto: quante caselle?",
    "options": [
@@ -186806,26 +186850,58 @@
   "esito": "riscritta"
  },
  "mat-1-percorsi-214": {
-  "hash": "1d1215e855ab",
+  "hash": "2ea029d0a6e8",
   "bambino": {
    "risposta": 3
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
-  "esito": "ok"
+  "giri": 4,
+  "prima": {
+   "question": "Qual è l'ultima freccia verso la stella?",
+   "options": [
+    "Destra",
+    "Basso",
+    "Sinistra",
+    "Alto"
+   ],
+   "answerIndex": 3,
+   "explanation": "L'ultima freccia del percorso porta il pallino verso l'alto, fino alla stella."
+  },
+  "storia": [
+   [
+    "maestra: riscrivi R1. «Qual è l'ultima freccia verso la stella?» chiede quale freccia ma le opzioni sono direzioni nude («Alto», «Destra»): stessa forma da sistemare della 208, come nella 288 («Verso dove punta l'ultima freccia?», «In alto»). Distrattori buoni (Destra = le frecce prima)."
+   ]
+  ],
+  "esito": "riscritta"
  },
  "mat-1-percorsi-215": {
-  "hash": "0d4eabe5e7e7",
+  "hash": "8caa9c0a9e0c",
   "bambino": {
    "risposta": 2
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
-  "esito": "ok"
+  "giri": 4,
+  "prima": {
+   "question": "Quanti passi in tutto fino alla stella?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "3"
+   ],
+   "answerIndex": 2,
+   "explanation": "Il percorso ha 4 caselle a destra e 1 in alto: 4 + 1 = 5 passi."
+  },
+  "storia": [
+   [
+    "maestra: riscrivi R5. R5: 4 = conta solo le frecce a destra, 6 = conta anche la casella del pallino; 3 non viene da nessun errore, mentre manca 1 = conta solo la freccia in alto. Serie 3-6 con la giusta seconda più grande come quasi tutto il lotto."
+   ]
+  ],
+  "esito": "riscritta"
  },
  "mat-1-posizioni-216": {
   "hash": "59412b54e4b7",
@@ -188345,19 +188421,35 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "esito": "ok"
  },
  "mat-1-percorsi-287": {
-  "hash": "af8bbd88e67b",
+  "hash": "e451bf3ae996",
   "bambino": {
    "risposta": 1
   },
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
-  "esito": "ok"
+  "giri": 4,
+  "prima": {
+   "question": "Quante frecce portano il pallino alla stella?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "answerIndex": 1,
+   "explanation": "2 frecce in alto, 2 a destra e 1 in alto: 2 + 2 + 1 = 5."
+  },
+  "storia": [
+   [
+    "maestra: riscrivi R5. R5: 3 = conta solo le frecce in alto, 4 = salta l'ultima freccia attaccata alla stella; 6 non viene da nessun errore, mentre manca 2 = conta solo le frecce a destra. Serie 3-6 con la giusta seconda più grande."
+   ]
+  ],
+  "esito": "riscritta"
  },
  "mat-1-percorsi-288": {
   "hash": "fe4fab4caabc",
@@ -188367,7 +188459,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 3,
+  "giri": 4,
   "prima": {
    "question": "Dove va l'ultima freccia?",
    "options": [
@@ -188394,7 +188486,7 @@
   "maestra": {
    "esito": "ok"
   },
-  "giri": 2,
+  "giri": 3,
   "esito": "ok"
  },
  "mat-2-tabelline-001": {
