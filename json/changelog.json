@@ -1,8 +1,9 @@
 [
  {
-  "date": "15 dicembre 2026 · Release 4.28.25",
+  "date": "15 dicembre 2026 · Release 4.28.25 – 4.28.26",
   "items": [
-   "Nei percorsi di 1ª le risposte sbagliate da scegliere sono gli errori che si fanno davvero contando (una sola direzione, anche la casella di partenza), e le domande sulle frecce dicono da dove cominciare."
+   "Nei percorsi di 1ª le risposte sbagliate da scegliere sono gli errori che si fanno davvero contando (una sola direzione, anche la casella di partenza), e le domande sulle frecce dicono da dove cominciare.",
+   "Il contorno che mostra dove sei con la tastiera si vede bene su ogni sfondo, anche con i colori accessibili, e il campo del calcolatore delle tabelline ha un bordo più scuro."
   ]
  },
  {

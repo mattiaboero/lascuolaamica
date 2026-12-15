@@ -40,8 +40,12 @@ html[data-palette="okabe-ito"] {
   --dark: #1f2d3d;
 }
 
+/* L'arancione sugli sfondi chiari stacca circa 2:1: un anello scuro da 2 px
+   attorno all'elemento lo porta sopra 3:1 (WCAG 1.4.11); sugli sfondi scuri
+   basta l'arancione. */
 html[data-palette="okabe-ito"] :focus-visible {
   outline-color: #E69F00;
+  box-shadow: 0 0 0 2px var(--dark);
 }
 
 /* ---------- Home ---------- */
@@ -214,6 +218,12 @@ html[data-palette="okabe-ito"] .answer-btn:nth-child(4) {
    tinte di posizione: la giusta aveva solo un contorno e una ✓ verde scuro
    (invisibili se era la 1ª o la 2ª), la sbagliata diventava grigia con testo
    bianco poco leggibile, e la 2ª non scelta, verde, sembrava la giusta. */
+/* Le regole :nth-child qui sopra vincono su :focus-visible: anello scuro anche
+   sulle risposte. */
+html[data-palette="okabe-ito"] .answer-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--dark);
+}
+
 html[data-palette="okabe-ito"] .answer-btn:disabled:not(.correct):not(.wrong) {
   opacity: 0.55;
 }
