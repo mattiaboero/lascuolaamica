@@ -35,8 +35,9 @@ const MAX_ENUNCIATO = { 1: 20, 2: 20, 3: 25, 4: 30, 5: 30 };
 const MAX_BRANO = 45;
 const BRANO = /\b(Leggi|Read)\b[^:]{0,40}:/i;
 // Due tentativi di riscrittura falliti dopo la prima lettura: alla terza
-// bocciatura la domanda si spegne.
-const MAX_GIRI = 3;
+// bocciatura la domanda si spegne. Contano le bocciature (storia), non le
+// letture: una rilettura promossa (figura nuova) non avvicina lo spegnimento.
+const MAX_BOCCIATURE = 3;
 // Opzioni in serie: sotto SERIE_MIN domande per materia e classe non si giudica.
 const SERIE_MIN = 20;
 const SERIE_QUOTA = 0.4;
@@ -330,7 +331,7 @@ function cmdVerdetti(nome) {
       conti.promosse += 1;
     } else {
       voce.storia = [...(voce.storia || []), motivi];
-      if (voce.giri >= MAX_GIRI) {
+      if (voce.storia.length >= MAX_BOCCIATURE) {
         voce.esito = 'spenta';
         q.active = false;
         conti.spente += 1;

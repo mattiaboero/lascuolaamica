@@ -1,5 +1,26 @@
 # Changelog Repo
 
+## 4.28.25 - 2026-12-15
+
+**Opzioni delle domande sui percorsi di 1ª (seguito della 4.28.24).**
+
+### Fixed
+- Una seconda maestra ha riletto le 15 domande dei percorsi: in 11 delle
+  12 numeriche le opzioni erano quattro numeri consecutivi e la giusta non
+  era mai la più piccola né la più grande (8 volte la seconda più grande).
+  Sette domande riscritte (206, 208, 209, 214, 215, 287, 290): ogni
+  distrattore è un errore vero di conteggio sulla figura, niente serie di
+  quattro; 208 e 214 chiedono «Verso dove punta…» con opzioni «In alto»,
+  «A destra», e la 208 dice di partire dal pallino. Tre giri di lettura
+  (risolutore alla cieca e maestra nuovi a ogni giro): 15 domande attive e
+  promosse, nessuna spenta.
+
+### Changed
+- `revisione_domande.js verdetti`: la domanda si spegne alla terza
+  bocciatura (voci di `storia`), non alla terza lettura. Prima una
+  rilettura promossa contava come un giro: le cinque domande alla prima
+  bocciatura venivano spente subito.
+
 ## 4.28.24 - 2026-12-14
 
 **Figure dei percorsi di 1ª (sezione 3 dell'audit Modern Web Guidance del 13/12).**

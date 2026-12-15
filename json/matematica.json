@@ -96173,7 +96173,7 @@
    "difficulty": 2,
    "question": "Un passo è una casella, a destra o in alto. Quanti passi fa il pallino fino alla stella?",
    "options": [
-    "4",
+    "2",
     "5",
     "6",
     "3"
@@ -96239,16 +96239,16 @@
    "area": "geometria",
    "subarea": "percorsi",
    "difficulty": 2,
-   "question": "Qual è la prima freccia dal pallino?",
+   "question": "Verso dove punta la prima freccia dopo il pallino?",
    "options": [
-    "Alto",
-    "Sinistra",
-    "Destra",
-    "Basso"
+    "In alto",
+    "A sinistra",
+    "A destra",
+    "In basso"
    ],
    "answerIndex": 2,
-   "answer": "Destra",
-   "explanation": "La prima freccia disegnata parte dal pallino e va verso destra.",
+   "answer": "A destra",
+   "explanation": "La prima freccia parte dal pallino e punta a destra.",
    "active": true,
    "tag": "matematica;percorsi;classe_1;primaria",
    "tags": [
@@ -96276,7 +96276,7 @@
    "question": "Quante frecce vanno verso l'alto?",
    "options": [
     "2",
-    "4",
+    "5",
     "3",
     "1"
    ],
@@ -96443,16 +96443,16 @@
    "area": "geometria",
    "subarea": "percorsi",
    "difficulty": 3,
-   "question": "Qual è l'ultima freccia verso la stella?",
+   "question": "Verso dove punta la freccia che arriva alla stella?",
    "options": [
-    "Destra",
-    "Basso",
-    "Sinistra",
-    "Alto"
+    "A destra",
+    "In basso",
+    "A sinistra",
+    "In alto"
    ],
    "answerIndex": 3,
-   "answer": "Alto",
-   "explanation": "L'ultima freccia del percorso porta il pallino verso l'alto, fino alla stella.",
+   "answer": "In alto",
+   "explanation": "L'ultima freccia sale di una casella fino alla stella: punta in alto.",
    "active": true,
    "tag": "matematica;percorsi;classe_1;primaria",
    "tags": [
@@ -96482,7 +96482,7 @@
     "4",
     "6",
     "5",
-    "3"
+    "1"
    ],
    "answerIndex": 2,
    "answer": "5",
@@ -98877,7 +98877,7 @@
    "options": [
     "4",
     "5",
-    "3",
+    "2",
     "6"
    ],
    "answerIndex": 1,
@@ -98978,7 +98978,7 @@
    "question": "Ogni passo è una casella, a destra o in alto. Quanti passi fa il pallino per arrivare alla stella?",
    "options": [
     "5",
-    "7",
+    "2",
     "4",
     "6"
    ],

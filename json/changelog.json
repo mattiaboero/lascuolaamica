@@ -1,5 +1,11 @@
 [
  {
+  "date": "15 dicembre 2026 · Release 4.28.25",
+  "items": [
+   "Nei percorsi di 1ª le risposte sbagliate da scegliere sono gli errori che si fanno davvero contando (una sola direzione, anche la casella di partenza), e le domande sulle frecce dicono da dove cominciare."
+  ]
+ },
+ {
   "date": "14 dicembre 2026 · Release 4.28.14 – 4.28.24",
   "items": [
    "Su telefono le pagine riempiono lo schermo senza scorrere sotto la barra del browser e le finestre stanno nello spazio visibile; scegliendo classe o argomento le schede vicine non si spostano più; nel Bosco la pagina scorre anche partendo dal disegno e i pulsanti si allargano con il testo ingrandito.",
