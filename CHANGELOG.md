@@ -1,5 +1,26 @@
 # Changelog Repo
 
+## 4.29.1 - 2026-12-16
+
+**`/italia-interattiva/`: testo, crediti e dati strutturati per i motori di ricerca.**
+
+### Added
+- Guida visibile nella pagina (`#guida`, `js/guida.js`, `css/guida.css`):
+  cos'è la cartina, come usarla in classe, le città, le fonti e i crediti
+  («Adattamento all'Italia di Mattia Boero per La Scuola Amica», da usaciv di
+  Andrej Karpathy, licenza MIT). Si apre alla prima visita senza hash nell'URL
+  e dal pulsante «Guida»; Esc chiude, fuoco intrappolato, i tasti non arrivano
+  alle scorciatoie della mappa. Prima l'HTML aveva 25 parole.
+- JSON-LD `LearningResource` (creator `/chi-siamo#author`, `isBasedOn` usaciv)
+  e `BreadcrumbList`.
+- Link da `/geografia` (sezione «Geografia dell'Italia») e dalla home.
+
+### Changed
+- Titolo «Cartina interattiva dell'Italia | La Scuola Amica» e description
+  senza gergo da gioco: Google Trends (Italia, 12 mesi) dà «cartina italia»
+  68 e «regioni italiane» 32 di media, «mappa interattiva italia» 0.
+- Aiuto e Almanacco citano l'adattamento di Mattia Boero.
+
 ## 4.29.0 - 2026-12-16
 
 **Nuova pagina per adulti: `/italia-interattiva/`.**

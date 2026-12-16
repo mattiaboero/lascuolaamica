@@ -41,9 +41,9 @@ export function initHelp() {
     <p class="help-foot">Ogni numero viene da dati pubblici (ISTAT, Eurostat, MEF, INGV, ISPRA, OpenStreetMap…): apri
       l'<b>Almanacco</b> per le fonti e le licenze. Il link nella barra degli indirizzi riapre sempre questa vista.
       Codice sorgente: <a href="https://github.com/mattiaboero/lascuolaamica/tree/main/italia-interattiva"
-      target="_blank" rel="noopener noreferrer">GitHub</a> (<a href="LICENSE.txt">licenza MIT</a>). italciv è un
-      adattamento all'Italia di <a href="https://karpathy.ai/usaciv/" target="_blank"
-      rel="noopener noreferrer">usaciv</a> di Andrej Karpathy. <a href="/">Torna a La Scuola Amica</a>.</p>`;
+      target="_blank" rel="noopener noreferrer">GitHub</a> (<a href="LICENSE.txt">licenza MIT</a>). Adattamento
+      all'Italia di <a href="/chi-siamo">Mattia Boero</a> per La Scuola Amica, da <a href="https://karpathy.ai/usaciv/"
+      target="_blank" rel="noopener noreferrer">usaciv</a> di Andrej Karpathy. <a href="/">Torna a La Scuola Amica</a>.</p>`;
 
   const close = () => {
     if (modal.hidden) return;

@@ -46,7 +46,7 @@ export function initPedia(data) {
       comandi · Esc per chiudere.</p>
       <p>La barra degli indirizzi contiene sempre un link a ciò che stai guardando (lente, selezione e vista); usa
       <i>Condividi</i> per copiarlo o per scaricare un'immagine.</p>
-      <p class="muted">italciv è un adattamento all'Italia di usaciv di Andrej Karpathy.</p>`,
+      <p class="muted">Adattamento all'Italia di Mattia Boero per La Scuola Amica, da usaciv di Andrej Karpathy.</p>`,
     Yields: () => `
       ${h2("y-production", "⚙️", "Rese")}
       <p>Le rese di Civilization tradotte in misure reali. Le rese basate sul lavoro contano gli <i>addetti</i> delle imprese di
