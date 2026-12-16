@@ -132,6 +132,9 @@ check_version_alignment() {
 }
 
 check_security_patterns() {
+  # italia-interattiva/ e' italciv (port di usaciv, MIT), che costruisce l'HTML
+  # con innerHTML. Ha una CSP sua in _headers: niente Trusted Types, ma
+  # script-src 'self' senza inline ne' eval. Fuori solo da questo grep.
   local findings=""
   findings=$(find . \
     -path './node_modules' -prune -o \
@@ -142,6 +145,7 @@ check_security_patterns() {
     -path './docs/graphify-out' -prune -o \
     -path './.claude' -prune -o \
     -path './floorplan' -prune -o \
+    -path './italia-interattiva' -prune -o \
     -type f \( -name '*.js' -o -name '*.html' \) -print0 \
     | xargs -0 grep -nE 'eval\(|new Function\(|document\.write\(|innerHTML[[:space:]]*=|javascript:' || true)
   if [[ -n "$findings" ]]; then

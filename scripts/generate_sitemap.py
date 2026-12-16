@@ -44,6 +44,7 @@ PAGES = [
     ("/breakout", "breakout.html"),
     ("/bosco", "bosco.html"),
     ("/sistema-solare", "sistema-solare.html"),
+    ("/italia-interattiva/", "italia-interattiva/index.html"),
     ("/gioco-tabelline", "gioco-tabelline.html"),
     ("/chi-siamo", "chi-siamo.html"),
     ("/per-insegnanti", "per-insegnanti.html"),
@@ -74,6 +75,8 @@ def riferimenti(source_file: str) -> set[str]:
 
 def dipendenze_proprie(source_file: str, usi: dict[str, int]) -> list[str]:
     """File che contano per la data della pagina, HTML compreso."""
+    if "/" in source_file:
+        return [source_file]  # pagina in una cartella sua (italia-interattiva): niente json/<stem>
     stem = Path(source_file).stem
     propri = sorted(f for f in riferimenti(source_file) if usi[f] == 1)
     domande = [f"json/{stem}.json"] if (ROOT / "json" / f"{stem}.json").is_file() else []

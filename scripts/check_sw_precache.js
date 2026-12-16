@@ -102,6 +102,10 @@ function main() {
   }
 
   for (const route of routes) {
+    // /italia-interattiva/ (una cartella, non un .html): i suoi moduli tirano
+    // dentro ~90 file e 15 MB di dati, troppo per ogni install. Resta fuori
+    // dal precache; il worker la tiene in cache dopo la prima visita.
+    if (route !== '/' && route.endsWith('/')) continue;
     for (const resource of pageResources(resolveToFile(route))) {
       if (!precached.has(resource)) notPrecached.push(`'${resource}' (caricato da '${route}')`);
     }

@@ -114,7 +114,10 @@ let script = 0;
     if (!rel.endsWith('.js')) return;
     script++;
     try {
-      new vm.Script(fs.readFileSync(path.join(DST, rel), 'utf8'), { filename: rel });
+      const codice = fs.readFileSync(path.join(DST, rel), 'utf8');
+      // /italia-interattiva usa moduli ES: vm.Script non li accetta, esbuild si'.
+      if (rel.startsWith('italia-interattiva/')) require('esbuild').transformSync(codice, { format: 'esm', sourcefile: rel });
+      else new vm.Script(codice, { filename: rel });
     } catch (e) {
       errori.push(`${rel} non e' JavaScript valido dopo la minificazione: ${e.message}`);
     }

@@ -1,5 +1,32 @@
 # Changelog Repo
 
+## 4.29.0 - 2026-12-16
+
+**Nuova pagina per adulti: `/italia-interattiva/`.**
+
+### Added
+- `italia-interattiva/`: italciv, adattamento all'Italia di usaciv di Andrej
+  Karpathy (MIT, `LICENSE.txt` nella cartella). Mappa a esagoni da dati
+  pubblici (ISTAT, Eurostat, MEF, INGV, ISPRA, OpenStreetMap), moduli ES e
+  Canvas 2D, nessuna richiesta esterna. Copiata da `web/` del progetto senza
+  `dev/` (galleria e trailer) e senza lo zip dei sorgenti: l'aiuto rimanda a
+  GitHub e alla licenza, e ha un link per tornare al sito.
+- Link da `/per-insegnanti` e `/per-genitori`; voce in sitemap e `llms.txt`.
+
+### Changed
+- `_headers`: CSP propria per `/italia-interattiva/*`. italciv scrive l'HTML
+  con `innerHTML` e usa attributi `style`: niente Trusted Types e stili inline
+  permessi; resta `script-src 'self'` senza inline né `eval`. La CSP di `/*`
+  si toglie con `! Content-Security-Policy`.
+- `prepublish-check.sh`: la cartella è fuori solo dal grep su `innerHTML`.
+- `export_for_cloudflare.sh` pubblica la cartella; `check_export.js` controlla
+  la sintassi dei suoi moduli ES con esbuild (`vm.Script` non li accetta).
+- `generate_sitemap.py`: una pagina in una cartella conta solo il suo HTML
+  per il lastmod.
+- `check_titoli.js` legge `<cartella>/index.html` per gli URL che finiscono
+  con `/`; `check_sw_precache.js` non chiede il precache di quella pagina
+  (~90 moduli e 15 MB di dati): offline solo dopo la prima visita.
+
 ## 4.28.28 - 2026-12-16
 
 **Pagine materia: l'audio non pesa più sul primo tocco di risposta.**

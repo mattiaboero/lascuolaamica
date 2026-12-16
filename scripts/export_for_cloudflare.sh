@@ -59,6 +59,7 @@ INCLUDI=(
   '^assets/'
   '^icons/'
   '^screenshots/'
+  '^italia-interattiva/'
 )
 
 cd "$BASE_DIR"
