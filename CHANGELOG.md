@@ -1,5 +1,24 @@
 # Changelog Repo
 
+## 4.29.3 - 2026-12-16
+
+**`/sistema-solare` senza WebGL: niente più salto della pagina.**
+
+### Fixed
+- Quando il motore 3D non parte, la pagina resta nella vista a tutto schermo
+  e mostra il messaggio al centro della scena, con il pulsante «Vai alle
+  schede» (`data-ss="esci"`). Prima passava da sola alla vista con le schede
+  dopo il primo disegno: Lighthouse con WebGL spento misurava CLS 0,374-0,725
+  (in CI 0,72 su `perf-locale`, quando SwiftShader non crea il contesto).
+  Ora 0,001, e con WebGL acceso FCP, LCP e CLS non cambiano.
+- Senza WebGL il dock resta al suo posto ma invisibile (`.ss-spento`), così
+  il carosello non si sposta; lo zoom si nasconde.
+- Nella vista con le schede, senza canvas la scena tiene le proporzioni 4:3:
+  prima si schiacciava e missione, messaggio e carosello si sovrapponevano.
+
+Scartato un controllo WebGL prima del primo disegno: con SwiftShader il FCP
+saliva da 1,95 a 4,4-5 s.
+
 ## 4.29.2 - 2026-12-16
 
 **Home: schede per Nina e per la cartina dell'Italia.**
