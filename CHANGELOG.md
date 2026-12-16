@@ -1,5 +1,18 @@
 # Changelog Repo
 
+## 4.28.28 - 2026-12-16
+
+**Pagine materia: l'audio non pesa più sul primo tocco di risposta.**
+
+### Fixed
+- `subject-quiz-core.js`: l'AudioContext nasce dopo «Inizia!» (anche nel
+  ripasso e quando si riattiva l'audio), con `requestIdleCallback` o un
+  `setTimeout` di 300 ms dove manca. Prima nasceva al primo clic su una
+  risposta e il suo avvio (150-250 ms in laboratorio, Moto G4 con CPU 4x)
+  finiva nell'INP di quel clic. Audit SEO del 15/12: INP p75 di campo di
+  `/matematica` a 184-190 ms, a 10-16 ms dalla soglia. Safari lo crea
+  sospeso fuori da un gesto: `note()` chiama `resume()` al clic.
+
 ## 4.28.27 - 2026-12-15
 
 **Hub `/tabelline`: le righe con una pagina propria portano solo alla pagina.**
