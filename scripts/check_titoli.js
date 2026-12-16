@@ -3,7 +3,7 @@
 
 // Titoli, description e H1 di ogni pagina della sitemap, senza rete e senza
 // browser. Per ogni <loc> (https://lascuolaamica.it/ -> index.html,
-// https://lascuolaamica.it/<nome> -> <nome>.html):
+// https://lascuolaamica.it/<nome> -> <nome>.html, .../<cartella>/ -> <cartella>/index.html):
 //   titolo-lunghezza       <title> da 30 a 60 caratteri
 //   description-lunghezza  <meta name="description"> da 110 a 160 caratteri
 //   titolo-unico           nessun'altra pagina con lo stesso <title>
@@ -50,7 +50,8 @@ function leggi(file) {
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const pagine = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => {
   const nome = m[1].slice(ORIGINE.length);
-  return { file: nome ? `${nome}.html` : 'index.html' };
+  // https://lascuolaamica.it/<cartella>/ -> <cartella>/index.html (italia-interattiva)
+  return { file: !nome || nome.endsWith('/') ? `${nome}index.html` : `${nome}.html` };
 });
 
 const errori = [];
