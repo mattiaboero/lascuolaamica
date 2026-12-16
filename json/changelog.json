@@ -1,5 +1,11 @@
 [
  {
+  "date": "16 dicembre 2026 · Release 4.28.28",
+  "items": [
+   "Il primo tocco su una risposta è più rapido: i suoni si preparano mentre leggi la prima domanda, non quando rispondi."
+  ]
+ },
+ {
   "date": "15 dicembre 2026 · Release 4.28.25 – 4.28.27",
   "items": [
    "Nei percorsi di 1ª le risposte sbagliate da scegliere sono gli errori che si fanno davvero contando (una sola direzione, anche la casella di partenza), e le domande sulle frecce dicono da dove cominciare.",

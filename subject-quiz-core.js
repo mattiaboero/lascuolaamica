@@ -2023,6 +2023,7 @@
     setMascot('neutral');
     setMascotResult('neutral');
     loadQuestion();
+    warmAudio();
   }
 
   // Lunghezza reale della sessione in corso. Il ripasso costruisce `questions`
@@ -2928,6 +2929,7 @@
     setMascot('neutral');
     setMascotResult('neutral');
     loadQuestion();
+    warmAudio();
   }
 
   // ---- A4: Subarea selector ----
@@ -3179,10 +3181,31 @@
     return audioCtx;
   }
 
+  // Creare l'AudioContext costa 150-250 ms la prima volta (avvio del servizio
+  // audio del browser). Fatto al primo clic su una risposta, finiva tutto
+  // nell'INP di quel clic (audit SEO del 15/12/2026). Lo creiamo quando il
+  // browser è libero, dopo «Inizia!»: il bambino sta ancora leggendo la
+  // domanda. Safari lo crea sospeso perché è fuori da un gesto: note() lo
+  // riprende al clic, e resume() non blocca.
+  function warmAudio() {
+    if (muted || audioCtx) return;
+    const run = () => {
+      if (muted || audioCtx) return;
+      try {
+        getCtx();
+      } catch (e) {
+        debugWarn('warmAudio', e);
+      }
+    };
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 1500 });
+    else setTimeout(run, 300);
+  }
+
   function note(freq, t, dur, vol) {
     if (muted) return;
     try {
       const ctx = getCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch((e) => debugWarn('resume', e));
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.connect(g);
@@ -3214,6 +3237,7 @@
     muted = !muted;
     storageSet(MUTED_KEY, muted ? '1' : '0');
     syncMuteBtn();
+    warmAudio();
   }
 
   function syncMuteBtn() {
