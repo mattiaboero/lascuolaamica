@@ -294,6 +294,17 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(85,116,47,.5),0 0 0 4px rgba(255,255,255,.3);
 }
 
+/* Nina card — blu cielo delle isole del vento, testo bianco >=4.5:1 */
+.card-nina{
+  background:linear-gradient(145deg,#2b6a9e,#2f70a6);
+  box-shadow:0 12px 40px rgba(43,106,158,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+/* Cartina dell'Italia card — rosso mattone, testo bianco >=4.5:1 */
+.card-italia{
+  background:linear-gradient(145deg,#9c3b2c,#a64130);
+  box-shadow:0 12px 40px rgba(156,59,44,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 /* Sistema Solare card — nera come lo spazio della pagina, uguale in entrambe le
    palette (la scena 3D e' scura anche in Okabe-Ito). Le stelle sono puntini
    disegnati dal CSS, il cerchio in alto a destra e' un Sole arancione. */
@@ -394,6 +405,8 @@ header{text-align:center;margin-bottom:48px;}
 .card-breakout .card-btn{color:#993377;}
 .card-bosco .card-btn{color:#55742f;}
 .card-spazio .card-btn{color:#0a0f1f;}
+.card-nina .card-btn{color:#2b6a9e;}
+.card-italia .card-btn{color:#9c3b2c;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{

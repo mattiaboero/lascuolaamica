@@ -1,5 +1,17 @@
 # Changelog Repo
 
+## 4.29.2 - 2026-12-16
+
+**Home: schede per Nina e per la cartina dell'Italia.**
+
+### Changed
+- Nella sezione «Giochi e video educativi» della home due schede nuove:
+  «Nina e le isole del vento» (`/gioco-tabelline`, al posto del riquadro
+  testuale sotto i giochi) e «Cartina dell'Italia» (`/italia-interattiva/`).
+  Colori in `index.css` (`.card-nina` blu, `.card-italia` rosso mattone),
+  uguali nelle due palette come le altre schede dei giochi.
+- JSON-LD della home: `hasPart` include `/italia-interattiva/#risorsa`.
+
 ## 4.29.1 - 2026-12-16
 
 **`/italia-interattiva/`: testo, crediti e dati strutturati per i motori di ricerca.**
