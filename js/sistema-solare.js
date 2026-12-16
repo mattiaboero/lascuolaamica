@@ -2297,9 +2297,13 @@
       canvas.hidden = true;
       $('ssNoWebgl').hidden = false;
       $('ssAvvisoScala').hidden = true;
-      document.querySelectorAll('.ss-dock, .ss-tempo, .ss-filtri, .ss-confronto').forEach((n) => { n.hidden = true; });
-      // Senza scena la vista a tutto schermo non serve: si mostrano le schede.
-      impostaImmersivo(false);
+      document.querySelectorAll('.ss-zoom, .ss-tempo, .ss-filtri, .ss-confronto').forEach((n) => { n.hidden = true; });
+      // Il dock sparisce ma tiene il suo posto: toglierlo spostava il carosello.
+      document.querySelector('.ss-dock').classList.add('ss-spento');
+      // Si resta nella vista a tutto schermo, col messaggio al posto della
+      // scena: passare qui alle schede spostava tutta la pagina dopo il primo
+      // disegno (CLS 0,72 con WebGL spento). «Vai alle schede» fa il cambio
+      // dopo un tocco, che non conta come spostamento.
     } else {
       // Le orbite e le fasce a pezzi, cedendo il thread fra un pezzo e
       // l'altro: tutte insieme erano un'attivita' da 50-70 ms a CPU 4x.

@@ -1,11 +1,12 @@
 [
  {
-  "date": "16 dicembre 2026 · Release 4.28.28 – 4.29.2",
+  "date": "16 dicembre 2026 · Release 4.28.28 – 4.29.3",
   "items": [
    "Il primo tocco su una risposta è più rapido: i suoni si preparano mentre leggi la prima domanda, non quando rispondi.",
    "Nuova pagina per adulti: Italia interattiva, la mappa dell’Italia nello stile dei giochi di strategia, con regioni, città, parchi e siti UNESCO da dati pubblici. Si apre da «Per insegnanti» e «Per genitori».",
    "Italia interattiva ha una guida che spiega come usarla in classe e da dove vengono i dati. Ci si arriva anche dalla home e dalla pagina di geografia.",
-   "In home due schede nuove fra i giochi: Nina e le isole del vento e la Cartina dell’Italia."
+   "In home due schede nuove fra i giochi: Nina e le isole del vento e la Cartina dell’Italia.",
+   "Sistema Solare 3D: se il browser non riesce a disegnare la scena, la pagina non salta più. Il messaggio compare al centro e «Vai alle schede» porta ai dati."
   ]
  },
  {
