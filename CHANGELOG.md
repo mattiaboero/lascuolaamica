@@ -1,5 +1,14 @@
 # Changelog Repo
 
+## Non rilasciato - 2026-12-19
+
+### Changed
+- Solo sviluppo, nessun file in produzione: `@lhci/cli` da 0.16 a 0.18.
+  La 0.18 usa `chrome-launcher` 1.x, che non dipende più da `rimraf` 3 e
+  quindi da `glob` 7.2.3 (avviso Dependabot 19, GHSA-c6wh-w8c3-cv3g,
+  gravità media). Nel lockfile non resta nessun `glob`; `npm audit` passa
+  da 4 avvisi moderati a 0. Niente bump di versione.
+
 ## 4.31.0 - 2026-12-19
 
 **`/cellula-umana/`: la cellula umana in 3D.**
