@@ -3,6 +3,19 @@
 ## Non rilasciato - 2026-12-19
 
 ### Changed
+- Solo sviluppo, nessun file in produzione: `scripts/indexnow.js` invia
+  solo quando la produzione serve la release locale. Prima di inviare
+  confronta la `APP_VERSION` del repo con `app-version.js` in produzione e
+  riprova ogni 30 secondi per 15 minuti; allo scadere esce con 1 senza
+  inviare. Poi controlla ogni URL: risposta 200 senza redirect verso altro,
+  nessun `noindex` (header `X-Robots-Tag` o meta robots), canonical uguale
+  all'URL. Gli URL che non passano restano fuori con il motivo e lo script
+  esce con 1 dopo aver inviato gli altri. `--dry` fa le stesse verifiche;
+  `--senza-verifica` le salta con un avviso. Il 19/12/2026 IndexNow era
+  partito alle 19:40, prima del deploy della 4.31.0 (19:49): Bing ha letto
+  la 404 di `/cellula-umana/` e l'ha segnata come non indicizzabile. Test
+  senza rete in `scripts/check_indexnow.js`; regola nel punto 7 di
+  `docs/wiki/Runbook-Release.md`. Niente bump di versione.
 - Solo sviluppo, nessun file in produzione: `@lhci/cli` da 0.16 a 0.18.
   La 0.18 usa `chrome-launcher` 1.x, che non dipende più da `rimraf` 3 e
   quindi da `glob` 7.2.3 (avviso Dependabot 19, GHSA-c6wh-w8c3-cv3g,

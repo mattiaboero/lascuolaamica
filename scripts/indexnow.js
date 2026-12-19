@@ -16,6 +16,18 @@
 //   npm run indexnow -- --dry                 stampa soltanto, non invia
 //   npm run indexnow -- --da-commit <sha>     pagine il cui lastmod in sitemap.xml
 //                                             differisce fra <sha> e HEAD
+//   npm run indexnow -- --senza-verifica      salta le verifiche qui sotto (casi
+//                                             eccezionali, con avviso)
+//
+// Prima di inviare (anche con --dry) lo script verifica la produzione:
+// 1. https://lascuolaamica.it/app-version.js deve servire la APP_VERSION del
+//    repo; se no riprova ogni 30 s per 15 minuti, poi esce con 1 senza inviare.
+//    Il 19/12/2026 IndexNow e' partito 9 minuti prima del deploy della 4.31.0:
+//    Bing ha letto la 404 di /cellula-umana/ (noindex da _headers) e l'ha
+//    segnata come non indicizzabile.
+// 2. ogni URL deve rispondere 200 senza redirect verso altro, senza noindex
+//    (header X-Robots-Tag o meta robots) e con canonical uguale all'URL. Gli
+//    URL che non passano restano fuori: si inviano gli altri e si esce con 1.
 //
 // Dopo il deploy: --since con il primo giorno di lavoro della release (il
 // lastmod e' la data in cui la pagina e' cambiata nel branch, non quella del
@@ -32,6 +44,8 @@ const ROOT = path.join(__dirname, '..');
 const HOST = 'lascuolaamica.it';
 const ENDPOINT = 'https://api.indexnow.org/IndexNow';
 const DATA_RE = /^\d{4}-\d{2}-\d{2}$/;
+const INTERVALLO_MS = 30 * 1000;
+const TENTATIVI = 31; // subito, poi ogni 30 s per 15 minuti
 
 function findKey() {
   const file = fs.readdirSync(ROOT).find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
@@ -80,6 +94,7 @@ function opzioni(argv) {
   const c = argv.indexOf('--da-commit');
   return {
     dry: argv.includes('--dry'),
+    senzaVerifica: argv.includes('--senza-verifica'),
     all: argv.includes('--all'),
     daCommit: c >= 0 ? argv[c + 1] || '' : null,
     since: i >= 0 ? argv[i + 1] || '' : oggiRoma(),
@@ -87,8 +102,93 @@ function opzioni(argv) {
   };
 }
 
-async function main(argv = process.argv.slice(2)) {
+// La APP_VERSION scritta in app-version.js (sorgente del repo).
+function versioneLocale() {
+  const testo = fs.readFileSync(path.join(ROOT, 'app-version.js'), 'utf8');
+  const m = testo.match(/APP_VERSION\s*=\s*['"](\d+\.\d+\.\d+)['"]/);
+  if (!m) throw new Error('APP_VERSION non trovata in app-version.js.');
+  return m[1];
+}
+
+// In produzione app-version.js e' minificato e il nome APP_VERSION sparisce:
+// la versione e' la prima stringa X.Y.Z fra virgolette.
+function versioneServita(testo) {
+  const m = testo.match(/['"`](\d+\.\d+\.\d+)['"`]/);
+  return m ? m[1] : null;
+}
+
+const pausaVera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// true quando la produzione serve la versione locale, false allo scadere.
+async function attendiDeploy({ fetch, pausa }) {
+  const attesa = versioneLocale();
+  for (let n = 1; n <= TENTATIVI; n++) {
+    let trovata;
+    try {
+      const res = await fetch(`https://${HOST}/app-version.js?nocache=${Date.now()}`, { cache: 'no-store' });
+      trovata = res.status === 200 ? versioneServita(await res.text()) || 'nessuna versione nel file' : `HTTP ${res.status}`;
+    } catch (err) {
+      trovata = `errore di rete: ${err.message}`;
+    }
+    if (trovata === attesa) {
+      console.log(`[OK] La produzione serve la ${attesa} (tentativo ${n}).`);
+      return true;
+    }
+    console.log(`[..] Tentativo ${n}/${TENTATIVI}: in produzione ${trovata}, attesa ${attesa}.`);
+    if (n < TENTATIVI) await pausa(INTERVALLO_MS);
+  }
+  console.error(`[KO] Dopo 15 minuti la produzione non serve ancora la ${attesa}: il deploy non e' completo. Nessun URL inviato.`);
+  return false;
+}
+
+function attributo(tag, nome) {
+  const m = tag.match(new RegExp(`\\b${nome}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+  return m ? (m[1] ?? m[2] ?? m[3]) : null;
+}
+
+// null se l'URL si puo' segnalare, altrimenti il motivo.
+async function motivoEsclusione(url, fetch) {
+  let res;
+  try {
+    res = await fetch(url, { redirect: 'follow', cache: 'no-store' });
+  } catch (err) {
+    return `errore di rete: ${err.message}`;
+  }
+  if (res.url && res.url !== url) return `reindirizza a ${res.url}`;
+  if (res.status !== 200) return `HTTP ${res.status}`;
+  const robots = res.headers.get('x-robots-tag') || '';
+  if (/noindex/i.test(robots)) return `X-Robots-Tag: ${robots}`;
+  const html = await res.text();
+  const tags = html.match(/<(?:meta|link)\b[^>]*>/gi) || [];
+  const meta = tags.find((t) => /^<meta/i.test(t) && /^robots$/i.test(attributo(t, 'name') || '') && /noindex/i.test(attributo(t, 'content') || ''));
+  if (meta) return `meta robots noindex: ${meta}`;
+  const link = tags.find((t) => /^<link/i.test(t) && /(^|\s)canonical(\s|$)/i.test(attributo(t, 'rel') || ''));
+  const canonical = link && attributo(link, 'href');
+  if (!canonical) return 'canonical assente';
+  if (canonical !== url) return `canonical diverso: ${canonical}`;
+  return null;
+}
+
+// Gli URL validi; stampa gli esclusi con il motivo.
+async function verificaUrl(urlList, fetch) {
+  const validi = [];
+  const esclusi = [];
+  for (const url of urlList) {
+    const motivo = await motivoEsclusione(url, fetch);
+    if (motivo) esclusi.push({ url, motivo });
+    else validi.push(url);
+  }
+  console.log(`[OK] ${validi.length} URL su ${urlList.length} passano le verifiche.`);
+  if (esclusi.length) {
+    console.error(`[KO] ${esclusi.length} URL esclusi:`);
+    esclusi.forEach((e) => console.error(`  ${e.url} (${e.motivo})`));
+  }
+  return { validi, esclusi };
+}
+
+async function main(argv = process.argv.slice(2), dip = {}) {
   const opz = opzioni(argv);
+  const deps = { fetch: dip.fetch || globalThis.fetch, pausa: dip.pausa || pausaVera, ...opz };
   if (opz.daCommit !== null) {
     if (!opz.daCommit) throw new Error('--da-commit vuole uno sha.');
     const urlList = cambiati(sitemapAlCommit(opz.daCommit), sitemapAlCommit('HEAD'));
@@ -96,7 +196,7 @@ async function main(argv = process.argv.slice(2)) {
       console.log('IndexNow: 0 URL');
       return 0;
     }
-    return invia(urlList, `lastmod cambiato da ${opz.daCommit}`, opz.dry, true);
+    return invia(urlList, `lastmod cambiato da ${opz.daCommit}`, deps, true);
   }
   const urlList = daSegnalare(fs.readFileSync(opz.sitemap, 'utf8'), opz);
   const criterio = opz.all ? 'tutta la sitemap' : `lastmod dal ${opz.since}`;
@@ -104,16 +204,30 @@ async function main(argv = process.argv.slice(2)) {
     console.log(`[OK] Niente da segnalare: nessuna pagina con ${criterio}.`);
     return 0;
   }
-  return invia(urlList, criterio, opz.dry, false);
+  return invia(urlList, criterio, deps, false);
 }
 
 // perUrl: una riga per URL con lo stato HTTP (la richiesta resta una sola).
-async function invia(urlList, criterio, dry, perUrl) {
+async function invia(tutti, criterio, { dry, senzaVerifica, fetch, pausa }, perUrl) {
   const key = findKey();
+  let urlList = tutti;
+  let esito = 0;
+  if (senzaVerifica) {
+    console.warn('[!!] --senza-verifica: NON controllo che il deploy sia completo ne\' che gli URL siano indicizzabili. Se la produzione non serve ancora la release, Bing leggera\' pagine vecchie o 404.');
+  } else {
+    if (!(await attendiDeploy({ fetch, pausa }))) return 1;
+    const { validi, esclusi } = await verificaUrl(tutti, fetch);
+    urlList = validi;
+    if (esclusi.length) esito = 1;
+    if (validi.length === 0) {
+      console.error('[KO] Nessun URL valido: non invio niente.');
+      return 1;
+    }
+  }
   if (dry) {
     console.log(`[DRY] ${urlList.length} URL (${criterio}), chiave ${key}`);
     urlList.forEach((u) => console.log('  ' + u));
-    return 0;
+    return esito;
   }
 
   const body = { host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList };
@@ -130,10 +244,10 @@ async function invia(urlList, criterio, dry, perUrl) {
   }
   if (perUrl) urlList.forEach((u) => console.log(`${u} HTTP ${res.status}`));
   console.log(`[OK] IndexNow: ${urlList.length} URL segnalati, ${criterio} (HTTP ${res.status}).`);
-  return 0;
+  return esito;
 }
 
-module.exports = { daSegnalare, cambiati, oggiRoma, voci, opzioni, main };
+module.exports = { daSegnalare, cambiati, oggiRoma, voci, opzioni, versioneLocale, versioneServita, motivoEsclusione, ENDPOINT, TENTATIVI, main };
 
 if (require.main === module) {
   main().then((code) => process.exit(code)).catch((err) => {
