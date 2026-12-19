@@ -26,7 +26,7 @@
 //    Bing ha letto la 404 di /cellula-umana/ (noindex da _headers) e l'ha
 //    segnata come non indicizzabile.
 // 2. ogni URL deve rispondere 200 senza redirect verso altro, senza noindex
-//    (header X-Robots-Tag o meta robots) e con canonical uguale all'URL. Gli
+//    (header X-Robots-Tag, meta robots o bingbot) e con canonical uguale all'URL. Gli
 //    URL che non passano restano fuori: si inviano gli altri e si esce con 1.
 //
 // Dopo il deploy: --since con il primo giorno di lavoro della release (il
@@ -160,8 +160,9 @@ async function motivoEsclusione(url, fetch) {
   if (/noindex/i.test(robots)) return `X-Robots-Tag: ${robots}`;
   const html = await res.text();
   const tags = html.match(/<(?:meta|link)\b[^>]*>/gi) || [];
-  const meta = tags.find((t) => /^<meta/i.test(t) && /^robots$/i.test(attributo(t, 'name') || '') && /noindex/i.test(attributo(t, 'content') || ''));
-  if (meta) return `meta robots noindex: ${meta}`;
+  // bingbot: Bing rispetta anche il meta rivolto solo a lui.
+  const meta = tags.find((t) => /^<meta/i.test(t) && /^(robots|bingbot)$/i.test(attributo(t, 'name') || '') && /noindex/i.test(attributo(t, 'content') || ''));
+  if (meta) return `meta ${attributo(meta, 'name')} noindex: ${meta}`;
   const link = tags.find((t) => /^<link/i.test(t) && /(^|\s)canonical(\s|$)/i.test(attributo(t, 'rel') || ''));
   const canonical = link && attributo(link, 'href');
   if (!canonical) return 'canonical assente';
