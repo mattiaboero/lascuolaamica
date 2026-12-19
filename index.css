@@ -331,6 +331,13 @@ header{text-align:center;margin-bottom:48px;}
 }
 .card-spazio .tag{background:rgba(255,255,255,.1);}
 
+/* Cellula umana card — blu notte e viola come la pagina dell'atlante, uguale in
+   entrambe le palette come il Sistema Solare (anche la scena 3D resta scura). */
+.card-cellula{
+  background:linear-gradient(145deg,#10264d,#3a2a78);
+  box-shadow:0 12px 40px rgba(16,38,77,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
@@ -410,6 +417,7 @@ header{text-align:center;margin-bottom:48px;}
 .card-breakout .card-btn{color:#993377;}
 .card-bosco .card-btn{color:#55742f;}
 .card-spazio .card-btn{color:#0a0f1f;}
+.card-cellula .card-btn{color:#10264d;}
 .card-nina .card-btn{color:#2b6a9e;}
 .card-italia .card-btn{color:#9c3b2c;}
 .card-piemonte .card-btn{color:#1f6b66;}

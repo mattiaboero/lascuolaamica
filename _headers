@@ -48,6 +48,12 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 
+# /cellula-umana: atlante 3D (Three.js) costruito da scripts/build_cellula_umana.mjs.
+# Scrive l'HTML con innerHTML e usa attributi style (--color): stessa CSP delle cartine.
+/cellula-umana/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
 /json/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
   Cache-Control: public, max-age=0, must-revalidate

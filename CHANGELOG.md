@@ -1,5 +1,28 @@
 # Changelog Repo
 
+## 4.31.0 - 2026-12-19
+
+**`/cellula-umana/`: la cellula umana in 3D.**
+
+### Added
+- Nuova pagina in `cellula-umana/`: l'atlante 3D «Cellula umana» (Three.js,
+  font Inter), con 18 schede, quattro percorsi guidati, un quiz di sei
+  domande e una vista 2D quando manca WebGL 2. Il progetto originale fa un
+  solo `index.html` con tutto in linea; `scripts/build_cellula_umana.mjs` lo
+  ricostruisce in file separati (`app.js`, `style.css`, `inter.woff2`,
+  `poster.webp`) con la testa SEO di `scripts/cellula-umana-head.html`.
+  Licenze di Three.js e Inter in `LICENSE.txt`. `og-image.png` viene da
+  `Anteprima.png` del progetto.
+- Testo statico per i motori di ricerca nel pannello nascosto (`#body`):
+  le 18 strutture con la loro introduzione, i quattro percorsi e i link a
+  home, scienze e Sistema Solare. L'app lo sostituisce alla prima apertura.
+- Home: scheda «Cellula umana 3D» (`.card-cellula`, blu notte e viola)
+  subito dopo il Sistema Solare, voce nell'elenco delle pagine e `hasPart`
+  nel JSON-LD.
+- `_headers`: CSP propria come le cartine (`style-src 'unsafe-inline'` per
+  gli attributi `style` scritti dal codice). Export, sitemap e
+  `prepublish-check.sh` includono la cartella; niente precache.
+
 ## 4.30.1 - 2026-12-19
 
 **Home: nuovo ordine delle schede dei giochi.**
