@@ -45,6 +45,7 @@ PAGES = [
     ("/bosco", "bosco.html"),
     ("/sistema-solare", "sistema-solare.html"),
     ("/italia-interattiva/", "italia-interattiva/index.html"),
+    ("/piemonte-interattivo/", "piemonte-interattivo/index.html"),
     ("/gioco-tabelline", "gioco-tabelline.html"),
     ("/chi-siamo", "chi-siamo.html"),
     ("/per-insegnanti", "per-insegnanti.html"),

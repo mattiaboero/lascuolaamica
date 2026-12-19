@@ -115,8 +115,8 @@ let script = 0;
     script++;
     try {
       const codice = fs.readFileSync(path.join(DST, rel), 'utf8');
-      // /italia-interattiva usa moduli ES: vm.Script non li accetta, esbuild si'.
-      if (rel.startsWith('italia-interattiva/')) require('esbuild').transformSync(codice, { format: 'esm', sourcefile: rel });
+      // /italia-interattiva e /piemonte-interattivo usano moduli ES: vm.Script non li accetta, esbuild si'.
+      if (rel.startsWith('italia-interattiva/') || rel.startsWith('piemonte-interattivo/')) require('esbuild').transformSync(codice, { format: 'esm', sourcefile: rel });
       else new vm.Script(codice, { filename: rel });
     } catch (e) {
       errori.push(`${rel} non e' JavaScript valido dopo la minificazione: ${e.message}`);

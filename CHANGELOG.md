@@ -1,5 +1,33 @@
 # Changelog Repo
 
+## 4.30.0 - 2026-12-19
+
+**`/piemonte-interattivo/`: la cartina interattiva del Piemonte.**
+
+### Added
+- Nuova pagina per adulti in `piemonte-interattivo/`: lo stesso motore di
+  `/italia-interattiva/` (italciv, da usaciv di Andrej Karpathy, MIT) sulla
+  mappa del solo Piemonte, con esagoni da 2 km di lato invece di 6. Copiata
+  da `italciv-piemonte/web/` (branch `piemonte-interattivo`) senza `dev/`.
+  Le città sono i 47 comuni con almeno 15.000 abitanti, tutti i 1.180 comuni
+  hanno un esagono, le meraviglie sono 16 (parchi nazionali, musei statali,
+  atenei e siti UNESCO della regione). Dati: 2,5 MB.
+- Guida statica (`#guida`) con i limiti dei dati: PIL delle città stimato,
+  disoccupazione, laureati e pendolari dal censimento 2011.
+- Con una sola regione la mappa non scrive più il nome «Piemonte» sugli
+  esagoni (finiva in Val di Susa).
+- Chiavi di `localStorage` separate da quelle della cartina dell'Italia
+  (`piemonte.*`, `piemonte-interattivo:guida-vista`): stesso dominio, città
+  con id diversi.
+- Home: scheda «Cartina del Piemonte» accanto a quella dell'Italia
+  (`.card-piemonte`, verde abete), voce nell'elenco delle pagine e
+  `hasPart` nel JSON-LD. Spacca-Muri passa prima della cartina dell'Italia,
+  così le due cartine stanno sulla stessa riga a 4 e a 2 colonne.
+- `_headers`: la CSP di `/italia-interattiva/*` vale anche per
+  `/piemonte-interattivo/*`. Export, sitemap, `check_export.js` e
+  `prepublish-check.sh` trattano la cartella come quella dell'Italia;
+  niente precache.
+
 ## 4.29.3 - 2026-12-16
 
 **`/sistema-solare` senza WebGL: niente più salto della pagina.**

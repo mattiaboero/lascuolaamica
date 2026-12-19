@@ -1,0 +1,15 @@
+/* Guida della pagina (La Scuola Amica). Riusa .modal e .panel di style.css. */
+.guida-card { width: min(680px, 94vw); max-height: 88vh; overflow-y: auto; padding: 20px 26px 18px; position: relative; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.guida-card:focus { outline: none; }
+.guida-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.guida-card h2 { margin: 0 40px 10px 0; font: normal 24px/1.25 var(--serif); color: var(--gold-bright); }
+.guida-card h3 { margin: 16px 0 6px; font: normal 13px var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.guida-card p { margin: 0 0 8px; }
+.guida-card a { color: var(--gold-bright); }
+.guida-card .close { position: absolute; top: 12px; right: 12px; }
+.guida-crediti { color: var(--ink-dim); font-size: 14px; }
+.guida-azioni { margin-top: 16px; display: flex; justify-content: flex-end; }
+.guida-azioni .btn { font-size: 15px; padding: 7px 16px; }
+@media (max-width: 640px) {
+  .guida-card { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; padding: 16px; }
+}
