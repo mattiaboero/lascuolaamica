@@ -3,6 +3,9 @@
 ## Non rilasciato - 2026-12-19
 
 ### Changed
+- Solo sviluppo: `scripts/indexnow.js` esclude anche le pagine con
+  `noindex` nel meta `bingbot`, oltre che nel meta `robots`. Niente bump
+  di versione.
 - Solo sviluppo, nessun file in produzione: `scripts/indexnow.js` invia
   solo quando la produzione serve la release locale. Prima di inviare
   confronta la `APP_VERSION` del repo con `app-version.js` in produzione e

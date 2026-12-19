@@ -120,6 +120,8 @@ async function esegui(argv, f) {
   assert.match(await motivo({ ...pagina(u), headers: { 'x-robots-tag': 'noindex' } }), /X-Robots-Tag: noindex/);
   assert.match(await motivo(pagina(u, '<meta content="noindex,follow" name="robots">')), /meta robots noindex/);
   assert.strictEqual(await motivo(pagina(u, '<meta name="robots" content="index,follow">')), null);
+  assert.match(await motivo(pagina(u, '<meta name="robots" content="index"><meta name="BingBot" content="noindex">')), /meta BingBot noindex/);
+  assert.strictEqual(await motivo(pagina(u, '<meta name="googlebot" content="noindex">')), null);
   assert.match(await motivo({ ...pagina(tutti[0]), finale: tutti[0] }), /reindirizza a https:\/\/lascuolaamica.it\/$/);
   assert.match(await motivo(pagina(tutti[0])), /canonical diverso/);
   assert.match(await motivo({ html: '<html></html>' }), /canonical assente/);
