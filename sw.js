@@ -68,6 +68,7 @@ const CORE_PRECACHE_URLS = [
   '/subject-quiz-core.js',
   '/js/quiz/scelta.js',
   '/js/quiz/risposte.js',
+  '/js/quiz/audio.js',
   '/subject-quiz-theme.css',
   '/js/dom-utils.js',
   '/js/lazy-css.js',
