@@ -1,5 +1,15 @@
 # Changelog Repo
 
+## 4.30.1 - 2026-12-19
+
+**Home: nuovo ordine delle schede dei giochi.**
+
+### Changed
+- Nella sezione «Giochi e video educativi» l'ordine è: Cartina dell'Italia,
+  Cartina del Piemonte, Sistema Solare 3D, Cervellino Spacca-Muri,
+  Tabelline, Nina e le isole del vento, Il Bosco delle Lettere. Solo
+  spostamento dei blocchi in `index.html`, testi e stili invariati.
+
 ## 4.30.0 - 2026-12-19
 
 **`/piemonte-interattivo/`: la cartina interattiva del Piemonte.**
