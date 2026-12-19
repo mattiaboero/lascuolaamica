@@ -1,8 +1,20 @@
 # Changelog Repo
 
-## Non rilasciato - 2026-12-19
+## 4.31.1 - 2026-12-19
 
 ### Changed
+- Il motore dei quiz è diviso in più file, senza cambiare comportamento.
+  Da `subject-quiz-core.js` (3.427 righe, ora 2.801) escono cinque pezzi in
+  `js/quiz/`: `risposte.js` (confronto risposte, opzioni numeriche, testo
+  di domanda e pulsanti), `scelta.js` (firme, scelta pesata, softmax,
+  mescolamento, misure di sessione), `audio.js` (suoni e pulsante Audio),
+  `ascolta.js` («Ascolta») e `riepilogo.js` (finestra «Progressi»). Ogni
+  pezzo espone una funzione su `window.SA` che il core chiama con la sua
+  config e i suoi helper; i corpi delle funzioni sono gli stessi, tranne
+  due righe di `ascolta.js` che leggono classe ed esito con una funzione.
+  Le 8 pagine materia caricano i pezzi con `defer` prima del core e
+  `sw.js` li mette nel precache. `prepublish-check.sh` vieta i rami per
+  materia (`cfg.subject ===`) anche in `js/quiz/`.
 - Solo sviluppo: `scripts/indexnow.js` esclude anche le pagine con
   `noindex` nel meta `bingbot`, oltre che nel meta `robots`. Niente bump
   di versione.

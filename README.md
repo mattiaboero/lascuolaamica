@@ -81,7 +81,7 @@ I progressi vengono salvati localmente nel browser. Non c'è nessun server che l
 
 ## Architettura quiz unificata
 
-Il sito usa un solo motore runtime, [subject-quiz-core.js](subject-quiz-core.js), condiviso da tutte le 8 materie. Ogni materia espone soltanto una config dichiarativa in `js/<subject>-page.js`, mentre i dataset vivono in `json/<subject>.json` e `json/index.json`.
+Il sito usa un solo motore runtime, [subject-quiz-core.js](subject-quiz-core.js), condiviso da tutte le 8 materie, con alcuni pezzi in `js/quiz/` caricati prima del core. Ogni materia espone soltanto una config dichiarativa in `js/<subject>-page.js`, mentre i dataset vivono in `json/<subject>.json` e `json/index.json`.
 
 La panoramica tecnica e la guida per aggiungere una nuova materia sono documentate nella wiki:
 - [Architettura](docs/wiki/Architettura.md)
@@ -130,6 +130,7 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 │   ├── breakout.js         # Motore Canvas 2D del gioco arcade
 │   ├── bosco.js            # Motore Canvas 2D del gioco di ortografia
 │   ├── rewards.js          # Motore premi locale
+│   ├── quiz/               # Pezzi del motore quiz caricati prima del core
 │   └── <subject>-page.js   # Config materia dichiarativa
 ├── questions-loader.js     # Loader dataset JSON
 ├── sw.js                   # Service Worker

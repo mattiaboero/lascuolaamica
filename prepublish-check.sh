@@ -413,14 +413,15 @@ check_pwa_version_bump_for_precache_changes() {
 
 check_core_no_subject_branch() {
   local findings
-  findings=$(grep -nE 'config\.subject[[:space:]]*===|cfg\.subject[[:space:]]*===' subject-quiz-core.js \
-    | grep -vE '^[0-9]+:[[:space:]]*//' || true)
+  # Anche js/quiz/: i pezzi del motore spostati fuori dal core (dalla 4.31.1).
+  findings=$(grep -nHE 'config\.subject[[:space:]]*===|cfg\.subject[[:space:]]*===' subject-quiz-core.js js/quiz/*.js \
+    | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//' || true)
   if [[ -n "$findings" ]]; then
-    echo "[ERROR] subject-quiz-core.js: subject-specific branch detected"
+    echo "[ERROR] subject-quiz-core.js, js/quiz/: subject-specific branch detected"
     echo "$findings"
     status=1
   else
-    echo "[OK] subject-quiz-core.js: no subject-specific branches"
+    echo "[OK] subject-quiz-core.js, js/quiz/: no subject-specific branches"
   fi
 }
 

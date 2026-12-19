@@ -15,7 +15,8 @@
   //   Materie che non usano un campo lo lasciano undefined → core
   //   interpreta come feature disabilitata.
   //
-  // Vietato in questo file:
+  // Vietato in questo file e nei suoi pezzi in js/quiz/ (risposte, scelta,
+  // audio, ascolta, riepilogo, caricati prima del core):
   //   - if (config.subject === 'X') o equivalenti per-materia.
   //   - Branch hardcoded su lbKey/cursorKey/path materia.
   //
