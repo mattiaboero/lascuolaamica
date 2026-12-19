@@ -16,6 +16,24 @@ const DST = path.resolve('cellula-umana');
 const read = (f) => readFile(path.join(SRC, f), 'utf8');
 const lib = (name) => path.join(SRC, 'node_modules', name);
 
+// generateUUID di three usa Math.random e CodeQL la segnala (js/insecure-randomness,
+// gravita' alta, blocca il merge): stessi quattro interi a 32 bit, ma da crypto.
+const MATH_RANDOM_UUID = /const d([0-3]) = Math\.random\(\) \* 0xffffffff \| 0;/g;
+const uuidSicuro = {
+  name: 'uuid-sicuro',
+  setup(b) {
+    b.onLoad({ filter: /three[\\/]build[\\/]three\.core\.js$/ }, async (args) => {
+      const src = await readFile(args.path, 'utf8');
+      const trovate = src.match(MATH_RANDOM_UUID) || [];
+      if (trovate.length !== 4) throw new Error('three.core.js: generateUUID cambiata, attese 4 righe con Math.random, trovate ' + trovate.length);
+      const contents = src
+        .replace('const d0 = Math.random() * 0xffffffff | 0;', 'const _rnd = crypto.getRandomValues(new Int32Array(4));\n\tconst d0 = _rnd[0];')
+        .replace(MATH_RANDOM_UUID, (_, n) => 'const d' + n + ' = _rnd[' + n + '];');
+      return { contents, loader: 'js' };
+    });
+  },
+};
+
 // og-image.png e' fatta a mano da Anteprima.png del progetto: non cancellare la cartella.
 await mkdir(DST, { recursive: true });
 
@@ -31,7 +49,10 @@ await build({
   minify: true,
   legalComments: 'none',
   outfile: path.join(DST, 'app.js'),
+  plugins: [uuidSicuro],
 });
+const app = await readFile(path.join(DST, 'app.js'), 'utf8');
+if (/uuid=\w+\(\)/.test(app) && !app.includes('getRandomValues')) throw new Error('app.js: generateUUID di three non sostituita');
 
 const css = (await read('src/styles.css')).replace('data:font/woff2;base64,FONT_DATA', 'inter.woff2');
 if (css.includes('FONT_DATA')) throw new Error('styles.css: segnaposto del font non sostituito');
