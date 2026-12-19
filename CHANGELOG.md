@@ -3,6 +3,9 @@
 ## Non rilasciato - 2026-12-19
 
 ### Changed
+- `_headers`: `X-Robots-Tag: noindex` su `lascuolaamica.pages.dev`, che
+  serviva lo stesso sito di lascuolaamica.it senza noindex. Le anteprime dei
+  rami lo avevano gia', il dominio .it non cambia.
 - Solo sviluppo, nessun file in produzione: `@lhci/cli` da 0.16 a 0.18.
   La 0.18 usa `chrome-launcher` 1.x, che non dipende più da `rimraf` 3 e
   quindi da `glob` 7.2.3 (avviso Dependabot 19, GHSA-c6wh-w8c3-cv3g,

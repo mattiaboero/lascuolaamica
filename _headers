@@ -97,3 +97,10 @@
 
 /app-version.js
   Cache-Control: no-cache
+
+# lascuolaamica.pages.dev serve lo stesso sito di lascuolaamica.it, ma Cloudflare
+# Pages non gli aggiunge noindex (lo fa solo sulle anteprime dei rami). Il
+# canonical punta gia' a .it; questo evita che i motori indicizzino il doppione.
+# La regola vale solo per quell'host: lascuolaamica.it non e' toccato.
+https://lascuolaamica.pages.dev/*
+  X-Robots-Tag: noindex
