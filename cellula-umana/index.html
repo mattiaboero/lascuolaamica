@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070c1e">
+<title>Cellula umana in 3D | La Scuola Amica</title>
+<meta name="description" content="Una cellula umana in 3D da ruotare e ingrandire: nucleo, mitocondri, ribosomi e altre 15 strutture con una scheda ciascuna, quattro percorsi guidati e un quiz.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%2310264d' stroke='%237ad8ff' stroke-width='3'/%3E%3Ccircle cx='19' cy='18' r='8' fill='%23ad85ff'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lascuolaamica.it/cellula-umana/">
+<meta property="og:url" content="https://lascuolaamica.it/cellula-umana/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Cellula umana in 3D">
+<meta property="og:description" content="Ruota e ingrandisci una cellula umana: 18 strutture con una scheda ciascuna, quattro percorsi guidati e un quiz.">
+<meta property="og:image" content="https://lascuolaamica.it/cellula-umana/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Modello 3D di una cellula umana con nucleo, mitocondri, reticolo e apparato di Golgi, con le etichette">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cellula umana in 3D">
+<meta name="twitter:description" content="Ruota e ingrandisci una cellula umana: 18 strutture con una scheda ciascuna, quattro percorsi guidati e un quiz.">
+<meta name="twitter:image" content="https://lascuolaamica.it/cellula-umana/og-image.png">
+<meta name="twitter:image:alt" content="Modello 3D di una cellula umana con nucleo, mitocondri, reticolo e apparato di Golgi, con le etichette">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/cellula-umana/#risorsa",
+   "name": "Cellula umana in 3D",
+   "url": "https://lascuolaamica.it/cellula-umana/",
+   "description": "Una cellula umana in 3D da ruotare e ingrandire: nucleo, mitocondri, ribosomi e altre 15 strutture con una scheda ciascuna, quattro percorsi guidati e un quiz.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Modello 3D interattivo",
+   "educationalLevel": "Scuola primaria",
+   "about": ["Cellula", "Scienze"],
+   "image": "https://lascuolaamica.it/cellula-umana/og-image.png",
+   "creator": {"@id": "https://lascuolaamica.it/chi-siamo#author"},
+   "publisher": {"@id": "https://lascuolaamica.it/#organization"},
+   "isPartOf": {"@id": "https://lascuolaamica.it/#website"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lascuolaamica.it/"},
+    {"@type": "ListItem", "position": 2, "name": "Cellula umana in 3D", "item": "https://lascuolaamica.it/cellula-umana/"}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="atlas">
+  <canvas id="ambience" aria-hidden="true"></canvas>
+  <canvas id="model" tabindex="0" role="application" aria-label="Modello 3D di una cellula umana. Ruota con le frecce e ingrandisci con più o meno. Le strutture sono accessibili anche dall’indice."></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="labels" aria-label="Etichette della cellula"></div>
+  <div id="floating" hidden></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ceaff"/><stop offset=".48" stop-color="#759dff"/><stop offset="1" stop-color="#b58aff"/></linearGradient>
+          <radialGradient id="core" cx=".28" cy=".2" r=".9"><stop stop-color="#d8cdff"/><stop offset=".55" stop-color="#a589ff"/><stop offset="1" stop-color="#7656f3"/></radialGradient>
+        </defs>
+        <path d="M25 3C34 3.5 44 14.5 44 24.5S34.5 45 22 44.5 3 35 3.5 24C4 11 13 2 25 3Z" stroke="url(#rim)" stroke-width="2.8" fill="#7580fd" fill-opacity=".09"/>
+        <path d="M9 22C9.7 14 17 7 26 8M38.8 24c.5 8-7 15.6-15.5 15" stroke="url(#rim)" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="23" cy="23" r="8" fill="url(#core)"/><circle cx="32.5" cy="13" r="2.6" fill="#7bdafa"/><circle cx="13.5" cy="31" r="3" fill="#8bb4ff"/><circle cx="32" cy="32.4" r="1.7" fill="#c69dff"/>
+      </svg>
+      <h1>Cellula umana</h1>
+    </div>
+    <nav aria-label="Scopri la cellula">
+      <button data-panel="index" aria-label="Strutture" class="pill" data-icon="layers"><span>Strutture</span></button>
+      <button data-panel="paths" aria-label="Percorsi guidati" class="pill" data-icon="route"><span>Percorsi</span></button>
+      <button data-panel="quiz" aria-label="Quiz" class="pill primary" data-icon="school"><span>Quiz</span></button>
+      <button data-panel="help" class="icon-btn help" aria-label="Guida e fonti" data-icon="help" title="Guida e fonti"></button>
+    </nav>
+  </header>
+  <footer>
+    <div class="toolbar" role="group" aria-label="Vista del modello">
+      <button id="toggleLabels" class="tool" aria-pressed="true" aria-label="Etichette" data-icon="tag">
+        <span>Etichette</span><i class="switch"></i>
+      </button>
+      <i class="divider"></i>
+      <button id="spin" class="tool" title="Rotazione automatica" aria-label="Rotazione automatica" aria-pressed="false" data-icon="play"><span>Ruota</span></button>
+      <i class="divider"></i>
+      <div class="zoom"><button id="less" class="icon-btn" title="Riduci" aria-label="Riduci" data-icon="minus"></button>
+        <output id="percent" aria-label="Ingrandimento">100%</output>
+        <button id="more" class="icon-btn" title="Ingrandisci" aria-label="Ingrandisci" data-icon="plus"></button>
+      </div>
+      <i class="divider"></i>
+      <button id="reset" class="icon-btn" title="Ripristina vista" aria-label="Ripristina vista" data-icon="reset"></button>
+      <button id="full" class="icon-btn" title="Schermo intero" aria-label="Schermo intero" data-icon="full"></button>
+    </div>
+    <div id="hint">
+      <span data-icon="drag">Trascina per ruotare</span>
+      <span data-icon="mouse">Scorri per lo zoom</span>
+      <span data-icon="pointer">Seleziona una struttura</span>
+    </div>
+  </footer>
+  <div id="status" role="status" hidden></div>
+</main>
+<aside id="panel" aria-labelledby="heading" hidden>
+  <div class="panel-top">
+    <button id="back" class="back"></button>
+    <button id="close" class="icon-btn" aria-label="Chiudi pannello" data-icon="close" title="Chiudi"></button>
+  </div>
+  <div id="body"></div>
+  <div id="actions"></div>
+</aside>
+<script src="app.js"></script>
+<!-- Licenze di Three.js e Inter in LICENSE.txt -->
+</body></html>
