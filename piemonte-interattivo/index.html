@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cartina interattiva del Piemonte | La Scuola Amica</title>
+  <meta name="description" content="La cartina del Piemonte come la mappa di un gioco di strategia: esagoni da 2 km, 47 città, Alpi, Langhe, parchi e siti UNESCO da dati pubblici.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <!-- italciv (mappa del Piemonte): adattamento all'Italia di usaciv di Andrej Karpathy (https://karpathy.ai/usaciv/), licenza MIT in LICENSE.txt. -->
+  <link rel="canonical" href="https://lascuolaamica.it/piemonte-interattivo/">
+  <meta property="og:url" content="https://lascuolaamica.it/piemonte-interattivo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La Scuola Amica">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Cartina interattiva del Piemonte, come un gioco di strategia">
+  <meta property="og:description" content="Il Piemonte vero disegnato come una mappa 4X: esagoni da 2 km, i 1.180 comuni, 47 città con rese, lenti e risorse, tutto da dati pubblici (ISTAT, Eurostat, MEF, INGV, ISPRA, OpenStreetMap).">
+  <meta property="og:image" content="https://lascuolaamica.it/piemonte-interattivo/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mappa a esagoni del Piemonte con gli stendardi delle città, nello stile di un gioco di strategia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cartina interattiva del Piemonte, come un gioco di strategia">
+  <meta name="twitter:description" content="Alpi, Langhe, Po, città, parchi e siti UNESCO su una mappa a esagoni da 2 km, da dati pubblici.">
+  <meta name="twitter:image" content="https://lascuolaamica.it/piemonte-interattivo/og-image.png">
+  <meta name="twitter:image:alt" content="Mappa a esagoni del Piemonte con gli stendardi delle città, nello stile di un gioco di strategia">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/guida.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/piemonte-interattivo/#risorsa",
+   "name": "Cartina interattiva del Piemonte",
+   "url": "https://lascuolaamica.it/piemonte-interattivo/",
+   "description": "La cartina del Piemonte come la mappa di un gioco di strategia: esagoni da 2 km, 47 città, Alpi, Langhe, parchi e siti UNESCO da dati pubblici.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Mappa interattiva",
+   "educationalLevel": "Scuola primaria",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "teacher"
+   },
+   "about": [
+    "Geografia del Piemonte",
+    "Regioni italiane"
+   ],
+   "image": "https://lascuolaamica.it/piemonte-interattivo/og-image.png",
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   },
+   "isBasedOn": {
+    "@type": "SoftwareSourceCode",
+    "name": "usaciv",
+    "url": "https://karpathy.ai/usaciv/",
+    "author": {
+     "@type": "Person",
+     "name": "Andrej Karpathy"
+    },
+    "license": "https://opensource.org/license/mit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cartina interattiva del Piemonte",
+     "item": "https://lascuolaamica.it/piemonte-interattivo/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <h1 class="sr-only">Cartina interattiva del Piemonte</h1>
+  <header id="topbar">
+    <div class="brand" title="Piemonte"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">Piemonte</span></div>
+    <div id="yields" class="yields" aria-label="Rese regionali"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Cerca città e comuni" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Cerca città e comuni (/ o Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-guida" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="guida">Guida</button>
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Condividi questa vista" title="Condividi: copia un link o scarica un'immagine"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Aiuto su tastiera e mouse" title="Aiuto (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Apri l'Almanacco" title="Cosa significa ogni numero e da dove viene"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="Mappa a esagoni del Piemonte"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Dettagli"></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Scegli una lente"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Legenda della lente"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Lenti della mappa">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Risorse sulle caselle (R)" title="Mostra o nascondi le risorse sulle caselle (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimappa: clic per saltare" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Mostra la minimappa"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Risultati della ricerca" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Condividi" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Rapporto regionale" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Almanacco">
+      <button class="close icon-btn" data-close aria-label="Chiudi l'Almanacco">✕</button>
+      <nav id="pedia-nav" aria-label="Pagine dell'Almanacco"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="guida" class="modal" hidden>
+    <section class="guida-card panel" role="dialog" aria-modal="true" aria-labelledby="guida-titolo" tabindex="-1">
+      <button class="close icon-btn" data-chiudi aria-label="Chiudi la guida">✕</button>
+      <h2 id="guida-titolo">Cartina interattiva del Piemonte</h2>
+      <p>È il Piemonte vero, disegnato come la mappa di un gioco di strategia. Gli esagoni hanno il lato di 2 km, un terzo di quelli della <a href="/italia-interattiva/">cartina dell'Italia</a>: così si vedono le valli alpine, le colline delle Langhe e del Monferrato e la pianura del riso intorno a Vercelli e Novara. I colori seguono il rilievo e l'uso del suolo. Sulla mappa ci sono anche i fiumi e i laghi, le città, le autostrade, le ferrovie e gli aeroporti. Fuori dai confini la terra resta grigia.</p>
+      <h3>Come usarla in classe</h3>
+      <p>La mappa è pensata per un adulto che spiega, per esempio alla LIM. Si può partire da una provincia, seguire il Po e i suoi affluenti, poi cercare il proprio comune con la ricerca in alto (tasto /): tutti i 1.180 comuni del Piemonte hanno un esagono. Le Meraviglie segnano i parchi nazionali, i musei più visitati, le università e i siti UNESCO. Le Lenti colorano i comuni secondo un dato, come la zona sismica o il rischio di frane e alluvioni.</p>
+      <p>Molti numeri, come il PIL o i posti di lavoro per settore, sono dati da adulti: conviene scegliere insieme che cosa guardare.</p>
+      <h3>Le città</h3>
+      <p>Le città sono i 47 comuni con almeno 15.000 abitanti, tra cui gli otto capoluoghi di provincia. Con un clic su una città si apre la sua scheda: abitanti, lavoro ed economia. Il PIL di una città è una stima, ottenuta dividendo quello della regione in base ai posti di lavoro; disoccupazione, laureati e pendolari vengono dal censimento del 2011.</p>
+      <h3>Da dove vengono i dati</h3>
+      <p>Tutti i numeri vengono da fonti pubbliche: ISTAT, Eurostat, Ministero dell'Economia e delle Finanze, Ministero della Cultura, INGV, ISPRA e OpenStreetMap. L'Almanacco della mappa indica per ogni dato la fonte e la licenza.</p>
+      <h3>Chi l'ha fatta</h3>
+      <p class="guida-crediti">Adattamento al Piemonte di <a href="/chi-siamo">Mattia Boero</a> per <a href="/">La Scuola Amica</a>. Il progetto originale è <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener noreferrer">usaciv</a> di Andrej Karpathy, che disegna allo stesso modo gli Stati Uniti: codice e grafica sono suoi, con <a href="LICENSE.txt">licenza MIT</a>. Il codice di questa versione è su <a href="https://github.com/mattiaboero/lascuolaamica/tree/main/piemonte-interattivo" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      <div class="guida-azioni"><button class="btn" data-chiudi>Esplora la mappa</button></div>
+    </section>
+  </div>
+
+  <div id="loading">Rilevamento del territorio…</div>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/guida.js"></script>
+</body>
+</html>

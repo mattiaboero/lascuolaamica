@@ -304,6 +304,11 @@ header{text-align:center;margin-bottom:48px;}
   background:linear-gradient(145deg,#9c3b2c,#a64130);
   box-shadow:0 12px 40px rgba(156,59,44,.45),0 0 0 4px rgba(255,255,255,.3);
 }
+/* Cartina del Piemonte card — verde abete delle valli alpine, testo bianco >=4.5:1 */
+.card-piemonte{
+  background:linear-gradient(145deg,#1f6b66,#23736d);
+  box-shadow:0 12px 40px rgba(31,107,102,.45),0 0 0 4px rgba(255,255,255,.3);
+}
 
 /* Sistema Solare card — nera come lo spazio della pagina, uguale in entrambe le
    palette (la scena 3D e' scura anche in Okabe-Ito). Le stelle sono puntini
@@ -407,6 +412,7 @@ header{text-align:center;margin-bottom:48px;}
 .card-spazio .card-btn{color:#0a0f1f;}
 .card-nina .card-btn{color:#2b6a9e;}
 .card-italia .card-btn{color:#9c3b2c;}
+.card-piemonte .card-btn{color:#1f6b66;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{
