@@ -13,6 +13,9 @@
   `poster.webp`) con la testa SEO di `scripts/cellula-umana-head.html`.
   Licenze di Three.js e Inter in `LICENSE.txt`. `og-image.png` viene da
   `Anteprima.png` del progetto.
+- Testo statico per i motori di ricerca nel pannello nascosto (`#body`):
+  le 18 strutture con la loro introduzione, i quattro percorsi e i link a
+  home, scienze e Sistema Solare. L'app lo sostituisce alla prima apertura.
 - Home: scheda «Cellula umana 3D» (`.card-cellula`, blu notte e viola)
   subito dopo il Sistema Solare, voce nell'elenco delle pagine e `hasPart`
   nel JSON-LD.

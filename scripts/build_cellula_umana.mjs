@@ -9,6 +9,7 @@
 import { build } from 'esbuild';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const SRC = path.resolve(process.argv[2] || '../../cellula umana');
 const DST = path.resolve('cellula-umana');
@@ -43,6 +44,22 @@ const [threeLic, interLic] = await Promise.all([
 ]);
 await writeFile(path.join(DST, 'LICENSE.txt'), 'Three.js\n' + threeLic + '\nInter\n' + interLic);
 
+// Testo statico per i motori di ricerca: senza clic la pagina avrebbe solo i
+// nomi dei pulsanti. Va nel pannello nascosto (#body), che l'app sostituisce
+// alla prima apertura: stesso schema della guida nascosta di /italia-interattiva/.
+const { parts, tours } = await import(pathToFileURL(path.join(SRC, 'src/contents.js')).href);
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const statico = [
+  '<h2>La cellula umana in 3D</h2>',
+  '<p>Un modello 3D di una cellula umana con il nucleo, in interfase, da ruotare e ingrandire. Ogni struttura ha una scheda che spiega a cosa serve e che cosa si vede nel modello. Colori, trasparenze, dimensioni e numero degli organelli sono semplificati per renderli riconoscibili.</p>',
+  '<h3>Le strutture della cellula</h3>',
+  '<dl>' + Object.values(parts).map((p) => '<dt>' + esc(p.name) + '</dt><dd>' + esc(p.intro) + '</dd>').join('') + '</dl>',
+  '<h3>Percorsi guidati</h3>',
+  '<ul>' + tours.map((t) => '<li>' + esc(t.name) + ': ' + esc(t.desc) + '</li>').join('') + '</ul>',
+  '<p>Alla fine c’è un quiz di sei domande con le spiegazioni. Altre pagine di scienze su <a href="/">La Scuola Amica</a>: il <a href="/scienze">quiz di scienze</a> e il <a href="/sistema-solare">Sistema Solare in 3D</a>.</p>',
+].join('\n');
+if (Object.keys(parts).length !== 18) throw new Error('contents.js: attese 18 strutture, trovate ' + Object.keys(parts).length);
+
 const head = await readFile(path.resolve('scripts/cellula-umana-head.html'), 'utf8');
 let html = await read('src/template.html');
 html = html
@@ -50,8 +67,9 @@ html = html
   .replace(/<link rel="icon"[^>]*>\n/, '')
   .replace('<style>/*CSS*/</style>', () => head.trim() + '\n<link rel="stylesheet" href="style.css">')
   .replace('<script>/*JS*/</script>', '<script src="app.js"></script>')
+  .replace('<div id="body"></div>', () => '<div id="body">\n' + statico + '\n</div>')
   .replace('<!-- CREDITS -->', '<!-- Licenze di Three.js e Inter in LICENSE.txt -->');
-for (const resto of ['/*CSS*/', '/*JS*/', 'CREDITS -->']) {
+for (const resto of ['/*CSS*/', '/*JS*/', 'CREDITS -->', '<div id="body"></div>']) {
   if (html.includes(resto)) throw new Error('template.html: segnaposto non sostituito: ' + resto);
 }
 await writeFile(path.join(DST, 'index.html'), html);
