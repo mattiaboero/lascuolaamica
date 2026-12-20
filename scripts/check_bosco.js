@@ -12,7 +12,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SOURCE = path.join(ROOT, 'js', 'bosco.js');
 // Pezzi in js/bosco/, nell'ordine di bosco.html: il core li legge da window.SA.
-const PEZZI = ['parole', 'tinte', 'acqua', 'sessione'].map(function (nome) { return path.join(ROOT, 'js', 'bosco', nome + '.js'); });
+const PEZZI = ['parole', 'tinte', 'acqua', 'sessione', 'figure'].map(function (nome) { return path.join(ROOT, 'js', 'bosco', nome + '.js'); });
 
 function loadGame() {
   const noop = function () {};
@@ -575,8 +575,11 @@ async function checkCancelloTempo(game) {
 }
 
 function checkGlyphs(game) {
-  const source = fs.readFileSync(SOURCE, 'utf8');
-  const block = source.slice(source.indexOf('const LETTERS = {'), source.indexOf('const PUDDLE_W'));
+  // Il font a pixel sta in js/bosco/figure.js dalla 4.31.2.
+  const source = fs.readFileSync(path.join(ROOT, 'js', 'bosco', 'figure.js'), 'utf8');
+  const inizio = source.indexOf('const LETTERS = {');
+  assert.ok(inizio !== -1, 'LETTERS non trovato in js/bosco/figure.js');
+  const block = source.slice(inizio, source.indexOf('};', inizio));
   const needed = new Set(['?']);
   game.parole.forEach(function (entry) {
     entry.word.split('').forEach(function (l) { needed.add(l); });
