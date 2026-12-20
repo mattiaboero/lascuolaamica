@@ -8,29 +8,14 @@ const JSON_DIR = path.join(__dirname, '..', 'json');
 
 // Dati dei controlli (errori comuni, liste di nomi, GRAMMATICA): scripts/lint_content/regole.js.
 const {
-  COMMON_MISTAKES, TYPOS, GENERATOR_META, SELF_CONTRADICTION, ANOMALOUS_ACCENT, DANGLING_REFERENCE,
-  NOMI_MASCHILI, NOMI_PERSONA_F, NOMI_PERSONA_M, GRAMMATICA,
+  COMMON_MISTAKES, TYPOS, ANOMALOUS_ACCENT, NOMI_MASCHILI, NOMI_PERSONA_F, NOMI_PERSONA_M,
+  GRAMMATICA,
 } = require('./lint_content/regole');
+const controlliBase = require('./lint_content/controlli-base');
 
 function checkQuestion(subject, classNum, area, question, options, answer, explanation, difficulty, active) {
   const errors = [];
-
-  // Check field presence and type
-  if (!question || typeof question !== 'string' || !question.trim()) {
-    errors.push({ level: 'error', field: 'question', msg: 'question is empty' });
-  }
-
-  // F3 QA red flags — these are blocking because they signal broken or leaked content.
-  const fullText = `${question || ''} ${explanation || ''} ${(options || []).join(' ')}`;
-  if (GENERATOR_META.test(fullText)) {
-    errors.push({ level: 'error', field: 'text', msg: 'generator meta-text leaked into content' });
-  }
-  if (explanation && SELF_CONTRADICTION.test(explanation)) {
-    errors.push({ level: 'error', field: 'explanation', msg: 'self-contradictory "all options qualify" explanation' });
-  }
-  if (question && DANGLING_REFERENCE.test(question)) {
-    errors.push({ level: 'error', field: 'question', msg: 'dangling cross-reference in question (e.g. "domanda n.X" / "vedi sopra") — quiz questions must be self-contained' });
-  }
+  controlliBase(subject, classNum, area, question, options, answer, explanation, difficulty, active, errors);
   // Dal lotto 21: apostrofi e virgolette tipografiche. Il corpus usa le forme
   // dritte (16.986 apostrofi e 2.342 virgolette) e ne aveva 102 curve, entrate
   // da copia-incolla. I caporali «» restano ammessi: sono l'oggetto degli
@@ -1635,28 +1620,6 @@ function checkQuestion(subject, classNum, area, question, options, answer, expla
   }
   if (isItalianText && ANOMALOUS_ACCENT.test(`${question || ''} ${explanation || ''}`)) {
     errors.push({ level: 'warn', field: 'text', msg: 'anomalous accent character (í/ú/ì) in Italian text' });
-  }
-
-  if (!Array.isArray(options) || options.length !== 4) {
-    errors.push({ level: 'error', field: 'options', msg: `options must be array of 4 items, got ${options ? options.length : 'null'}` });
-  }
-
-  if (!answer || typeof answer !== 'string' || !answer.trim()) {
-    errors.push({ level: 'error', field: 'answer', msg: 'answer is empty' });
-  } else if (options && Array.isArray(options) && !options.includes(answer)) {
-    errors.push({ level: 'error', field: 'answer', msg: 'answer not in options' });
-  }
-
-  if (!explanation || typeof explanation !== 'string' || !explanation.trim()) {
-    errors.push({ level: 'warn', field: 'explanation', msg: 'explanation is empty or missing' });
-  }
-
-  if (difficulty === null || difficulty === undefined || ![1, 2, 3].includes(difficulty)) {
-    errors.push({ level: 'error', field: 'difficulty', msg: `difficulty must be 1, 2, or 3, got ${difficulty}` });
-  }
-
-  if (!area || typeof area !== 'string' || !area.trim()) {
-    errors.push({ level: 'warn', field: 'area', msg: 'area is empty or missing' });
   }
 
   // Italian linguistic checks (only for IT subjects)
