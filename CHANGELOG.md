@@ -1,5 +1,22 @@
 # Changelog Repo
 
+## Non rilasciato - 2026-12-20
+
+### Changed
+- Solo sviluppo, nessun file in produzione: `scripts/lint_content.js` è
+  diviso in più file, con gli stessi errori e avvisi. Da 2.366 righe passa
+  a 149 (`checkQuestion`, `processSubject`, `main`). In
+  `scripts/lint_content/` vanno `regole.js` (errori comuni, regex, liste di
+  nomi, `GRAMMATICA`) e otto gruppi di controlli per argomento: `base`,
+  `testo`, `grammatica`, `consegna`, `opzioni`, `spiegazioni`, `matematica`
+  e `inglese`. I 101 controlli passano senza modifiche. Raggruppati per
+  argomento, i messaggi di una stessa domanda possono uscire in un ordine
+  diverso; numero di errori, avvisi e codice di uscita restano uguali.
+  `scripts/check_grammar_rules.js` prende `GRAMMATICA` con `require` da
+  `regole.js` invece di eseguire con `vm` la testa di `lint_content.js`,
+  e cerca lì le liste `NOMI_PERSONA_F` e `NOMI_PERSONA_M`. Niente bump di
+  versione.
+
 ## 4.31.2 - 2026-12-20
 
 ### Changed
