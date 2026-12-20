@@ -9,6 +9,13 @@
     da bosco.css (vedi readPalette), cosi' la modalita' accessibile Okabe-Ito
     ridipinge il bosco senza toccare questo file. Stesso meccanismo di
     js/breakout.js.
+
+    I pezzi che non tengono lo stato della partita stanno in js/bosco/ e si
+    caricano prima di questo file: parole (banco e regole), tinte (palette),
+    acqua (pozzanghere), sessione (memoria delle abilita' e partita) e figure
+    (font, primitive e personaggi). Ognuno espone un oggetto o una funzione su
+    window.SA. Qui restano stato, scena, audio, DOM, overlay, gioco, disegno,
+    input e init.
   */
 
   const SA = window.SA = window.SA || {};

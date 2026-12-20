@@ -1,5 +1,22 @@
 # Changelog Repo
 
+## 4.31.2 - 2026-12-20
+
+### Changed
+- Il gioco del bosco è diviso in più file, senza cambiare comportamento.
+  Da `js/bosco.js` (2.691 righe, ora 1.711) escono cinque pezzi in
+  `js/bosco/`: `parole.js` (banco parole, etichette, regole, confusioni,
+  messaggi d'errore), `tinte.js` (palette letta da `bosco.css`),
+  `acqua.js` (onde delle pozzanghere), `sessione.js` (memoria delle
+  abilità, round e partita) e `figure.js` (font a pixel, primitive di
+  disegno e personaggi). Ogni pezzo espone un oggetto o una funzione su
+  `window.SA`; `SA.bosco` espone gli stessi nomi di prima. `bosco.html`
+  carica i pezzi con `defer` prima del motore, `sw.js` li mette nel
+  precache e `scripts/check_bosco.js` li carica prima del core e cerca il
+  font in `js/bosco/figure.js`. Il canvas del bosco, a parità di parole
+  e tempo dei frame, ha gli stessi pixel di prima in palette standard e
+  Okabe-Ito.
+
 ## 4.31.1 - 2026-12-19
 
 ### Changed
