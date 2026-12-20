@@ -45,7 +45,7 @@ Le domande dei bonus e del salvataggio pallina pescano dallo stesso pool delle 8
 
 ## Gioco di ortografia: Il Bosco delle Lettere
 
-Un gioco di ortografia su [/bosco](https://lascuolaamica.it/bosco), per la 2ª e la 3ª. Motore Canvas 2D vanilla indipendente (`js/bosco.js`), scena disegnata interamente via codice: nessuno sprite, nessuno sfondo raster.
+Un gioco di ortografia su [/bosco](https://lascuolaamica.it/bosco), per la 2ª e la 3ª. Motore Canvas 2D vanilla indipendente (`js/bosco.js`, con banco parole, tinte, acqua, sessione e figure in `js/bosco/`), scena disegnata interamente via codice: nessuno sprite, nessuno sfondo raster.
 
 Il bambino esplora una radura, raccoglie il cartello con il gruppo di lettere giusto e lo porta al tabellone. Due modi di giocare:
 
@@ -54,7 +54,7 @@ Il bambino esplora una radura, raccoglie il cartello con il gruppo di lettere gi
 
 Il banco è di 129 parole su 10 famiglie ortografiche — GN, GLI, SCE/SCI, CHE/CHI, GHE/GHI, QU, CQU, doppie, accento, vocale in mezzo — ciascuna con la sua regola in parole semplici e distrattori scelti fra gli errori che i bambini fanno davvero (`GNI` per `GN`, `CU` per `QU`, la vocale nuda al posto di quella accentata). Il gioco ricorda quali famiglie vanno meno bene e le ripropone più spesso, con recupero spaziato. Sintesi vocale per ascoltare la parola, sei premi dedicati nella bacheca condivisa.
 
-Il modello (parole, confini della radura, simulazione dell'acqua) è verificato da `scripts/check_bosco.js`, che carica `js/bosco.js` senza canvas.
+Il modello (parole, confini della radura, simulazione dell'acqua) è verificato da `scripts/check_bosco.js`, che carica `js/bosco/*.js` e `js/bosco.js` senza canvas.
 
 ---
 
@@ -129,6 +129,7 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 ├── js/
 │   ├── breakout.js         # Motore Canvas 2D del gioco arcade
 │   ├── bosco.js            # Motore Canvas 2D del gioco di ortografia
+│   ├── bosco/              # Pezzi del gioco di ortografia caricati prima del motore
 │   ├── rewards.js          # Motore premi locale
 │   ├── quiz/               # Pezzi del motore quiz caricati prima del core
 │   └── <subject>-page.js   # Config materia dichiarativa

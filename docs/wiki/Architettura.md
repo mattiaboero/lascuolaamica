@@ -25,6 +25,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 | `shared.js` | Footer, modali, log aggiornamenti, palette colori |
 | `subject-quiz-core.js` | Motore quiz runtime condiviso per tutte le 8 materie |
 | `js/quiz/*.js` | Pezzi del motore caricati prima del core: risposte, scelta delle domande, audio, «Ascolta», riepilogo progressi |
+| `js/bosco/*.js` | Pezzi del gioco /bosco caricati prima di `js/bosco.js`: banco parole, tinte, acqua, sessione, figure |
 | `js/<subject>-page.js` | Config materia dichiarativa (`window.SA.subjectConfig`) |
 | `questions-loader.js` | Caricamento e parsing dataset JSON |
 | `sw.js` | Service Worker: cache PWA, fallback offline, clean URLs |
@@ -139,12 +140,13 @@ Riferimento storico: `CHANGELOG.md` release 4.11.0 e 4.12.0.
 
 ## Gioco di ortografia: Il Bosco delle Lettere
 
-`/bosco` (`bosco.html` + `bosco.css` + `js/bosco.js`) è un gioco di ortografia per la 2ª e la 3ª, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**, come il gioco arcade.
+`/bosco` (`bosco.html` + `bosco.css` + `js/bosco.js` con i pezzi in `js/bosco/`) è un gioco di ortografia per la 2ª e la 3ª, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**, come il gioco arcade.
 
 **Differenze rispetto a Spacca-Muri:**
 
-- **Dati propri.** Non usa `questions-loader.js`: il banco di 129 parole vive dentro `js/bosco.js` (`PAROLE`), con `skill`, classe, difficoltà, indizio e distrattori per parola. È l'unico contenuto del sito che non sta in `json/`, perché non è una domanda a risposta multipla ma una parola con un buco.
-- **Modello verificabile senza canvas.** `init()` esce subito se non trova `#boscoCanvas` e il modello è esposto su `SA.bosco`: `scripts/check_bosco.js` lo carica con `window`/`document` finti e verifica banco parole, confini della radura e simulazione dell'acqua. È in `npm run verify`.
+- **Dati propri.** Non usa `questions-loader.js`: il banco di 129 parole vive in `js/bosco/parole.js` (`PAROLE`), con `skill`, classe, difficoltà, indizio e distrattori per parola. È l'unico contenuto del sito che non sta in `json/`, perché non è una domanda a risposta multipla ma una parola con un buco.
+- **Motore in più file (dalla 4.31.2).** `js/bosco.js` tiene stato, scena, audio, DOM, gioco, disegno e input. Cinque pezzi in `js/bosco/` si caricano prima con `defer`: `parole.js` (`SA.boscoParole`), `tinte.js` (`SA.boscoTinte`), `acqua.js` (`SA.boscoWater`), `sessione.js` (`SA.boscoSessione`) e `figure.js` (`SA.boscoFigure`). Le funzioni ricevono dal core quello che usano (helper di storage, `scene`, `state`); `SA.bosco` espone gli stessi nomi di prima. Sono nel precache di `sw.js`.
+- **Modello verificabile senza canvas.** `init()` esce subito se non trova `#boscoCanvas` e il modello è esposto su `SA.bosco`: `scripts/check_bosco.js` carica i pezzi e il core con `window`/`document` finti e verifica banco parole, confini della radura e simulazione dell'acqua. È in `npm run verify`.
 - **Distrattori confondibili per costruzione.** `CONFUSIONI` elenca, per ciascuna delle 10 famiglie ortografiche, gli errori che i bambini fanno davvero (`GNI` per `GN`, `CU` per `QU`, la vocale nuda al posto di quella accentata). Il controllo verifica che i distrattori del banco restino dentro quelle famiglie invece di scivolare verso lettere a caso quando si aggiungono parole.
 - **Due modalità sullo stesso banco.** `parola` va dal suono al segno (parola bucata sul tabellone, cartelli nella radura), `suono` fa il contrario (gruppo sul tabellone, tre parole intere nella radura). La modalità scelta è in `localStorage` (`lascuolaamica_bosco_modalita_v1`), insieme a classe, audio e memoria delle abilità.
 - **Memoria per abilità e recupero spaziato.** `lascuolaamica_bosco_abilita_v1` tiene precisione e ultimo incontro per famiglia; `pescaPesata()` ripropone più spesso le famiglie deboli, `daRipassare()` le riporta dopo un intervallo.
