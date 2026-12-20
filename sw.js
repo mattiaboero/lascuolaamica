@@ -123,6 +123,7 @@ const OPTIONAL_PRECACHE_URLS = [
   '/js/sistema-solare/strumenti.js',
   '/js/sistema-solare/testi.js',
   '/js/sistema-solare/ascolto.js',
+  '/js/sistema-solare/schede.js',
   '/js/sistema-solare.js',
   '/js/gioco-tabelline-atlante.js',
   '/js/gioco-tabelline-livelli.js',
