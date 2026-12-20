@@ -111,6 +111,7 @@ const OPTIONAL_PRECACHE_URLS = [
   '/js/scienze-page.js',
   '/js/italiano-page.js',
   '/js/breakout.js',
+  '/js/bosco/parole.js',
   '/js/bosco.js',
   '/js/sistema-solare-dati.json',
   '/js/sistema-solare-testi.json',

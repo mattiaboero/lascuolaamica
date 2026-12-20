@@ -11,6 +11,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SOURCE = path.join(ROOT, 'js', 'bosco.js');
+// Pezzi in js/bosco/, nell'ordine di bosco.html: il core li legge da window.SA.
+const PEZZI = ['parole'].map(function (nome) { return path.join(ROOT, 'js', 'bosco', nome + '.js'); });
 
 function loadGame() {
   const noop = function () {};
@@ -36,6 +38,7 @@ function loadGame() {
   global.requestAnimationFrame = function () { return 0; };
   global.cancelAnimationFrame = noop;
 
+  PEZZI.forEach(function (file) { require(file); });
   require(SOURCE);
   const api = global.window.SA.bosco;
   assert.ok(api, 'js/bosco.js deve esporre SA.bosco');
