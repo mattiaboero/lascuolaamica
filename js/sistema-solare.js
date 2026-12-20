@@ -81,18 +81,10 @@
 
   /* ------------------------------------------------------- etichette */
 
-  const NOMI_TIPO = {
-    stella: 'Stella',
-    pianeta: 'Pianeta',
-    'pianeta-nano': 'Pianeta nano',
-    luna: 'Luna',
-    asteroide: 'Asteroide',
-    cometa: 'Cometa',
-    'oggetto-kuiper': 'Oggetto della fascia di Kuiper',
-    'buco-nero': 'Buco nero',
-    stazione: 'Stazione spaziale',
-    sonda: 'Sonda spaziale'
-  };
+  // Nomi dei tipi e numeri detti a parole: js/sistema-solare/testi.js.
+  const {
+    NOMI_TIPO, distanzaKm, di, a, durataUmana, tempoLuce, temperaturaLeggibile, inclinazioneLeggibile,
+  } = SA.ssTesti({ fmt, LUCE_KMS, TERRA });
 
   // In che ordine si viaggia con Precedente / Successivo: dal Sole verso
   // l'esterno, con i pianeti nani al loro posto.
@@ -209,14 +201,6 @@
     });
   }
 
-  /* ------------------------------------------------------- calcoli */
-
-  function distanzaKm(km) {
-    if (km >= 1e9) return fmt(km / 1e9, 2) + ' miliardi di km';
-    if (km >= 1e6) return fmt(km / 1e6, 1) + ' milioni di km';
-    return fmt(km) + ' km';
-  }
-
   /* ------------------------------------------------------- scheda */
 
   let motore = null;
@@ -241,201 +225,10 @@
     ]);
   }
 
-  // Audio: se esiste il file registrato (assets/sistema-solare/audio/<id>.mp3,
-  // elencato in DATI.audio solo se il testo non e' cambiato da quando e' stato
-  // registrato) si usa quello; altrimenti la voce del browser.
-  //
-  // Un solo ascolto alla volta, con tre stati che tutti i pulsanti «Ascolta»
-  // mostrano (data-ascolta="tipo:id"): fermo -> «🔈 Ascolta», in corso ->
-  // «⏸ Pausa», in pausa -> «▶ Riprendi».
-  const ascolto = { chiave: null, stato: 'fermo', audio: null, fine: null };
-
-  // Il testo si legge con un audio registrato o con una voce installata sul
-  // dispositivo (SA.voice in shared.js, mai voci di rete). Senza nessuno dei
-  // due il pulsante resta nascosto.
-  const haAudio = (id) => !!(DATI.audio && DATI.audio[id]);
-  const voceIt = () => !!(SA.voice && SA.voice.available('it'));
-
-  function aggiornaPulsantiAscolto() {
-    document.querySelectorAll('[data-ascolta]').forEach((b) => {
-      b.hidden = !haAudio(b.dataset.ascolta.slice(2)) && !voceIt();
-      const mio = b.dataset.ascolta === ascolto.chiave;
-      const st = mio ? ascolto.stato : 'fermo';
-      const [icona, parola] = (st === 'in-corso' ? '⏸ Pausa' : (st === 'pausa' ? '▶ Riprendi' : '🔈 Ascolta')).split(' ');
-      b.replaceChildren(document.createTextNode(icona + ' '), el('span', { classe: 'ss-btn-testo', testo: parola }));
-      // Stato solo visivo (data-attivo): l'etichetta cambia gia', e con anche
-      // aria-pressed VoiceOver leggeva «Pausa, selezionato».
-      b.dataset.attivo = st === 'in-corso' ? 'true' : 'false';
-      b.setAttribute('aria-label', st === 'in-corso' ? 'Metti in pausa la lettura' : (st === 'pausa' ? 'Riprendi la lettura' : 'Ascolta la scheda'));
-    });
-  }
-
-  function finito() {
-    const cb = ascolto.fine;
-    ascolto.chiave = null;
-    ascolto.stato = 'fermo';
-    ascolto.audio = null;
-    ascolto.fine = null;
-    aggiornaPulsantiAscolto();
-    if (cb) cb();
-  }
-
-  function fermaAudio() {
-    ascolto.fine = null;
-    if (ascolto.audio) ascolto.audio.pause();
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    ascolto.chiave = null;
-    ascolto.stato = 'fermo';
-    ascolto.audio = null;
-    aggiornaPulsantiAscolto();
-  }
-
-  // Legge tipo:id dall'inizio. fine() viene chiamata quando la lettura finisce
-  // da sola (serve al viaggio guidato), non quando la si ferma.
-  function parla(id, testo, fine, tipo) {
-    fermaAudio();
-    ascolto.chiave = (tipo || 'c') + ':' + id;
-    ascolto.stato = 'in-corso';
-    ascolto.fine = fine || null;
-    aggiornaPulsantiAscolto();
-    const file = DATI.audio && DATI.audio[id];
-    if (file) {
-      const au = new window.Audio('/assets/sistema-solare/audio/' + file);
-      ascolto.audio = au;
-      au.onended = () => { if (ascolto.audio === au) finito(); };
-      au.onerror = () => { if (ascolto.audio === au) { ascolto.audio = null; parlaBrowser(testo); } };
-      au.play().catch(() => { if (ascolto.audio === au) { ascolto.audio = null; parlaBrowser(testo); } });
-      return;
-    }
-    parlaBrowser(testo);
-  }
-
-  function parlaBrowser(testo) {
-    const chiave = ascolto.chiave;
-    const onend = () => { if (ascolto.chiave === chiave && ascolto.stato !== 'fermo') finito(); };
-    if (!SA.voice || !SA.voice.speak(testo, { lang: 'it', rate: 0.95, onend })) finito();
-  }
-
-  function pausaAscolto() {
-    if (ascolto.stato !== 'in-corso') return;
-    if (ascolto.audio) ascolto.audio.pause();
-    else if ('speechSynthesis' in window) window.speechSynthesis.pause();
-    ascolto.stato = 'pausa';
-    aggiornaPulsantiAscolto();
-  }
-
-  function riprendiAscolto() {
-    if (ascolto.stato !== 'pausa') return;
-    if (ascolto.audio) ascolto.audio.play().catch(() => {});
-    else if ('speechSynthesis' in window) window.speechSynthesis.resume();
-    ascolto.stato = 'in-corso';
-    aggiornaPulsantiAscolto();
-  }
-
-  // Un clic su «Ascolta»: parte, mette in pausa o riprende.
-  function premiAscolta(tipo, id) {
-    const chiave = tipo + ':' + id;
-    if (ascolto.chiave === chiave && ascolto.stato === 'in-corso') pausaAscolto();
-    else if (ascolto.chiave === chiave && ascolto.stato === 'pausa') riprendiAscolto();
-    else parla(id, testoParlato(tipo, id), null, tipo);
-  }
-
-  // Il testo letto per un corpo, uno sciame o una scheda. Lo stesso testo va
-  // nel file per ElevenLabs (scripts/testi_audio_sistema_solare.py).
-  function testoParlato(tipo, id) {
-    if (tipo === 'f') {
-      const ch = DATI.film && DATI.film.capitoli.find((x) => 'film-' + x.id === id);
-      return ch ? ch.titolo + '. ' + ch.testo : '';
-    }
-    if (tipo === 'c') {
-      const c = corpi.get(id);
-      return [c.nome + '.', c.scheda.descrizione].concat(c.scheda.curiosita || []).join(' ');
-    }
-    if (tipo === 's') {
-      const x = sciami.get(id);
-      return x.nome + '. ' + x.descrizione;
-    }
-    const k = schede.get(id);
-    return k.titolo + '. ' + k.testo;
-  }
-
-  function bottoneAscolta(tipo, id) {
-    if (!('speechSynthesis' in window) && !haAudio(id)) return null;
-    const b = el('button', {
-      type: 'button',
-      classe: 'ss-btn ss-ascolta',
-      'data-ascolta': tipo + ':' + id,
-      testo: '🔈 Ascolta',
-      onclick: () => premiAscolta(tipo, id)
-    });
-    // La scheda si ricostruisce: il pulsante nuovo nasce gia' nello stato giusto.
-    window.setTimeout(aggiornaPulsantiAscolto, 0);
-    return b;
-  }
-
-  // "del Sole", "della Terra", "di Giove": i tre nomi che vogliono l'articolo.
-  const DEL = { sole: 'del Sole', terra: 'della Terra', luna: 'della Luna' };
-  const AL = { sole: 'al Sole', terra: 'alla Terra', luna: 'alla Luna' };
-  const di = (c) => DEL[c.id] || 'di ' + c.nome;
-  const a = (c) => AL[c.id] || 'a ' + c.nome;
-
-  // Durate dette come le direbbe un bambino: "24 ore e 37 minuti",
-  // "6 giorni e 9 ore", "1 anno e 11 mesi", "circa 165 anni".
-  function durataUmana(ore) {
-    const h = Math.abs(ore);
-    if (h < 1) return fmt(h * 60) + ' minuti';
-    if (h < 48) {
-      const intere = Math.floor(h);
-      const min = Math.round((h - intere) * 60);
-      if (min === 60) return (intere + 1) + ' ore';
-      return intere + (intere === 1 ? ' ora' : ' ore') + (min ? ' e ' + min + ' minuti' : '');
-    }
-    const giorni = h / 24;
-    if (giorni < 400) {
-      const g = Math.floor(giorni);
-      const resto = Math.round((giorni - g) * 24);
-      if (g >= 30 || !resto) return fmt(Math.round(giorni)) + ' giorni';
-      return g + (g === 1 ? ' giorno' : ' giorni') + ' e ' + resto + (resto === 1 ? ' ora' : ' ore');
-    }
-    const anni = giorni / 365.25;
-    if (anni >= 10) return 'circa ' + fmt(Math.round(anni)) + ' anni';
-    let a1 = Math.floor(anni);
-    let mesi = Math.round((giorni - a1 * 365.25) / 30.4375);
-    if (mesi === 12) { a1 += 1; mesi = 0; }
-    return 'circa ' + a1 + (a1 === 1 ? ' anno' : ' anni') + (mesi ? ' e ' + mesi + (mesi === 1 ? ' mese' : ' mesi') : '');
-  }
-
-  // Il tempo che la luce impiega a fare una distanza, detto per bambini.
-  function tempoLuce(km) {
-    const s = km / LUCE_KMS;
-    if (s < 90) return fmt(s) + ' secondi';
-    const min = s / 60;
-    if (min < 120) {
-      const m = Math.floor(min);
-      const sec = Math.round((min - m) * 60);
-      return m + ' minuti' + (sec ? ' e ' + sec + ' secondi' : '');
-    }
-    const ore = min / 60;
-    return 'circa ' + fmt(ore, 1) + ' ore';
-  }
-
-  function temperaturaLeggibile(t) {
-    if (!t) return null;
-    const media = t.media !== null && t.media !== undefined ? t.media : null;
-    const min = t.min !== null && t.min !== undefined ? t.min : null;
-    const max = t.max !== null && t.max !== undefined ? t.max : null;
-    if (media === null && min === null && max === null) return null;
-    const riferimento = media !== null ? media : (max !== null ? max : min);
-    let commento = '';
-    // Solo confronti con l'acqua, che ogni bambino conosce: 0 °C ghiaccia,
-    // 100 °C bolle (al livello del mare).
-    if (riferimento >= 100) commento = 'Più caldo dell\'acqua che bolle!';
-    else if (riferimento < 0) commento = riferimento <= -100 ? 'Freddissimo: molto sotto zero.' : 'Sotto zero.';
-    let valore;
-    if (min !== null && max !== null) valore = 'Da ' + fmt(min) + ' °C a ' + fmt(max) + ' °C';
-    else valore = 'Circa ' + fmt(riferimento) + ' °C';
-    return { valore, commento: (media !== null && min !== null && max !== null ? 'In media circa ' + fmt(media) + ' °C. ' : '') + commento };
-  }
+  // Audio e voce dei pulsanti «Ascolta»: js/sistema-solare/ascolto.js.
+  const {
+    aggiornaPulsantiAscolto, fermaAudio, parla, premiAscolta, testoParlato, bottoneAscolta,
+  } = SA.ssAscolto({ SA, DATI, corpi, sciami, schede, el });
 
   // "Tu su Marte": quanto segnerebbe la bilancia e quanti anni avresti.
   let etaTerra = 10;
@@ -486,12 +279,6 @@
       ris,
       el('p', { classe: 'ss-nota', testo: nota.join(' ') })
     ]);
-  }
-
-  function inclinazioneLeggibile(gradi) {
-    if (gradi === null || gradi === undefined || gradi < 60) return null;
-    if (gradi <= 120) return { valore: 'Gira sdraiato su un fianco', nota: 'Il suo asse è inclinato di ' + fmt(gradi) + '°: quello della Terra di ' + fmt(TERRA.scheda.inclinazione_asse_gradi) + '°.' };
-    return { valore: 'È quasi capovolto', nota: 'Il suo asse è inclinato di ' + fmt(gradi) + '°, e per questo gira al contrario della Terra.' };
   }
 
   // Tutti i numeri tecnici, per insegnanti e curiosi: nella scheda per i
