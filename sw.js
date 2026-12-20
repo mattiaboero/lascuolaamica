@@ -119,6 +119,8 @@ const OPTIONAL_PRECACHE_URLS = [
   '/js/bosco.js',
   '/js/sistema-solare-dati.json',
   '/js/sistema-solare-testi.json',
+  '/js/sistema-solare-motore/calcolo.js',
+  '/js/sistema-solare-motore/gpu.js',
   '/js/sistema-solare-motore.js',
   '/js/sistema-solare/strumenti.js',
   '/js/sistema-solare/testi.js',
