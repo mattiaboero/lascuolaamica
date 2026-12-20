@@ -1,5 +1,22 @@
 # Changelog Repo
 
+## 4.31.4 - 2026-12-20
+
+### Changed
+- Il motore WebGL del Sistema Solare 3D è diviso in più file, senza
+  cambiare comportamento. `js/sistema-solare-motore.js` passa da 1.878
+  a 480 righe e tiene la preparazione di WebGL, il ciclo dei fotogrammi
+  e l'oggetto restituito da `SA.SistemaMotore.crea()`. Sei pezzi in
+  `js/sistema-solare-motore/`: `calcolo.js` (tempo, vettori, matrici,
+  orbite, scale) e `gpu.js` (shader GLSL, `compila`, mesh), senza stato;
+  `texture.js` (mappe in due livelli), `geometria.js` (posizioni, ancore
+  del film, orbite, fasce, confronto), `camera.js` e `disegno.js`, che
+  `crea()` chiama con il contesto WebGL e lo stato della scena. Le righe
+  spostate sono identiche; il motore legge `texInArrivo` e `fasce` con
+  `getTexInArrivo()` e `getFasce()`. `sistema-solare.html` carica i pezzi
+  con `defer` prima del motore, `sw.js` li mette nel precache e
+  `scripts/check_sistema_solare.js` carica `calcolo.js` e `gpu.js`.
+
 ## 4.31.3 - 2026-12-20
 
 ### Changed
