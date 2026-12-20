@@ -12,7 +12,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SOURCE = path.join(ROOT, 'js', 'bosco.js');
 // Pezzi in js/bosco/, nell'ordine di bosco.html: il core li legge da window.SA.
-const PEZZI = ['parole'].map(function (nome) { return path.join(ROOT, 'js', 'bosco', nome + '.js'); });
+const PEZZI = ['parole', 'tinte'].map(function (nome) { return path.join(ROOT, 'js', 'bosco', nome + '.js'); });
 
 function loadGame() {
   const noop = function () {};
