@@ -1,8 +1,22 @@
 # Changelog Repo
 
-## Non rilasciato - 2026-12-20
+## 4.31.3 - 2026-12-20
 
 ### Changed
+- L'interfaccia del Sistema Solare 3D è divisa in più file, senza cambiare
+  comportamento. Da `js/sistema-solare.js` (2.421 righe, ora 1.495) escono
+  sei pezzi in `js/sistema-solare/`: `strumenti.js` (DOM, numeri e date,
+  annunci, movimento ridotto, memoria nel browser), `testi.js` (tipi,
+  distanze, durate, tempo della luce, temperature, assi inclinati),
+  `ascolto.js` (pulsanti «Ascolta»), `schede.js` (schede di corpi, sciami
+  e concetti, calcolatore «Tu su…»), `cartellino.js` (cartellino e
+  curiosità) e `missioni.js` (missioni e passaporto). Ogni pezzo espone
+  una funzione su `window.SA` che il core chiama con dati e helper. I
+  corpi delle funzioni sono gli stessi, tranne cinque letture di stato che
+  passano da una funzione: tre di `pesoTerra` (`getPesoTerra()`) e due di
+  `motore` nel cartellino (`getMotore()`). `sistema-solare.html` carica i
+  pezzi con `defer` prima del core, `sw.js` li mette nel precache e
+  `scripts/sw_versioni_smoke.js` rinomina `DATI.corpi` anche nei pezzi.
 - Solo sviluppo, nessun file in produzione: `scripts/lint_content.js` è
   diviso in più file, con gli stessi errori e avvisi. Da 2.366 righe passa
   a 149 (`checkQuestion`, `processSubject`, `main`). In
@@ -14,8 +28,8 @@
   diverso; numero di errori, avvisi e codice di uscita restano uguali.
   `scripts/check_grammar_rules.js` prende `GRAMMATICA` con `require` da
   `regole.js` invece di eseguire con `vm` la testa di `lint_content.js`,
-  e cerca lì le liste `NOMI_PERSONA_F` e `NOMI_PERSONA_M`. Niente bump di
-  versione.
+  e cerca lì le liste `NOMI_PERSONA_F` e `NOMI_PERSONA_M`. Esce con la
+  4.31.3 ma non tocca nessun file del sito.
 
 ## 4.31.2 - 2026-12-20
 

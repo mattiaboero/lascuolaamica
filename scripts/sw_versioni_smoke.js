@@ -13,7 +13,7 @@
 // attivo e' ancora quello di N, ma SA.version deve essere quella dell'HTML e il
 // quiz deve partire. Lo stesso per i JSON che il JS scarica con fetch: in
 // N+1 il campo «corpi» di js/sistema-solare-dati.json diventa «corpiCelesti»,
-// nel file e in js/sistema-solare.js.
+// nel file, in js/sistema-solare.js e nei suoi pezzi in js/sistema-solare/.
 //
 // Il caso di controllo, senza ?v=, deve mostrare il difetto: se non lo
 // mostra, il test non proverebbe niente.
@@ -43,7 +43,7 @@ function contenuto(file, rel) {
   if (rel === 'app-version.js') return testo.replace(/APP_VERSION = '[^']+'/, `APP_VERSION = '${rilascio.versione}'`);
   if (rel === 'sw.js') return testo + CHI_SEI + `// ${rilascio.versione}\n`;
   if (nuovo && rel === 'subject-quiz-core.js') testo = testo.split("$('qText')").join("$('qTesto')");
-  if (nuovo && rel === 'js/sistema-solare.js') testo = testo.split('DATI.corpi').join('DATI.corpiCelesti');
+  if (nuovo && (rel === 'js/sistema-solare.js' || rel.startsWith('js/sistema-solare/'))) testo = testo.split('DATI.corpi').join('DATI.corpiCelesti');
   if (nuovo && rel === 'js/sistema-solare-dati.json') {
     const dati = JSON.parse(testo);
     dati.corpiCelesti = dati.corpi;
