@@ -9,6 +9,15 @@
     partire da docs/sistema-solare/*.json, dove ogni numero ha la sua fonte),
     scaricato qui sotto con fetch.
 
+    I pezzi che non guidano la scena stanno in js/sistema-solare/ e si
+    caricano prima di questo file: strumenti (DOM, numeri, annunci, memoria),
+    testi (numeri detti a parole), ascolto (pulsanti «Ascolta»), schede
+    (schede e calcolatore «Tu su…»), cartellino (cartellino e curiosita') e
+    missioni (missioni e passaporto). Ognuno espone una funzione su window.SA
+    che questo file chiama con i dati e gli helper. Qui restano dati, regia
+    della scena (apertura, viaggio, film, confronti, etichette, tempo, vista),
+    input e avvio.
+
     Regole di questo file:
     - Nessun numero scritto qui: ogni valore mostrato viene dai dati o e' un
       calcolo esplicito su di essi (rapporti con la Terra, peso sulla bilancia,
