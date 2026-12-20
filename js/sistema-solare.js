@@ -213,7 +213,7 @@
 
   // Schede di corpi, sciami e concetti, calcolatore «Tu su…»: js/sistema-solare/schede.js.
   const { schedaCorpo, mostraScheda, schedaSciame, schedaConcetto, getPesoTerra } = SA.ssSchede({
-    $, UA_KM, G_TERRA, PALLONE_M, corpi, TERRA, SOLE, apri, mostraFatti, confronta, fmt, fmtSig, fmtData, el, annuncia,
+    $, UA_KM, G_TERRA, PALLONE_M, corpi, TERRA, SOLE, apri, mostraFatti: (c) => mostraFatti(c), confronta, fmt, fmtSig, fmtData, el, annuncia,
     distanzaKm, di, a, durataUmana, tempoLuce, temperaturaLeggibile, inclinazioneLeggibile, bottoneAscolta,
   });
 
@@ -336,133 +336,13 @@
     apri('c:' + ORDINE_VIAGGIO[k]);
   }
 
-  /* ------------------------------------------------------- cartellino */
-
-  // Il cartellino sulla scena: nome, tre numeri facili e una curiosita' alla
-  // volta. Tutto viene dalla scheda del corpo: qui si sceglie solo cosa
-  // mostrare e come dirlo in breve.
-  const CURIOSITA_MS = 8000;
-  let curiosita = { elenco: [], i: 0, ferma: false, timer: 0 };
-
-  function fattiRapidi(c) {
-    const s = c.scheda;
-    const g = corpi.get(c.genitore);
-    const f = {};
-    if (s.raggio_medio_km && c.id !== 'terra') {
-      const r = s.raggio_medio_km / TERRA.scheda.raggio_medio_km;
-      f.grandezza = '📏 ' + (r >= 1.05 ? 'Largo circa ' + fmtSig(r, 2) + ' volte la Terra'
-        : (s.raggio_medio_km * 2 >= 10 ? 'Largo ' + fmt(s.raggio_medio_km * 2) + ' km' : 'Largo ' + fmt(s.raggio_medio_km * 2, 2) + ' km'));
-    }
-    if (c.genitore === 'sole' && s.periodo_orbitale_giorni) f.anno = '🗓️ Un anno dura ' + durataUmana(s.periodo_orbitale_giorni * 24);
-    if (c.tipo === 'luna' && s.periodo_orbitale_giorni && g) f.anno = '🔄 Fa il giro ' + di(g) + ' in ' + durataUmana(s.periodo_orbitale_giorni * 24);
-    if (s.rotazione_sincrona && g) f.giorno = '🌓 Mostra sempre la stessa faccia ' + a(g);
-    else if (s.giorno_solare_ore) f.giorno = '🌗 Un giorno, dall\'alba all\'alba, dura ' + durataUmana(s.giorno_solare_ore);
-    else if (s.rotazione_siderale_ore) f.giorno = '🌗 Fa un giro su se stesso in ' + durataUmana(s.rotazione_siderale_ore) + (s.rotazione_siderale_ore < 0 ? ', al contrario' : '');
-    if (s.gravita_superficie_ms2 && c.id !== 'terra') {
-      const kg = getPesoTerra() * s.gravita_superficie_ms2 / G_TERRA;
-      f.peso = '⚖️ Qui la bilancia segnerebbe ' + fmt(kg, kg < 10 ? 1 : 0) + ' kg invece di ' + fmt(getPesoTerra());
-    }
-    if (s.lune_conosciute) f.lune = '🌙 Lune conosciute: ' + fmt(s.lune_conosciute);
-    const t = s.temperatura_c;
-    if (t && t.media !== null && t.media !== undefined) f.caldo = '🌡️ Circa ' + fmt(t.media) + ' °C';
-    if (c.tipo === 'sonda') {
-      f.partita = '🚀 Partita il ' + fmtData.format(new Date(s.lancio.data_ora_utc));
-      f.pianeti = '🪐 Ha visitato ' + (s.pianeti || []).map((pv) => (corpi.get(pv.corpo) || { nome: pv.corpo }).nome).join(', ');
-      if (s.posizione) f.lontano = '📏 Il ' + fmtData.format(new Date(s.posizione.data_utc)) + ' era a ' + fmt(s.posizione.distanza_sole_ua) + ' UA dal Sole';
-    }
-    if (c.tipo === 'stazione') {
-      if (s.quota_km) f.quota = '⬆️ Vola a circa ' + fmt(s.quota_km.tipica) + ' km di altezza';
-      if (s.velocita_kmh) f.veloce = '💨 Va a circa ' + fmt(s.velocita_kmh) + ' km all\'ora';
-      if (s.equipaggio) f.chi = '🧑‍🚀 A bordo: ' + s.equipaggio;
-    }
-    const ordine = {
-      stazione: ['anno', 'quota', 'veloce', 'chi'],
-      sonda: ['partita', 'pianeti', 'lontano'],
-      stella: ['grandezza', 'peso', 'caldo'],
-      pianeta: c.id === 'terra' ? ['giorno', 'anno', 'lune'] : ['giorno', 'anno', 'peso', 'lune'],
-      'pianeta-nano': ['giorno', 'anno', 'peso', 'grandezza'],
-      luna: ['anno', 'giorno', 'grandezza', 'peso']
-    }[c.tipo] || ['grandezza', 'anno', 'giorno'];
-    return ordine.filter((k) => f[k]).slice(0, 3).map((k) => f[k]);
-  }
-
-  function mostraCartellino(c) {
-    const box = $('ssCartellino');
-    if (!c || !motore) {
-      box.hidden = true;
-      fermaCuriosita();
-      return;
-    }
-    $('ssCartNome').textContent = c.nome;
-    $('ssCartTipo').textContent = NOMI_TIPO[c.tipo] + (c.tipo === 'luna' || c.tipo === 'stazione' ? ' ' + di(corpi.get(c.genitore)) : '');
-    impostaMini($('ssCartMini'), c);
-    $('ssCartMini').hidden = false;
-    mostraFatti(c);
-    curiosita.elenco = (c.scheda.curiosita || []).slice();
-    curiosita.i = 0;
-    $('ssCartCuriosita').hidden = !curiosita.elenco.length;
-    box.hidden = false;
-    mostraCuriosita();
-    programmaCuriosita();
-  }
-
-  // Cartellino per sciami e schede: righe date e il testo spezzato in frasi,
-  // che scorrono come le curiosita'.
-  function mostraCartellinoTesto(nome, righe, testo) {
-    if (!motore) return;
-    $('ssCartNome').textContent = nome;
-    $('ssCartTipo').textContent = righe.length ? 'Stelle cadenti' : 'Da sapere';
-    $('ssCartMini').hidden = true;
-    $('ssCartDati').replaceChildren(...righe.filter(Boolean).map((t) => {
-      const [icona, ...resto] = t.split(' ');
-      return el('li', {}, [el('span', { 'aria-hidden': 'true', testo: icona + ' ' }), document.createTextNode(resto.join(' '))]);
-    }));
-    curiosita.elenco = (testo.match(/[^.!?]+[.!?]+/g) || [testo]).map((x) => x.trim()).filter(Boolean);
-    curiosita.i = 0;
-    $('ssCartCuriosita').hidden = !curiosita.elenco.length;
-    $('ssCartellino').hidden = false;
-    mostraCuriosita();
-    programmaCuriosita();
-  }
-
-  function mostraFatti(c) {
-    $('ssCartDati').replaceChildren(...fattiRapidi(c).map((t) => {
-      // L'emoji e' decorativa: allo screen reader arriva solo la frase.
-      const [icona, ...resto] = t.split(' ');
-      return el('li', {}, [el('span', { 'aria-hidden': 'true', testo: icona + ' ' }), document.createTextNode(resto.join(' '))]);
-    }));
-  }
-
-  function mostraCuriosita() {
-    if (!curiosita.elenco.length) return;
-    $('ssCartTesto').textContent = curiosita.elenco[curiosita.i % curiosita.elenco.length];
-  }
-
-  // Sul telefono il cartellino copre la scena: con ✕ o con Esc resta solo il
-  // nome, anche alle scelte dopo e nel viaggio, finche' non lo si riapre.
-  function riduciCartellino(ridotto) {
-    const b = document.querySelector('[data-ss="riduci-cartellino"]');
-    $('ssCartellino').classList.toggle('ss-cart-ridotto', ridotto);
-    b.textContent = ridotto ? '▴' : '✕';
-    b.setAttribute('aria-label', ridotto ? 'Apri il cartellino' : 'Riduci il cartellino');
-    b.setAttribute('aria-expanded', ridotto ? 'false' : 'true');
-    programmaCuriosita();
-  }
-
-  function fermaCuriosita() {
-    window.clearInterval(curiosita.timer);
-    curiosita.timer = 0;
-  }
-
-  // Cambiano da sole ogni 8 secondi; il pulsante ⏸ le ferma (WCAG 2.2.2).
-  function programmaCuriosita() {
-    fermaCuriosita();
-    if (curiosita.ferma || curiosita.elenco.length < 2 || $('ssCartellino').classList.contains('ss-cart-ridotto')) return;
-    curiosita.timer = window.setInterval(() => {
-      curiosita.i += 1;
-      mostraCuriosita();
-    }, CURIOSITA_MS);
-  }
+  // Cartellino sulla scena e curiosita': js/sistema-solare/cartellino.js.
+  const {
+    curiosita, mostraCartellino, mostraCartellinoTesto, mostraFatti, mostraCuriosita, riduciCartellino, programmaCuriosita,
+  } = SA.ssCartellino({
+    G_TERRA, corpi, TERRA, impostaMini, getMotore: () => motore, $, fmt, fmtSig, fmtData, el, NOMI_TIPO, di, a, durataUmana,
+    getPesoTerra,
+  });
 
   /* ------------------------------------------------------- viaggio */
 
@@ -847,141 +727,15 @@
     ultimaData = '';
   }
 
-  /* ------------------------------------------------------- missioni */
-
-  // Ogni missione ha la risposta CALCOLATA dai dati delle schede, non scritta a
-  // mano: se un numero cambia dopo una revisione, la risposta lo segue. Una
-  // missione senza un'unica risposta valida non viene proposta.
   const perTipo = (t) => DATI.corpi.filter((c) => c.tipo === t && !c.solo_confronto);
-  const larghezza = (c) => 'largo ' + fmt(c.scheda.raggio_medio_km * 2) + ' km';
-  const distanzaSole = (c) => 'in media a ' + fmt(c.scheda.distanza_media.valore, 2) + ' UA dal Sole';
-  const MISSIONI_DEF = [
-    { id: 'grande', testo: 'Trova il pianeta più grande del Sistema Solare.', tipo: 'pianeta',
-      valore: (c) => c.scheda.raggio_medio_km, verso: 'max', mostra: larghezza },
-    { id: 'vicino', testo: 'Trova il pianeta più vicino al Sole.', tipo: 'pianeta',
-      valore: (c) => c.scheda.distanza_media && c.scheda.distanza_media.valore, verso: 'min', mostra: distanzaSole },
-    { id: 'caldo', testo: 'Trova il pianeta più caldo, in media.', tipo: 'pianeta',
-      valore: (c) => c.scheda.temperatura_c && c.scheda.temperatura_c.media, verso: 'max',
-      mostra: (c) => 'in media circa ' + fmt(c.scheda.temperatura_c.media) + ' °C' },
-    { id: 'giorno', testo: 'Trova il pianeta dove un giro su se stesso dura più di un anno intero.', tipo: 'pianeta',
-      condizione: (c) => c.scheda.rotazione_siderale_ore && c.scheda.periodo_orbitale_giorni
-        && Math.abs(c.scheda.rotazione_siderale_ore) / 24 > c.scheda.periodo_orbitale_giorni,
-      mostra: (c) => 'un giro su se stesso dura ' + durataUmana(c.scheda.rotazione_siderale_ore) + ', un anno ' + durataUmana(c.scheda.periodo_orbitale_giorni * 24) },
-    { id: 'lune', testo: 'Trova il pianeta con più lune conosciute.', tipo: 'pianeta',
-      valore: (c) => c.scheda.lune_conosciute, verso: 'max', mostra: (c) => fmt(c.scheda.lune_conosciute || 0) + ' lune conosciute' },
-    { id: 'luna-grande', testo: 'Trova la luna più grande del Sistema Solare. Cercala fra le lune!', tipo: 'luna',
-      valore: (c) => c.scheda.raggio_medio_km, verso: 'max', mostra: larghezza },
-    { id: 'sdraiato', testo: 'Trova il pianeta che gira come una palla che rotola, con l\'asse quasi sdraiato.', tipo: 'pianeta',
-      valore: (c) => (c.scheda.inclinazione_asse_gradi === null || c.scheda.inclinazione_asse_gradi === undefined) ? null : -Math.abs(c.scheda.inclinazione_asse_gradi - 90),
-      verso: 'max', mostra: (c) => 'asse inclinato di ' + fmt(c.scheda.inclinazione_asse_gradi, 1) + '°' },
-    { id: 'leggero', testo: 'Trova il pianeta meno denso dell\'acqua.', tipo: 'pianeta',
-      condizione: (c) => c.scheda.densita_gcm3 && c.scheda.densita_gcm3 < 1,
-      mostra: (c) => 'densità ' + fmt(c.scheda.densita_gcm3, 2) + ' g/cm³ (l\'acqua: 1)' },
-    { id: 'bilancia', testo: 'Trova il pianeta dove la bilancia segnerebbe di più.', tipo: 'pianeta',
-      valore: (c) => c.scheda.gravita_superficie_ms2, verso: 'max',
-      mostra: (c) => 'la bilancia segnerebbe ' + fmt(getPesoTerra() * c.scheda.gravita_superficie_ms2 / G_TERRA, 1) + ' kg invece di ' + fmt(getPesoTerra()) },
-    { id: 'nano-lontano', testo: 'Trova il pianeta nano più lontano dal Sole.', tipo: 'pianeta-nano',
-      valore: (c) => c.scheda.distanza_media && c.scheda.distanza_media.unita === 'UA' ? c.scheda.distanza_media.valore : null,
-      verso: 'max', mostra: distanzaSole }
-  ];
-  const NOME_GRUPPO = { pianeta: 'i pianeti', luna: 'le lune', 'pianeta-nano': 'i pianeti nani' };
-
-  function soluzione(m) {
-    const candidati = perTipo(m.tipo);
-    if (m.condizione) {
-      const ok = candidati.filter(m.condizione);
-      return ok.length === 1 ? ok[0].id : null;
-    }
-    const validi = candidati.filter((c) => typeof m.valore(c) === 'number');
-    if (validi.length < 2) return null;
-    validi.sort((x, y) => (m.verso === 'max' ? m.valore(y) - m.valore(x) : m.valore(x) - m.valore(y)));
-    return m.valore(validi[0]) === m.valore(validi[1]) ? null : validi[0].id;
-  }
-
-  const MISSIONI = MISSIONI_DEF.map((m) => Object.assign({ risposta: soluzione(m) }, m)).filter((m) => m.risposta);
-  const missioni = { fatte: leggiElenco(KEY_MISSIONI), corrente: null, risolta: false };
-
-  function prossimaMissione(dopo) {
-    const restanti = MISSIONI.filter((m) => !missioni.fatte.has(m.id));
-    if (!restanti.length) {
-      missioni.corrente = null;
-      $('ssMissioneTesto').textContent = '🏆 Hai completato tutte le ' + MISSIONI.length + ' missioni! Puoi ricominciarle da capo.';
-      document.querySelector('[data-ss="missione-salta"]').textContent = '🔄 Ricomincia le missioni';
-      document.querySelector('[data-ss="missione-prossima"]').hidden = true;
-      aggiornaContoMissioni();
-      return;
-    }
-    const k = dopo ? (restanti.findIndex((m) => m.id === dopo) + 1) % restanti.length : 0;
-    missioni.corrente = restanti[Math.max(0, k)];
-    missioni.risolta = false;
-    $('ssMissioneTesto').textContent = missioni.corrente.testo;
-    $('ssMissioneEsito').textContent = '';
-    document.querySelector('[data-ss="missione-prossima"]').hidden = true;
-    document.querySelector('[data-ss="missione-salta"]').textContent = '🔄 Cambiala';
-    aggiornaContoMissioni();
-  }
-
-  // Chiusa, la missione e' il suo testo in due righe, senza pulsanti: sul
-  // telefono in verticale aperta occupava mezzo cielo. La scelta resta per la
-  // visita dopo; senza scelta e' chiusa solo sul telefono in verticale.
-  const telefonoVerticale = () => window.matchMedia('(max-width: 700px) and (min-height: 541px)').matches;
-
-  function apriMissione(aperta) {
-    $('ssMissione').classList.toggle('ss-missione-chiusa', !aperta);
-    document.querySelector('[data-ss="missione-apri"]').setAttribute('aria-expanded', aperta ? 'true' : 'false');
-  }
-
-  function alternaMissione() {
-    const aperta = $('ssMissione').classList.contains('ss-missione-chiusa');
-    apriMissione(aperta);
-    storageSet(KEY_MISSIONE_CHIUSA, aperta ? '0' : '1');
-  }
-
-  function aggiornaContoMissioni() {
-    $('ssMissioneConto').textContent = 'Completate: ' + MISSIONI.filter((m) => missioni.fatte.has(m.id)).length + ' di ' + MISSIONI.length;
-  }
-
-  function controllaMissione(c) {
-    const m = missioni.corrente;
-    if (!m || missioni.risolta) return;
-    const esito = $('ssMissioneEsito');
-    if (c.id === m.risposta) {
-      missioni.risolta = true;
-      missioni.fatte.add(m.id);
-      storageSet(KEY_MISSIONI, JSON.stringify([...missioni.fatte]));
-      esito.textContent = '🎉 Esatto! ' + c.nome + ': ' + m.mostra(c) + '.';
-      mostraToast('🎉 Missione compiuta!');
-      annuncia(esito.textContent + ' Missione compiuta!');
-      document.querySelector('[data-ss="missione-prossima"]').hidden = false;
-      apriMissione(true);
-      $('ssMissione').classList.add('ss-missione-ok');
-      window.setTimeout(() => $('ssMissione').classList.remove('ss-missione-ok'), 1200);
-      aggiornaContoMissioni();
-    } else if (c.tipo !== m.tipo) {
-      esito.textContent = c.nome + ' non è fra ' + NOME_GRUPPO[m.tipo] + ': cerca lì!';
-      annuncia(esito.textContent);
-    } else {
-      esito.textContent = 'Non è ' + c.nome + ' (' + m.mostra(c) + '). Prova ancora!';
-      annuncia(esito.textContent);
-    }
-  }
-
-  /* ------------------------------------------------------- passaporto */
-
-  const GRUPPI_PASSAPORTO = [
-    ['stella', 'Il Sole'], ['pianeta', 'Pianeti'], ['pianeta-nano', 'Pianeti nani'], ['luna', 'Lune'],
-    ['stazione', 'Stazioni spaziali'], ['sonda', 'Sonde'], ['asteroide', 'Asteroidi'], ['cometa', 'Comete'], ['oggetto-kuiper', 'Oggetti di Kuiper']
-  ];
-  const visitati = leggiElenco(KEY_PASSAPORTO);
-
-  function registraVisita(id) {
-    if (visitati.has(id)) return;
-    visitati.add(id);
-    storageSet(KEY_PASSAPORTO, JSON.stringify([...visitati]));
-    aggiornaPassaporto(id);
-    mostraToast('🛂 Nuovo timbro sul passaporto: ' + corpi.get(id).nome + '!');
-  }
-
+  // Missioni e passaporto: js/sistema-solare/missioni.js.
+  const {
+    missioni, prossimaMissione, telefonoVerticale, apriMissione, alternaMissione, controllaMissione, registraVisita,
+    aggiornaPassaporto, azzeraPassaporto,
+  } = SA.ssMissioni({
+    SA, DATI, G_TERRA, corpi, mini, apri, perTipo, mostraToast, chiudiCassetto, $, fmt, el, annuncia,
+    KEY_PASSAPORTO, KEY_MISSIONI, KEY_MISSIONE_CHIUSA, storageSet, leggiElenco, durataUmana, getPesoTerra,
+  });
   // Un avviso breve in alto: timbri e missioni compiute.
   let toastTimer = 0;
   let avviato = false; // all'apertura della pagina niente avvisi
@@ -994,54 +748,6 @@
     t.classList.remove('ss-toast-via');
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => { t.hidden = true; }, durata || 3200);
-  }
-
-  function aggiornaPassaporto(nuovo) {
-    const badge = $('ssBadgeTimbri');
-    if (badge) badge.textContent = visitati.size ? String(visitati.size) : '';
-    const conti = $('ssPassaportoConti');
-    conti.replaceChildren(...GRUPPI_PASSAPORTO.map(([tipo, nome]) => {
-      const tutti = perTipo(tipo);
-      if (!tutti.length) return null;
-      const fatti = tutti.filter((c) => visitati.has(c.id)).length;
-      return el('li', { classe: fatti === tutti.length ? 'ss-completo' : null }, [
-        el('span', { testo: nome + ': ' }),
-        el('strong', { testo: fatti + ' di ' + tutti.length }),
-        fatti === tutti.length ? el('span', { 'aria-hidden': 'true', testo: ' ⭐' }) : null
-      ]);
-    }).filter(Boolean));
-    const timbri = $('ssTimbri');
-    timbri.replaceChildren(...DATI.corpi.filter((c) => !c.solo_confronto).map((c) => el('button', {
-      type: 'button',
-      classe: 'ss-timbro' + (visitati.has(c.id) ? ' ss-timbro-si' : '') + (c.id === nuovo ? ' ss-timbro-nuovo' : ''),
-      'aria-label': c.nome + (visitati.has(c.id) ? ', visitato' : ', da visitare'),
-      onclick: () => { apri('c:' + c.id); chiudiCassetto(); }
-    }, [mini(c), el('span', { testo: c.nome })])));
-    document.querySelectorAll('[data-voce^="c:"]').forEach((b) => {
-      const id = b.dataset.voce.slice(2);
-      const si = visitati.has(id);
-      b.classList.toggle('ss-visitato', si);
-      let sr = b.querySelector('.sr-only');
-      if (si && !sr) b.append(el('span', { classe: 'sr-only', testo: ' (visitato)' }));
-      if (!si && sr) sr.remove();
-    });
-  }
-
-  function azzeraPassaporto() {
-    const fai = () => {
-      visitati.clear();
-      missioni.fatte.clear();
-      storageSet(KEY_PASSAPORTO, '[]');
-      storageSet(KEY_MISSIONI, '[]');
-      aggiornaPassaporto();
-      prossimaMissione();
-    };
-    if (SA.ui && SA.ui.confirm) {
-      SA.ui.confirm('Vuoi cancellare tutti i timbri del passaporto e le missioni completate?', { confirmLabel: 'Sì, ricomincia', cancelLabel: 'No' })
-        .then((ok) => { if (ok) fai(); });
-    } else {
-      fai();
-    }
   }
 
   /* ------------------------------------------------------- confronto */
