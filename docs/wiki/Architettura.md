@@ -24,6 +24,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 |---|---|
 | `shared.js` | Footer, modali, log aggiornamenti, palette colori |
 | `subject-quiz-core.js` | Motore quiz runtime condiviso per tutte le 8 materie |
+| `js/quiz/*.js` | Pezzi del motore caricati prima del core: risposte, scelta delle domande, audio, «Ascolta», riepilogo progressi |
 | `js/<subject>-page.js` | Config materia dichiarativa (`window.SA.subjectConfig`) |
 | `questions-loader.js` | Caricamento e parsing dataset JSON |
 | `sw.js` | Service Worker: cache PWA, fallback offline, clean URLs |
@@ -53,7 +54,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 
 ## Quiz engine
 
-- Un solo motore runtime: `subject-quiz-core.js`
+- Un solo motore runtime: `subject-quiz-core.js`, con cinque pezzi in `js/quiz/` (dalla 4.31.1). Ogni pezzo espone una funzione su `window.SA` (`SA.quizRisposte`, `SA.quizScelta`, `SA.quizAudio`, `SA.quizAscolta`, `SA.quizRiepilogo`) che il core chiama con la sua config e i suoi helper. Le pagine materia li caricano con `defer` prima del core, e sono nel precache di `sw.js`.
 - Un file config per materia: `js/<subject>-page.js`
 - Dataset domande: `json/<subject>.json` + `json/index.json`
 - Materie supportate: matematica, geografia, italiano, scienze, storia, civica, problemi, inglese
