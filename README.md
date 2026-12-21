@@ -131,6 +131,7 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 │   ├── bosco.js            # Motore Canvas 2D del gioco di ortografia
 │   ├── bosco/              # Pezzi del gioco di ortografia caricati prima del motore
 │   ├── sistema-solare/     # Pezzi dell'interfaccia del Sistema Solare caricati prima di sistema-solare.js
+│   ├── sistema-solare-motore/ # Pezzi del motore WebGL caricati prima di sistema-solare-motore.js
 │   ├── rewards.js          # Motore premi locale
 │   ├── quiz/               # Pezzi del motore quiz caricati prima del core
 │   └── <subject>-page.js   # Config materia dichiarativa
