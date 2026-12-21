@@ -14,15 +14,19 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const FILES = ['shared.js', 'subject-quiz-core.js', 'js/rewards.js', 'js/breakout.js', 'js/bosco.js'];
+const FILES = ['js/shared/archivio.js', 'subject-quiz-core.js', 'js/rewards.js', 'js/breakout.js', 'js/bosco.js'];
 const HELPERS = ['storageGet', 'storageSet'];
 
+// Il corpo si confronta senza il rientro: in js/shared/archivio.js gli
+// helper stanno dentro SA.shArchivio, due spazi piu' in la' delle copie.
 function extract(source, name) {
-  const start = source.indexOf(`  function ${name}(`);
-  if (start === -1) return null;
-  const end = source.indexOf('\n  }\n', start);
+  const m = source.match(new RegExp(`^( +)function ${name}\\(`, 'm'));
+  if (!m) return null;
+  const rientro = m[1];
+  const end = source.indexOf(`\n${rientro}}\n`, m.index);
   if (end === -1) return null;
-  return source.slice(start, end + 5);
+  return source.slice(m.index, end + rientro.length + 3)
+    .split('\n').map((l) => (l.startsWith(rientro) ? l.slice(rientro.length) : l)).join('\n');
 }
 
 function main() {

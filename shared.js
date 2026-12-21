@@ -66,13 +66,10 @@
   let lastPlayWindowBroadcastKey = '';
   let updateLogCache = null;
 
-  // ?v=<versione> sugli URL locali scaricati con fetch, come CSS e JS delle
-  // pagine (scripts/versiona_asset.js): un worker di un'altra versione non li
-  // trova in cache e va in rete, e il JS nuovo non legge dati vecchi.
-  function urlVersione(path) {
-    if (!APP_VERSION) return path;
-    return `${path}${path.includes('?') ? '&' : '?'}v=${encodeURIComponent(APP_VERSION)}`;
-  }
+  // URL con la versione, localStorage e pulizia dei dati: js/shared/archivio.js.
+  const {
+    urlVersione, safeInt, debugWarn, storageGet, storageSet, storageRemove, clearAllProjectStorageData,
+  } = SA.shArchivio({ APP_VERSION, DEBUG_MODE, memoryStorage });
 
   async function loadUpdateLog() {
     if (updateLogCache) return updateLogCache;
@@ -87,102 +84,8 @@
     return updateLogCache;
   }
 
-
-  function safeInt(value, fallback) {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return fallback;
-    return Math.max(0, Math.floor(n));
-  }
-
-  function debugWarn(context, error) {
-    if (!DEBUG_MODE) return;
-    try {
-      console.warn(`[La Scuola Amica][${context}]`, error);
-    } catch (_) {}
-  }
-
-  function storageGet(key) {
-    try {
-      return localStorage.getItem(key);
-    } catch (e) {
-      debugWarn(`storageGet:${key}`, e);
-      return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
-    }
-  }
-
-  function storageSet(key, value) {
-    const normalized = String(value);
-    try {
-      localStorage.setItem(key, normalized);
-    } catch (e) {
-      debugWarn(`storageSet:${key}`, e);
-      memoryStorage[key] = normalized;
-    }
-  }
-
-  function storageRemove(key) {
-    try {
-      localStorage.removeItem(key);
-    } catch (e) {
-      debugWarn(`storageRemove:${key}`, e);
-    }
-    if (Object.prototype.hasOwnProperty.call(memoryStorage, key)) {
-      delete memoryStorage[key];
-    }
-  }
-
-  // Sintesi vocale solo con voci installate sul dispositivo (localService).
-  // Una voce di rete, come quelle "Google" di Chrome desktop, manda testo e
-  // indirizzo IP a un server esterno: su un sito per bambini non si usa. Senza
-  // voce locale per la lingua speak non viene chiamato e chi usa l'helper
-  // nasconde il suo pulsante Ascolta. E' l'unico punto del sito che chiama
-  // speechSynthesis.speak: lo controlla scripts/check_speech_local.js.
-  // Quiz e Bosco partono prima di questo file (defer, in ordine), quindi non
-  // aspettano SA.voice: ascoltano VOICE_EVENT, che parte qui sotto e a ogni
-  // voiceschanged.
-  const VOICE_EVENT = 'sa:voices-change';
-  const speech = typeof window.SpeechSynthesisUtterance === 'function' && window.speechSynthesis ? window.speechSynthesis : null;
-
-  function localVoice(lang) {
-    if (!speech) return null;
-    let voices = [];
-    try {
-      voices = speech.getVoices();
-    } catch (e) {
-      debugWarn('getVoices', e);
-    }
-    const re = new RegExp(`^${lang}([-_]|$)`, 'i');
-    const local = voices.filter((v) => v && v.localService === true && re.test(v.lang || ''));
-    return local.find((v) => v.default) || local[0] || null;
-  }
-
-  // options: lang ('it' o 'en'), rate, onend (anche su errore), queue (accoda
-  // invece di interrompere la lettura in corso). Vale true se ha parlato.
-  function speakLocal(text, options) {
-    const opts = options || {};
-    const voice = localVoice(opts.lang || 'it');
-    if (!voice || !text) return false;
-    try {
-      if (!opts.queue) speech.cancel();
-      const utterance = new window.SpeechSynthesisUtterance(text);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.rate = opts.rate || 1;
-      if (opts.onend) {
-        utterance.onend = opts.onend;
-        utterance.onerror = opts.onend;
-      }
-      speech.speak(utterance);
-      return true;
-    } catch (e) {
-      debugWarn('speech.speak', e);
-      return false;
-    }
-  }
-
-  function dispatchVoiceChange() {
-    document.dispatchEvent(new CustomEvent(VOICE_EVENT));
-  }
+  // Sintesi vocale con voci locali: js/shared/voce.js.
+  const { VOICE_EVENT, speech, localVoice, speakLocal, dispatchVoiceChange } = SA.shVoce({ debugWarn });
 
   function parsePlayWindowRecord(rawValue) {
     if (!rawValue) return null;
@@ -335,55 +238,6 @@
     return true;
   }
 
-
-  function isProjectStorageKey(key) {
-    const value = String(key || '');
-    if (!value) return false;
-    return (
-      // Prefisso di progetto: copre anche lascuolaamica_rewards_v1 e le tre
-      // chiavi di Breakout (highscore, class, muted), che restavano fuori dalla
-      // whitelist mentre la modale prometteva di cancellare "progressi,
-      // classifiche e preferenze salvate su questo dispositivo".
-      value.startsWith('lascuolaamica_') ||
-      value.startsWith('scuolaAmica_') ||
-      value.startsWith('englishAdventure_') ||
-      value.startsWith('educazioneCivica_') ||
-      value.startsWith('problemiMatematica_') ||
-      value.startsWith('subject_') ||
-      value.startsWith('matematica_programma_') ||
-      value.startsWith('italiano_') ||
-      value.startsWith('storia_') ||
-      value.startsWith('scienze_') ||
-      value.startsWith('geografia_') ||
-      value === 'lascuolaamica_rewards_v1'
-    );
-  }
-
-  function clearAllProjectStorageData() {
-    let removed = 0;
-    try {
-      const keys = [];
-      for (let i = 0; i < localStorage.length; i += 1) {
-        const key = localStorage.key(i);
-        if (isProjectStorageKey(key)) keys.push(String(key));
-      }
-      keys.forEach((key) => {
-        localStorage.removeItem(key);
-        removed += 1;
-      });
-    } catch (e) {
-      debugWarn('clearAllProjectStorageData:localStorage', e);
-    }
-
-    Object.keys(memoryStorage).forEach((key) => {
-      if (!isProjectStorageKey(key)) return;
-      delete memoryStorage[key];
-      removed += 1;
-    });
-
-    return removed;
-  }
-
   function getThemeMeta() {
     if (cachedThemeMeta && cachedThemeMeta.isConnected) return cachedThemeMeta;
     cachedThemeMeta = document.querySelector('meta[name="theme-color"]');
@@ -534,7 +388,6 @@
     // pausa per un movimento che dura.
     setTimeout(() => document.documentElement.classList.add('ambiente-fermo'), 5000);
   }
-
 
   // Le finestre sono <dialog> aperti con showModal(): il browser rende inerte
   // il resto della pagina (niente Tab dietro il velo) e chiude con Esc o con

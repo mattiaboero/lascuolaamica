@@ -61,6 +61,8 @@ const CORE_PRECACHE_URLS = [
   '/noscript.css',
   '/utilities.css',
   '/rewards.css',
+  '/js/shared/archivio.js',
+  '/js/shared/voce.js',
   '/shared.js',
   '/app-version.js',
   '/manifest.json',
