@@ -274,6 +274,9 @@ def pagina(n: int, pubblicata: str, modificata: str) -> str:
         FOOTER,
         '',
         '<script defer src="app-version.js"></script>',
+        '<script defer src="js/shared/archivio.js"></script><script defer src="js/shared/voce.js"></script>'
+        '<script defer src="js/shared/timer-gioco.js"></script><script defer src="js/shared/tema.js"></script>'
+        '<script defer src="js/shared/modali.js"></script><script defer src="js/shared/pannelli.js"></script>'
         '<script defer src="shared.js"></script>',
         '</body>',
         '</html>',

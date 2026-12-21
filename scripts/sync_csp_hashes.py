@@ -5,7 +5,7 @@ Copre tre fonti di contenuto inline soggette a CSP:
   - script inline negli HTML pubblici  -> script-src
   - <style> inline negli HTML pubblici -> style-src / style-src-elem
   - <style> iniettati a runtime dai JS  -> style-src / style-src-elem
-    (es. shared.js: createElement('style') + style.textContent = `...`)
+    (es. js/shared/tema.js: createElement('style') + style.textContent = `...`)
 
 Senza questa sincronizzazione, modificare un blocco <style> inline o uno
 stile iniettato rompe la CSP in modo silenzioso (il browser blocca lo
@@ -96,8 +96,11 @@ def _style_hashes() -> list[str]:
             if not body.strip():
                 continue
             hashes.add(_hash(body))
-    # <style> iniettati dai JS (root + js/)
-    js_files = sorted(ROOT.glob("*.js")) + sorted((ROOT / "js").glob("*.js"))
+    # <style> iniettati dai JS (root + js/ con le sottocartelle: i pezzi di
+    # shared.js in js/shared/ ne iniettano uno). Esclusi i file ._* di macOS.
+    js_files = sorted(ROOT.glob("*.js")) + sorted(
+        p for p in (ROOT / "js").rglob("*.js") if not p.name.startswith("._")
+    )
     for path in js_files:
         src = path.read_text(encoding="utf-8")
         for match in INJECTED_STYLE_RE.finditer(src):

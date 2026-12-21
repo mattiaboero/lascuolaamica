@@ -22,7 +22,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 
 | File | Ruolo |
 |---|---|
-| `shared.js` | Footer, modali, log aggiornamenti, palette colori |
+| `shared.js` | Costanti, service worker, avvio dell'interfaccia comune e superficie `SA`; il resto in `js/shared/` (archivio, voce, timer di gioco, tema, modali, pannelli del footer) |
 | `subject-quiz-core.js` | Motore quiz runtime condiviso per tutte le 8 materie |
 | `js/quiz/*.js` | Pezzi del motore caricati prima del core: risposte, scelta delle domande, audio, «Ascolta», riepilogo progressi |
 | `js/bosco/*.js` | Pezzi del gioco /bosco caricati prima di `js/bosco.js`: banco parole, tinte, acqua, sessione, figure |

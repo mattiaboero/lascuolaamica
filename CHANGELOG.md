@@ -1,5 +1,25 @@
 # Changelog Repo
 
+## 4.31.5 - 2026-12-21
+
+### Changed
+- `shared.js`, caricato da tutte le 50 pagine, è diviso in più file senza
+  cambiare comportamento. Passa da 1.833 a 315 righe e tiene costanti,
+  registrazione del service worker, avvio dell'interfaccia comune e
+  superficie pubblica (`SA.motion`, `SA.ui`, `SA.playWindow`, `SA.voice`,
+  `SA.version`, `SA.urlVersione`). Sei pezzi in `js/shared/`:
+  `archivio.js` (URL con la versione, localStorage con riserva in memoria,
+  pulizia dei dati), `voce.js` (sintesi vocale con voci locali),
+  `timer-gioco.js`, `tema.js` (palette, movimento ridotto, theme-color,
+  stili degli interruttori), `modali.js` (finestre, focus di ritorno,
+  dialoghi in coda) e `pannelli.js` (Aggiornamenti, Progetto, hub Info del
+  footer). Le righe spostate sono identiche. Le pagine caricano i pezzi con
+  `defer` prima di `shared.js` e `sw.js` li mette nel precache.
+  `check_storage_helpers` e `check_speech_local` leggono i nuovi file.
+  `sync_csp_hashes.py` cerca gli stili iniettati anche nelle sottocartelle
+  di `js/`: lo stile degli interruttori dell'hub Info ora vive in
+  `js/shared/tema.js` e senza il suo hash la CSP lo bloccava.
+
 ## 4.31.4 - 2026-12-20
 
 ### Changed
