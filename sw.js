@@ -65,6 +65,8 @@ const CORE_PRECACHE_URLS = [
   '/js/shared/voce.js',
   '/js/shared/timer-gioco.js',
   '/js/shared/tema.js',
+  '/js/shared/modali.js',
+  '/js/shared/pannelli.js',
   '/shared.js',
   '/app-version.js',
   '/manifest.json',
