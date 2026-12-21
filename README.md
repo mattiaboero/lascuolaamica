@@ -134,6 +134,7 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 │   ├── sistema-solare-motore/ # Pezzi del motore WebGL caricati prima di sistema-solare-motore.js
 │   ├── rewards.js          # Motore premi locale
 │   ├── quiz/               # Pezzi del motore quiz caricati prima del core
+│   ├── shared/             # Pezzi di shared.js caricati prima di shared.js
 │   └── <subject>-page.js   # Config materia dichiarativa
 ├── questions-loader.js     # Loader dataset JSON
 ├── sw.js                   # Service Worker
