@@ -1,5 +1,15 @@
 # Changelog Repo
 
+## 4.32.2 - 2026-12-22
+
+### Fixed
+- Home: fra il titolo delle schede e le etichette sotto c'erano 25px se il
+  titolo stava su una riga e 6px se andava su due o tre (lo spazio della
+  descrizione, nascosta nella 4.32.1, non c'era piu'). `.card-title` in
+  `index.css` e nel CSS critico di `index.html` ha ora `align-items:flex-end`
+  e `margin-bottom:25px`: 25px per tutte le 20 schede, misurati a 1280px.
+  I titoli su una riga scendono in fondo al loro riquadro.
+
 ## 4.32.1 - 2026-12-22
 
 ### Changed
