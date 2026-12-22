@@ -1,5 +1,31 @@
 # Changelog Repo
 
+## 4.33.0 - 2026-12-22
+
+**`/il-fiore/`: il fiore in 3D.**
+
+### Added
+- Nuova pagina in `il-fiore/`: il progetto «Il fiore» di `/Volumes/SSD
+  2TB/FIORI/Sorgenti` (Three.js 0.186.1, font Nunito e Fredoka), con 16
+  schede sulle parti del fiore, le viste intero, sezione e scomposto, il
+  ciclo di vita in cinque tappe e un ripasso di nove domande. Senza WebGL 2
+  usa il renderer software del progetto.
+- `scripts/build_atlante_3d.mjs fiore <cartella>` la costruisce in file
+  separati (`app.js`, `style.css`, sei `.woff2`) con la testa SEO di
+  `scripts/il-fiore-head.html`; il testo statico per i motori va nella
+  finestra `#modalContent`, che l'app riempie a ogni apertura. Licenze di
+  Three.js, Nunito e Fredoka in `LICENSE.txt`. `og-image.png` è uno
+  screenshot della pagina a 1200x630.
+- Dalla guida della pagina è tolta la sezione «Da dove viene la lezione»
+  (pagine 20 e 21 del libro di scienze, appunti a matita e quattro link a
+  fonti in inglese); il pulsante «Guida e fonti» diventa «Guida». Lo fa il
+  build (`guida-senza-fonti`), non i sorgenti del progetto.
+- Home: scheda «Il fiore in 3D» (`.card-fiore`, verde scuro della pagina)
+  subito dopo il Sistema Solare, voce nell'elenco delle pagine e `hasPart`
+  nel JSON-LD.
+- `_headers` con la CSP degli altri atlanti 3D; export, sitemap e
+  `prepublish-check.sh` includono la cartella; niente precache.
+
 ## 4.32.3 - 2026-12-22
 
 ### Changed

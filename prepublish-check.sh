@@ -136,8 +136,8 @@ check_security_patterns() {
   # con innerHTML. Ha una CSP sua in _headers: niente Trusted Types, ma
   # script-src 'self' senza inline ne' eval. Fuori solo da questo grep.
   # Lo stesso vale per cellula-umana/ (atlante 3D, build da scripts/build_cellula_umana.mjs)
-  # e per gli altri atlanti 3D: fiume (scripts/build_fiume.mjs), Colosseo e piramide
-  # (scripts/build_atlante_3d.mjs).
+  # e per gli altri atlanti 3D: fiume (scripts/build_fiume.mjs), Colosseo, piramide
+  # e fiore (scripts/build_atlante_3d.mjs).
   local findings=""
   findings=$(find . \
     -path './node_modules' -prune -o \
@@ -154,6 +154,7 @@ check_security_patterns() {
     -path './fiume-dalla-montagna-al-mare' -prune -o \
     -path './colosseo' -prune -o \
     -path './piramide-di-cheope' -prune -o \
+    -path './il-fiore' -prune -o \
     -type f \( -name '*.js' -o -name '*.html' \) -print0 \
     | xargs -0 grep -nE 'eval\(|new Function\(|document\.write\(|innerHTML[[:space:]]*=|javascript:' || true)
   if [[ -n "$findings" ]]; then

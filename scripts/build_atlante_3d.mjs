@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Costruisce colosseo/ e piramide-di-cheope/ dai due atlanti 3D in Three.js.
+// Costruisce colosseo/, piramide-di-cheope/ e il-fiore/ dagli atlanti 3D in Three.js.
 // Il build originale (build.mjs di ciascun progetto) fa un solo file HTML con
 // script, CSS, font e immagini in linea: qui gli stessi pezzi diventano file
 // separati, cosi' la pagina regge script-src 'self' e font-src 'self'.
@@ -9,16 +9,18 @@
 //   node scripts/build_atlante_3d.mjs colosseo "/Volumes/SSD 2TB/COLOSSEO"
 //   NODE_PATH="/Volumes/SSD 2TB/COLOSSEO/node_modules" \
 //     node scripts/build_atlante_3d.mjs piramide "/Volumes/SSD 2TB/PIRAMIDE"
+//   node scripts/build_atlante_3d.mjs fiore "/Volumes/SSD 2TB/FIORI/Sorgenti"
 // Il progetto della piramide non ha node_modules: usa three 0.185.1, la stessa
-// versione del Colosseo, quindi basta NODE_PATH.
+// versione del Colosseo, quindi basta NODE_PATH. Per il fiore serve prima
+// `npm install` nella cartella Sorgenti (three 0.186.1, Nunito e Fredoka).
 import { build } from 'esbuild';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [quale, srcArg] = process.argv.slice(2);
-if (!['colosseo', 'piramide'].includes(quale) || !srcArg) {
-  console.error('Uso: node scripts/build_atlante_3d.mjs colosseo|piramide <cartella del progetto>');
+if (!['colosseo', 'piramide', 'fiore'].includes(quale) || !srcArg) {
+  console.error('Uso: node scripts/build_atlante_3d.mjs colosseo|piramide|fiore <cartella del progetto>');
   process.exit(1);
 }
 const SRC = path.resolve(srcArg);
@@ -100,6 +102,63 @@ const PROGETTI = {
       ].join('\n');
     },
   },
+  fiore: {
+    dst: 'il-fiore',
+    attese: 16,
+    // Il fiore non ha un pannello vuoto per il testo statico: va nella finestra
+    // (chiusa) che l'app riempie a ogni apertura.
+    contenitore: '<div id="modalContent"></div>',
+    // La guida chiude con il libro di scienze e gli appunti da cui e' nato il
+    // progetto e con quattro link esterni: sul sito la sezione non c'e'.
+    plugins: [{
+      name: 'guida-senza-fonti',
+      setup(b) {
+        b.onLoad({ filter: /[\\/]src[\\/]app\.js$/ }, async (args) => {
+          const src = await readFile(args.path, 'utf8');
+          const sezione = /\n<h3>Da dove viene la lezione<\/h3>[\s\S]*?<\/ul>/;
+          const trovata = src.match(sezione)?.[0] || '';
+          if (!trovata.includes('libro di scienze') || (trovata.match(/<li>/g) || []).length !== 4) {
+            throw new Error('src/app.js: sezione «Da dove viene la lezione» cambiata');
+          }
+          return { contents: src.replace(sezione, ''), loader: 'js' };
+        });
+      },
+    }],
+    async css() {
+      // Stessi font e stesso sfondo a rametti di build.mjs del progetto, ma con file veri.
+      const sprigs = (await read('build.mjs')).match(/const sprigs='(<svg[^']+)'/)?.[1];
+      if (!sprigs) throw new Error('build.mjs: sfondo a rametti (sprigs) non trovato');
+      const pesi = [['Nunito', 600], ['Nunito', 700], ['Nunito', 800], ['Nunito', 900], ['Fredoka', 500], ['Fredoka', 600]];
+      const face = [];
+      for (const [famiglia, peso] of pesi) {
+        const nome = famiglia.toLowerCase() + '-' + peso + '.woff2';
+        await copyFile(path.join(SRC, 'node_modules/@fontsource', famiglia.toLowerCase(), 'files', famiglia.toLowerCase() + '-latin-' + peso + '-normal.woff2'), path.join(this.out, nome));
+        face.push('@font-face{font-family:' + famiglia + ';font-weight:' + peso + ';font-display:swap;src:url(' + nome + ') format("woff2")}');
+      }
+      const css = await read('src/style.css');
+      if (!css.includes('/*FONTS*/')) throw new Error('style.css: segnaposto /*FONTS*/ non trovato');
+      return css.replace('/*FONTS*/', () => face.join('') + ':root{--sprigs:url("data:image/svg+xml,' + encodeURIComponent(sprigs) + '")}');
+    },
+    async licenze() {
+      const pezzi = await Promise.all(['three', '@fontsource/nunito', '@fontsource/fredoka'].map((n) => readFile(path.join(SRC, 'node_modules', n, 'LICENSE'), 'utf8')));
+      return 'Three.js\n' + pezzi[0] + '\nNunito\n' + pezzi[1] + '\nFredoka\n' + pezzi[2];
+    },
+    async statico() {
+      const { parts, cycle } = await import(pathToFileURL(path.join(SRC, 'src/data.js')).href);
+      const schede = Object.values(parts);
+      if (schede.length !== this.attese) throw new Error('data.js: attese ' + this.attese + ' schede, trovate ' + schede.length);
+      const testo = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '$1');
+      return [
+        '<h2>Il fiore in 3D</h2>',
+        '<p>Un fiore in 3D da ruotare e ingrandire, per scoprire le sue parti e come nasce un nuovo seme. Tre viste: il fiore intero, la sezione che apre l’ovario e mostra gli ovuli, e il fiore scomposto con le parti separate. Il modello è un esempio generale: il polline e alcune parti interne sono ingranditi per vederli meglio.</p>',
+        '<h3>Le parti del fiore</h3>',
+        '<dl>' + schede.map(([nome, , corpo]) => '<dt>' + esc(nome) + '</dt><dd>' + testo(corpo) + '</dd>').join('') + '</dl>',
+        '<h3>Il ciclo di vita</h3>',
+        '<ul>' + cycle.map(([titolo, corpo]) => '<li>' + esc(titolo) + ': ' + testo(corpo) + '</li>').join('') + '</ul>',
+        '<p>Nel ripasso ci sono nove domande, senza punteggio e senza tempo. Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/scienze">quiz di scienze</a> e la <a href="/cellula-umana/">cellula umana in 3D</a>.</p>',
+      ].join('\n');
+    },
+  },
 };
 
 const p = PROGETTI[quale];
@@ -120,7 +179,7 @@ await build({
   minify: true,
   legalComments: 'none',
   outfile: path.join(p.out, 'app.js'),
-  plugins: [uuidSicuro],
+  plugins: [uuidSicuro, ...(p.plugins || [])],
 });
 const app = await readFile(path.join(p.out, 'app.js'), 'utf8');
 if (!app.includes('getRandomValues(new Int32Array(4))')) throw new Error('app.js: generateUUID di three non sostituita');
@@ -134,15 +193,18 @@ await writeFile(path.join(p.out, 'LICENSE.txt'), await p.licenze());
 // nomi dei pulsanti. Va nel pannello nascosto (#content), che l'app sostituisce
 // alla prima apertura: stesso schema di cellula-umana/.
 const statico = await p.statico();
+const contenitore = p.contenitore || '<div id="content"></div>';
 const head = await readFile(path.resolve('scripts/' + p.dst + '-head.html'), 'utf8');
 let html = await read('src/index.html');
 html = html
   .replace(/<title>[\s\S]*?<\/title>\n/, '')
   .replace('<style>/*STYLE*/</style>', () => head.trim() + '\n<link rel="stylesheet" href="style.css">')
   .replace('<script>/*APP*/</script>', '<script src="app.js"></script>')
-  .replace('<div id="content"></div>', () => '<div id="content">\n' + statico + '\n</div>')
-  .replace('</body>', '<!-- Licenze in LICENSE.txt -->\n</body>');
-for (const resto of ['/*STYLE*/', '/*APP*/', '<div id="content"></div>', '<title>Il Colosseo ·', '<title>Piramide di Cheope ·']) {
+  .replace(contenitore, () => contenitore.replace('</div>', '\n' + statico + '\n</div>'))
+  .replace('</body>', '<!-- Licenze in LICENSE.txt -->\n</body>')
+  // Il pulsante della guida diceva «Guida e fonti»: le fonti non ci sono piu'.
+  .replaceAll('"Guida e fonti"', '"Guida"');
+for (const resto of ['/*STYLE*/', '/*APP*/', contenitore, '<title>Il Colosseo ·', '<title>Piramide di Cheope ·', '<title>Il fiore •']) {
   if (html.includes(resto)) throw new Error('index.html: segnaposto non sostituito: ' + resto);
 }
 await writeFile(path.join(p.out, 'index.html'), html);
