@@ -122,6 +122,12 @@ function controlla(opzioni) {
         const walker = document.createTreeWalker(el, window.NodeFilter.SHOW_TEXT);
         for (let n = walker.nextNode(); n && !fuori; n = walker.nextNode()) {
           if (!n.textContent.trim() || !vis(n.parentElement)) continue;
+          // testo dentro un blocco .sr-only (1x1px): non si vede, non e' tagliato
+          let perLettori = false;
+          for (let a = n.parentElement; a && a !== el && !perLettori; a = a.parentElement) {
+            perLettori = a.clientWidth <= 1 && a.clientHeight <= 1 && cs(a).display !== 'inline';
+          }
+          if (perLettori) continue;
           const range = document.createRange();
           range.selectNodeContents(n);
           for (const q of range.getClientRects()) {
