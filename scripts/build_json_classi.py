@@ -28,7 +28,7 @@ from pathlib import Path
 JSON_DIR = Path(__file__).resolve().parents[1] / 'json'
 ESCLUSI = {'index.json', 'changelog.json'}
 CLASSI = range(1, 6)
-# I campi che questions-loader.js, subject-quiz-core.js e js/breakout.js
+# I campi che questions-loader.js, subject-quiz-core.js e js/breakout/domande.js
 # leggono da una riga. Un campo nuovo letto dal sito va aggiunto qui.
 CAMPI = ('id', 'class', 'area', 'subarea', 'difficulty', 'question', 'options', 'answerIndex',
          'answer', 'explanation', 'language', 'answerLang', 'bonus', 'bonusRaw', 'figure', 'figureAlt')

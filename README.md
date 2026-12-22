@@ -37,7 +37,7 @@ La Scuola Amica parte da un presupposto diverso: un bambino di 8 anni non dovreb
 
 ## Gioco arcade: Cervellino Spacca-Muri
 
-Un rompi-mattoni ispirato a Breakout/Arkanoid, su [/breakout](https://lascuolaamica.it/breakout). Motore Canvas 2D vanilla indipendente (`js/breakout.js`), nessuna dipendenza dal quiz engine condiviso.
+Un rompi-mattoni ispirato a Breakout/Arkanoid, su [/breakout](https://lascuolaamica.it/breakout). Motore Canvas 2D vanilla indipendente (`js/breakout.js`, con audio, domande, bonus, simulazione e disegno in `js/breakout/`), nessuna dipendenza dal quiz engine condiviso.
 
 Le domande dei bonus e del salvataggio pallina pescano dallo stesso pool delle 8 materie, filtrato per la classe scelta a inizio partita. 4 bonus (barra larga, +1 vita, distruggi un colore, pallina appiccicosa) si attivano solo rispondendo bene a una domanda — raccogliere la capsula non basta. Se la pallina cade, una domanda a sorpresa può salvarla prima di perdere una vita. 10 trofei dedicati, visibili nella bacheca premi insieme a quelli dei quiz.
 
@@ -128,6 +128,7 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 ├── subject-quiz-core.js    # Motore quiz condiviso per tutte le 8 materie
 ├── js/
 │   ├── breakout.js         # Motore Canvas 2D del gioco arcade
+│   ├── breakout/           # Pezzi del gioco arcade caricati prima del motore
 │   ├── bosco.js            # Motore Canvas 2D del gioco di ortografia
 │   ├── bosco/              # Pezzi del gioco di ortografia caricati prima del motore
 │   ├── sistema-solare/     # Pezzi dell'interfaccia del Sistema Solare caricati prima di sistema-solare.js
