@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const APP_VERSION = '4.31.6';
+  const APP_VERSION = '4.32.0';
   // Punti in trattini, non tolti: senza separatori 4.31.0 e 4.3.10 davano lo
   // stesso nome (lascuolaamica-v4310).
   const CACHE_NAME = `lascuolaamica-v${APP_VERSION.replace(/\./g, '-') || '1'}`;

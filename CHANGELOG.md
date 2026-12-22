@@ -1,5 +1,36 @@
 # Changelog Repo
 
+## 4.32.0 - 2026-12-22
+
+### Added
+- `/fiume-dalla-montagna-al-mare/`: la card 3D di geografia per la 3ª
+  approvata il 20/12, un plastico con un fiume immaginario dal ghiacciaio al
+  mare, 18 schede, quattro percorsi, «Segui la goccia», il taglio in sezione e
+  un quiz. Si costruisce con `scripts/build_fiume.mjs` dal progetto in
+  `/Volumes/SSD 2TB/fiume dalla montagna al mare`, come la cellula.
+- `/colosseo/` e `/piramide-di-cheope/`: i due atlanti 3D in Three.js
+  (Colosseo all'inizio del II secolo d.C., 29 schede e quiz a tre livelli;
+  Grande Piramide di Giza, 31 schede e visita in 13 tappe). Il nuovo
+  `scripts/build_atlante_3d.mjs` divide l'HTML unico dei progetti in
+  `index.html`, `app.js`, `style.css`, font e immagini in file separati, cosi'
+  reggono `script-src 'self'` e `font-src 'self'`. Come per la cellula,
+  `generateUUID` di three usa `crypto.getRandomValues` e il testo delle schede
+  va nel pannello nascosto per i motori di ricerca.
+- `/storia-di-torino`: pagina del video «La storia di Torino in 3D» con la
+  copertina in locale e il tasto play. Il link apre YouTube: la pagina non
+  incorpora il lettore e non fa richieste a YouTube. Ha i 46 capitoli con i
+  tempi, le fonti e un `VideoObject` nei dati strutturati. Sotto i 900px il
+  footer non mostra i social, come in `/tabelline`.
+- Le tre cartelle 3D hanno in `_headers` la stessa CSP della cellula e sono
+  nell'export, nella sitemap, in `llms.txt` e fuori dal grep dei pattern
+  pericolosi di `prepublish-check.sh`. `/storia-di-torino` entra nei controlli
+  di contrasto.
+
+### Changed
+- In home le card dei giochi sono su tre righe da quattro: cartina
+  dell'Italia, cartina del Piemonte, video su Torino, cellula; piramide,
+  Colosseo, Sistema Solare, fiume; Spacca-Muri, Tabelline, Nina, Bosco.
+
 ## 4.31.6 - 2026-12-21
 
 ### Changed
