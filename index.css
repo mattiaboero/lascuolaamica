@@ -374,10 +374,12 @@ header{text-align:center;margin-bottom:48px;}
   font-size:2rem;color:white;
   text-wrap:balance;
   text-shadow:2px 2px 0 rgba(0,0,0,.15);
-  margin-bottom:6px;
+  /* in basso nel riquadro: su una, due o tre righe lo spazio fino alle
+     etichette e' sempre il margine (prima 25px su una riga, 6px su due) */
+  margin-bottom:25px;
   min-height:2.4em;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
 }
 /* Descrizione nascosta alla vista, come .sr-only: resta nel nome del link
