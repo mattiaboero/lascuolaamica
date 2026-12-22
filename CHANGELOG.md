@@ -1,5 +1,14 @@
 # Changelog Repo
 
+## 4.32.3 - 2026-12-22
+
+### Changed
+- `/piramide-di-cheope/`: ricostruita con `scripts/build_atlante_3d.mjs`
+  da `src/` del progetto aggiornato in `/Volumes/SSD 2TB/PIRAMIDE`. Cambiano
+  solo `index.html` e `app.js`, nei testi: tolta la scritta «ATLANTE 3D» dal
+  pulsante del logo e il prefisso «Atlante 3D · » dai sottotitoli con il
+  numero di schede e con Giza.
+
 ## 4.32.2 - 2026-12-22
 
 ### Fixed
