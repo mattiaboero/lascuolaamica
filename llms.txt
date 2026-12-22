@@ -2,7 +2,7 @@
 > Piattaforma educativa gratuita per la scuola primaria italiana (classi 2ª-5ª, matematica anche 1ª).
 > Offre quiz interattivi su 8 materie, senza registrazione e senza raccolta di dati personali.
 > Funziona offline come Progressive Web App per le pagine già aperte.
-> Versione corrente: 4.32.3.
+> Versione corrente: 4.33.0.
 
 ## Identità
 - Nome: La Scuola Amica
@@ -27,6 +27,7 @@ Le 8 materie coperte dai quiz:
 - Tabelline con una pagina propria (tabella fino a × 20 e trucchi per farla a mente): [del 14](https://lascuolaamica.it/tabellina-del-14), [del 16](https://lascuolaamica.it/tabellina-del-16), [del 17](https://lascuolaamica.it/tabellina-del-17), [del 20](https://lascuolaamica.it/tabellina-del-20), [del 22](https://lascuolaamica.it/tabellina-del-22), [del 23](https://lascuolaamica.it/tabellina-del-23), [del 24](https://lascuolaamica.it/tabellina-del-24), [del 26](https://lascuolaamica.it/tabellina-del-26), [del 27](https://lascuolaamica.it/tabellina-del-27), [del 28](https://lascuolaamica.it/tabellina-del-28), [del 29](https://lascuolaamica.it/tabellina-del-29), [del 32](https://lascuolaamica.it/tabellina-del-32), [del 34](https://lascuolaamica.it/tabellina-del-34), [del 35](https://lascuolaamica.it/tabellina-del-35), [del 36](https://lascuolaamica.it/tabellina-del-36), [del 42](https://lascuolaamica.it/tabellina-del-42), [del 43](https://lascuolaamica.it/tabellina-del-43), [del 45](https://lascuolaamica.it/tabellina-del-45), [del 48](https://lascuolaamica.it/tabellina-del-48), [del 52](https://lascuolaamica.it/tabellina-del-52), [del 54](https://lascuolaamica.it/tabellina-del-54), [del 56](https://lascuolaamica.it/tabellina-del-56), [del 60](https://lascuolaamica.it/tabellina-del-60), [del 64](https://lascuolaamica.it/tabellina-del-64), [del 72](https://lascuolaamica.it/tabellina-del-72)
 - [Premi e bacheca](https://lascuolaamica.it/premi): bacheca dei premi sbloccati, salvata nel browser
 - [Il Sistema Solare in 3D](https://lascuolaamica.it/sistema-solare): modello 3D esplorabile per la 4ª e la 5ª. Sole, 8 pianeti, pianeti nani, lune, asteroidi, comete e sciami meteorici nelle posizioni vere (elementi orbitali JPL, 1800-2050), con una scheda per ogni corpo su dati NASA, JPL e IAU con le fonti. Non in scala, e lo dice; un confronto mostra le grandezze vere. Viaggio guidato, missioni, Stazione Spaziale Internazionale e film delle sonde Voyager.
+- [Il fiore in 3D](https://lascuolaamica.it/il-fiore/): modello 3D di un fiore da ruotare e ingrandire, per la primaria. 16 parti con una scheda ciascuna (corolla, calice, stami, pistillo, ovario, ovuli e le altre), tre viste (intero, sezione con gli ovuli, scomposto), il ciclo di vita in cinque tappe con la pesca e il tarassaco e un ripasso di nove domande a voce, senza punteggio. È un modello generale, con il polline e alcune parti interne ingranditi. Senza WebGL 2 usa un renderer software più lento.
 - [Cellula umana in 3D](https://lascuolaamica.it/cellula-umana/): modello 3D di una cellula umana nucleata in interfase, da ruotare e ingrandire. 18 strutture con una scheda ciascuna, quattro percorsi guidati (secrezione di una proteina, uso del glucosio, riciclo, divisione cellulare) e un quiz di sei domande. Colori, dimensioni e quantità degli organelli sono semplificati. Senza WebGL 2 mostra una vista 2D dello stesso modello.
 - [Il viaggio del fiume in 3D](https://lascuolaamica.it/fiume-dalla-montagna-al-mare/): plastico 3D di un fiume immaginario dalla montagna al mare, per la 3ª di geografia. 18 luoghi con una scheda ciascuno (ghiacciaio, sorgente, cascata, lago, meandri, delta, porto e altri), «Segui la goccia», il taglio in sezione della valle, quattro percorsi guidati e un quiz di sei domande.
 - [Il Colosseo in 3D](https://lascuolaamica.it/colosseo/): ricostruzione divulgativa dell'Anfiteatro Flavio all'inizio del II secolo d.C. Quattro viste (esterno con il velario, cavea, sezione, ipogei con le macchine di scena), 29 schede con le fonti, una cronologia e un quiz a tre livelli. Senza WebGL 2 mostra quattro illustrazioni dello stesso modello.
@@ -56,7 +57,7 @@ Le 8 materie coperte dai quiz:
 - Domande totali: 9.926 (solo quelle attive, ognuna riletta da due revisori indipendenti; revisione di tutte le materie chiusa il 9 ottobre 2026).
 - Materie: 8.
 - Classi coperte: 2ª-5ª scuola primaria (matematica anche 1ª).
-- Versione corrente: 4.32.3.
+- Versione corrente: 4.33.0.
 
 ## Caratteristiche principali
 - Gratuito, senza abbonamenti e senza pubblicità.

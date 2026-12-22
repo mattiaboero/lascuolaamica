@@ -64,6 +64,7 @@ INCLUDI=(
   '^cellula-umana/'
   '^fiume-dalla-montagna-al-mare/'
   '^colosseo/'
+  '^il-fiore/'
   '^piramide-di-cheope/'
 )
 

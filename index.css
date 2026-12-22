@@ -338,7 +338,7 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(16,38,77,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
-/* Video su Torino, piramide, Colosseo e fiume: uguali in entrambe le palette
+/* Video su Torino, piramide, Colosseo, fiume e fiore: uguali in entrambe le palette
    come le cartine, testo bianco >=4.5:1 (npm run check:contrast). */
 .card-torino{
   background:linear-gradient(145deg,#1d3d5c,#24496b);
@@ -355,6 +355,11 @@ header{text-align:center;margin-bottom:48px;}
 .card-fiume{
   background:linear-gradient(145deg,#12607a,#156984);
   box-shadow:0 12px 40px rgba(18,96,122,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+/* Il fiore: il verde scuro della pagina del fiore, stessa regola delle altre. */
+.card-fiore{
+  background:linear-gradient(145deg,#1d6b4d,#21704f);
+  box-shadow:0 12px 40px rgba(29,107,77,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
@@ -443,6 +448,7 @@ header{text-align:center;margin-bottom:48px;}
 .card-piramide .card-btn{color:#7a5a10;}
 .card-colosseo .card-btn{color:#8b3f4f;}
 .card-fiume .card-btn{color:#12607a;}
+.card-fiore .card-btn{color:#1d6b4d;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{
