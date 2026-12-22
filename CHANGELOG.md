@@ -1,5 +1,21 @@
 # Changelog Repo
 
+## 4.32.1 - 2026-12-22
+
+### Changed
+- Home: la riga di descrizione sotto il titolo delle schede di materie e
+  giochi (`.card-desc`) non si vede piu', su nessuna larghezza. Le regole di
+  `index.css` e del CSS critico in `index.html` sono quelle di `.sr-only`: il
+  testo resta nell'HTML e nel nome del link, quindi i lettori di schermo lo
+  leggono anche sotto i 768px, dove prima era `display:none`. Le regole
+  hanno `!important`, perche' il padding della regola Okabe su `.card-desc`
+  allargava il blocco da 1px.
+- `scripts/lib/qa_regole.js`, regola `testo-tagliato`: il testo dentro un
+  blocco da 1x1px (`.sr-only`) non conta piu' come tagliato quando il
+  contenitore con `overflow:hidden` sborda per altri motivi. Prima ogni card
+  della home dava errore a 1280 e 1440px. `qa_regole_autotest.js` ha il caso
+  nella parte pulita.
+
 ## 4.32.0 - 2026-12-22
 
 ### Added
