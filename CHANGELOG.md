@@ -1,5 +1,20 @@
 # Changelog Repo
 
+## 4.31.6 - 2026-12-21
+
+### Changed
+- Il motore di Cervellino Spacca-Muri è diviso in più file senza cambiare
+  comportamento. `js/breakout.js` passa da 1.557 a 626 righe e tiene
+  configurazione, stato, ciclo dei fotogrammi, HUD, partita, input e
+  `SA.breakout`. Cinque pezzi in `js/breakout/`: `audio.js` (bip),
+  `domande.js` (pool di domande per classe, finestra della domanda,
+  salvataggio della pallina e bonus), `bonus.js` (capsule, bonus attivi,
+  mattoni di un colore, progressi dei trofei), `simulazione.js` (muro,
+  barra, pallina e passo di gioco) e `disegno.js` (colori, sprite,
+  particelle e scena sul canvas). Le righe spostate sono identiche.
+  `breakout.html` carica i pezzi con `defer` prima del motore e `sw.js` li
+  mette nel precache.
+
 ## 4.31.5 - 2026-12-21
 
 ### Changed
