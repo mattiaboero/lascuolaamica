@@ -868,3 +868,89 @@ body.page-tabelline .tab-calc-lista {
     padding-bottom: 28px;
   }
 }
+
+/* =========================================================================
+   Pagina /storia-di-torino: copertina del video con il tasto play. Il video
+   resta su YouTube: la pagina non incorpora il lettore, cosi' non passa dati
+   dei visitatori a YouTube finche' non si preme la copertina.
+   ========================================================================= */
+
+body.page-torino {
+  --page-shell-max: 900px;
+}
+
+body.page-torino .torino-video {
+  display: block;
+  margin: 16px 0;
+  border: 1px solid var(--page-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--page-secondary-bg);
+  text-decoration: none !important;
+  color: var(--page-text) !important;
+}
+
+body.page-torino .torino-video-cover {
+  position: relative;
+  display: block;
+}
+
+body.page-torino .torino-video-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+body.page-torino .torino-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(56px, 12vw, 88px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+body.page-torino .torino-video:hover .torino-video-play path:first-child,
+body.page-torino .torino-video:focus-visible .torino-video-play path:first-child {
+  fill: #a80000;
+}
+
+body.page-torino .torino-video-body {
+  display: block;
+  padding: 10px 14px 12px;
+}
+
+body.page-torino .torino-video-title {
+  display: block;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--page-link-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.page-torino .torino-video-meta {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--page-muted);
+}
+
+body.page-torino .torino-capitoli summary {
+  padding: 6px 0;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+body.page-torino .torino-capitoli ol {
+  margin: 8px 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+body.page-torino .torino-capitoli li {
+  padding: 4px 0;
+}

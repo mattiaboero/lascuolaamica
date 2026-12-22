@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5ecdb">
+<title>La piramide di Cheope in 3D | La Scuola Amica</title>
+<meta name="description" content="La Grande Piramide di Giza in 3D: il rivestimento in calcare, le camere interne, il complesso funerario e il confronto con altre piramidi, con 31 schede.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='29' cy='10' r='5' fill='%23c9793c'/%3E%3Cpath d='M3 34 18 8l16 26Z' fill='%23e8d7b0' stroke='%23212c2a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lascuolaamica.it/piramide-di-cheope/">
+<meta property="og:url" content="https://lascuolaamica.it/piramide-di-cheope/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="La piramide di Cheope in 3D">
+<meta property="og:description" content="Apri la Grande Piramide di Giza: rivestimento, camere interne, complesso funerario e confronto con altre piramidi, con 31 schede.">
+<meta property="og:image" content="https://lascuolaamica.it/piramide-di-cheope/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ricostruzione 3D della piramide di Cheope con il rivestimento in calcare bianco e il complesso di Giza">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La piramide di Cheope in 3D">
+<meta name="twitter:description" content="Apri la Grande Piramide di Giza: rivestimento, camere interne, complesso funerario e confronto con altre piramidi, con 31 schede.">
+<meta name="twitter:image" content="https://lascuolaamica.it/piramide-di-cheope/og-image.png">
+<meta name="twitter:image:alt" content="Ricostruzione 3D della piramide di Cheope con il rivestimento in calcare bianco e il complesso di Giza">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/piramide-di-cheope/#risorsa",
+   "name": "La piramide di Cheope in 3D",
+   "url": "https://lascuolaamica.it/piramide-di-cheope/",
+   "description": "La Grande Piramide di Giza in 3D: il rivestimento in calcare, le camere interne, il complesso funerario e il confronto con altre piramidi, con 31 schede.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Modello 3D interattivo",
+   "educationalLevel": "Scuola primaria",
+   "about": [
+    "Piramide di Cheope",
+    "Storia",
+    "Antico Egitto"
+   ],
+   "image": "https://lascuolaamica.it/piramide-di-cheope/og-image.png",
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "La piramide di Cheope in 3D",
+     "item": "https://lascuolaamica.it/piramide-di-cheope/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="outer">
+<main id="stage" aria-label="Ricostruzione interattiva della Grande Piramide di Giza">
+<div id="sky"><canvas id="haze" width="1200" height="360"></canvas></div>
+<canvas id="model" tabindex="0" aria-label="Modello 3D. Trascina o usa le frecce per esplorare. Usa più o meno per lo zoom e il tasto Inizio per tornare alla vista iniziale."></canvas>
+<div id="wash"></div>
+<div id="comparison" hidden></div>
+<header id="top">
+<button id="brand" aria-label="Torna alla vista esterna">
+<svg viewBox="0 0 52 33" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="35" cy="10" r="7.5" fill="#c9793c" stroke="none"/><path d="M1 30 20 4l18 26H1ZM20 4l4 26M32 22l6-8 12 16H37M38 14l2 16"/></svg>
+<span>ATLANTE 3D</span></button>
+<nav id="actions" aria-label="Strumenti">
+<button id="index" class="glass" title="Indice delle strutture" aria-label="Indice delle strutture" data-i="index"><span>Strutture</span></button>
+<button id="guide" class="glass" title="Guida e fonti" aria-label="Guida e fonti" data-i="book"><span>Guida</span></button>
+<button id="full" class="glass round" title="Schermo intero" aria-label="Schermo intero" data-i="full"></button>
+</nav>
+</header>
+<section id="intro">
+<div id="eyebrow" class="eyebrow"></div>
+<h1 id="title"></h1>
+<p id="dek" hidden></p>
+<button id="tour" class="primary">Inizia la visita <span data-i="arrow"></span></button>
+</section>
+<div id="marks" aria-label="Etichette delle strutture"><svg id="leaders" aria-hidden="true"></svg><div id="pins"></div></div>
+<div id="compass" aria-hidden="true">
+<svg viewBox="-35 -35 70 70" id="rose">
+<circle r="25" fill="none" stroke="currentColor" stroke-opacity=".53" stroke-width=".8"/>
+<circle r="22.8" fill="none" stroke="currentColor" stroke-opacity=".53" stroke-dasharray=".8 5.17" stroke-width="3"/>
+<path d="M0 -17 5 1 0 -2 -5 1Z" fill="#a84919"/><path d="M0 17 5 -1 0 2 -5 -1Z" fill="currentColor"/>
+<text id="north" y="-27.8" text-anchor="middle" fill="currentColor" font-size="9" font-weight="700">N</text>
+</svg>
+<div id="hint"></div></div>
+<div id="options">
+<div id="zoomset" class="glass">
+<button id="plus" data-i="plus" aria-label="Avvicina" title="Avvicina (+)"></button>
+<button id="minus" data-i="minus" aria-label="Allontana" title="Allontana (−)"></button>
+<button id="home" data-i="reset" aria-label="Ripristina vista" title="Ripristina vista"></button>
+</div>
+<button id="layers" class="glass round" data-i="layers" aria-expanded="false" aria-controls="layerbox" aria-label="Rivestimento e illuminazione" title="Rivestimento e illuminazione"></button>
+<button id="tags" class="glass round" data-i="tag" aria-pressed="true" aria-label="Etichette" title="Mostra o nascondi le etichette"></button>
+</div>
+<section id="layerbox" class="sheet" hidden>
+<div class="between"><strong>Rivestimento</strong><output for="amount" id="amountText">100%</output></div>
+<input type="range" min="0" max="100" step="1" value="100" id="amount" aria-label="Altezza del rivestimento in calcare">
+<div class="between sub"><button id="bare">Nucleo</button><button id="intact">Calcare bianco</button></div>
+<div class="between lights"><button data-i="sun" id="day" aria-pressed="true">Giorno</button><button data-i="dusk" id="dusk" aria-pressed="false">Tramonto</button></div>
+</section>
+<nav id="dock" aria-label="Viste del modello">
+<button data-mode="outer" data-i="pyramid" aria-pressed="true">Esterno</button>
+<button data-mode="inside" data-i="inside" aria-pressed="false">Sezione</button>
+<button data-mode="site" data-i="site" aria-pressed="false">Complesso</button>
+<button data-mode="compare" data-i="compare" aria-pressed="false">Confronto</button>
+</nav>
+<aside id="panel" class="sheet" hidden aria-labelledby="heading">
+<div id="panelhead" class="between"><button id="back" class="eyebrow"></button><button id="close" class="round" data-i="close" aria-label="Chiudi scheda" title="Chiudi (Esc)"></button></div>
+<div id="content">
+<h2>La piramide di Cheope in 3D</h2>
+<p>Una ricostruzione in 3D della Grande Piramide di Giza come poteva apparire nel XXVI secolo a.C., con il rivestimento in calcare bianco. Quattro viste: l’esterno, la sezione con i passaggi e le camere, il complesso funerario con le tombe vicine e il confronto con altre otto piramidi alla stessa scala. Un cursore toglie il rivestimento e mostra il nucleo a gradoni.</p>
+<h3>Le schede</h3>
+<dl><dt>La Grande Piramide</dt><dd>Cheope, in egizio Khufu, scelse questo altopiano sulla riva occidentale del Nilo per la propria tomba. Il complesso si chiamava Akhet Khufu, «L’orizzonte di Cheope». La piramide raggiungeva circa 146,6 metri, quasi 10 in più rispetto a oggi.</dd><dt>Base e orientamento</dt><dd>Prova a individuare i quattro angoli del quadrato. Ogni lato è lungo circa 440 cubiti reali, l’unità di misura egizia di poco più di mezzo metro. L’altezza originaria corrispondeva a circa 280 cubiti e l’inclinazione delle facce era di quasi 52°.</dd><dt>Rivestimento in calcare</dt><dd>Questo era il volto della piramide appena terminata. I tagliapietre levigarono i blocchi di calcare bianco fino a ottenere una superficie continua che rifletteva la luce. I giunti sono accentuati nel modello per renderli visibili.</dd><dt>Il pyramidion</dt><dd>Il pyramidion è la pietra a forma di piccola piramide che conclude il monumento. Della cima di Cheope non conosciamo con certezza materiale e finitura. Qui la punta è in pietra chiara, in continuità con le facce.</dd><dt>Nucleo a gradoni</dt><dd>Per gran parte della massa si usò calcare estratto sull’altopiano. Gli strati orizzontali di blocchi, chiamati filari, arretrano verso il centro via via che si sale. Lo strato esterno raccordava i gradoni in una faccia liscia.</dd><dt>Accesso sulla faccia nord</dt><dd>Il piccolo segno sulla faccia nord indica la posizione dell’ingresso antico. Si trova qualche metro a est della linea centrale. A piramide chiusa era nascosto dal rivestimento.</dd><dt>Ingresso originario</dt><dd>Qui comincia il corridoio discendente. Osserva la distanza tra la soglia e il piano di posa della piramide. Il varco che i visitatori usano oggi è più in basso e fu scavato molto tempo dopo la costruzione.</dd><dt>Corridoio nord</dt><dd>Poco sopra l’ingresso, dietro le grandi pietre disposte a spiovente, si trova un corridoio di circa 9 metri. La sezione è quasi quadrata, di circa 2 metri per lato.</dd><dt>Corridoio discendente</dt><dd>Segui il tratto inclinato verso destra. All’inizio attraversa i blocchi della piramide, poi entra nella roccia naturale dell’altopiano. La discesa ha un’inclinazione di circa 26°.</dd><dt>Camera sotterranea</dt><dd>Il fondo è irregolare e in parte incompiuto. Gli operai scavarono direttamente nella roccia. Oltre la camera, un breve passaggio verso sud si interrompe senza raggiungere un altro ambiente.</dd><dt>Pozzo di collegamento</dt><dd>Questo stretto cunicolo irregolare collega la parte bassa della Grande Galleria al corridoio discendente. Il percorso passa per una cavità naturale, detta grotta, nel banco di calcare.</dd><dt>Corridoio ascendente</dt><dd>Il corridoio si dirama dal soffitto della discesa e risale per quasi 40 metri. Tre grandi tappi di granito ne bloccarono il tratto iniziale. La strettoia impediva che scivolassero nel corridoio sottostante.</dd><dt>Corridoio orizzontale</dt><dd>Dove inizia la Grande Galleria, un corridoio basso prosegue in piano verso sud. Poco prima della camera il pavimento si abbassa di un gradino e il passaggio diventa più alto.</dd><dt>Camera della Regina</dt><dd>Il nome può trarre in inganno. Non ci sono prove che qui sia stata sepolta una regina. Le piramidi associate alle consorti di Cheope si trovano all’esterno, sul lato orientale.</dd><dt>Grande Galleria</dt><dd>Dal basso corridoio ascendente si entra in uno spazio molto più alto. Sulle pareti, sette filari sporgono uno sopra l’altro verso l’interno e riducono la distanza da coprire con le lastre del soffitto. Questa tecnica si chiama aggetto.</dd><dt>Anticamera</dt><dd>Fra il termine della Grande Galleria e la Camera del Re si passa per un piccolo vano. Nelle sue pareti si vedono scanalature verticali destinate a guidare pesanti lastre di granito.</dd><dt>Camera del Re</dt><dd>Qui si trova il sarcofago di Cheope, ricavato da un unico blocco di granito e oggi vuoto. La camera ha pianta rettangolare, lunga circa 10,5 metri e larga la metà. Le pareti sono prive di scene dipinte o testi funerari.</dd><dt>Camere di scarico</dt><dd>Tra il soffitto della Camera del Re e la copertura a spioventi si contano cinque vani. Le travi di granito e le grandi lastre inclinate di calcare aiutano a deviare il peso della muratura ai lati della camera.</dd><dt>I quattro condotti</dt><dd>Due canali salgono dalla Camera del Re verso le facce nord e sud. Altri due partono dalla Camera della Regina e si fermano nella muratura. I tracciati reali presentano cambi di direzione che qui sono semplificati.</dd><dt>Il grande vuoto</dt><dd>Sopra la Grande Galleria i rivelatori di ScanPyramids hanno misurato un eccesso di muoni. In quella direzione le particelle incontrano meno pietra del previsto. Rilevazioni indipendenti confermano la presenza di uno spazio vuoto.</dd><dt>Muro di cinta</dt><dd>Una fascia pavimentata larga circa 10 metri separava il piede della piramide da un muro in calcare. Il recinto delimitava l’area del monumento rispetto alle tombe e agli altri edifici dell’altopiano.</dd><dt>Tempio funerario</dt><dd>Al termine della via processionale si apriva il tempio in cui si celebrava il culto del re defunto. I sacerdoti vi portavano offerte. Il pavimento scuro della corte era in basalto, i pilastri in granito.</dd><dt>Via processionale</dt><dd>La strada collegava il tempio a valle, vicino a un approdo, con il tempio funerario. Il percorso metteva in comunicazione il margine della pianura alluvionale e il recinto della piramide.</dd><dt>Piramide G I-a</dt><dd>È la più settentrionale delle tre piramidi a est di Cheope. Il lato della base era di circa 49 metri. La cappella per le offerte era sul lato orientale e una fossa per barca si apriva a sud.</dd><dt>Piramide G I-b</dt><dd>Come nelle due piramidi vicine, un passaggio inclinato sul lato nord portava a una camera scavata nel sottosuolo. La cappella orientale serviva al culto della defunta. A sud si trova un’altra fossa per barca.</dd><dt>Piramide G I-c</dt><dd>La più meridionale delle tre ha una base leggermente più piccola. Un testo molto più tardo la associa alla regina Henutsen. La distanza cronologica fra il testo e la costruzione richiede cautela.</dd><dt>Piramide satellite</dt><dd>La più piccola piramide del complesso si riconosce dalla posizione isolata, più vicina al recinto. Il lato misurava circa 22 metri. Gli archeologi ne identificarono i resti nel 1991 e trovarono anche parte del pyramidion.</dd><dt>Fosse orientali</dt><dd>Due lunghe fosse a forma di imbarcazione fiancheggiano il tempio. Una terza è vicina alla via processionale. Anche accanto alle prime due piramidi delle regine si trovano fosse naviformi.</dd><dt>Fosse delle barche</dt><dd>Sotto grandi lastre di calcare, in due fosse lungo il lato meridionale, gli archeologi trovarono le parti smontate di due imbarcazioni in legno. La prima fu scoperta nel 1954 e poi ricomposta.</dd><dt>Necropoli orientale</dt><dd>Le mastabe sono edifici rettangolari con pareti inclinate e tetto piatto. Da un pozzo si scendeva alla camera funeraria, mentre in superficie una cappella accoglieva le offerte.</dd><dt>Necropoli occidentale</dt><dd>Le strade che dividono i gruppi di tombe seguono una griglia. Nell’area a ovest della Grande Piramide furono sepolti alti funzionari e persone vicine alla corte.</dd></dl>
+<p>La visita guidata ha 13 tappe, dalla piramide alle tombe delle regine. Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/storia">quiz di storia</a> e il <a href="/colosseo/">Colosseo in 3D</a>.</p>
+</div>
+<div id="pager" class="between" hidden></div>
+</aside>
+<div id="loader" role="status"><div class="loading-glyph"></div><span>Preparazione del modello 3D</span></div>
+<noscript>Per esplorare il modello abilita JavaScript nel browser.</noscript>
+</main>
+<script src="app.js"></script>
+<!-- Licenze in LICENSE.txt -->
+</body></html>

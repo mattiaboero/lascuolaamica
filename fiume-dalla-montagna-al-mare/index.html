@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06171d">
+<title>Il viaggio del fiume in 3D | La Scuola Amica</title>
+<meta name="description" content="Un plastico in 3D con un fiume dal ghiacciaio al mare: sorgente, cascata, lago, meandri e delta, 18 schede per la 3ª primaria, percorsi guidati e un quiz.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 32 15 10l7 11 5-7 10 18Z' fill='%23cfe3f2'/%3E%3Cpath d='M15 30c4-6 10-2 12-8' stroke='%233aa0ff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lascuolaamica.it/fiume-dalla-montagna-al-mare/">
+<meta property="og:url" content="https://lascuolaamica.it/fiume-dalla-montagna-al-mare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il viaggio del fiume in 3D, dalla montagna al mare">
+<meta property="og:description" content="Un fiume dalla sorgente al mare in un plastico 3D: 18 luoghi con una scheda ciascuno, «Segui la goccia», il taglio in sezione e un quiz.">
+<meta property="og:image" content="https://lascuolaamica.it/fiume-dalla-montagna-al-mare/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plastico 3D di una valle con il fiume che scende dalla montagna innevata fino al mare, con le etichette dei luoghi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Il viaggio del fiume in 3D, dalla montagna al mare">
+<meta name="twitter:description" content="Un fiume dalla sorgente al mare in un plastico 3D: 18 luoghi con una scheda ciascuno, «Segui la goccia», il taglio in sezione e un quiz.">
+<meta name="twitter:image" content="https://lascuolaamica.it/fiume-dalla-montagna-al-mare/og-image.png">
+<meta name="twitter:image:alt" content="Plastico 3D di una valle con il fiume che scende dalla montagna innevata fino al mare, con le etichette dei luoghi">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/fiume-dalla-montagna-al-mare/#risorsa",
+   "name": "Il viaggio del fiume in 3D, dalla montagna al mare",
+   "url": "https://lascuolaamica.it/fiume-dalla-montagna-al-mare/",
+   "description": "Un plastico in 3D con un fiume dal ghiacciaio al mare: sorgente, cascata, lago, meandri e delta, 18 schede per la 3ª primaria, percorsi guidati e un quiz.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Modello 3D interattivo",
+   "educationalLevel": "Scuola primaria",
+   "about": [
+    "Fiume",
+    "Geografia"
+   ],
+   "image": "https://lascuolaamica.it/fiume-dalla-montagna-al-mare/og-image.png",
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Il viaggio del fiume in 3D, dalla montagna al mare",
+     "item": "https://lascuolaamica.it/fiume-dalla-montagna-al-mare/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="atlas">
+  <canvas id="ambience" aria-hidden="true"></canvas>
+  <canvas id="model" tabindex="0" role="application" aria-label="Plastico 3D di un fiume che scende dalla montagna al mare. Giralo con le frecce, ingrandisci con più o meno, segui la goccia con G, apri il taglio con T. Tutti i luoghi sono anche nelle Schede."></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="labels" aria-label="Etichette del plastico"></div>
+  <div id="floating" hidden></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">
+        <path d="M3 38 17 12l8 12 6-8 14 22Z" fill="#cfe3f2" stroke="#9cc6e6" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M17 12l-3 6 3 2 3-4Z" fill="#ffffff"/>
+        <path d="M16 37c3-6 10-3 13-8s6-6 9-6" stroke="#3aa0ff" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <h1>Il fiume</h1>
+    </div>
+    <nav aria-label="Scopri il fiume">
+      <button data-panel="index" aria-label="Schede" class="pill" data-icon="layers"><span>Schede</span></button>
+      <button data-panel="paths" aria-label="Percorsi guidati" class="pill" data-icon="route"><span>Percorsi</span></button>
+      <button data-panel="quiz" aria-label="Quiz" class="pill primary" data-icon="school"><span>Quiz</span></button>
+      <button data-panel="help" class="icon-btn help" aria-label="Guida e fonti" data-icon="help" title="Guida e fonti"></button>
+    </nav>
+  </header>
+  <footer>
+    <div id="extras" role="group" aria-label="Il viaggio del fiume">
+      <button id="drop" aria-label="Segui la goccia" data-icon="drop"><span>Segui la goccia</span></button>
+      <button id="cut" aria-pressed="false" aria-label="Taglio" data-icon="cut"><span>Taglio</span></button>
+    </div>
+    <div class="toolbar" role="group" aria-label="Vista del modello">
+      <button id="toggleLabels" class="tool" aria-pressed="true" aria-label="Etichette" data-icon="tag">
+        <span>Etichette</span><i class="switch"></i>
+      </button>
+      <i class="divider"></i>
+      <button id="spin" class="tool" title="Rotazione automatica" aria-label="Rotazione automatica" aria-pressed="false" data-icon="play"><span>Gira</span></button>
+      <i class="divider"></i>
+      <div class="zoom"><button id="less" class="icon-btn" title="Riduci" aria-label="Riduci" data-icon="minus"></button>
+        <output id="percent" aria-label="Ingrandimento">100%</output>
+        <button id="more" class="icon-btn" title="Ingrandisci" aria-label="Ingrandisci" data-icon="plus"></button>
+      </div>
+      <i class="divider"></i>
+      <button id="reset" class="icon-btn" title="Ripristina vista" aria-label="Ripristina vista" data-icon="reset"></button>
+      <button id="full" class="icon-btn" title="Schermo intero" aria-label="Schermo intero" data-icon="full"></button>
+    </div>
+    <div id="hint">
+      <span data-icon="drag">Trascina per girare</span>
+      <span data-icon="mouse">Scorri per lo zoom</span>
+      <span data-icon="pointer">Tocca una parte</span>
+    </div>
+  </footer>
+  <div id="status" role="status" hidden></div>
+</main>
+<aside id="panel" aria-labelledby="heading" hidden>
+  <div class="panel-top">
+    <button id="back" class="back"></button>
+    <button id="close" class="icon-btn" aria-label="Chiudi pannello" data-icon="close" title="Chiudi"></button>
+  </div>
+  <div id="body">
+<h2>Il viaggio del fiume, dalla montagna al mare</h2>
+<p>Un plastico in 3D da girare e ingrandire: un fiume nasce sotto un ghiacciaio e attraversa montagna, collina e pianura fino al mare. Con «Segui la goccia» si viaggia insieme a una goccia d’acqua; con «Taglio» il plastico si apre e mostra la valle e la pianura in sezione. Ogni luogo ha una scheda scritta per la terza classe della primaria.</p>
+<h3>Le schede</h3>
+<dl><dt>Vetta e ghiacciaio</dt><dd>La vetta è la punta più alta della montagna. Lassù fa così freddo che la neve non si scioglie mai del tutto: anno dopo anno si ammucchia, si schiaccia e diventa ghiaccio. Così nasce un ghiacciaio.</dd><dt>Sorgente</dt><dd>La sorgente è il posto dove nasce il fiume. Spesso è acqua che esce da sola dalla terra o dalla roccia.</dd><dt>Torrente</dt><dd>Il torrente è un corso d’acqua di montagna. Scende ripido e veloce, salta fra i sassi e fa tanta schiuma.</dd><dt>Cascata</dt><dd>La cascata è il punto in cui l’acqua salta giù da un gradino di roccia.</dd><dt>Valle</dt><dd>La valle è una lunga zona più bassa fra le montagne. In fondo alla valle scorre un torrente.</dd><dt>Diga e lago artificiale</dt><dd>La diga è un muro costruito dalle persone che blocca un corso d’acqua. Dietro la diga l’acqua si raccoglie e forma un lago artificiale.</dd><dt>Lago</dt><dd>Il lago è tanta acqua dolce raccolta in un punto basso del terreno. L’acqua si muove poco, ma il vento fa le onde.</dd><dt>Affluente</dt><dd>L’affluente è un fiume più piccolo che porta la sua acqua in un fiume più grande.</dd><dt>Collina</dt><dd>La collina è un rilievo più basso della montagna, con la cima arrotondata.</dd><dt>Vigneti e paesi di collina</dt><dd>Sui fianchi delle colline si coltivano spesso le viti, in lunghe file. Tante volte, in cima, c’è un paese.</dd><dt>Pianura</dt><dd>La pianura è terra bassa e piatta. Ci sono campi coltivati, strade, cascine e città.</dd><dt>Meandro</dt><dd>Il meandro è una grande curva del fiume. In pianura il terreno è quasi piatto e il fiume scorre lento, disegnando tante curve.</dd><dt>Argini</dt><dd>Gli argini sono rialzi di terra lungo le rive del fiume. Tengono l’acqua nel suo letto quando il fiume si gonfia.</dd><dt>Città sul fiume</dt><dd>Molte città sono nate vicino a un fiume. C’era acqua da bere, si potevano trasportare merci sulle barche e costruire ponti.</dd><dt>Foce a delta</dt><dd>La foce è il punto in cui il fiume arriva al mare. Qui il fiume si divide in tanti rami: è una foce a delta.</dd><dt>Spiaggia</dt><dd>La spiaggia è una costa bassa, coperta di sabbia o di sassi.</dd><dt>Costa rocciosa</dt><dd>La costa rocciosa è una costa alta, fatta di scogli e pareti di roccia che scendono a picco sul mare.</dd><dt>Porto e mare</dt><dd>Il porto è un tratto di mare riparato dove le navi si fermano per caricare e scaricare merci e persone. Il mare riceve l’acqua di tutti i fiumi.</dd></dl>
+<h3>Percorsi guidati</h3>
+<ul><li>Segui la goccia: Viaggia con una goccia d’acqua dalla montagna fino al mare.</li><li>Dall’alto al basso: Scendi dalla montagna più alta fino al livello del mare.</li><li>Come le persone usano l’acqua: Scopri che cosa costruiscono le persone vicino all’acqua.</li><li>Dove finisce la terra: Guarda come può essere la costa, dove la terra incontra il mare.</li></ul>
+<p>Alla fine c’è un quiz di sei domande con le spiegazioni. Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/geografia">quiz di geografia</a> e la <a href="/cellula-umana/">cellula umana in 3D</a>.</p>
+</div>
+  <div id="actions"></div>
+</aside>
+<script src="app.js"></script>
+<!-- Licenze di Three.js e Inter in LICENSE.txt -->
+</body></html>
