@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
+<title>Il Colosseo in 3D | La Scuola Amica</title>
+<meta name="description" content="Il Colosseo all'inizio del II secolo d.C. in 3D: velario, cavea, sezione e sotterranei con le macchine di scena, 29 schede e un quiz a tre livelli.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='22' rx='17' ry='12' fill='%23d9c7a5' stroke='%23ad432b' stroke-width='2.5'/%3E%3Cellipse cx='20' cy='22' rx='8' ry='5' fill='%23f5f2eb'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lascuolaamica.it/colosseo/">
+<meta property="og:url" content="https://lascuolaamica.it/colosseo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il Colosseo in 3D">
+<meta property="og:description" content="Esplora l'Anfiteatro Flavio in 3D: velario, cavea, sezione e sotterranei, con 29 schede e un quiz.">
+<meta property="og:image" content="https://lascuolaamica.it/colosseo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ricostruzione 3D del Colosseo con il velario parzialmente disteso e le etichette delle strutture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Il Colosseo in 3D">
+<meta name="twitter:description" content="Esplora l'Anfiteatro Flavio in 3D: velario, cavea, sezione e sotterranei, con 29 schede e un quiz.">
+<meta name="twitter:image" content="https://lascuolaamica.it/colosseo/og-image.png">
+<meta name="twitter:image:alt" content="Ricostruzione 3D del Colosseo con il velario parzialmente disteso e le etichette delle strutture">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/colosseo/#risorsa",
+   "name": "Il Colosseo in 3D",
+   "url": "https://lascuolaamica.it/colosseo/",
+   "description": "Il Colosseo all'inizio del II secolo d.C. in 3D: velario, cavea, sezione e sotterranei con le macchine di scena, 29 schede e un quiz a tre livelli.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Modello 3D interattivo",
+   "educationalLevel": "Scuola primaria",
+   "about": [
+    "Colosseo",
+    "Storia",
+    "Antica Roma"
+   ],
+   "image": "https://lascuolaamica.it/colosseo/og-image.png",
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Il Colosseo in 3D",
+     "item": "https://lascuolaamica.it/colosseo/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Esplorazione del Colosseo">
+  <img id="fallback" hidden alt="Ricostruzione dell’Anfiteatro Flavio">
+  <canvas id="model" tabindex="0" aria-label="Modello 3D del Colosseo. Usa le frecce per ruotare, più e meno per lo zoom, Home per ripristinare la vista."></canvas>
+  <div id="overlay"><svg id="leaders" aria-hidden="true"></svg><div id="pins"></div></div>
+  <div id="quizMarkers" role="group" aria-label="Punti sul modello" hidden></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 68 55" class="mark" aria-hidden="true">
+        <g fill="currentColor">
+          <path fill-rule="evenodd" d="M3 47V15Q29 2 65 11V45Q38 56 3 47ZM6 18V22Q33 12 62 18V14Q29 7 6 18ZM6 31V27Q7.3 22 9 26V30ZM12 29V25Q14 20 16 24V28ZM19 27.5V23Q21.7 18 24 22V27ZM27 26.6V22Q30 16.8 33 21.5V26.2ZM36 26V21.5Q39.5 16 42 21.7V26.4ZM45 26.6V22.3Q48 17 51 22.8V27ZM54 27.4V23.1Q56 19 58 23.8V28ZM60 28.5V24Q61.5 20.5 63 24.7V29ZM6 46V37Q7.4 32.5 9 36.5V46.5ZM12 47V36Q14 31 16 36V47.6ZM19 48V35.3Q21.5 29 24 35V48.3ZM27 48.5V35Q30 28 33 34.8V48.5ZM36 48.3V34.5Q39 28 42 34.4V47.9ZM45 47.6V34.1Q48 28.3 51 34.3V46.6ZM54 46V34.3Q56 29.5 58 34.5V44.9ZM60 44.1V34.5Q61.5 30 63 34.5V43Z"/>
+          <path stroke="currentColor" fill="none" stroke-width="1.8" d="M1 14Q29 0 67 10M1 24Q34 12 67 20M1 34Q30 27 67 32M1 49Q32 58 67 46"/>
+          <path d="M8 16h2v5H8zM15 14h2v5h-2zM23 12h3v5h-3zM33 10h3v6h-3zM43 10h3v6h-3zM53 11h2v6h-2zM60 12h2v6h-2z"/>
+        </g>
+      </svg>
+      <div><h1>Il Colosseo</h1><p>Roma <span>·</span> Inizio II sec. d.C.</p></div>
+    </div>
+    <div class="top">
+      <button id="labels" aria-pressed="true" aria-label="Etichette" title="Mostra o nascondi le etichette"><i data-icon="tag"></i><span>Etichette</span><em></em></button>
+      <span class="sep"></span>
+      <button id="history" aria-label="Storia e fonti" title="Storia e fonti"><i data-icon="book"></i><span>Storia e fonti</span></button>
+      <button id="quiz" class="framed" title="Quiz sul Colosseo" aria-controls="panel"><i data-icon="quiz"></i><span>Quiz</span></button>
+      <button id="index" class="primary" aria-label="Indice delle strutture" title="Indice delle strutture"><i data-icon="list"></i><span>Indice</span></button>
+      <button id="expand" class="square framed" aria-label="Schermo intero" title="Schermo intero"><i data-icon="expand"></i></button>
+    </div>
+  </header>
+  <div id="bottomLeft">
+    <div id="compass" aria-hidden="true">
+      <svg viewBox="0 0 68 68" width="100%" height="100%">
+        <circle cx="34" cy="34" r="22.5" stroke="currentColor" stroke-opacity=".35" stroke-width=".8" fill="none"/>
+        <g id="rose">
+          <path stroke="currentColor" stroke-width=".9" d="M10 34h6m36 0h6M34 53v5M34 10v5"/>
+          <text x="34" y="8" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="650">N</text>
+          <path fill="#ad432b" d="M34 16 39.5 35 34 32.8 28.5 35Z"/>
+          <path fill="#625b50" d="M34 52 39.5 35 34 32.8 28.5 35Z"/>
+        </g>
+      </svg>
+    </div>
+    <div id="sailWrap">
+      <button id="sail" class="framed" title="Configura il velario" aria-expanded="false" aria-controls="sailMenu"><i data-icon="sail"></i><span>Velario</span><i data-icon="up"></i></button>
+      <div id="sailMenu" class="framed" hidden><div class="kicker">Velario</div>
+        <button data-sail="0">Ritirato</button><button data-sail="1">Parziale</button><button data-sail="2">Disteso</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <nav id="views" class="framed" aria-label="Viste del modello"></nav>
+    <div id="hint"><i data-icon="mouse"></i><span>Trascina per ruotare <b>·</b> Scorri per lo zoom</span></div>
+  </footer>
+  <div id="tools">
+    <button class="square framed" id="spin" aria-pressed="false" aria-label="Rotazione automatica" title="Rotazione automatica"><i data-icon="spin"></i></button>
+    <div class="framed zoom">
+      <button id="minus" class="square" title="Riduci" aria-label="Riduci"><i data-icon="minus"></i></button>
+      <span class="sep"></span>
+      <button id="plus" class="square" title="Ingrandisci" aria-label="Ingrandisci"><i data-icon="plus"></i></button>
+    </div>
+    <button id="home" class="square framed" title="Ripristina la vista" aria-label="Ripristina la vista"><i data-icon="reset"></i></button>
+  </div>
+  <div id="status" role="status" class="sr"></div>
+  <div id="loader"><div></div>Costruzione del modello…</div>
+</main>
+<aside id="panel" aria-labelledby="heading" hidden>
+  <div class="paneltop"><button id="back"></button><button class="square" id="close" title="Chiudi" aria-label="Chiudi il pannello"><i data-icon="close"></i></button></div>
+  <div id="content">
+<h2>Il Colosseo in 3D</h2>
+<p>Una ricostruzione in 3D dell’Anfiteatro Flavio all’inizio del II secolo d.C., da ruotare e ingrandire. Quattro viste: l’esterno con il velario, la cavea con i posti degli spettatori, la sezione che apre metà dell’edificio e gli ipogei con le macchine di scena. È una ricostruzione divulgativa: statue, colori e alcune aperture sono ipotesi.</p>
+<h3>Le schede</h3>
+<dl><dt>Piazza e cippi</dt><dd>Una fascia di grandi lastre separava l’anfiteatro dalla strada. I cippi sono i blocchi di pietra che ne segnavano il limite.</dd><dt>Ingressi numerati</dt><dd>Ottanta archi scandivano il piano terra. Settantasei avevano un numero rosso che guidava gli spettatori verso il proprio settore.</dd><dt>Ingressi assiali</dt><dd>Alle estremità dei due assi dell’ovale, quattro ingressi interrompevano la serie dei numeri.</dd><dt>Ordine tuscanico</dt><dd>Guarda il pilastro fra due archi. Sulla faccia esterna sporge una semicolonna con un capitello semplice.</dd><dt>Ordine ionico</dt><dd>Le due spirali ai lati del capitello si chiamano volute. Sono il modo più rapido per riconoscere l’ordine ionico.</dd><dt>Ordine corinzio</dt><dd>Il terzo livello di arcate presenta capitelli corinzi. Le loro foglie scolpite si ispirano alla pianta di acanto.</dd><dt>Statue</dt><dd>Divinità, eroi e semidei apparivano nelle arcate del secondo e del terzo ordine. Il Parco stima che le statue fossero 156.</dd><dt>Attico</dt><dd>Qui la sequenza di archi si interrompe. Una parete in travertino con finestre rettangolari chiude la parte alta dell’edificio.</dd><dt>Scudi di bronzo</dt><dd>Fra le finestre dell’attico si trovavano grandi scudi di bronzo. Potevano essere riconosciuti da lontano lungo il margine superiore dell’anfiteatro.</dd><dt>Pali e mensole</dt><dd>Per ogni campata dell’attico il modello mostra tre pali. La base di ciascuno poggia su una mensola in pietra.</dd><dt>Velario</dt><dd>Sopra le gradinate si potevano stendere teli per riparare il pubblico dal sole. All’operazione partecipavano marinai esperti nella manovra delle funi.</dd><dt>Funi del velario</dt><dd>La stoffa, anche da asciutta, doveva reggere il proprio peso e la spinta del vento. I cavi trasferivano queste forze ai sostegni.</dd><dt>Arena</dt><dd>La sabbia distribuiva gli urti e assorbiva i liquidi. Sotto lo strato superficiale c’era un pavimento di legno con aperture mobili.</dd><dt>Podio</dt><dd>I senatori sedevano vicino all’arena su ampi gradoni. Un muro rialzato separava i posti più vicini dal piano degli spettacoli.</dd><dt>Palco imperiale</dt><dd>L’imperatore assisteva agli spettacoli dal centro del lato sud. Il palco si trovava sull’asse più corto, in posizione favorevole per vedere l’intera arena.</dd><dt>Primo meniano</dt><dd>Alle spalle dei senatori sedevano i cavalieri, appartenenti all’ordine equestre romano. Il loro settore occupava la prima fascia di gradinate sopra il podio.</dd><dt>Secondo meniano</dt><dd>Una larga fascia di posti accoglieva il pubblico oltre il settore dei cavalieri. Si distingueva una parte inferiore, detta imum, e una superiore, detta summum.</dd><dt>Gradinate alte</dt><dd>All’aumentare della distanza dal piano di spettacolo cresceva la pendenza delle gradinate. Ogni fila doveva consentire di guardare oltre la testa di chi sedeva davanti.</dd><dt>Portico superiore</dt><dd>Una corona di colonne racchiudeva i posti più alti e lontani dall’arena. Qui i sedili erano di legno.</dd><dt>Vomitori</dt><dd>Queste aperture collegavano i percorsi interni alle gradinate. Permettevano a gruppi di spettatori di affluire direttamente nel settore assegnato.</dd><dt>Passaggi anulari</dt><dd>Fra due fasce di posti si poteva camminare lungo un corridoio a cielo aperto. I parapetti ne segnavano il margine.</dd><dt>Ambulacri</dt><dd>Dietro la facciata passavano gallerie coperte da volte. Si poteva così percorrere l’edificio al riparo, a livelli diversi.</dd><dt>Muri radiali</dt><dd>I muri convergono verso l’arena come i raggi di una ruota. Insieme alle volte sostenevano i diversi settori della cavea.</dd><dt>Scale interne</dt><dd>Per arrivare ai posti più alti il pubblico saliva per rampe costruite nello spazio sotto le gradinate.</dd><dt>Corridoio centrale</dt><dd>La lunga corsia al centro degli ipogei attraversava l’asse maggiore. Qui si preparavano le scenografie che sarebbero comparse sopra il tavolato.</dd><dt>Corridoi laterali</dt><dd>Il grande passaggio centrale era affiancato da sei corridoi rettilinei, due semiellittici e sei curvilinei.</dd><dt>Piattaforme</dt><dd>Venti piattaforme nel corridoio centrale permettevano di portare sull’arena gli elementi delle scenografie.</dd><dt>Argani</dt><dd>Gli addetti spingevano le barre orizzontali. Ruotando, il fusto dell’argano avvolgeva la fune che azionava il sistema di sollevamento.</dd><dt>Montacarichi</dt><dd>Ventotto gabbie potevano essere sollevate fino alle botole nell’arena. Gli animali apparivano così in punti diversi dello spazio scenico.</dd></dl>
+<h3>Cronologia</h3>
+<ul><li>Prima del 70 d.C.: Un lago al posto dell’arena</li><li>Circa 72–80 d.C.: Il cantiere dei Flavi</li><li>81–96 d.C.: Sotto il piano di sabbia</li><li>Inizio II secolo: Il periodo rappresentato</li><li>217 d.C.: L’incendio</li><li>523 d.C.: L’ultima caccia documentata</li><li>Medioevo: Perché oggi manca una parte?</li></ul>
+<p>C’è anche un quiz con tre livelli, Base, Intermedio e Avanzato, e le spiegazioni dopo ogni risposta. Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/storia">quiz di storia</a> e la <a href="/piramide-di-cheope/">piramide di Cheope in 3D</a>.</p>
+</div>
+  <div id="pager"></div>
+</aside>
+<noscript>Per esplorare il Colosseo apri questa pagina in un browser con JavaScript attivo.</noscript>
+<script src="app.js"></script>
+<!-- Licenze in LICENSE.txt -->
+</body></html>

@@ -108,7 +108,7 @@ html[data-palette="okabe-ito"] .footer-support-cta .support-tag {
 /* Gruppo «Per genitori e insegnanti» del footer: Instagram e Facebook. I
    social sono per maggiori di 13 anni: sotto i 900px, dove il footer e' una
    barra fissa sotto gli esercizi, il gruppo resta solo nelle pagine per adulti
-   (info tranne /tabelline, e la FAQ); da 900px in su il footer sta in fondo
+   (info tranne /tabelline e /storia-di-torino, e la FAQ); da 900px in su il footer sta in fondo
    alla pagina e lo mostra ovunque. Colore, hover e focus arrivano da
    .footer-link di ogni famiglia di pagine, le icone usano currentColor. */
 .footer-social {
@@ -154,7 +154,7 @@ html[data-palette="okabe-ito"] .footer-support-cta .support-tag {
     display: none;
   }
 
-  body.info-page:not(.page-tabelline) .footer-social,
+  body.info-page:not(.page-tabelline):not(.page-torino) .footer-social,
   body.page-faq .footer-social {
     display: flex;
   }

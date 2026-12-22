@@ -338,6 +338,25 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(16,38,77,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
+/* Video su Torino, piramide, Colosseo e fiume: uguali in entrambe le palette
+   come le cartine, testo bianco >=4.5:1 (npm run check:contrast). */
+.card-torino{
+  background:linear-gradient(145deg,#1d3d5c,#24496b);
+  box-shadow:0 12px 40px rgba(29,61,92,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-piramide{
+  background:linear-gradient(145deg,#7a5a10,#846212);
+  box-shadow:0 12px 40px rgba(122,90,16,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-colosseo{
+  background:linear-gradient(145deg,#8b3f4f,#934457);
+  box-shadow:0 12px 40px rgba(139,63,79,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-fiume{
+  background:linear-gradient(145deg,#12607a,#156984);
+  box-shadow:0 12px 40px rgba(18,96,122,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
@@ -421,6 +440,10 @@ header{text-align:center;margin-bottom:48px;}
 .card-nina .card-btn{color:#2b6a9e;}
 .card-italia .card-btn{color:#9c3b2c;}
 .card-piemonte .card-btn{color:#1f6b66;}
+.card-torino .card-btn{color:#1d3d5c;}
+.card-piramide .card-btn{color:#7a5a10;}
+.card-colosseo .card-btn{color:#8b3f4f;}
+.card-fiume .card-btn{color:#12607a;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{
