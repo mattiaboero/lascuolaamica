@@ -1,5 +1,22 @@
 # Changelog Repo
 
+## 4.33.1 - 2026-12-23
+
+**Esercizi su cinque pagine tabellina, come prova.**
+
+### Added
+- `/tabellina-del-16`, `-17`, `-22`, `-28` e `-48`: sezione «Esercizi sulla
+  tabellina del N» con otto domande (sei moltiplicazioni e due con il fattore
+  che manca) e la soluzione dentro `<details>`, senza JavaScript. Titolo e
+  description nominano gli esercizi. Le genera
+  `scripts/build_tabelline_pagine.py` (`PROVA_ESERCIZI`).
+- `info-pages.css`: nelle pagine tabellina le domande degli esercizi sono
+  grandi e in grassetto come il resto del testo.
+- Il motivo: da fine ottobre queste pagine hanno migliaia di impressioni e CTR
+  dello 0,1-0,2%, perché la tabella si legge già nel risultato di Google. Si
+  confrontano i clic con le altre pagine tabellina dopo quattro settimane, poi
+  si estende la sezione a tutte o si toglie.
+
 ## 4.33.0 - 2026-12-22
 
 **`/il-fiore/`: il fiore in 3D.**

@@ -290,6 +290,12 @@ body.info-page .seo-faq-item summary {
   cursor: pointer;
 }
 
+/* Esercizi delle pagine tabellina: le domande come il resto del testo. */
+body.page-tabellina .seo-faq-item summary {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
 body.info-page .contact-mail a,
 body.info-page .text-link,
 body.info-page .card a:not(.action-btn):not(.back-btn):not(.link-btn):not(.faq-btn):not(.alt-btn) {
