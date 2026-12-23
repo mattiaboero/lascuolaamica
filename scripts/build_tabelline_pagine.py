@@ -45,13 +45,55 @@ def elenco(n: int, da_k: int, a_k: int) -> str:
     return ', '.join(str(n * k) for k in range(da_k, a_k + 1))
 
 
+# Prova di dicembre 2026: su queste pagine, le cinque con piu' impressioni in
+# Search Console, una sezione di esercizi e titoli che la nominano. Chi cerca
+# «tabellina del 16» legge la risposta su Google e non clicca (CTR 0,1-0,2%):
+# gli esercizi sono cio' che il risultato di Google non da'. Si confrontano i
+# clic con le altre pagine dopo quattro settimane, poi si estende o si toglie.
+PROVA_ESERCIZI = (16, 17, 22, 28, 48)
+
+
 def titolo(n: int) -> str:
+    if n in PROVA_ESERCIZI:
+        return f'Tabellina {di(n)}: tabella, trucchi ed esercizi'
     return f'Tabellina {di(n)}: tabella fino a {n * 10} e trucchi'
 
 
 def descrizione(n: int) -> str:
+    if n in PROVA_ESERCIZI:
+        return (f'La tabellina {di(n)} fino a {n * 20}: tabella, trucchi per farla a mente '
+                f'ed esercizi con la soluzione da scoprire. Gratis, per la scuola primaria.')
     return (f'La tabellina {di(n)} {da(n)} {a(n * 10)} e poi fino a {n * 20}, '
             f'con la tabella e i trucchi per farla a mente. Gratis, per la scuola primaria.')
+
+
+def esercizi(n: int) -> list[str]:
+    """Otto domande con la soluzione dentro <details>: niente JavaScript.
+
+    Sei moltiplicazioni (tre fino a × 10, tre oltre) e due con il fattore che
+    manca. I moltiplicatori ruotano con il numero, cosi' le pagine non si
+    somigliano tutte.
+    """
+    bassi = [3, 4, 6, 7, 8, 9]
+    alti = [11, 12, 13, 15, 17, 19]
+    r = n % 6
+    bassi, alti = bassi[r:] + bassi[:r], alti[r:] + alti[:r]
+    righe = []
+    for k in (bassi[0], alti[0], bassi[1], alti[1], bassi[2], alti[2]):
+        righe += [
+            '      <details class="seo-faq-item">',
+            f'        <summary>Quanto fa {n} × {k}?</summary>',
+            f'        <p class="text">{n} × {k} = {n * k}</p>',
+            '      </details>',
+        ]
+    for k in (bassi[3], alti[3]):
+        righe += [
+            '      <details class="seo-faq-item">',
+            f'        <summary>{n} per quanto fa {n * k}?</summary>',
+            f'        <p class="text">{n} × {k} = {n * k}: il numero che manca è {k}.</p>',
+            '      </details>',
+        ]
+    return righe
 
 
 def fattore(n: int) -> tuple[int, int] | None:
@@ -239,7 +281,9 @@ def pagina(n: int, pubblicata: str, modificata: str) -> str:
         f'    <p class="text"><strong>La tabellina {di(n)} è: {elenco(n, 1, 10)}.</strong></p>',
         '    <p class="text">',
         f'      Ogni risultato è il precedente più {n}.',
-        f'      Qui sotto trovi la tabella fino a {n} × 20 e i trucchi per farla a mente.',
+        (f'      Qui sotto trovi la tabella fino a {n} × 20, i trucchi per farla a mente e gli esercizi.'
+         if n in PROVA_ESERCIZI else
+         f'      Qui sotto trovi la tabella fino a {n} × 20 e i trucchi per farla a mente.'),
         '    </p>',
         '',
         '    <section class="section">',
@@ -259,6 +303,14 @@ def pagina(n: int, pubblicata: str, modificata: str) -> str:
         *blocchi_trucchi,
         '    </section>',
         '',
+        *([
+            '    <section class="section">',
+            f'      <h2 id="eserciziTitle">Esercizi sulla tabellina {di(n)}</h2>',
+            '      <p class="text">Fai il conto a mente o sul quaderno, poi tocca la domanda per vedere la soluzione.</p>',
+            *esercizi(n),
+            '    </section>',
+            '',
+        ] if n in PROVA_ESERCIZI else []),
         '    <section class="section">',
         '      <h2 id="altreTitle">Altre tabelline</h2>',
         '      <ul class="list">',
