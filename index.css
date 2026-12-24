@@ -362,6 +362,16 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(29,107,77,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
+/* Tour Eiffel ed Everest: il rosso mattone e il blu notte delle due pagine. */
+.card-eiffel{
+  background:linear-gradient(145deg,#8a3a24,#94412a);
+  box-shadow:0 12px 40px rgba(138,58,36,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-everest{
+  background:linear-gradient(145deg,#1c3a55,#2f5876);
+  box-shadow:0 12px 40px rgba(28,58,85,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
@@ -449,6 +459,8 @@ header{text-align:center;margin-bottom:48px;}
 .card-colosseo .card-btn{color:#8b3f4f;}
 .card-fiume .card-btn{color:#12607a;}
 .card-fiore .card-btn{color:#1d6b4d;}
+.card-eiffel .card-btn{color:#8a3a24;}
+.card-everest .card-btn{color:#1c3a55;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{

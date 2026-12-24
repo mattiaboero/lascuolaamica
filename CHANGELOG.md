@@ -1,5 +1,30 @@
 # Changelog Repo
 
+## 4.34.0 - 2026-12-24
+
+**`/tour-eiffel/` ed `/everest/`: due nuovi approfondimenti in 3D.**
+
+### Added
+- `tour-eiffel/`: il progetto di `/Volumes/SSD 2TB/TOUR EIFFEL WEB` (Three.js
+  0.185.1, font Inter). La torre del 1889 con 21 strutture, 14 episodi di
+  storia con le fonti e un archivio di 6 fotografie e 7 tavole.
+- `everest/`: il progetto di `/Volumes/SSD 2TB/EVEREST` (Three.js 0.185.1,
+  fflate 0.8.3, font Inter). 32 luoghi, visita guidata, via sud e via nord,
+  vista delle quote e sei approfondimenti con le fonti.
+- `scripts/build_atlante_3d.mjs eiffel|everest <cartella>` le costruisce in
+  file separati, con la testa SEO di `scripts/tour-eiffel-head.html` e
+  `scripts/everest-head.html` e il testo statico in una finestra chiusa.
+  I sorgenti dei progetti non cambiano; le differenze sono nel build:
+  - Tour Eiffel: di Three.js entrano solo le classi usate; schede e archivio
+    mostrano anteprime WebP da 800 px, la scansione intera (fino a 1,4 MB) si
+    scarica solo aprendo il documento; aggiunti `<h1>` e `<noscript>`.
+  - Everest: il rilievo compresso (4,6 MB) è un file a parte, `rilievo.z`,
+    invece che in base64 dentro la pagina.
+- Home: schede «Tour Eiffel in 3D» dopo il Colosseo ed «Everest in 3D» dopo il
+  fiume, voci nell'elenco e `hasPart` nel JSON-LD.
+- `_headers` con la CSP degli altri atlanti 3D; export, sitemap e
+  `prepublish-check.sh` includono le cartelle; niente precache.
+
 ## 4.33.1 - 2026-12-23
 
 **Esercizi su cinque pagine tabellina, come prova.**

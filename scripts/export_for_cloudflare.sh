@@ -65,6 +65,8 @@ INCLUDI=(
   '^fiume-dalla-montagna-al-mare/'
   '^colosseo/'
   '^il-fiore/'
+  '^tour-eiffel/'
+  '^everest/'
   '^piramide-di-cheope/'
 )
 

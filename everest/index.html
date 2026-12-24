@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122637"><title>L'Everest in 3D: campi, vie e vetta | La Scuola Amica</title>
+<meta name="description" content="L'Everest in 3D fra Nepal e Tibet: 32 luoghi con una scheda, la visita guidata, le vie da sud e da nord fino a 8.848,86 metri e sei approfondimenti.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23122637'/%3E%3Cpath d='M4 32L20 8l16 24z' fill='%237d93a5'/%3E%3Cpath d='M20 8l7 10.5-4-1.5-3 3.5-3-3.5-4 1.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lascuolaamica.it/everest/">
+<meta property="og:url" content="https://lascuolaamica.it/everest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="L'Everest in 3D">
+<meta property="og:description" content="Ruota e ingrandisci il massiccio dell'Everest: 32 luoghi, una visita guidata e le due vie verso la vetta, da sud e da nord.">
+<meta property="og:image" content="https://lascuolaamica.it/everest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Modello 3D dell'Everest innevato, con le etichette di Lhotse, Nuptse e Colle Sud">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L'Everest in 3D">
+<meta name="twitter:description" content="Ruota e ingrandisci il massiccio dell'Everest: 32 luoghi, una visita guidata e le due vie verso la vetta, da sud e da nord.">
+<meta name="twitter:image" content="https://lascuolaamica.it/everest/og-image.png">
+<meta name="twitter:image:alt" content="Modello 3D dell'Everest innevato, con le etichette di Lhotse, Nuptse e Colle Sud">
+<link rel="preload" href="rilievo.z" as="fetch" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "@id": "https://lascuolaamica.it/everest/#risorsa",
+   "name": "L'Everest in 3D",
+   "url": "https://lascuolaamica.it/everest/",
+   "description": "L'Everest in 3D fra Nepal e Tibet: 32 luoghi con una scheda, la visita guidata, le vie da sud e da nord fino a 8.848,86 metri e sei approfondimenti.",
+   "inLanguage": "it-IT",
+   "isAccessibleForFree": true,
+   "learningResourceType": "Modello 3D interattivo",
+   "educationalLevel": "Scuola primaria",
+   "about": [
+    "Everest",
+    "Himalaya",
+    "Geografia"
+   ],
+   "image": "https://lascuolaamica.it/everest/og-image.png",
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "L'Everest in 3D",
+     "item": "https://lascuolaamica.it/everest/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="world">
+  <canvas id="canvas" tabindex="0" aria-label="Modello tridimensionale dell’Everest. Trascina per ruotare, usa la rotella per avvicinarti. Con la tastiera usa le frecce e i tasti più o meno."></canvas>
+  <div id="veil"></div>
+  <header id="mast">
+    <div class="eyebrow"><span class="dash"></span> Himalaya <i></i> Nepal e Tibet</div>
+    <h1>Everest</h1>
+    <p><span data-i="height"></span>8.848,86 m <i></i> 27°59′ N &nbsp; 86°55′ E</p>
+  </header>
+  <div id="top">
+    <button class="glass" id="rotate" aria-pressed="false" aria-label="Ruota il modello" title="Avvia la rotazione"><span data-i="orbit"></span><span class="large">Ruota</span></button>
+    <button class="glass" id="list" aria-label="Tutti i luoghi"><span data-i="list"></span><span class="large">Luoghi</span> <b id="count"></b></button>
+    <button class="glass" id="read" aria-label="Approfondimenti"><span data-i="book"></span><span class="large">Approfondimenti</span></button>
+  </div>
+  <div id="pins" aria-label="Luoghi visibili"></div>
+  <div id="sideTools">
+    <button id="compass" class="glass" aria-label="Orienta a nord" title="Orienta a nord"><span id="dial"><b>N</b><svg width="17" height="27" viewBox="0 0 16 28"><path d="M8 0L14 17L8 14L2 17Z" fill="#ff8458"/><path d="M8 28L2 17L8 14L14 17Z" fill="white"/></svg></span></button>
+    <div class="glass tools">
+      <button id="plus" data-i="plus" aria-label="Avvicina" title="Avvicina"></button>
+      <button id="minus" data-i="minus" aria-label="Allontana" title="Allontana"></button>
+      <button id="reset" data-i="home" aria-label="Vista iniziale" title="Vista iniziale"></button>
+      <button id="expand" data-i="expand" aria-label="Schermo intero" title="Schermo intero"></button>
+    </div>
+  </div>
+  <button id="begin" class="glass" hidden></button>
+  <div id="legend" class="glass" hidden><div>Altitudine <small>curve ogni 200 m</small></div><div class="scale"></div><footer><span>4.500</span><span>6.000</span><span>7.500</span><span>8.850 m</span></footer></div>
+  <div id="bottom">
+    <button id="guide" class="glass"><span data-i="play"></span><span>Visita guidata</span></button>
+    <nav id="modes" class="glass" aria-label="Viste del modello">
+      <button data-mode="world" aria-pressed="true"><span data-i="peak"></span>Panorama</button>
+      <button data-mode="sud"><span data-i="route"></span>Via sud</button>
+      <button data-mode="nord"><span data-i="route"></span>Via nord</button>
+      <button data-mode="quote"><span data-i="layers"></span>Quote</button>
+    </nav>
+    <div id="right">
+      <button class="glass" aria-label="Etichette" title="Mostra o nascondi le etichette" id="toggle" aria-pressed="true"><span data-i="tag"></span><span class="large">Etichette</span></button>
+      <button class="glass" id="help" aria-label="Guida, fonti e metodo" title="Guida, fonti e metodo" data-i="info"></button>
+    </div>
+  </div>
+  <aside id="panel" hidden aria-label="Scheda di esplorazione">
+    <button class="close" id="close" data-i="close" aria-label="Chiudi scheda"></button>
+    <div id="autoBar" hidden>
+      <button id="hold" aria-pressed="false" aria-label="Pausa scorrimento automatico"></button>
+      <span id="autoStatus">Scorrimento automatico</span>
+      <div id="autoTime" aria-hidden="true"></div>
+    </div>
+    <div id="inside">
+<h2>L’Everest in 3D</h2>
+<p>Il massiccio dell’Everest in 3D, fra Nepal e Tibet, da ruotare e ingrandire. La visita guidata passa per 12 luoghi. Le due vie verso la vetta partono dal campo base sud, con 13 tappe, e dal campo base nord, con 10. Il rilievo è una ricostruzione didattica: le quote delle schede vengono dalle fonti, la forma del terreno fra un luogo e l’altro è calcolata.</p>
+<h3>I luoghi</h3>
+<dl><dt>Everest, 8.848,86 m</dt><dd>È il punto più alto della Terra rispetto al livello del mare. Il 29 maggio 1953 Tenzing Norgay ed Edmund Hillary arrivarono qui dalla cresta sud-est. La prima salita invernale riuscì nel 1980 ai polacchi Leszek Cichy e Krzysztof Wielicki.</dd><dt>Lhotse, 8.516 m</dt><dd>Il Colle Sud separa l’Everest dalla quarta montagna più alta del mondo. Gli svizzeri Fritz Luchsinger ed Ernst Reiss furono i primi a raggiungere la cima del Lhotse, il 18 maggio 1956.</dd><dt>Nuptse, 7.864 m</dt><dd>La lunga cresta del Nuptse chiude a sud la conca glaciale del Western Cwm. Il 16 maggio 1961 Tashi Sherpa e il britannico Dennis Davis raggiunsero per primi la vetta principale.</dd><dt>Changtse, 7.543 m</dt><dd>In tibetano il nome significa «cima nord». Il Changtse sorge interamente in Tibet, fra il ghiacciaio principale del Rongbuk e il suo ramo orientale. Il Colle Nord lo unisce all’Everest.</dd><dt>Pumori, 7.161 m</dt><dd>Si alza sul confine fra Nepal e Tibet, a ovest del campo base nepalese. Nel 1962 una spedizione tedesca e svizzera guidata da Gerhard Lenser ne compì la prima ascensione.</dd><dt>Kala Patthar, 5.645 m</dt><dd>Il nome nepalese significa «roccia nera». Questo rilievo sulla cresta sud del Pumori è uno dei punti panoramici più frequentati dagli escursionisti. Da qui si distinguono l’Everest e, in primo piano, la cresta del Nuptse.</dd><dt>Lho La, 6.006 m</dt><dd>Questo valico si trova a ovest dell’Everest. Perché il nome significa «passo sud»? Nel 1921 George Mallory e Guy Bullock lo osservarono dal ghiacciaio del Rongbuk, in Tibet. Rispetto a loro, il valico era a sud.</dd><dt>Spalla ovest, 7.200 m</dt><dd>Qui la cresta ovest dell’Everest si allarga. Nel 1963 Tom Hornbein e Willi Unsoeld salirono da questo lato, raggiunsero la cima passando per la parete nord e scesero verso il Colle Sud. Fu la prima traversata della montagna.</dd><dt>Ghiacciaio del Khumbu, 5.190 m</dt><dd>Nella parte bassa il ghiaccio è coperto da pietre cadute dalle pareti. Lungo i margini della lingua glaciale si distinguono cordoni di detriti che i geologi chiamano morene laterali.</dd><dt>Ghiacciaio del Rongbuk, 5.630 m</dt><dd>Nel 2022 i ricercatori cinesi hanno contato 87 ghiacciai nel bacino del Rongbuk, contro i 68 di vent’anni prima. Come può aumentare il numero dei ghiacciai mentre diminuisce la loro superficie? Alcuni si sono divisi in corpi di ghiaccio più piccoli.</dd><dt>Ghiacciaio del Kangshung, 5.700 m</dt><dd>Sopra questo ghiacciaio tibetano si alza la parete est dell’Everest. Le spedizioni da nord e da sud la evitano. Nel 1983 una squadra statunitense raggiunse per la prima volta la vetta da questa parete.</dd><dt>Campo base sud, 5.364 m</dt><dd>Le spedizioni in partenza dal Nepal montano le tende sul ghiacciaio del Khumbu. Prima della salita molte squadre partecipano alla puja, una cerimonia buddista in cui gli alpinisti sherpa e i loro compagni chiedono la protezione delle divinità della montagna.</dd><dt>Cascata di ghiaccio del Khumbu, 5.700 m</dt><dd>Quando il pendio si fa ripido, il ghiacciaio si spezza in blocchi e si aprono crepacci. Gli specialisti sherpa chiamati Icefall Doctors controllano e spostano le scale e le corde perché il ghiaccio si muove ogni giorno.</dd><dt>Campo I sud, 6.060 m</dt><dd>Al termine della cascata di ghiaccio, il terreno si fa più pianeggiante. Le prime soste qui servono all’acclimatazione, il processo con cui il corpo si adatta gradualmente alla quota.</dd><dt>Western Cwm, 6.220 m</dt><dd>Questa conca glaciale è chiamata anche «valle del silenzio». Dal Campo I, guardando verso il fondo della valle, l’Everest è a sinistra, il Nuptse a destra e la parete del Lhotse di fronte.</dd><dt>Campo II sud, 6.400 m</dt><dd>Il campo si trova sulla morena laterale del Western Cwm, un accumulo di rocce ai margini del ghiacciaio. Alcune spedizioni vi allestiscono anche una cucina e lo usano come secondo campo base.</dd><dt>Campo III sud, 7.200 m</dt><dd>Per raggiungere la vetta dell’Everest da sud, gli alpinisti risalgono una parte della parete del Lhotse. Le tende occupano piccole piazzole scavate nel ghiaccio tra i 7.200 e i 7.400 metri.</dd><dt>Fascia gialla, 7.500 m</dt><dd>Una fascia di roccia giallastra interrompe il bianco del pendio. Si può seguire con lo sguardo dal Nuptse al fianco dell’Everest. Poco più in alto si separano le vie dirette al Lhotse e all’Everest.</dd><dt>Sperone dei Ginevrini, 7.800 m</dt><dd>Uno sperone è una cresta di roccia che sporge da una parete. Superato questo tratto di roccia e ghiaccio, noto anche come Geneva Spur, si apre la vista sul Colle Sud.</dd><dt>Colle Sud · Campo IV, 7.950 m</dt><dd>La sella fra Everest e Lhotse ospita l’ultimo campo sul versante nepalese. Poco sopra comincia quella che gli alpinisti chiamano «zona della morte». Oltre gli 8.000 metri il corpo non riesce più ad acclimatarsi.</dd><dt>Balcone, 8.430 m</dt><dd>Su questo ripiano della cresta sud-est, nel maggio 2019 una spedizione installò una stazione meteorologica. I dati raccolti, tra cui temperatura e velocità del vento, hanno permesso di studiare quanto calore perde il corpo durante la salita.</dd><dt>Cima Sud, 8.749 m</dt><dd>Dall’anticima mancano ancora circa cento metri di dislivello alla vetta. Nel 1953 Charles Evans e Tom Bourdillon arrivarono fin qui, ma problemi agli apparecchi per l’ossigeno li costrinsero a tornare indietro.</dd><dt>Gradino Hillary, 8.771 m</dt><dd>Su questa cresta Edmund Hillary superò un salto di roccia, seguito da Tenzing Norgay. Era il 29 maggio 1953. Il passaggio prese poi il nome dell’alpinista neozelandese.</dd><dt>Campo base nord, 5.200 m</dt><dd>Sul versante tibetano una strada raggiunge il campo base nella valle del Rongbuk. Fra il campo e la vetta si alza il Changtse. La via normale da nord aggira questa montagna sul lato orientale.</dd><dt>Campo intermedio, 5.800 m</dt><dd>Tra il campo base e quello avanzato il percorso segue prima la valle del Rongbuk, poi il ramo orientale del ghiacciaio. Le spedizioni spesso dividono il primo avvicinamento in due giornate, con una sosta qui.</dd><dt>Campo base avanzato, 6.500 m</dt><dd>Le tende sorgono sulla morena del Rongbuk orientale, ai piedi del Changtse. Qui le spedizioni possono trascorrere più giorni per adattarsi alla quota prima di salire al Colle Nord.</dd><dt>Colle Nord · Campo I, 7.020 m</dt><dd>I ghiacciai hanno scavato i fianchi di questa sella fra Changtse ed Everest. Visto dall’alto, il colle separa la lingua principale del Rongbuk dal suo ramo orientale.</dd><dt>Campo II nord, 7.700 m</dt><dd>La posizione del campo cambia a seconda della spedizione. Sulla cresta nord il vento può spazzare via la neve e lasciare la roccia scoperta. Alcune squadre arrivano fin qui per abituarsi alla quota e poi tornano a dormire più in basso.</dd><dt>Campo III nord, 8.300 m</dt><dd>Le tende occupano piccole cenge, ripiani rocciosi su una parete ripida. A seconda di come le spedizioni numerano le soste, questo campo alto compare nei resoconti anche come Campo IV.</dd><dt>Primo gradino, 8.568 m</dt><dd>Sulla cresta nord-est sporgono tre salti di roccia. Nel 1924 George Mallory e Andrew Irvine scomparvero durante un tentativo di salita da questo lato. Resta incerto fin dove siano arrivati.</dd><dt>Secondo gradino, 8.620 m</dt><dd>Nel 1975 una spedizione cinese fissò una scala al tratto più ripido del salto di roccia. Nel 2007 Conrad Anker e Leo Houlding lo superarono in arrampicata libera, senza usare la scala.</dd><dt>Terzo gradino, 8.713 m</dt><dd>È l’ultimo dei tre salti della cresta nord-est. Secondo un’ipotesi geologica, la stessa struttura rocciosa che forma questo salto potrebbe affiorare anche dall’altro lato della montagna, al Gradino Hillary.</dd></dl>
+<h3>Approfondimenti</h3>
+<h4>Tre nomi per la stessa vetta</h4><p>Sulla cima dell’Everest passa il confine tra il Nepal, a sud, e il Tibet, regione autonoma della Cina, a nord. In nepalese la montagna si chiama Sagarmatha. In tibetano è Chomolungma, nome spesso tradotto come «dea madre del mondo».</p><p>Il nome inglese risale all’Ottocento. I cartografi britannici dedicarono la cima a George Everest, che aveva diretto i rilievi topografici dell’India. Sul versante nepalese, il parco nazionale porta invece il nome di Sagarmatha.</p><p>La parola «sherpa» viene spesso usata per indicare una guida di montagna. È il nome di un popolo che abita da secoli i villaggi del Khumbu. Molte famiglie coltivano la terra, allevano animali o si dedicano al commercio. Le comunità locali contribuiscono alla tutela della fauna del parco anche attraverso le restrizioni alla caccia legate alla tradizione buddista.</p>
+<h4>Fossili marini in vetta</h4><p>La roccia che forma la cima dell’Everest è un calcare grigio chiaro. Al suo interno i geologi hanno trovato frammenti di animali marini, tra cui i crinoidi, parenti delle stelle marine. Come sono arrivati a quasi nove chilometri sopra il mare?</p><p>Circa 450 milioni di anni fa, durante l’Ordoviciano, i resti di quegli animali si depositarono sul fondo di un mare tropicale poco profondo. Con il tempo, i sedimenti si compattarono fino a formare strati di roccia.</p><p>L’Himalaya cominciò a formarsi centinaia di milioni di anni dopo, quando la placca indiana entrò in collisione con quella eurasiatica. La compressione piegò e sollevò gli strati di roccia. Oggi, chi raggiunge la vetta cammina sopra un antico fondale marino.</p>
+<h4>Da dove si misurano 8.848,86 metri?</h4><p>L’8 dicembre 2020 il Nepal e la Cina hanno annunciato insieme la quota dell’Everest. Gli 8.848,86 metri indicano la distanza verticale dal livello medio del mare alla superficie della neve in vetta. È la quota più alta della Terra.</p><p>Come si fa a usare il mare come riferimento a centinaia di chilometri dalla costa? I topografi hanno misurato la gravità in molti punti della regione. Hanno così ricostruito il geoide, una superficie che prolunga idealmente il livello medio del mare sotto i continenti. Poi hanno confrontato questa superficie con la posizione della cima rilevata via satellite.</p><p>Quanto dista la roccia dagli scarponi? Nel maggio 2022 un gruppo di ricerca ha usato un radar in vetta. Su 26 punti ha stimato uno spessore medio della neve di 9,5 metri, con un’incertezza di 1,2 metri. Lo spessore cambia nel tempo.</p>
+<h4>Un respiro a quasi novemila metri</h4><p>Anche sulla cima dell’Everest l’ossigeno costituisce circa il 21% dell’aria secca. A cambiare è la pressione atmosferica. In vetta è circa un terzo di quella al livello del mare.</p><p>Immagina due bottiglie identiche, una riempita d’aria sulla spiaggia e una in cima all’Everest. A parità di temperatura, la seconda contiene circa un terzo delle molecole di ossigeno della prima. Per lo stesso motivo, a parità di volume d’aria inspirato, ai polmoni arriva meno ossigeno.</p><p>Il corpo reagisce aumentando la quantità d’aria che entra ed esce dai polmoni ogni minuto. Durante una spedizione scientifica, i ricercatori hanno misurato 86 respiri al minuto in un alpinista impegnato nella salita a 8.300 metri. Anche dopo un lungo periodo di acclimatazione, il corpo umano può resistere a queste quote solo per un tempo limitato.</p>
+<h4>Chi è arrivato in cima per primo?</h4><p>Nel 1924 George Mallory e Andrew Irvine scomparvero durante un tentativo dal versante tibetano. Ancora oggi manca la prova che abbiano raggiunto la vetta.</p><p>La prima salita documentata risale al 29 maggio 1953. L’alpinista sherpa Tenzing Norgay e il neozelandese Edmund Hillary arrivarono in cima dal Nepal, lungo la cresta sud-est. Nella fotografia scattata da Hillary, Tenzing solleva una piccozza con le bandiere di Nepal, India, Regno Unito e Nazioni Unite.</p><p>Nel 1960 una spedizione cinese raggiunse la vetta da nord. Nel 1975 la giapponese Junko Tabei fu la prima donna a salire sull’Everest. Tre anni dopo, Reinhold Messner e Peter Habeler compirono la prima ascensione senza ossigeno supplementare. Il 22 aprile 1993 Pasang Lhamu Sherpa divenne la prima nepalese in vetta. Morì durante la discesa.</p>
+<h4>Il ghiaccio sotto le pietre</h4><p>A valle della cascata di ghiaccio del Khumbu, uno strato di detriti copre gran parte del ghiacciaio. Tra i sassi si aprono pareti di ghiaccio e pozze d’acqua di fusione. Il ghiacciaio può perdere spessore anche quando il suo margine sembra fermo.</p><p>Un gruppo di ricerca ha confrontato immagini di 79 ghiacciai intorno all’Everest dagli anni Sessanta al 2018. Con il riscaldamento del clima, la perdita di ghiaccio nella regione ha accelerato. In alcuni punti i ricercatori hanno osservato un assottigliamento anche sopra i 6.000 metri.</p><p>Nelle valli del parco di Sagarmatha, patrimonio mondiale UNESCO dal 1979, il turismo pone anche un problema di rifiuti. Con il progetto Carry Me Back, abitanti ed escursionisti portano a piedi bottiglie e lattine fino all’aeroporto di Lukla. Da lì i materiali partono per il riciclo a Kathmandu.</p>
+<p>Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/geografia">quiz di geografia</a> e il <a href="/fiume-dalla-montagna-al-mare/">viaggio del fiume in 3D</a>.</p>
+</div>
+  </aside>
+  <div id="progress" role="status"><div><span data-i="peak"></span><p>Preparazione del rilievo…</p></div></div>
+  <noscript>Attiva JavaScript per esplorare il modello.</noscript>
+</main>
+<script src="app.js"></script>
+<!-- Licenze in LICENSE.txt -->
+</body></html>
