@@ -2,7 +2,7 @@
 > Piattaforma educativa gratuita per la scuola primaria italiana (classi 2ª-5ª, matematica anche 1ª).
 > Offre quiz interattivi su 8 materie, senza registrazione e senza raccolta di dati personali.
 > Funziona offline come Progressive Web App per le pagine già aperte.
-> Versione corrente: 4.33.1.
+> Versione corrente: 4.34.0.
 
 ## Identità
 - Nome: La Scuola Amica
@@ -31,6 +31,8 @@ Le 8 materie coperte dai quiz:
 - [Cellula umana in 3D](https://lascuolaamica.it/cellula-umana/): modello 3D di una cellula umana nucleata in interfase, da ruotare e ingrandire. 18 strutture con una scheda ciascuna, quattro percorsi guidati (secrezione di una proteina, uso del glucosio, riciclo, divisione cellulare) e un quiz di sei domande. Colori, dimensioni e quantità degli organelli sono semplificati. Senza WebGL 2 mostra una vista 2D dello stesso modello.
 - [Il viaggio del fiume in 3D](https://lascuolaamica.it/fiume-dalla-montagna-al-mare/): plastico 3D di un fiume immaginario dalla montagna al mare, per la 3ª di geografia. 18 luoghi con una scheda ciascuno (ghiacciaio, sorgente, cascata, lago, meandri, delta, porto e altri), «Segui la goccia», il taglio in sezione della valle, quattro percorsi guidati e un quiz di sei domande.
 - [Il Colosseo in 3D](https://lascuolaamica.it/colosseo/): ricostruzione divulgativa dell'Anfiteatro Flavio all'inizio del II secolo d.C. Quattro viste (esterno con il velario, cavea, sezione, ipogei con le macchine di scena), 29 schede con le fonti, una cronologia e un quiz a tre livelli. Senza WebGL 2 mostra quattro illustrazioni dello stesso modello.
+- [La Tour Eiffel in 3D](https://lascuolaamica.it/tour-eiffel/): ricostruzione didattica della torre all'Esposizione universale del 1889. 21 strutture con una scheda ciascuna, da isolare nel modello, una cronologia di 14 episodi dal 1884 al 2022 con le fonti e un archivio di 13 documenti (6 fotografie e 7 tavole di Gustave Eiffel). Senza WebGL 2 mostra una vista statica.
+- [L'Everest in 3D](https://lascuolaamica.it/everest/): il massiccio fra Nepal e Tibet con 32 luoghi e una scheda ciascuno, una visita guidata di 12 tappe, la via sud (13 tappe) e la via nord (10 tappe), la vista delle quote a colori e sei approfondimenti con le fonti. Il rilievo è una ricostruzione didattica, non un dato topografico. Senza WebGL 2 mostra una vista statica.
 - [La piramide di Cheope in 3D](https://lascuolaamica.it/piramide-di-cheope/): la Grande Piramide di Giza nel XXVI secolo a.C., con il rivestimento in calcare da togliere, la sezione con camere e passaggi, il complesso funerario e il confronto con altre otto piramidi alla stessa scala. 31 schede con le fonti e una visita in 13 tappe.
 - [La storia di Torino in 3D](https://lascuolaamica.it/storia-di-torino): pagina del video (11 minuti e 55 secondi) che mostra Torino su una mappa 3D dal 230 a.C. al 2026, con i 46 capitoli e le fonti. Il video è su YouTube: la pagina non lo incorpora e lo apre solo al clic sulla copertina.
 - [Italia interattiva](https://lascuolaamica.it/italia-interattiva/): pagina per adulti, da usare con i bambini. L'Italia vera disegnata come la mappa di un gioco di strategia a esagoni: terreno da dati di rilievo e copertura del suolo, i 515 sistemi locali del lavoro ISTAT come città, parchi nazionali, siti UNESCO, rischio sismico e idrogeologico, con le fonti in un Almanacco. Adattamento all'Italia di usaciv di Andrej Karpathy (MIT).
@@ -57,7 +59,7 @@ Le 8 materie coperte dai quiz:
 - Domande totali: 9.926 (solo quelle attive, ognuna riletta da due revisori indipendenti; revisione di tutte le materie chiusa il 9 ottobre 2026).
 - Materie: 8.
 - Classi coperte: 2ª-5ª scuola primaria (matematica anche 1ª).
-- Versione corrente: 4.33.1.
+- Versione corrente: 4.34.0.
 
 ## Caratteristiche principali
 - Gratuito, senza abbonamenti e senza pubblicità.

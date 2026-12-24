@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Costruisce colosseo/, piramide-di-cheope/ e il-fiore/ dagli atlanti 3D in Three.js.
+// Costruisce colosseo/, piramide-di-cheope/, il-fiore/, tour-eiffel/ ed everest/ dagli
+// atlanti 3D in Three.js.
 // Il build originale (build.mjs di ciascun progetto) fa un solo file HTML con
 // script, CSS, font e immagini in linea: qui gli stessi pezzi diventano file
 // separati, cosi' la pagina regge script-src 'self' e font-src 'self'.
@@ -13,14 +14,21 @@
 // Il progetto della piramide non ha node_modules: usa three 0.185.1, la stessa
 // versione del Colosseo, quindi basta NODE_PATH. Per il fiore serve prima
 // `npm install` nella cartella Sorgenti (three 0.186.1, Nunito e Fredoka).
+//   node scripts/build_atlante_3d.mjs everest "/Volumes/SSD 2TB/EVEREST"
+//   NODE_PATH="/Volumes/SSD 2TB/EVEREST/node_modules" \
+//     node scripts/build_atlante_3d.mjs eiffel "/Volumes/SSD 2TB/TOUR EIFFEL WEB"
+// Everest vuole `npm install` nella sua cartella; la Tour Eiffel non ha
+// node_modules e usa lo stesso three 0.185.1 di Everest. Per le anteprime
+// delle immagini della Tour Eiffel serve ImageMagick (`magick`).
 import { build } from 'esbuild';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [quale, srcArg] = process.argv.slice(2);
-if (!['colosseo', 'piramide', 'fiore'].includes(quale) || !srcArg) {
-  console.error('Uso: node scripts/build_atlante_3d.mjs colosseo|piramide|fiore <cartella del progetto>');
+if (!['colosseo', 'piramide', 'fiore', 'eiffel', 'everest'].includes(quale) || !srcArg) {
+  console.error('Uso: node scripts/build_atlante_3d.mjs colosseo|piramide|fiore|eiffel|everest <cartella del progetto>');
   process.exit(1);
 }
 const SRC = path.resolve(srcArg);
@@ -44,6 +52,13 @@ const uuidSicuro = {
       return { contents, loader: 'js' };
     });
   },
+};
+
+// Sostituisce un pezzo di sorgente che deve comparire una volta sola: se il
+// progetto cambia, il build si ferma invece di pubblicare una pagina rotta.
+const cambia = (src, da, a) => {
+  if (src.split(da).length !== 2) throw new Error('sorgente cambiata, atteso una volta: ' + da);
+  return src.replace(da, () => a);
 };
 
 const PROGETTI = {
@@ -159,6 +174,126 @@ const PROGETTI = {
       ].join('\n');
     },
   },
+  eiffel: {
+    dst: 'tour-eiffel',
+    attese: 21,
+    contenitore: '<div id="dialogbody"></div>',
+    // I sorgenti non sono moduli: sono pezzi incollati nella pagina accanto a una
+    // copia intera di Three.js. Qui diventano un modulo che importa solo le classi
+    // usate (T.Nome), cosi' esbuild scarta il resto.
+    async entrata() {
+      const [model, scene, app] = await Promise.all(['model', 'scene', 'app'].map((n) => read('sorgenti/' + n + '.js')));
+      const classi = [...new Set([...(model + scene).matchAll(/\bT\.([A-Z]\w*)/g)].map((m) => m[1]))].filter((n) => n !== 'OrbitControls');
+      const data = { images: {}, thumbs: {}, poster: 'anteprima.jpg' };
+      for (const nome of ['parts', 'names', 'history', 'archivio']) data[nome] = JSON.parse(await read('sorgenti/' + nome + '.json'));
+      await mkdir(path.join(this.out, 'archivio'), { recursive: true });
+      for (const { id } of data.archivio) {
+        const jpg = path.join(SRC, 'sorgenti/archivio', id + '.jpg');
+        data.images[id] = 'archivio/' + id + '.jpg';
+        data.thumbs[id] = 'archivio/' + id + '-800.webp';
+        await copyFile(jpg, path.join(this.out, data.images[id]));
+        execFileSync('magick', [jpg, '-resize', '800x>', '-strip', '-quality', '78', path.join(this.out, data.thumbs[id])]);
+      }
+      await copyFile(path.join(SRC, 'sorgenti/lib/anteprima.jpg'), path.join(this.out, 'anteprima.jpg'));
+      // Le tavole intere pesano fino a 1,4 MB: si scaricano solo aprendo il
+      // documento, schede e archivio usano le anteprime.
+      let codice = cambia(app, `src="'+data.images[id]+'">'+icon('expand')`, `src="'+data.thumbs[id]+'">'+icon('expand')`);
+      codice = cambia(codice, `src="'+data.images[d.id]+'"`, `src="'+data.thumbs[d.id]+'"`);
+      codice = cambia(codice, 'apri il file in un browser', 'apri la pagina in un browser');
+      return [
+        'import {' + classi.join(',') + "} from 'three';",
+        "import {OrbitControls} from 'three/addons/controls/OrbitControls.js';",
+        'const THREE={' + classi.join(',') + ',OrbitControls};',
+        'const data=' + JSON.stringify(data) + ';',
+        model, scene, codice,
+      ].join('\n');
+    },
+    async html() {
+      let html = await read('sorgenti/index.template.html');
+      html = html
+        .replace(/<style>[\s\S]*?<\/style>/, '<style>/*STYLE*/</style>')
+        .replace(/<script>%%THREE%%<\/script>\n<script>[\s\S]*?<\/script>/, '<script>/*APP*/</script>');
+      html = cambia(html, '<main id="stage" aria-label="Tour Eiffel, ricostruzione del 1889">', '<main id="stage" aria-label="Tour Eiffel, ricostruzione del 1889">\n<h1 class="sr">Tour Eiffel in 3D</h1>');
+      return cambia(html, '<script>/*APP*/</script>', '<noscript>Per esplorare la Tour Eiffel attiva JavaScript nel browser.</noscript>\n<script>/*APP*/</script>');
+    },
+    async css() {
+      await copyFile(path.join(SRC, 'sorgenti/lib/inter.woff2'), path.join(this.out, 'inter.woff2'));
+      return '@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}\n' + (await read('sorgenti/style.css'))
+        // P03 e' alta e stretta: il ritaglio al centro mostrava solo il cielo.
+        + '\n[data-img=P03] img{object-position:50% 100%}\n';
+    },
+    async licenze() {
+      const [three, inter] = await Promise.all(['THREE', 'INTER'].map((n) => read('sorgenti/lib/' + n + '-LICENSE.txt')));
+      return 'Three.js\n' + three + '\nInter\n' + inter;
+    },
+    async statico() {
+      const [schede, storia] = (await Promise.all(['parts', 'history'].map((n) => read('sorgenti/' + n + '.json')))).map((t) => JSON.parse(t));
+      if (schede.length !== this.attese) throw new Error('parts.json: attese ' + this.attese + ' schede, trovate ' + schede.length);
+      return [
+        '<h2>La Tour Eiffel in 3D</h2>',
+        '<p>La Tour Eiffel com’era nel 1889, all’Esposizione universale di Parigi, da ruotare e ingrandire. Ogni parte ha una scheda, dai basamenti alla bandiera, e il pulsante «Isola» la mostra da sola. L’archivio raccoglie fotografie del cantiere e tavole del progetto. È una ricostruzione didattica: profili e decorazioni sono semplificati.</p>',
+        '<h3>Le strutture</h3>',
+        '<dl>' + schede.map((x) => '<dt>' + esc(x.title) + '</dt><dd>' + esc(x.body) + '</dd>').join('') + '</dl>',
+        '<h3>Storia della torre</h3>',
+        '<ul>' + storia.map((x) => '<li>' + esc(x.year) + ': ' + esc(x.title) + '</li>').join('') + '</ul>',
+        '<p>Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/storia">quiz di storia</a> e il <a href="/colosseo/">Colosseo in 3D</a>.</p>',
+      ].join('\n');
+    },
+  },
+  everest: {
+    dst: 'everest',
+    attese: 32,
+    contenitore: '<div id="inside"></div>',
+    // Nel progetto il rilievo compresso (4,6 MB) sta in base64 dentro la pagina:
+    // qui e' un file a parte, e build() lo aspetta.
+    plugins: [{
+      name: 'rilievo-a-parte',
+      setup(b) {
+        b.onLoad({ filter: /[\\/]src[\\/]app\.js$/ }, async (args) => {
+          let src = await readFile(args.path, 'utf8');
+          src = cambia(src, `function build(){
+ const data=atob($('#alt').textContent.trim());$('#alt').remove();
+ const bytes=new Uint8Array(data.length);
+ for(let i=0;i<bytes.length;i++)bytes[i]=data.charCodeAt(i);
+ decode(bytes);`, `async function build(){
+ const risposta=await fetch('rilievo.z');
+ if(!risposta.ok)throw new Error('rilievo.z: '+risposta.status);
+ decode(new Uint8Array(await risposta.arrayBuffer()));`);
+          src = cambia(src, 'requestAnimationFrame(()=>{try{build()}catch(e){fallback(e)}});', 'requestAnimationFrame(()=>build().catch(fallback));');
+          return { contents: src, loader: 'js' };
+        });
+      },
+    }],
+    async html() {
+      let html = await read('src/index.html');
+      html = cambia(html, '<style>/*CSS*/</style>', '<style>/*STYLE*/</style>');
+      html = cambia(html, '<script type="application/octet-stream" id="alt">@DEM@</script>\n', '');
+      return cambia(html, '<script>/*JS*/</script>', '<script>/*APP*/</script>');
+    },
+    async css() {
+      for (const f of ['inter.woff2', 'riserva.jpg', 'rilievo.z']) await copyFile(path.join(SRC, 'dati', f), path.join(this.out, f));
+      const css = cambia(await read('src/style.css'), 'url(data:font/woff2;base64,@FONT@)', 'url(inter.woff2)');
+      return cambia(css, 'url(data:image/jpeg;base64,@PHOTO@)', 'url(riserva.jpg)');
+    },
+    async licenze() {
+      const [three, inter, fflate] = await Promise.all(['three', 'Inter', 'fflate'].map((n) => read('dati/' + n + '-LICENSE.txt')));
+      return 'Three.js\n' + three + '\nInter\n' + inter + '\nfflate\n' + fflate;
+    },
+    async statico() {
+      const [luoghi, letture] = (await Promise.all(['luoghi', 'letture'].map((n) => read(n + '.json')))).map((t) => JSON.parse(t));
+      if (luoghi.length !== this.attese) throw new Error('luoghi.json: attesi ' + this.attese + ' luoghi, trovati ' + luoghi.length);
+      const quota = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' }) + ' m';
+      return [
+        '<h2>L’Everest in 3D</h2>',
+        '<p>Il massiccio dell’Everest in 3D, fra Nepal e Tibet, da ruotare e ingrandire. La visita guidata passa per 12 luoghi. Le due vie verso la vetta partono dal campo base sud, con 13 tappe, e dal campo base nord, con 10. Il rilievo è una ricostruzione didattica: le quote delle schede vengono dalle fonti, la forma del terreno fra un luogo e l’altro è calcolata.</p>',
+        '<h3>I luoghi</h3>',
+        '<dl>' + luoghi.map((x) => '<dt>' + esc(x.name) + ', ' + quota(x.alt) + '</dt><dd>' + esc(x.description) + '</dd>').join('') + '</dl>',
+        '<h3>Approfondimenti</h3>',
+        letture.map((x) => '<h4>' + esc(x.title) + '</h4>' + x.paragraphs.map((t) => '<p>' + esc(t) + '</p>').join('')).join('\n'),
+        '<p>Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/geografia">quiz di geografia</a> e il <a href="/fiume-dalla-montagna-al-mare/">viaggio del fiume in 3D</a>.</p>',
+      ].join('\n');
+    },
+  },
 };
 
 const p = PROGETTI[quale];
@@ -167,7 +302,9 @@ p.out = path.resolve(p.dst);
 await mkdir(p.out, { recursive: true });
 
 await build({
-  entryPoints: [path.join(SRC, 'src/app.js')],
+  ...(p.entrata
+    ? { stdin: { contents: await p.entrata(), resolveDir: SRC, sourcefile: 'entrata.js' } }
+    : { entryPoints: [path.join(SRC, 'src/app.js')] }),
   absWorkingDir: SRC,
   nodePaths,
   bundle: true,
@@ -185,7 +322,7 @@ const app = await readFile(path.join(p.out, 'app.js'), 'utf8');
 if (!app.includes('getRandomValues(new Int32Array(4))')) throw new Error('app.js: generateUUID di three non sostituita');
 
 const css = await p.css();
-if (/FONTDATA|@@|data:font/.test(css)) throw new Error('style.css: font in linea non sostituito');
+if (/FONTDATA|@@|@FONT@|@PHOTO@|data:font/.test(css)) throw new Error('style.css: font in linea non sostituito');
 await writeFile(path.join(p.out, 'style.css'), css);
 await writeFile(path.join(p.out, 'LICENSE.txt'), await p.licenze());
 
@@ -195,7 +332,7 @@ await writeFile(path.join(p.out, 'LICENSE.txt'), await p.licenze());
 const statico = await p.statico();
 const contenitore = p.contenitore || '<div id="content"></div>';
 const head = await readFile(path.resolve('scripts/' + p.dst + '-head.html'), 'utf8');
-let html = await read('src/index.html');
+let html = p.html ? await p.html() : await read('src/index.html');
 html = html
   .replace(/<title>[\s\S]*?<\/title>\n/, '')
   .replace('<style>/*STYLE*/</style>', () => head.trim() + '\n<link rel="stylesheet" href="style.css">')
@@ -204,7 +341,7 @@ html = html
   .replace('</body>', '<!-- Licenze in LICENSE.txt -->\n</body>')
   // Il pulsante della guida diceva «Guida e fonti»: le fonti non ci sono piu'.
   .replaceAll('"Guida e fonti"', '"Guida"');
-for (const resto of ['/*STYLE*/', '/*APP*/', contenitore, '<title>Il Colosseo ·', '<title>Piramide di Cheope ·', '<title>Il fiore •']) {
+for (const resto of ['/*STYLE*/', '/*APP*/', contenitore, '<title>Il Colosseo ·', '<title>Piramide di Cheope ·', '<title>Il fiore •', '<title>Tour Eiffel ·', '<title>Everest ·', '%%', '@DEM@']) {
   if (html.includes(resto)) throw new Error('index.html: segnaposto non sostituito: ' + resto);
 }
 await writeFile(path.join(p.out, 'index.html'), html);
