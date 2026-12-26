@@ -82,6 +82,13 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 
+# /maple-farm (scripts/build_maple_farm.mjs): gioco di inglese. Stessa CSP degli
+# atlanti, piu' media-src blob: per le registrazioni che un adulto importa dal
+# proprio dispositivo (Voci inglesi) e che restano nel browser.
+/maple-farm/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
 /json/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
   Cache-Control: public, max-age=0, must-revalidate

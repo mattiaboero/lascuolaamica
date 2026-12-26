@@ -77,7 +77,8 @@
         value.startsWith('storia_') ||
         value.startsWith('scienze_') ||
         value.startsWith('geografia_') ||
-        value === 'lascuolaamica_rewards_v1'
+        value === 'nina.isole.v1' ||
+        value === 'MapleFarm.1'
       );
     }
 
@@ -95,6 +96,13 @@
         });
       } catch (e) {
         debugWarn('clearAllProjectStorageData:localStorage', e);
+      }
+
+      // Le registrazioni importate in /maple-farm/ (Voci inglesi).
+      try {
+        window.indexedDB.deleteDatabase('MapleFarmEnglish');
+      } catch (e) {
+        debugWarn('clearAllProjectStorageData:indexedDB', e);
       }
 
       Object.keys(memoryStorage).forEach((key) => {

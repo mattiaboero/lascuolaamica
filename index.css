@@ -372,6 +372,12 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(28,58,85,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
+/* Maple Farm: il verde dei prati del gioco. */
+.card-maple{
+  background:linear-gradient(145deg,#386542,#3f6e35);
+  box-shadow:0 12px 40px rgba(56,101,66,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
@@ -461,6 +467,7 @@ header{text-align:center;margin-bottom:48px;}
 .card-fiore .card-btn{color:#1d6b4d;}
 .card-eiffel .card-btn{color:#8a3a24;}
 .card-everest .card-btn{color:#1c3a55;}
+.card-maple .card-btn{color:#386542;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{
