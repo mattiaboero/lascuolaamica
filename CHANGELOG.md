@@ -1,5 +1,43 @@
 # Changelog Repo
 
+## 4.35.0 - 2026-12-26
+
+**`/maple-farm/`: un gioco di inglese per le classi 2ª-5ª.**
+
+### Added
+- `maple-farm/`: il videogioco «Maple Farm» (canvas 2D e JavaScript senza
+  librerie). Una fattoria per classe, con 48 esercizi, 6 frasi a voce alta,
+  8 lettere e 8 ricerche ciascuna, e 475 registrazioni in inglese.
+- `scripts/build_maple_farm.mjs <cartella upload del progetto>` la costruisce.
+  I sorgenti del progetto non cambiano; le differenze sono nel build:
+  - testa SEO (`scripts/maple-farm-head.html`), `<h1>`, `<noscript>` e testo
+    statico (`scripts/maple-farm-info.html`), che si legge anche dal menu;
+  - nel menu, il ritorno alla home;
+  - immagini in WebP e font in WOFF2: da 7,8 a 2,3 MB al primo caricamento;
+  - i 19 effetti sonori sono sintetizzati da `scripts/suoni_maple_farm.py`.
+    Quelli del progetto vengono da Epidemic Sound e la licenza per un gioco
+    sul web non risulta verificata;
+  - contrasto dei pulsanti verdi oltre 4,5:1 e nomi accessibili uguali al
+    testo visibile;
+  - la guida per adulti non cita il D.M. 221/2025: il confronto con le nuove
+    Indicazioni non è ancora stato fatto.
+- Il timer di gioco facoltativo vale anche qui (`scripts/maple-farm-pausa.js`,
+  che riusa `js/shared/timer-gioco.js`). Lo prova `test:e2e:timer`.
+- Home: «Maple Farm» è la prima scheda dei giochi, con la voce nell'elenco e
+  `hasPart` nel JSON-LD.
+- `_headers` con la CSP degli atlanti 3D più `media-src blob:`, per le
+  registrazioni importate da «Voci inglesi»; export, sitemap e
+  `prepublish-check.sh` includono la cartella; niente precache. Le voci non
+  passano dal service worker: senza rete il gioco resta leggibile.
+
+### Changed
+- Cookie Policy e Privacy: la partita (`MapleFarm.1`) e l'archivio IndexedDB
+  delle registrazioni (`MapleFarmEnglish`).
+
+### Fixed
+- «Cancella dati locali» lasciava i progressi di Nina e le isole del vento
+  (`nina.isole.v1`). Ora toglie quelli e i dati di Maple Farm.
+
 ## 4.34.0 - 2026-12-24
 
 **`/tour-eiffel/` ed `/everest/`: due nuovi approfondimenti in 3D.**

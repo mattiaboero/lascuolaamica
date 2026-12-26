@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#496f35">
+<title>Maple Farm: gioco di inglese per bambini | La Scuola Amica</title>
+<meta name="description" content="Gioco di inglese gratis per le classi 2ª-5ª della primaria: coltivi una fattoria, ascolti le frasi di Mia e Ben e prepari i cesti. Senza registrazione.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lascuolaamica.it/maple-farm/">
+<meta property="og:url" content="https://lascuolaamica.it/maple-farm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Scuola Amica">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Maple Farm: l’inglese in fattoria">
+<meta property="og:description" content="Semini, raccogli e vendi al mercato mentre impari l’inglese. Quattro classi, dalla 2ª alla 5ª, con le voci di Mia e Ben da ascoltare.">
+<meta property="og:image" content="https://lascuolaamica.it/maple-farm/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La fattoria di Maple Farm vista dall’alto, con l’orto, la casa, il mercato e il contadino">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maple Farm: l’inglese in fattoria">
+<meta name="twitter:description" content="Semini, raccogli e vendi al mercato mentre impari l’inglese. Quattro classi, dalla 2ª alla 5ª, con le voci di Mia e Ben da ascoltare.">
+<meta name="twitter:image" content="https://lascuolaamica.it/maple-farm/og-image.png">
+<meta name="twitter:image:alt" content="La fattoria di Maple Farm vista dall’alto, con l’orto, la casa, il mercato e il contadino">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "VideoGame",
+    "LearningResource"
+   ],
+   "@id": "https://lascuolaamica.it/maple-farm/#app",
+   "name": "Maple Farm",
+   "alternateName": "Maple Farm: l’inglese in fattoria",
+   "url": "https://lascuolaamica.it/maple-farm/",
+   "description": "Gioco di inglese per le classi 2ª-5ª della scuola primaria: una fattoria da coltivare, con 48 esercizi, 6 frasi da ascoltare, 8 lettere e 8 ricerche per classe.",
+   "inLanguage": [
+    "it-IT",
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "genre": "Gioco educativo",
+   "gamePlatform": "Browser web",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web",
+   "playMode": "https://schema.org/SinglePlayer",
+   "learningResourceType": "Gioco educativo",
+   "educationalLevel": "Scuola primaria, classi 2ª-5ª",
+   "teaches": "Lingua inglese: lessico, frasi, ascolto e prime risposte scritte",
+   "image": "https://lascuolaamica.it/maple-farm/og-image.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "creator": {
+    "@id": "https://lascuolaamica.it/chi-siamo#author"
+   },
+   "publisher": {
+    "@id": "https://lascuolaamica.it/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://lascuolaamica.it/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://lascuolaamica.it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Maple Farm",
+     "item": "https://lascuolaamica.it/maple-farm/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="Maple Farm, l’inglese in fattoria">
+  <h1 class="solo-lettori">Maple Farm: l’inglese in fattoria</h1>
+  <canvas id="world" role="application" tabindex="0" aria-label="La fattoria. Clicca su una pianta o un edificio. Frecce per muoverti, spazio per interagire, M per scegliere un luogo."></canvas>
+  <div id="hud">
+    <button class="frame profile" id="profile">
+      <span class="avatar"><canvas id="face" width="100" height="90"></canvas></span>
+      <span class="vertical"><b>Maple Farm</b><span id="grade"></span><span class="solo-lettori">Scegli classe</span></span>
+    </button>
+    <button id="objective" class="frame"></button>
+    <div id="right">
+      <button id="day" class="frame" title="Calendario e riposo"></button>
+      <button id="wallet" class="frame" title="Monete e stelle"></button>
+      <button id="settings" class="frame square" aria-label="Menu" title="Menu e comandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+    </div>
+    <button id="map" class="frame corner" aria-label="Luoghi della fattoria" title="Luoghi (M)"><svg viewBox="0 0 28 28" stroke="#57321f" stroke-linejoin="round" stroke-width="2.1"><path fill="#fff5c3" d="M2 6l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M10 3v19M18 6v19" stroke="#aa7649" stroke-width="1.5"/><path d="M5 19q2-9 8-6t8-2" stroke="#975934" fill="none" stroke-dasharray="2"/><path stroke="#db432c" stroke-width="2.6" d="M19 8l5 5m0-5-5 5"/></svg></button>
+    <nav id="tray" class="frame" aria-label="Strumenti e quaderno"></nav>
+    <button id="help" class="frame corner" aria-label="Come si gioca" title="Come si gioca">?</button>
+  </div>
+  <div id="trail" class="frame" hidden><button type="button" id="trailOpen">Ascolta e trova</button><button type="button" id="trailClose" aria-label="Esci dalla ricerca">×</button></div>
+  <span id="tip" hidden></span><div id="toast" role="status" hidden></div>
+  <div id="loader"><span>Maple Farm</span><small>Apro il cancello…</small></div>
+  <section id="info" hidden>
+<p>Maple Farm è un gioco di inglese per le classi dalla 2ª alla 5ª della scuola primaria. Scavi, semini, annaffi, raccogli e vendi al mercato. Ogni azione porta una parola o una frase in inglese, con un indizio in italiano se sbagli.</p>
+<h3>Che cosa si fa</h3>
+<ul>
+<li>48 esercizi per classe: parole, frasi da riordinare e, dalla 3ª, risposte da scrivere.</li>
+<li>Sei frasi per classe da ascoltare o leggere ad alta voce, da soli o in coppia.</li>
+<li>Otto lettere di Mia e Ben: ascolti la richiesta e scegli il cesto giusto.</li>
+<li>Otto ricerche nella fattoria, seguendo gli indizi in inglese.</li>
+</ul>
+<h3>Classe per classe</h3>
+<ul>
+<li>2ª: figure, animali, colori, numeri e saluti.</li>
+<li>3ª: prime frasi, famiglia, posizioni, giorni e merenda.</li>
+<li>4ª: descrizioni, orari, stagioni, abitudini e mercato.</li>
+<li>5ª: messaggi, indicazioni, inviti e brevi dialoghi.</li>
+</ul>
+<h3>Per gli adulti</h3>
+<p>Il gioco è gratuito, senza registrazione e senza pubblicità. La partita e le registrazioni che importi da <b>Voci inglesi</b> restano nel browser di questo dispositivo: l’elenco è nella <a href="/cookie">Cookie Policy</a>. Non tutte le frasi hanno la voce; quelle senza audio si leggono.</p>
+<p>Voci sintetiche create con ElevenLabs. Musica originale «Sotto l’acero». Carattere <a href="LICENSE.txt">Fredoka</a>, licenza SIL Open Font License.</p>
+<p>Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/inglese">quiz di inglese</a>, dalla 2ª alla 5ª, e il <a href="/gioco-tabelline">gioco delle tabelline</a>.</p>
+  </section>
+  <noscript><div class="senza-js"><h2>Maple Farm</h2><p>Per giocare serve JavaScript: attivalo nel browser e ricarica la pagina.</p>
+<p>Maple Farm è un gioco di inglese per le classi dalla 2ª alla 5ª della scuola primaria. Scavi, semini, annaffi, raccogli e vendi al mercato. Ogni azione porta una parola o una frase in inglese, con un indizio in italiano se sbagli.</p>
+<h3>Che cosa si fa</h3>
+<ul>
+<li>48 esercizi per classe: parole, frasi da riordinare e, dalla 3ª, risposte da scrivere.</li>
+<li>Sei frasi per classe da ascoltare o leggere ad alta voce, da soli o in coppia.</li>
+<li>Otto lettere di Mia e Ben: ascolti la richiesta e scegli il cesto giusto.</li>
+<li>Otto ricerche nella fattoria, seguendo gli indizi in inglese.</li>
+</ul>
+<h3>Classe per classe</h3>
+<ul>
+<li>2ª: figure, animali, colori, numeri e saluti.</li>
+<li>3ª: prime frasi, famiglia, posizioni, giorni e merenda.</li>
+<li>4ª: descrizioni, orari, stagioni, abitudini e mercato.</li>
+<li>5ª: messaggi, indicazioni, inviti e brevi dialoghi.</li>
+</ul>
+<h3>Per gli adulti</h3>
+<p>Il gioco è gratuito, senza registrazione e senza pubblicità. La partita e le registrazioni che importi da <b>Voci inglesi</b> restano nel browser di questo dispositivo: l’elenco è nella <a href="/cookie">Cookie Policy</a>. Non tutte le frasi hanno la voce; quelle senza audio si leggono.</p>
+<p>Voci sintetiche create con ElevenLabs. Musica originale «Sotto l’acero». Carattere <a href="LICENSE.txt">Fredoka</a>, licenza SIL Open Font License.</p>
+<p>Altre pagine su <a href="/">La Scuola Amica</a>: il <a href="/inglese">quiz di inglese</a>, dalla 2ª alla 5ª, e il <a href="/gioco-tabelline">gioco delle tabelline</a>.</p>
+</div></noscript>
+</main>
+<dialog id="panel" aria-labelledby="heading"><div class="paper"></div></dialog>
+<dialog id="pausa" aria-labelledby="titoloPausa"><h2 id="titoloPausa">Pausa dal gioco</h2><p></p><a class="btn prime" href="/">Vai alla home</a></dialog>
+<script src="sprites.js"></script>
+<script src="actions.js"></script>
+<script src="lessons.js"></script>
+<script src="listen.js"></script>
+<script src="state.js"></script>
+<script src="sound-pack.js"></script>
+<script src="sound.js"></script>
+<script src="world.js"></script>
+<script src="orders.js"></script>
+<script src="baskets.js"></script>
+<script src="speaking.js"></script>
+<script src="hunt.js"></script>
+<script src="voice-extra.js"></script>
+<script src="voice-index.js"></script>
+<script src="voice-pack.js"></script>
+<script src="voices.js"></script>
+<script src="/js/shared/timer-gioco.js"></script>
+<script src="pausa.js"></script>
+<script src="game.js"></script>
+</body></html>

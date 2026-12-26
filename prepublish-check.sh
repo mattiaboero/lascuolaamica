@@ -157,6 +157,7 @@ check_security_patterns() {
     -path './il-fiore' -prune -o \
     -path './tour-eiffel' -prune -o \
     -path './everest' -prune -o \
+    -path './maple-farm' -prune -o \
     -type f \( -name '*.js' -o -name '*.html' \) -print0 \
     | xargs -0 grep -nE 'eval\(|new Function\(|document\.write\(|innerHTML[[:space:]]*=|javascript:' || true)
   if [[ -n "$findings" ]]; then

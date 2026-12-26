@@ -50,6 +50,7 @@ PAGES = [
     ("/il-fiore/", "il-fiore/index.html"),
     ("/tour-eiffel/", "tour-eiffel/index.html"),
     ("/everest/", "everest/index.html"),
+    ("/maple-farm/", "maple-farm/index.html"),
     ("/piramide-di-cheope/", "piramide-di-cheope/index.html"),
     ("/storia-di-torino", "storia-di-torino.html"),
     ("/italia-interattiva/", "italia-interattiva/index.html"),
