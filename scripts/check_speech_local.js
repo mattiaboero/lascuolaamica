@@ -5,15 +5,19 @@
 // parlare il browser e' speakLocal in js/shared/voce.js, che sceglie solo voci con
 // localService === true.
 //
-// Questo controllo fallisce se un file del sito chiama speechSynthesis.speak
-// o costruisce una SpeechSynthesisUtterance fuori da speakLocal.
+// Questo controllo fallisce se un file del sito, pagine in cartella comprese,
+// chiama speechSynthesis.speak o costruisce una SpeechSynthesisUtterance fuori
+// da speakLocal. il-fiore/app.js e' un bundle che contiene js/shared/voce.js:
+// li' e' ammessa una sola copia di speakLocal, con il suo filtro localService.
 
 const fs = require('fs');
 const path = require('path');
+const CARTELLE = require('./lib/cartelle.js');
 
 const ROOT = path.join(__dirname, '..');
 const HELPER_FILE = 'js/shared/voce.js';
 const HELPER = 'speakLocal';
+const BUNDLE = 'il-fiore/app.js';
 // SA.voice.speak e' la via ammessa: tutto il resto che chiama .speak( no.
 const PATTERN = /(?<!SA\.voice)\.speak\s*\(|SpeechSynthesisUtterance\s*\(/g;
 
@@ -25,7 +29,10 @@ function siteFiles() {
   const shared = fs.readdirSync(path.join(ROOT, 'js', 'shared'))
     .filter((f) => f.endsWith('.js') && !f.startsWith('._'))
     .map((f) => `js/shared/${f}`);
-  return root.concat(js, shared);
+  const cartelle = CARTELLE.flatMap((d) => fs.readdirSync(path.join(ROOT, d), { recursive: true })
+    .filter((f) => /\.(js|html)$/.test(f) && !path.basename(f).startsWith('._'))
+    .map((f) => `${d}/${f}`));
+  return root.concat(js, shared, cartelle);
 }
 
 function helperRange(source) {
@@ -40,6 +47,13 @@ function main() {
   let inside = 0;
   for (const file of siteFiles()) {
     const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    if (file === BUNDLE) {
+      const trovate = [...source.matchAll(PATTERN)].map((m) => m[0]);
+      if (trovate.length !== 2 || !/\.localService===(?:!0|true)/.test(source)) {
+        errors.push(`${file}: la voce non passa da ${HELPER_FILE} (trovate: ${trovate.join(' ') || 'nessuna'}); si rigenera con scripts/build_atlante_3d.mjs`);
+      }
+      continue;
+    }
     const range = file === HELPER_FILE ? helperRange(source) : null;
     if (file === HELPER_FILE && !range) errors.push(`${file}: ${HELPER} non trovata`);
     for (const match of source.matchAll(PATTERN)) {
