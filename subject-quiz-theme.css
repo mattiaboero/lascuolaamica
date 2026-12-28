@@ -2484,11 +2484,15 @@ html:not([data-palette="okabe-ito"]) .area-btn:nth-child(5n) {
   color: #6b4220;
 }
 
-/* a-sub eredita colore parent a opacita ridotta */
+/* a-sub eredita il colore del pulsante, pieno: a opacita' 0,7 era 3,1:1 */
 html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
 html:not([data-palette="okabe-ito"]) .class-btn .a-sub {
   color: inherit;
-  opacity: .7;
+}
+
+/* --accent-2 sul fondo azzurro dei link era 4,2:1 */
+html:not([data-palette="okabe-ito"]) .related-subjects a {
+  color: var(--accent-1);
 }
 
 /* --- Dot progress: colori Wada --- */
@@ -2924,18 +2928,13 @@ html:not([data-palette="okabe-ito"]) body.subject-problemi .title {
   }
 }
 
-/* Telefono: i sottotitoli di classe e ambito erano a 13px con opacita' 0,7.
-   Almeno 15px, colore pieno. inglese.css ha la sua regola: «html» davanti
+/* Telefono: i sottotitoli di classe e ambito erano a 13px.
+   Almeno 15px. inglese.css ha la sua regola: «html» davanti
    basta a superarla. Sopra i 767px restano come prima. */
 @media (max-width: 767px) {
   html .class-btn .a-sub,
   html .area-btn .a-sub {
     font-size: 0.9375rem;
-  }
-
-  html:not([data-palette="okabe-ito"]) .area-btn .a-sub,
-  html:not([data-palette="okabe-ito"]) .class-btn .a-sub {
-    opacity: 1;
   }
 }
 

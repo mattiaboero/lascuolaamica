@@ -4,7 +4,8 @@
 // Sintesi vocale solo con voci installate sul dispositivo (SA.voice in
 // shared.js). Con sole voci di rete speechSynthesis.speak non deve partire
 // mai e i pulsanti Ascolta che dipendono dalla sintesi restano nascosti; con
-// una voce locale si parla. Tre pagine: un quiz, /bosco, /sistema-solare.
+// una voce locale si parla. Quattro pagine: un quiz, /bosco, /sistema-solare,
+// /il-fiore/.
 //
 // Le voci sono finte: getVoices e speak vengono sostituiti prima che la
 // pagina parta, e speak si limita a contare.
@@ -135,6 +136,27 @@ async function sistemaSolare(browser, tipo) {
   return errors;
 }
 
+// /il-fiore/ e' un bundle a parte: fino alla 4.35.1 senza voce locale usava
+// la prima disponibile, anche di rete.
+async function fiore(browser, tipo) {
+  const { context, page, errors } = await nuovaPagina(browser, VOCI[tipo], {});
+  try {
+    await page.goto(`${BASE}/il-fiore/`, { waitUntil: 'load' });
+    await page.waitForFunction(() => document.querySelector('.heading h2').textContent, null, { timeout: 20000 });
+    const btn = page.locator('#audio');
+    const visibile = await btn.isVisible();
+    if (visibile !== (tipo === 'locale')) errors.push(`Ascolta ${visibile ? 'visibile' : 'nascosto'} con voci ${tipo}`);
+    if (visibile) await btn.click();
+    await page.waitForTimeout(100);
+    const n = await parlato(page);
+    if (n !== (tipo === 'locale' ? 1 : 0)) errors.push(`speak chiamato ${n} volte con voci ${tipo}`);
+    if (visibile && (await btn.getAttribute('aria-label')) !== 'Ascolta la scheda') errors.push('a fine lettura il pulsante non torna ad Ascolta');
+  } finally {
+    await context.close();
+  }
+  return errors;
+}
+
 async function main() {
   const browser = await chromium.launch();
   let fail = 0;
@@ -145,7 +167,9 @@ async function main() {
     ['bosco voce locale', (b) => bosco(b, 'locale', false)],
     ['bosco voce locale, audio spento', (b) => bosco(b, 'locale', true)],
     ['sistema solare voci di rete', (b) => sistemaSolare(b, 'remote')],
-    ['sistema solare voce locale', (b) => sistemaSolare(b, 'locale')]
+    ['sistema solare voce locale', (b) => sistemaSolare(b, 'locale')],
+    ['fiore voci di rete', (b) => fiore(b, 'remote')],
+    ['fiore voce locale', (b) => fiore(b, 'locale')]
   ];
   try {
     for (const [nome, fn] of casi) {

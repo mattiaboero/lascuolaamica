@@ -93,6 +93,10 @@ const PROGETTI = {
   piramide: {
     dst: 'piramide-di-cheope',
     attese: 31,
+    async html() {
+      // aria-label su un <div> senza ruolo non vale (WCAG 4.1.2).
+      return cambia(await read('src/index.html'), '<div id="marks" aria-label=', '<div id="marks" role="group" aria-label=');
+    },
     async css() {
       let css = await read('src/style.css');
       const font = [...css.matchAll(/@@(.+?)@@/g)].map((m) => m[1]);
@@ -125,8 +129,11 @@ const PROGETTI = {
     contenitore: '<div id="modalContent"></div>',
     // La guida chiude con il libro di scienze e gli appunti da cui e' nato il
     // progetto e con quattro link esterni: sul sito la sezione non c'e'.
+    // Ascolta usa la stessa voce del sito (js/shared/voce.js): solo voci
+    // installate, e senza il pulsante non si vede. Il progetto ripiega sulla
+    // prima voce italiana, anche di rete.
     plugins: [{
-      name: 'guida-senza-fonti',
+      name: 'app-per-il-sito',
       setup(b) {
         b.onLoad({ filter: /[\\/]src[\\/]app\.js$/ }, async (args) => {
           const src = await readFile(args.path, 'utf8');
@@ -135,7 +142,19 @@ const PROGETTI = {
           if (!trovata.includes('libro di scienze') || (trovata.match(/<li>/g) || []).length !== 4) {
             throw new Error('src/app.js: sezione «Da dove viene la lezione» cambiata');
           }
-          return { contents: src.replace(sezione, ''), loader: 'js' };
+          let app = src.replace(sezione, '');
+          app = 'import ' + JSON.stringify(path.resolve('js/shared/voce.js')) + ';\n' + app;
+          app = cambia(app, 'const speech=window.speechSynthesis;\naudio.hidden=!speech||!window.SpeechSynthesisUtterance;', `const voce=window.SA.shVoce({debugWarn(){}}),speech=voce.speech;
+const mostraAscolta=()=>{audio.hidden=!voce.localVoice('it')};
+mostraAscolta();speech?.addEventListener('voiceschanged',mostraAscolta);`);
+          const lettura = /const u=new SpeechSynthesisUtterance\(text\);[\s\S]*?try\{speech\.speak\(u\)\}catch\(e\)\{u\.onerror\(\)\}/;
+          if (!lettura.test(app)) throw new Error('src/app.js: lettura ad alta voce cambiata');
+          app = app.replace(lettura, () => `const u={};
+ if(!voce.speakLocal(text,{rate:.94,onend:()=>{if(speaking===u)stopReading()}})){mostraAscolta();return}
+ speaking=u;setIcon(audio,'stop','Interrompi la lettura');audio.setAttribute('aria-pressed','true')`);
+          // Anche <body> ha data-tab: aria-pressed solo sulle schede.
+          app = cambia(app, "for(const el of all('[data-tab]'))el.setAttribute(", "for(const el of all('button[data-tab]'))el.setAttribute(");
+          return { contents: app, loader: 'js' };
         });
       },
     }],
@@ -214,6 +233,9 @@ const PROGETTI = {
         .replace(/<style>[\s\S]*?<\/style>/, '<style>/*STYLE*/</style>')
         .replace(/<script>%%THREE%%<\/script>\n<script>[\s\S]*?<\/script>/, '<script>/*APP*/</script>');
       html = cambia(html, '<main id="stage" aria-label="Tour Eiffel, ricostruzione del 1889">', '<main id="stage" aria-label="Tour Eiffel, ricostruzione del 1889">\n<h1 class="sr">Tour Eiffel in 3D</h1>');
+      // Il nome accessibile contiene tutto il testo visibile (WCAG 2.5.3).
+      html = cambia(html, 'id="brand" aria-label="Tour Eiffel, torna all’inizio"', 'id="brand" aria-label="Parigi · 1889 Tour Eiffel, torna all’inizio"');
+      html = cambia(html, '1889</span><span class="logo">', '1889</span> <span class="logo">');
       return cambia(html, '<script>/*APP*/</script>', '<noscript>Per esplorare la Tour Eiffel attiva JavaScript nel browser.</noscript>\n<script>/*APP*/</script>');
     },
     async css() {
@@ -267,6 +289,10 @@ const PROGETTI = {
     async html() {
       let html = await read('src/index.html');
       html = cambia(html, '<style>/*CSS*/</style>', '<style>/*STYLE*/</style>');
+      // Il pulsante mostra «Luoghi 32»: il nome accessibile lo contiene (WCAG 2.5.3).
+      html = cambia(html, 'id="list" aria-label="Tutti i luoghi"', 'id="list" aria-label="Luoghi ' + this.attese + ', apri l’elenco"');
+      // aria-label su un <div> senza ruolo non vale (WCAG 4.1.2).
+      html = cambia(html, '<div id="pins" aria-label=', '<div id="pins" role="group" aria-label=');
       html = cambia(html, '<script type="application/octet-stream" id="alt">@DEM@</script>\n', '');
       return cambia(html, '<script>/*JS*/</script>', '<script>/*APP*/</script>');
     },

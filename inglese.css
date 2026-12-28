@@ -365,7 +365,6 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static {
 
 html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static .seo-etichetta {
   background: rgba(60,110,159,.1);
-  color: var(--ws-hortense-blue);
 }
 
 html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-static h2 {

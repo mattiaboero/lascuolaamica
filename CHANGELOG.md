@@ -1,5 +1,35 @@
 # Changelog Repo
 
+## 4.35.2 - 2026-12-28
+
+**Voce del fiore, contrasti delle materie e nomi dei pulsanti.**
+
+### Fixed
+- `/il-fiore/`: «Ascolta la scheda» usa `js/shared/voce.js`, quindi solo voci
+  con `localService`. Prima, senza una voce italiana installata, ripiegava
+  sulla prima disponibile, anche di rete, e il testo della scheda poteva uscire
+  dal dispositivo. Senza voce locale il pulsante non compare.
+- Schermata iniziale delle otto materie, solo palette standard: sottotitoli di
+  classe e ambito a colore pieno (erano a opacità 0,7, circa 3,1:1 da 768px in
+  su), link alle altre materie con `--accent-1` (4,2:1) ed etichette di
+  `/inglese` con il blu più scuro della regola di base (4,28:1).
+- Nomi accessibili che contengono il testo visibile (WCAG 2.5.3): rotazione in
+  `/cellula-umana/` e `/fiume-dalla-montagna-al-mare/`, elenco dei luoghi in
+  `/everest/`, titolo di `/tour-eiffel/`, livelli della mappa nelle due
+  cartine. Il pulsante della rotazione avvia e ferma: il nome cambia con il
+  testo («Ruota la cellula», «Pausa: ferma la cellula») e non ha più
+  `aria-pressed`.
+- `/il-fiore/`: `aria-pressed` non finisce più su `<body>` (WCAG 4.1.2).
+- `/everest/` e `/piramide-di-cheope/`: il contenitore delle etichette ha
+  `role="group"`; senza ruolo il suo `aria-label` non valeva (WCAG 4.1.2).
+
+### Changed
+- `check:speech`, `test:e2e:voci` e `test:e2e:a11y` coprono anche le pagine in
+  cartella (elenco in `scripts/lib/cartelle.js`); `check_contrasti.js` misura
+  anche la schermata iniziale delle materie.
+- Le correzioni alle pagine 3D stanno nei build in `scripts/`: i sorgenti dei
+  progetti non cambiano.
+
 ## 4.35.1 - 2026-12-28
 
 **Link di `/ai-info` con un testo descrittivo.**

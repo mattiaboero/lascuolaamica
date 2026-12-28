@@ -3,8 +3,8 @@
 
 // Contrasto WCAG 2.2 AA di ogni testo visibile: 4,5:1, oppure 3:1 per testo
 // da 24 px, o da 18,66 px con peso 700 o piu'. Pagine: /, /premi, le otto
-// materie con la prima domanda a video e dopo la risposta (fino a una
-// sbagliata), e le altre pagine del sito (ALTRE) al
+// materie nella schermata iniziale, con la prima domanda a video e dopo la
+// risposta (fino a una sbagliata), e le altre pagine del sito (ALTRE) al
 // caricamento, ognuna con la palette standard e con ?palette=okabe-ito (solo
 // standard per /link e /404), a 1280x800 e a 375x667, ogni giro in un
 // contesto nuovo. Esclusi i controlli disattivati (WCAG 1.4.3).
@@ -317,7 +317,18 @@ async function giro(browser, base, pagina, palette, viewport) {
       await page.waitForFunction(() => document.documentElement.dataset.palette === 'okabe-ito'
         && [...document.styleSheets].some((s) => s.href && s.href.includes('palette-okabe.css')), null, { timeout: 10000 });
     }
+    // Transizioni finite (le animazioni infinite restano).
+    const ferma = async () => {
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'
+        || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(300);
+    };
+    const misure = [];
     if (MATERIE.includes(pagina.slice(1))) {
+      // Schermata iniziale (classi, ambiti, altre materie): fino alla 4.35.1
+      // si misurava solo dopo «Inizia!».
+      await ferma();
+      misure.push(...await page.evaluate(misuraTesti));
       await page.locator('#screenStart [data-action="start-game"]').click({ timeout: 30000 });
       if (await page.locator('#screenLevels.active').count()) {
         await page.locator('#levelsRoot button:not([disabled])').first().click({ timeout: 30000 });
@@ -327,11 +338,8 @@ async function giro(browser, base, pagina, palette, viewport) {
         return !!(q && q.textContent.trim() && q.checkVisibility());
       }, null, { timeout: 30000 });
     }
-    // Transizioni finite (le animazioni infinite restano).
-    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'
-      || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
-    await page.waitForTimeout(300);
-    const misure = await page.evaluate(misuraTesti);
+    await ferma();
+    misure.push(...await page.evaluate(misuraTesti));
     // Anelli di focus: Tab fino a 40 volte (solo a 1280, uguali a 375), finche'
     // il focus non torna su un elemento gia' visto.
     let senzaOutline = 0;
