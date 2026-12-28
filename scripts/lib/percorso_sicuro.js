@@ -31,10 +31,13 @@ function fileServito(root, url) {
 // La CSP di _headers per i server locali dei test (qa_pagine, qa_stati,
 // inizia_smoke): le violazioni diventano errori in console, che i test
 // raccolgono, invece di vedersi solo in produzione. Senza
-// upgrade-insecure-requests: i server dei test sono http.
-function cspLocale(root) {
-  const riga = fs.readFileSync(path.join(root, '_headers'), 'utf8').split('\n')
-    .map((r) => r.trim()).find((r) => r.startsWith('Content-Security-Policy:'));
+// upgrade-insecure-requests: i server dei test sono http. Con una cartella
+// (/il-fiore/*) la sua CSP, che in _headers sostituisce quella generale.
+function cspLocale(root, cartella) {
+  const righe = fs.readFileSync(path.join(root, '_headers'), 'utf8').split('\n').map((r) => r.trim());
+  const da = cartella ? righe.indexOf(`/${cartella}/*`) : 0;
+  if (da < 0) return null;
+  const riga = righe.slice(da).find((r) => r.startsWith('Content-Security-Policy:'));
   if (!riga) return null;
   return riga.slice('Content-Security-Policy:'.length).split(';').map((d) => d.trim())
     .filter((d) => d && d !== 'upgrade-insecure-requests').join('; ');

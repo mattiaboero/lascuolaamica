@@ -182,3 +182,18 @@ dialog::backdrop{background:#152b2360;backdrop-filter:blur(4px)}
  nav button{font-size:12.5px}nav svg{width:16px}#hint{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Versione di La Scuola Amica */
+.casa{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:44px;min-height:44px;border-radius:24px;color:inherit;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;pointer-events:auto}
+.casa svg{display:block;flex:none}
+.casa:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:1100px){.casa span{display:none}}
+@media(min-width:341px) and (max-width:760px){button:not(.pin,.dot,.caption,.label,.tag,.trace button),input:not([type=range]){min-width:44px;min-height:44px}}
+#hint{color:#466250}header .casa{margin-right:14px}header h1{margin-right:auto}
+@media(max-width:720px){
+ header .casa{margin:0 2px 0 -10px}
+ .label::after{content:'';position:absolute;inset:-9px 0}
+ :root{--head:118px}#tools{bottom:78px;left:8px}#tools .glass,#tools button:not(.glass){width:44px}
+ #views button{padding:0 clamp(7px,2.4vw,17px)}
+}
+@media(max-width:375px){#hint{font-size:12px}}

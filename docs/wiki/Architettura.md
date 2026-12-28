@@ -22,7 +22,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 
 | File | Ruolo |
 |---|---|
-| `shared.js` | Costanti, service worker, avvio dell'interfaccia comune e superficie `SA`; il resto in `js/shared/` (archivio, voce, timer di gioco, tema, modali, pannelli del footer) |
+| `shared.js` | Costanti, service worker, avvio dell'interfaccia comune e superficie `SA`; il resto in `js/shared/` (archivio, voce, timer di gioco, tema, modali, pannelli del footer). `js/shared/movimento.js` è solo per le pagine in cartella: porta lì la scelta «Meno animazioni» |
 | `subject-quiz-core.js` | Motore quiz runtime condiviso per tutte le 8 materie |
 | `js/quiz/*.js` | Pezzi del motore caricati prima del core: risposte, scelta delle domande, audio, «Ascolta», riepilogo progressi |
 | `js/breakout/*.js` | Pezzi del gioco /breakout caricati prima di `js/breakout.js`: audio, domande, bonus, simulazione, disegno |

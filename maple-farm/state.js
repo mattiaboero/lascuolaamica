@@ -39,6 +39,7 @@ let data={grade:2,farms:{},motion:!matchMedia('(prefers-reduced-motion: reduce)'
 try{
  const loaded=JSON.parse(localStorage.getItem(key));
  if(loaded && [2,3,4,5].includes(loaded.grade) && loaded.farms)data=loaded;
+ if(localStorage.getItem('scuolaAmica_motion_v1')==='reduce')data.motion=false;
 }catch(e){storageOK=false}
 let S=data.farms[data.grade]??=makeFarm();
 function save(){

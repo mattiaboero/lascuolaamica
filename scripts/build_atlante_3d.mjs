@@ -21,10 +21,13 @@
 // node_modules e usa lo stesso three 0.185.1 di Everest. Per le anteprime
 // delle immagini della Tour Eiffel serve ImageMagick (`magick`).
 import { build } from 'esbuild';
+import { deflateSync, inflateSync } from 'node:zlib';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { atlanteSito } from './lib/atlante_sito.mjs';
+import { comprimi, espandi } from './lib/rilievo_everest.mjs';
 
 const [quale, srcArg] = process.argv.slice(2);
 if (!['colosseo', 'piramide', 'fiore', 'eiffel', 'everest'].includes(quale) || !srcArg) {
@@ -100,8 +103,14 @@ const PROGETTI = {
     async css() {
       let css = await read('src/style.css');
       const font = [...css.matchAll(/@@(.+?)@@/g)].map((m) => m[1]);
-      for (const f of font) await copyFile(path.join(SRC, 'assets', f), path.join(this.out, f));
-      css = css.replace(/url\(data:font\/\w+;base64,@@(.+?)@@\)/g, (_, f) => 'url(' + f + ')');
+      // I due TTF di Libre Baskerville diventano WOFF2: da 301 a 109 KB, stessi glifi.
+      const woff2 = (f) => f.replace('.ttf', '.woff2');
+      for (const f of font) {
+        const da = path.join(SRC, 'assets', f), a = path.join(this.out, woff2(f));
+        if (f === woff2(f)) await copyFile(da, a);
+        else execFileSync('python3', ['-c', 'import sys;from fontTools.ttLib import TTFont;f=TTFont(sys.argv[1],recalcTimestamp=False);f.flavor="woff2";f.save(sys.argv[2])', da, a]);
+      }
+      css = css.replace(/url\(data:font\/\w+;base64,@@(.+?)@@\)/g, (_, f) => 'url(' + woff2(f) + ')');
       if (font.length !== 3) throw new Error('style.css: attesi 3 font, trovati ' + font.length);
       return css;
     },
@@ -267,7 +276,9 @@ mostraAscolta();speech?.addEventListener('voiceschanged',mostraAscolta);`);
     attese: 32,
     contenitore: '<div id="inside"></div>',
     // Nel progetto il rilievo compresso (4,6 MB) sta in base64 dentro la pagina:
-    // qui e' un file a parte, e build() lo aspetta.
+    // qui sono due file con i soli nodi della mesh (lib/rilievo_everest.mjs), 1,1 MB
+    // e 0,5 MB per il telefono, e build() aspetta quello che serve. L'estensione
+    // .bin li fa salvare offline da sw.js: se cambiano, vanno rinominati.
     plugins: [{
       name: 'rilievo-a-parte',
       setup(b) {
@@ -278,14 +289,53 @@ mostraAscolta();speech?.addEventListener('voiceschanged',mostraAscolta);`);
  const bytes=new Uint8Array(data.length);
  for(let i=0;i<bytes.length;i++)bytes[i]=data.charCodeAt(i);
  decode(bytes);`, `async function build(){
- const risposta=await fetch('rilievo.z');
- if(!risposta.ok)throw new Error('rilievo.z: '+risposta.status);
- decode(new Uint8Array(await risposta.arrayBuffer()));`);
+ const leggero=mobile(),risposta=await fetch(leggero?'rilievo-leggero.bin':'rilievo.bin');
+ if(!risposta.ok)throw new Error('rilievo: '+risposta.status);
+ decode(new Uint8Array(await risposta.arrayBuffer()),leggero);`);
+          src = cambia(src, 'low=mobile()||', 'low=leggero||');
           src = cambia(src, 'requestAnimationFrame(()=>{try{build()}catch(e){fallback(e)}});', 'requestAnimationFrame(()=>build().catch(fallback));');
+          return { contents: src, loader: 'js' };
+        });
+        b.onLoad({ filter: /[\\/]src[\\/]massif\.js$/ }, async (args) => {
+          let src = await readFile(args.path, 'utf8');
+          src = 'import {espandi} from ' + JSON.stringify(path.resolve('scripts/lib/rilievo_everest.mjs')) + ';\n' + src;
+          src = cambia(src, `export function decode(bytes){
+  const decoded=unzlibSync(bytes);
+  alt=new Int16Array(decoded.buffer,decoded.byteOffset,count);
+  light=decoded.subarray(count*2);
+  for(let i=0;i<count;i+=w) for(let j=1;j<w;j++)alt[i+j]+=alt[i+j-1];
+}`, `const nodi=(a,b,low)=>knots(a,b,low).filter(v=>v>=a&&v<=b).map(v=>Math.round((v-a)*q));
+export function decode(bytes,low){
+  ({alt,light}=espandi(unzlibSync(bytes),nodi(-13,11,low),nodi(-20,9,low),w,h));
+}`);
           return { contents: src, loader: 'js' };
         });
       },
     }],
+    // Riduce il rilievo del progetto ai nodi letti da terrain(), con la stessa
+    // knots() del sorgente, e controlla che ogni nodo torni uguale.
+    async rilievo() {
+      const src = await read('src/massif.js');
+      const knots = src.match(/function knots\(a,b,low\)\{[\s\S]*?return ans;\n\}/)?.[0];
+      const misure = src.match(/const w=(\d+),h=(\d+),q=(\d+),/)?.slice(1).map(Number);
+      if (!knots || !misure) throw new Error('massif.js: griglia del rilievo cambiata');
+      const [w, h, q] = misure, n = w * h;
+      const nodi = new Function('q', knots + 'return (a,b,low)=>knots(a,b,low).filter(v=>v>=a&&v<=b).map(v=>Math.round((v-a)*q))')(q);
+      const dati = inflateSync(await readFile(path.join(SRC, 'dati/rilievo.z')));
+      const alt = new Int16Array(dati.buffer.slice(dati.byteOffset, dati.byteOffset + n * 2)), light = dati.subarray(n * 2);
+      for (let i = 0; i < n; i += w) for (let j = 1; j < w; j++) alt[i + j] += alt[i + j - 1];
+      for (const [file, low] of [['rilievo.bin', false], ['rilievo-leggero.bin', true]]) {
+        const xs = nodi(-13, 11, low), zs = nodi(-20, 9, low);
+        const bin = deflateSync(comprimi(alt, light, xs, zs, w), { level: 9 });
+        const prova = espandi(inflateSync(bin), xs, zs, w, h);
+        for (const z of zs) for (const x of xs) {
+          const k = z * w + x;
+          if (prova.alt[k] !== alt[k] || prova.light[k] !== light[k]) throw new Error(file + ': nodo diverso ' + x + ',' + z);
+        }
+        await writeFile(path.join(this.out, file), bin);
+        console.log(file + ': ' + xs.length + 'x' + zs.length + ' nodi, ' + Math.round(bin.length / 1000) + ' KB');
+      }
+    },
     async html() {
       let html = await read('src/index.html');
       html = cambia(html, '<style>/*CSS*/</style>', '<style>/*STYLE*/</style>');
@@ -297,7 +347,8 @@ mostraAscolta();speech?.addEventListener('voiceschanged',mostraAscolta);`);
       return cambia(html, '<script>/*JS*/</script>', '<script>/*APP*/</script>');
     },
     async css() {
-      for (const f of ['inter.woff2', 'riserva.jpg', 'rilievo.z']) await copyFile(path.join(SRC, 'dati', f), path.join(this.out, f));
+      await this.rilievo();
+      for (const f of ['inter.woff2', 'riserva.jpg']) await copyFile(path.join(SRC, 'dati', f), path.join(this.out, f));
       const css = cambia(await read('src/style.css'), 'url(data:font/woff2;base64,@FONT@)', 'url(inter.woff2)');
       return cambia(css, 'url(data:image/jpeg;base64,@PHOTO@)', 'url(riserva.jpg)');
     },
@@ -323,6 +374,7 @@ mostraAscolta();speech?.addEventListener('voiceschanged',mostraAscolta);`);
 };
 
 const p = PROGETTI[quale];
+const sito = atlanteSito(p.dst);
 p.out = path.resolve(p.dst);
 // og-image.png e' fatta a mano dall'anteprima del progetto: non cancellare la cartella.
 await mkdir(p.out, { recursive: true });
@@ -349,7 +401,7 @@ if (!app.includes('getRandomValues(new Int32Array(4))')) throw new Error('app.js
 
 const css = await p.css();
 if (/FONTDATA|@@|@FONT@|@PHOTO@|data:font/.test(css)) throw new Error('style.css: font in linea non sostituito');
-await writeFile(path.join(p.out, 'style.css'), css);
+await writeFile(path.join(p.out, 'style.css'), sito.css(css));
 await writeFile(path.join(p.out, 'LICENSE.txt'), await p.licenze());
 
 // Testo statico per i motori di ricerca: senza clic la pagina avrebbe solo i
@@ -370,5 +422,5 @@ html = html
 for (const resto of ['/*STYLE*/', '/*APP*/', contenitore, '<title>Il Colosseo ·', '<title>Piramide di Cheope ·', '<title>Il fiore •', '<title>Tour Eiffel ·', '<title>Everest ·', '%%', '@DEM@']) {
   if (html.includes(resto)) throw new Error('index.html: segnaposto non sostituito: ' + resto);
 }
-await writeFile(path.join(p.out, 'index.html'), html);
+await writeFile(path.join(p.out, 'index.html'), sito.html(html));
 console.log(p.dst + '/ costruita da ' + SRC);

@@ -42,16 +42,21 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const MATERIE = ['matematica', 'italiano', 'inglese', 'storia', 'geografia', 'scienze', 'civica', 'problemi'];
 const ALTRE = ['/faq', '/per-genitori', '/per-insegnanti', '/privacy', '/cookie', '/accessibilita', '/supporta', '/chi-siamo',
   '/ai-info', '/guida-compiti', '/tabelline', '/tabellina-del-27', '/bosco', '/breakout', '/sistema-solare', '/gioco-tabelline', '/storia-di-torino', '/link', '/404'];
-const PAGINE = ['/', '/premi', ...MATERIE.map((m) => `/${m}`), ...ALTRE];
-// /link e /404 non caricano palette-okabe.css: solo palette standard.
-const SOLO_STANDARD = ['/link', '/404'];
+const CARTELLE = require('./lib/cartelle.js').map((d) => `/${d}/`);
+const { assesta } = require('./lib/assesta.js');
+const TUTTE = ['/', '/premi', ...MATERIE.map((m) => `/${m}`), ...ALTRE, ...CARTELLE];
+// --solo /everest/,/faq: soltanto quelle pagine.
+const SOLO = process.argv.includes('--solo') ? process.argv[process.argv.indexOf('--solo') + 1].split(',') : null;
+const PAGINE = TUTTE.filter((p) => !SOLO || SOLO.includes(p));
+// /link, /404 e le pagine in cartella non caricano palette-okabe.css: solo palette standard.
+const SOLO_STANDARD = ['/link', '/404', ...CARTELLE];
 const PALETTE = ['standard', 'okabe-ito'];
 const LARGHEZZE = [{ width: 1280, height: 800 }, { width: 375, height: 667 }];
 
 // URL puliti come su Cloudflare: /premi -> premi.html.
 function serve() {
   const server = http.createServer((req, res) => {
-    const trovato = fileServito(ROOT, req.url) || fileServito(ROOT, `${req.url.split(/[?#]/)[0]}.html`);
+    const trovato = fileServito(ROOT, req.url.replace(/\/(?=[?#]|$)/, '/index.html')) || fileServito(ROOT, `${req.url.split(/[?#]/)[0]}.html`);
     if (!trovato) {
       res.writeHead(404);
       res.end();
@@ -323,6 +328,7 @@ async function giro(browser, base, pagina, palette, viewport) {
         || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(300);
     };
+    if (CARTELLE.includes(pagina)) await assesta(page);
     const misure = [];
     if (MATERIE.includes(pagina.slice(1))) {
       // Schermata iniziale (classi, ambiti, altre materie): fino alla 4.35.1

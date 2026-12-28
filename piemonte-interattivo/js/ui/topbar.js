@@ -10,7 +10,7 @@ export function renderTopbar(nation) {
     const tip = `${d.name}: ${d.description} Clic per il rapporto.`;
     return `<button type="button" class="yield" data-report="${esc(d.key)}" aria-expanded="false" aria-haspopup="dialog" aria-controls="yield-report"
       title="${esc(tip)}" aria-label="${esc(d.name)}: ${esc(value)}. Apri il rapporto">
-      <span class="ico" style="color:${esc(d.color)}">${ic}</span><span style="color:${esc(d.color)}">${esc(value)}</span><span class="caret" aria-hidden="true"></span></button>`;
+      <span class="ico" style="color:${esc(d.color)}">${ic}</span><span style="color:color-mix(in srgb, ${esc(d.color)}, white 20%)">${esc(value)}</span><span class="caret" aria-hidden="true"></span></button>`;
   });
   const el = document.getElementById("yields");
   el.innerHTML = items.join("");
