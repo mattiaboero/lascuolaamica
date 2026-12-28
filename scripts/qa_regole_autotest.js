@@ -50,6 +50,7 @@ const PULITA = `
   <table><tr><th>A</th><td>1</td></tr></table>
   <div class="box"><p>Riquadro con testo</p></div>
   <button style="width:44px;height:44px">ok</button>
+  <div style="height:100px;overflow:auto"><p style="height:90px">Sopra</p><p style="height:40px">Sotto il bordo, si raggiunge scorrendo</p></div><div style="background:#fff;height:60px">Piede del riquadro</div>
   <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">solo lettori di schermo</span>
   <div style="position:relative;width:120px;overflow:hidden"><p>Scheda</p><span style="position:absolute;top:0;right:-40px;width:60px;height:20px"></span><div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">descrizione lunga che resta ai soli lettori di schermo</div></div>
 </div>`;

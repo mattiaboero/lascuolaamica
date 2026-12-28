@@ -21,7 +21,8 @@
 <meta name="twitter:description" content="Ruota e ingrandisci il massiccio dell'Everest: 32 luoghi, una visita guidata e le due vie verso la vetta, da sud e da nord.">
 <meta name="twitter:image" content="https://lascuolaamica.it/everest/og-image.png">
 <meta name="twitter:image:alt" content="Modello 3D dell'Everest innevato, con le etichette di Lhotse, Nuptse e Colle Sud">
-<link rel="preload" href="rilievo.z" as="fetch" crossorigin>
+<link rel="preload" href="rilievo-leggero.bin" as="fetch" crossorigin media="(max-width: 640px) and (max-aspect-ratio: 1/1)">
+<link rel="preload" href="rilievo.bin" as="fetch" crossorigin media="not all and (max-width: 640px) and (max-aspect-ratio: 1/1)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -73,6 +74,7 @@
 }
 </script>
 <link rel="stylesheet" href="style.css">
+<script src="/js/shared/movimento.js"></script>
 </head>
 <body>
 <main id="world">
@@ -84,6 +86,7 @@
     <p><span data-i="height"></span>8.848,86 m <i></i> 27°59′ N &nbsp; 86°55′ E</p>
   </header>
   <div id="top">
+    <a class="casa glass" href="/" aria-label="Torna a La Scuola Amica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.2H9.4V20H4Z"/></svg><span>La Scuola Amica</span></a>
     <button class="glass" id="rotate" aria-pressed="false" aria-label="Ruota il modello" title="Avvia la rotazione"><span data-i="orbit"></span><span class="large">Ruota</span></button>
     <button class="glass" id="list" aria-label="Luoghi 32, apri l’elenco"><span data-i="list"></span><span class="large">Luoghi</span> <b id="count"></b></button>
     <button class="glass" id="read" aria-label="Approfondimenti"><span data-i="book"></span><span class="large">Approfondimenti</span></button>

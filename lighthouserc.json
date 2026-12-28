@@ -16,6 +16,16 @@
         "https://lascuolaamica.it/gioco-tabelline",
         "https://lascuolaamica.it/bosco",
         "https://lascuolaamica.it/sistema-solare",
+        "https://lascuolaamica.it/cellula-umana/",
+        "https://lascuolaamica.it/colosseo/",
+        "https://lascuolaamica.it/everest/",
+        "https://lascuolaamica.it/fiume-dalla-montagna-al-mare/",
+        "https://lascuolaamica.it/il-fiore/",
+        "https://lascuolaamica.it/italia-interattiva/",
+        "https://lascuolaamica.it/maple-farm/",
+        "https://lascuolaamica.it/piemonte-interattivo/",
+        "https://lascuolaamica.it/piramide-di-cheope/",
+        "https://lascuolaamica.it/tour-eiffel/",
         "https://lascuolaamica.it/chi-siamo",
         "https://lascuolaamica.it/per-insegnanti",
         "https://lascuolaamica.it/per-genitori",
@@ -49,13 +59,13 @@
           }
         },
         {
-          "matchingUrlPattern": "^(?!https://lascuolaamica\\.it/sistema-solare).*$",
+          "matchingUrlPattern": "^(?!https://lascuolaamica\\.it/(sistema-solare|[^/]+/$)).*$",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.85 }]
           }
         },
         {
-          "matchingUrlPattern": "^https://lascuolaamica\\.it/sistema-solare",
+          "matchingUrlPattern": "^https://lascuolaamica\\.it/(sistema-solare|[^/]+/$)",
           "assertions": {
             "categories:performance": ["warn", { "minScore": 0.85 }]
           }

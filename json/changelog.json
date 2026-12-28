@@ -1,11 +1,14 @@
 [
  {
-  "date": "28 dicembre 2026 · Release 4.35.2",
+  "date": "28 dicembre 2026 · Release 4.35.3",
   "items": [
-   "Nel fiore in 3D il pulsante Ascolta usa solo le voci installate sul dispositivo, come nel resto del sito. Se non ce n’è una italiana, il pulsante non compare.",
-   "Nella pagina iniziale delle materie, i sottotitoli delle classi e degli ambiti e i link alle altre materie si leggono meglio.",
-   "Nelle pagine in 3D e nelle cartine interattive, chi usa un lettore di schermo o i comandi vocali trova pulsanti con lo stesso nome che si vede a schermo.",
-   "Nella pagina con le informazioni sul progetto, i link alle domande frequenti e a «Chi siamo» hanno un nome al posto dell’indirizzo. Sono più chiari anche per chi usa un lettore di schermo."
+   "Dalle pagine in 3D si torna a La Scuola Amica con il pulsante a forma di casa, in alto.",
+   "Sul telefono, nelle pagine in 3D e in Maple Farm, le scritte sono più grandi e i pulsanti si toccano meglio.",
+   "«Meno animazioni», nel pannello Info, ora vale anche per le pagine in 3D, le cartine interattive e Maple Farm.",
+   "L’Everest in 3D scarica un quarto dei dati di prima, sul telefono ancora meno.",
+   "Nel fiore in 3D il pulsante Ascolta usa solo le voci installate sul dispositivo. Se non ce n’è una italiana, il pulsante non compare.",
+   "Nelle materie, nelle cartine e in alcune pagine in 3D le scritte si leggono meglio, perché staccano di più dallo sfondo.",
+   "Chi usa un lettore di schermo o i comandi vocali trova pulsanti con lo stesso nome che si vede e link con un testo chiaro."
   ]
  },
  {

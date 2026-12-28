@@ -239,3 +239,26 @@ body[data-page="tour"] .label,body[data-page="quiz"] .label{pointer-events:none}
  .still #hint{font-size:10px}
  .still footer{gap:4px;bottom:2px}
 }
+
+/* Versione di La Scuola Amica */
+.casa{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:44px;min-height:44px;border-radius:24px;color:inherit;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;pointer-events:auto}
+.casa svg{display:block;flex:none}
+.casa:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:1100px){.casa span{display:none}}
+@media(min-width:341px) and (max-width:760px){button:not(.pin,.dot,.caption,.label,.tag,.trace button),input:not([type=range]){min-width:44px;min-height:44px}}
+.casa{margin-right:-4px}
+@media(max-width:1050px){:root{--btn:44px}}
+@media(max-width:760px){
+ .casa{margin:0 -4px 0 -8px}.brand>svg{display:none}
+ .legend #leaders text,.legend .label .num{font-size:12px}
+ .legend .label{font-size:clamp(12px,3.3vw,15px);min-height:var(--riga)}
+ .legend .label .num{color:color-mix(in srgb,var(--color),white 35%)}
+ .still #hint{font-size:12px}
+}
+@media(max-width:620px){
+ nav{gap:3px}h1{font-size:clamp(16px,4.9vw,21px)}
+ .toolbar{padding:4px}.tool{padding:0 4px;gap:4px}#percent{width:38px}.divider{margin:0 1px}
+ #extras button{height:var(--btn)}
+}
+@media(max-width:370px){h1{font-size:15px}nav{gap:1px}}
+@media(max-width:340px){:root{--btn:36px}#percent{display:none}.casa{min-width:36px}h1{white-space:normal}}

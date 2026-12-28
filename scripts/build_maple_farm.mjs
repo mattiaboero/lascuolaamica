@@ -10,6 +10,8 @@
 // - testa SEO (maple-farm-head.html), <h1>, <noscript> e testo statico (maple-farm-info.html);
 // - nel menu, il ritorno alla home e la voce «Che cos'è Maple Farm»;
 // - il timer di gioco facoltativo del sito (maple-farm-pausa.js), che vale per tutti i giochi;
+// - «Meno animazioni» del sito (js/shared/movimento.js) ferma i movimenti anche qui;
+// - sul telefono testo da 12 px in su e pulsanti da 44x44 px;
 // - contrasto dei pulsanti verdi e nomi accessibili uguali al testo visibile;
 // - immagini in WebP (da 7,6 a 2,2 MB) e font in WOFF2;
 // - effetti sonori sintetizzati da suoni_maple_farm.py: quelli del progetto sono di
@@ -57,7 +59,7 @@ html = cambia(html, '</main>', `  <section id="info" hidden>\n${info}\n  </secti
   <noscript><div class="senza-js"><h2>Maple Farm</h2><p>Per giocare serve JavaScript: attivalo nel browser e ricarica la pagina.</p>\n${info}\n</div></noscript>\n</main>`);
 html = cambia(html, '<dialog id="panel" aria-labelledby="heading"><div class="paper"></div></dialog>', `<dialog id="panel" aria-labelledby="heading"><div class="paper"></div></dialog>
 <dialog id="pausa" aria-labelledby="titoloPausa"><h2 id="titoloPausa">Pausa dal gioco</h2><p></p><a class="btn prime" href="/">Vai alla home</a></dialog>`);
-html = cambia(html, '<script src="game.js"></script>', '<script src="/js/shared/timer-gioco.js"></script>\n<script src="pausa.js"></script>\n<script src="game.js"></script>');
+html = cambia(html, '<script src="game.js"></script>', '<script src="/js/shared/movimento.js"></script>\n<script src="/js/shared/timer-gioco.js"></script>\n<script src="pausa.js"></script>\n<script src="game.js"></script>');
 await scrivi('index.html', html.endsWith('\n') ? html : html + '\n');
 
 // Stile
@@ -67,7 +69,7 @@ css = cambia(css, "url('art/Fredoka.ttf') format('truetype')", "url('art/fredoka
 css = cambia(css, '.prime{background:#4f873f', '.prime{background:#457938');
 await scrivi('style.css', css.trimEnd() + `
 /* Versione di La Scuola Amica */
-.solo-lettori{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.solo-lettori{position:absolute;width:1px!important;min-width:0!important;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .senza-js{position:absolute;inset:0;z-index:5;overflow:auto;padding:1.5rem;background:#fff0c8;user-select:text;-webkit-user-select:text}
 a.btn{text-decoration:none;color:inherit}
 #pausa{width:min(26em,92vw);padding:1.2em;border:.17rem solid #522819;border-radius:.87rem;background:#ffedc3;color:var(--ink);font-size:clamp(16px,1.06rem,24px)}
@@ -77,6 +79,13 @@ a.btn.prime{color:#fffde8}
 .paper p a,.senza-js a{color:#244c2a;font-weight:600}
 .paper a:focus-visible{outline:3px solid #244eaa;outline-offset:2px}
 .paper ul{margin:.4em 0;padding-left:1.2em;line-height:1.37}
+/* Anello di focus a due colori: si vede sul prato, sul legno e sulla carta. */
+button:focus-visible,a.btn:focus-visible,input:focus-visible{outline:3px solid #fffbe0;outline-offset:3px;box-shadow:0 0 0 3px #3b1f12!important}
+canvas:focus-visible{outline:3px solid #fffbe0;outline-offset:-6px}
+@media(min-width:341px) and (max-width:760px){
+ small,.meter{font-size:max(12px,.85em)}.tool small{font-size:12px;letter-spacing:-.02em}
+ #settings,#map,#help,.close,.pill{min-width:44px;min-height:44px}.btn,.row{min-height:max(44px,2.7em)}
+}
 `);
 
 // Script
@@ -86,6 +95,11 @@ for (const f of script) {
   let js = await leggi(f);
   if (f === 'world.js') {
     js = cambia(js, "{farm:'art/farm.png',items:'art/items.png',props:'art/props.png',friends:'art/friends.png'}[k]", "'art/'+k+'.webp'");
+  }
+  if (f === 'state.js') {
+    // Il gioco ricorda i propri «Movimenti ridotti»: la scelta del sito vale a ogni
+    // apertura, e dal menu si possono riaccendere per la partita in corso.
+    js = cambia(js, ' if(loaded && [2,3,4,5].includes(loaded.grade) && loaded.farms)data=loaded;', " if(loaded && [2,3,4,5].includes(loaded.grade) && loaded.farms)data=loaded;\n if(localStorage.getItem('scuolaAmica_motion_v1')==='reduce')data.motion=false;");
   }
   if (f === 'game.js') {
     js = cambia(js, "+fs+btn('Guida per adulti',forAdults)", "+fs+btn('Guida per adulti',forAdults)+btn('Che cos’è Maple Farm',about)+'<a class=\"btn\" href=\"/\">Torna a La Scuola Amica</a>'");

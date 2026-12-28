@@ -137,6 +137,7 @@ const OPTIONAL_PRECACHE_URLS = [
   '/js/sistema-solare-motore/camera.js',
   '/js/sistema-solare-motore/disegno.js',
   '/js/sistema-solare-motore.js',
+  '/js/shared/movimento.js',
   '/js/sistema-solare/strumenti.js',
   '/js/sistema-solare/testi.js',
   '/js/sistema-solare/ascolto.js',

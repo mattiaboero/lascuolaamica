@@ -21,6 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const playwright = require('playwright');
 const CARTELLE = require('./lib/cartelle.js');
+const { assesta } = require('./lib/assesta.js');
 const MOTORE = process.env.QA_BROWSER || 'chromium';
 if (!['chromium', 'webkit'].includes(MOTORE)) throw new Error(`QA_BROWSER sconosciuto: ${MOTORE}`);
 
@@ -77,21 +78,6 @@ async function axe(page, inMoto) {
     const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, rules, resultTypes: ['violations'] });
     return r.violations.map((v) => ({ id: v.id, impatto: v.impact, nodi: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) }));
   }, { tags: TAGS, rules: inMoto ? { 'target-size': { enabled: false } } : {} });
-}
-
-// Le etichette delle pagine 3D si spostano finche' la scena non e' pronta: si
-// misura quando i pulsanti restano fermi per mezzo secondo (al massimo 10).
-async function assesta(page) {
-  let prima = '';
-  for (let i = 0; i < 20; i += 1) {
-    const ora = await page.locator('button').evaluateAll((els) => els.map((e) => {
-      const r = e.getBoundingClientRect();
-      return [r.x, r.y, r.width].map(Math.round).join();
-    }).join(' '));
-    if (ora === prima) return;
-    prima = ora;
-    await page.waitForTimeout(500);
-  }
 }
 
 async function main() {

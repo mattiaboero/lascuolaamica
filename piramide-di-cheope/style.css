@@ -1,6 +1,6 @@
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Libre;src:url(LibreBaskerville-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Libre;src:url(LibreBaskerville-Italic.ttf);font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Libre;src:url(LibreBaskerville-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Libre;src:url(LibreBaskerville-Italic.woff2);font-style:italic;font-weight:400;font-display:swap}
 :root{--ink:#212c2a;--paper:#fffaf0;--accent:#a65827;--line:#4639232b;--edge:clamp(22px,3.55vw,78px);--safe:max(24px,env(safe-area-inset-bottom));--serif:Libre,Georgia,serif;--panel:clamp(360px,29vw,456px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -167,3 +167,21 @@ body.focused #wash,body.moved #wash{opacity:.45}
 #leaders{pointer-events:none}
 #intro{width:fit-content;max-width:38%}
 @media(min-height:621px) and (max-width:760px),(min-height:621px) and (max-aspect-ratio:4/5){#intro{max-width:92%}}
+
+/* Versione di La Scuola Amica */
+.casa{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:44px;min-height:44px;border-radius:24px;color:inherit;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;pointer-events:auto}
+.casa svg{display:block;flex:none}
+.casa:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:1100px){.casa span{display:none}}
+@media(min-width:341px) and (max-width:760px){button:not(.pin,.dot,.caption,.label,.tag,.trace button),input:not([type=range]){min-width:44px;min-height:44px}}
+#actions .casa{padding:0 16px}
+#dock button:focus-visible{outline-color:#ffd9a0}
+@media(max-width:1100px){#actions .casa{padding:0}}
+#actions{align-items:center}
+.eyebrow,.rubric,#back,.row>span,.stats small{font-size:12px}.eyebrow,.rubric,#back{letter-spacing:.09em}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #brand,#eyebrow,#dock button,.pin,.compare-wrap>small{font-size:12px}
+ .pin::after{content:'';position:absolute;inset:-8px 0}
+}
+@media(max-height:620px){#actions .round{width:44px}#eyebrow,#tour,#dock button{font-size:12px}}
+@media(max-height:620px) and (max-width:400px){#dock button{padding:0 9px}#dock button svg{display:none}}

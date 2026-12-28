@@ -164,7 +164,7 @@ summary:focus-visible{outline:2px solid #295d73}
 .mixer-channel input{padding:0;margin:0;min-height:2.6em;border:0;background:transparent;box-shadow:none;accent-color:#38683a;cursor:pointer;touch-action:pan-y}
 .mixer-channel input:disabled{opacity:.55;cursor:default}
 /* Versione di La Scuola Amica */
-.solo-lettori{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.solo-lettori{position:absolute;width:1px!important;min-width:0!important;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .senza-js{position:absolute;inset:0;z-index:5;overflow:auto;padding:1.5rem;background:#fff0c8;user-select:text;-webkit-user-select:text}
 a.btn{text-decoration:none;color:inherit}
 #pausa{width:min(26em,92vw);padding:1.2em;border:.17rem solid #522819;border-radius:.87rem;background:#ffedc3;color:var(--ink);font-size:clamp(16px,1.06rem,24px)}
@@ -174,3 +174,10 @@ a.btn.prime{color:#fffde8}
 .paper p a,.senza-js a{color:#244c2a;font-weight:600}
 .paper a:focus-visible{outline:3px solid #244eaa;outline-offset:2px}
 .paper ul{margin:.4em 0;padding-left:1.2em;line-height:1.37}
+/* Anello di focus a due colori: si vede sul prato, sul legno e sulla carta. */
+button:focus-visible,a.btn:focus-visible,input:focus-visible{outline:3px solid #fffbe0;outline-offset:3px;box-shadow:0 0 0 3px #3b1f12!important}
+canvas:focus-visible{outline:3px solid #fffbe0;outline-offset:-6px}
+@media(min-width:341px) and (max-width:760px){
+ small,.meter{font-size:max(12px,.85em)}.tool small{font-size:12px;letter-spacing:-.02em}
+ #settings,#map,#help,.close,.pill{min-width:44px;min-height:44px}.btn,.row{min-height:max(44px,2.7em)}
+}

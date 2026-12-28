@@ -1,5 +1,33 @@
 # Changelog Repo
 
+## 4.35.3 - 2026-12-28
+
+**Pagine in cartella: ritorno al sito, testi e pulsanti sul telefono, «Meno animazioni», file più leggeri.**
+
+### Added
+- Ritorno a La Scuola Amica nelle sette pagine 3D: icona della casa, con il
+  nome del sito sugli schermi larghi.
+- `js/shared/movimento.js`: la scelta «Meno animazioni» del pannello Info vale
+  anche nelle dieci pagine in cartella, che non caricano `shared.js`. In Maple
+  Farm vale a ogni apertura; dal menu del gioco si possono riaccendere.
+- `scripts/cartelle_smoke.js` (dentro `test:e2e:a11y`): «Meno animazioni»,
+  ritorno al sito, testo da 12px in su e comandi da 44x44px a 390px.
+
+### Changed
+- `/everest/`: `rilievo.z` (4,6 MB) sostituito da `rilievo.bin` (1,1 MB) e
+  `rilievo-leggero.bin` (0,5 MB, telefono). Contengono solo i nodi che la mesh
+  legge: ogni vertice resta identico, e il build lo verifica. Fra un nodo e
+  l'altro la quota si interpola.
+- `/piramide-di-cheope/`: Libre Baskerville in WOFF2, da 301 a 109 KB.
+- Pagine 3D e Maple Farm sul telefono: testo da 12px in su, comandi da 44x44px.
+  Le etichette sul modello hanno un'area di tocco più grande di quella visibile.
+- `qa_pagine.js`, `check_contrasti.js` e Lighthouse coprono anche le cartelle.
+
+### Fixed
+- Contrasti sotto soglia trovati dai controlli estesi: numeri e campo di
+  ricerca delle due cartine, suggerimento del fiore, numeri della legenda di
+  cellula e fiume, anello di focus nella piramide e in Maple Farm.
+
 ## 4.35.2 - 2026-12-28
 
 **Voce del fiore, contrasti delle materie e nomi dei pulsanti.**
