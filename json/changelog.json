@@ -1,13 +1,13 @@
 [
  {
-  "date": "28 dicembre 2026 · Release 4.35.3",
+  "date": "28 dicembre 2026 · Release 4.35.4",
   "items": [
    "Dalle pagine in 3D si torna a La Scuola Amica con il pulsante a forma di casa, in alto.",
    "Sul telefono, nelle pagine in 3D e in Maple Farm, le scritte sono più grandi e i pulsanti si toccano meglio.",
    "«Meno animazioni», nel pannello Info, ora vale anche per le pagine in 3D, le cartine interattive e Maple Farm.",
    "L’Everest in 3D scarica un quarto dei dati di prima, sul telefono ancora meno.",
    "Nel fiore in 3D il pulsante Ascolta usa solo le voci installate sul dispositivo. Se non ce n’è una italiana, il pulsante non compare.",
-   "Nelle materie, nelle cartine e in alcune pagine in 3D le scritte si leggono meglio, perché staccano di più dallo sfondo.",
+   "Nelle materie, nelle cartine e in alcune pagine in 3D le scritte staccano di più dallo sfondo. In home e nelle materie i testi per i grandi hanno righe più corte.",
    "Chi usa un lettore di schermo o i comandi vocali trova pulsanti con lo stesso nome che si vede e link con un testo chiaro."
   ]
  },

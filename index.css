@@ -490,11 +490,16 @@ header{text-align:center;margin-bottom:48px;}
   color:#2d3b55;
 }
 .seo-home p{margin-bottom:10px;}
+/* circa 80 caratteri per riga: erano 133 */
+.seo-home :is(p,li):not(.seo-facts){max-width:56ch;}
 .seo-home ul{
   margin:0 0 10px 0;
   padding-left:20px;
 }
-.seo-home li + li{margin-top:6px;}
+.seo-home li{margin-bottom:6px;break-inside:avoid;}
+@media(min-width:900px){
+  .seo-home ul{columns:2;column-gap:40px;}
+}
 .seo-home a{
   color:#2f56d8;
   font-weight:900;

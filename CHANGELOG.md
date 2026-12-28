@@ -1,5 +1,19 @@
 # Changelog Repo
 
+## 4.35.4 - 2026-12-28
+
+**Righe di testo più corte e colori ricorrenti in variabili.**
+
+### Changed
+- Testo in fondo alla home e riquadri per adulti nelle materie, in
+  `/breakout`, `/bosco` e `/gioco-tabelline`: circa 80 caratteri per riga
+  (erano 133 in home, 105-110 altrove). Da 900px in su gli elenchi della home
+  sono su due colonne.
+- `subject-quiz-theme.css`: i 53 colori che ricorrono nel foglio sono in
+  variabili (`--q-*`, `--ws-*`). Gli esadecimali scritti nelle regole passano
+  da 363 a 240: bianco, nero e tinte usate una volta sola. I colori a schermo
+  restano uguali in tutte e due le palette.
+
 ## 4.35.3 - 2026-12-28
 
 **Pagine in cartella: ritorno al sito, testi e pulsanti sul telefono, «Meno animazioni», file più leggeri.**
