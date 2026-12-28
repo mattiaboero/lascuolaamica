@@ -1,5 +1,11 @@
 [
  {
+  "date": "28 dicembre 2026 · Release 4.35.1",
+  "items": [
+   "Nella pagina con le informazioni sul progetto, i link alle domande frequenti e a «Chi siamo» hanno un nome al posto dell’indirizzo. Sono più chiari anche per chi usa un lettore di schermo."
+  ]
+ },
+ {
   "date": "26 dicembre 2026 · Release 4.35.0",
   "items": [
    "Nuovo gioco di inglese: Maple Farm. Coltivi una fattoria, vendi al mercato e impari parole e frasi, dalla 2ª alla 5ª. In home è la prima scheda dei giochi.",

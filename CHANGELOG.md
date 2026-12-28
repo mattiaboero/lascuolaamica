@@ -1,5 +1,16 @@
 # Changelog Repo
 
+## 4.35.1 - 2026-12-28
+
+**Link di `/ai-info` con un testo descrittivo.**
+
+### Fixed
+- `ai-info.html`: i link a `/faq` e `/chi-siamo` in «Riferimenti utili» hanno
+  un testo descrittivo («Domande frequenti», «Chi siamo») al posto dell'URL.
+  Lighthouse 13.9.0, arrivato con `@lhci/cli` 0.18, segnala i link che hanno
+  un URL completo come testo: la SEO della pagina era scesa a 0,92 e il run
+  giornaliero falliva dal 20/12/2026.
+
 ## 4.35.0 - 2026-12-26
 
 **`/maple-farm/`: un gioco di inglese per le classi 2ª-5ª.**
