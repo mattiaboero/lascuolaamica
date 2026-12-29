@@ -40,15 +40,22 @@ const PROVE = [
   // Il pulsante della rotazione cambia testo da acceso: il nome deve seguirlo.
   // Con le etichette in moto la distanza fra i bersagli non si misura.
   // Senza aria-pressed: con un nome che cambia direbbe «Ferma, premuto».
-  ...[['cellula-umana', '#spin'], ['fiume-dalla-montagna-al-mare', '#spin'], ['everest', '#rotate']].map(([d, pulsante]) => ({
+  ...[['cellula-umana', '#spin'], ['fiume-dalla-montagna-al-mare', '#spin'], ['everest', '#hold', '#rotate']].map(([d, ...pulsanti]) => ({
     nome: `/${d}/ (rotazione accesa)`,
     url: `/${d}/`,
     soloChiaro: true,
     inMoto: true,
     prima: async (page) => {
-      await page.locator(pulsante).click();
-      const premuto = await page.locator(pulsante).getAttribute('aria-pressed');
-      if (premuto !== null) throw new Error(`/${d}/: ${pulsante} ha aria-pressed="${premuto}"`);
+      for (const pulsante of pulsanti) {
+        const p = page.locator(pulsante);
+        const nome = await p.getAttribute('aria-label');
+        // #hold (Pausa, Riprendi) compare solo dopo 30 secondi: clic senza vederlo.
+        if (pulsante === '#hold') await p.dispatchEvent('click');
+        else await p.click();
+        if (await p.getAttribute('aria-label') === nome) throw new Error(`/${d}/: ${pulsante} non cambia nome`);
+        const premuto = await p.getAttribute('aria-pressed');
+        if (premuto !== null) throw new Error(`/${d}/: ${pulsante} ha aria-pressed="${premuto}"`);
+      }
     }
   })),
   {
