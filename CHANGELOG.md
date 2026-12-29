@@ -1,5 +1,12 @@
 # Changelog Repo
 
+## Non rilasciato - 2026-12-29
+
+### Changed
+- `_headers`: `X-Robots-Tag: noindex` su `lascuolaamica.pages.dev`, che
+  serviva lo stesso sito di lascuolaamica.it senza noindex. Le anteprime dei
+  rami lo avevano già, il dominio .it non cambia.
+
 ## 4.35.5 - 2026-12-29
 
 **Pulsanti di `/everest/` e date delle pagine in cartella nella sitemap.**
