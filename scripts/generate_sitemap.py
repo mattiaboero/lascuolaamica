@@ -3,7 +3,8 @@
 
 Il lastmod di una pagina e' la data piu' recente fra il suo HTML e le sue
 dipendenze proprie: i JS e i CSS che solo quella pagina carica, le sue domande
-(json/<pagina>.json e json/<pagina>/) e i suoi dati (js/<pagina>-*.json). I file
+(json/<pagina>.json e json/<pagina>/) e i suoi dati (js/<pagina>-*.json). Per una
+pagina in una cartella sua (/il-fiore/) conta tutta la cartella. I file
 condivisi da piu' pagine (shared.js, tokens.css...) non contano: altrimenti ogni
 release darebbe a tutte le pagine la data di oggi. Una pagina non toccata
 mantiene la sua data. scripts/indexnow.js segnala solo le pagine con lastmod
@@ -83,10 +84,11 @@ def riferimenti(source_file: str) -> set[str]:
     return {m.group(1) for m in RIFERIMENTO_RE.finditer(html) if (ROOT / m.group(1)).is_file()}
 
 
-def dipendenze_proprie(source_file: str, usi: dict[str, int]) -> list[str]:
+def dipendenze_proprie(source_file: str, usi: dict[str, int], dirty: frozenset[str]) -> list[str]:
     """File che contano per la data della pagina, HTML compreso."""
     if "/" in source_file:
-        return [source_file]  # pagina in una cartella sua (italia-interattiva): niente json/<stem>
+        cartella = source_file.rsplit("/", 1)[0]
+        return [cartella] + sorted(f for f in dirty if f.startswith(f"{cartella}/"))
     stem = Path(source_file).stem
     propri = sorted(f for f in riferimenti(source_file) if usi[f] == 1)
     domande = [f"json/{stem}.json"] if (ROOT / "json" / f"{stem}.json").is_file() else []
@@ -105,7 +107,7 @@ def main() -> int:
             usi[f] = usi.get(f, 0) + 1
     for route, source_file in PAGES:
         loc = "https://lascuolaamica.it/" if route == "/" else f"https://lascuolaamica.it{route}"
-        lastmod = max(last_modified_date(f, ROOT, dirty) for f in dipendenze_proprie(source_file, usi))
+        lastmod = max(last_modified_date(f, ROOT, dirty) for f in dipendenze_proprie(source_file, usi, dirty))
         lines.extend(
             [
                 "  <url>",

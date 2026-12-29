@@ -1,5 +1,27 @@
 # Changelog Repo
 
+## 4.35.5 - 2026-12-29
+
+**Pulsanti di `/everest/` e date delle pagine in cartella nella sitemap.**
+
+### Changed
+- `sitemap.xml`: per una pagina in cartella il `<lastmod>` segue tutti i file
+  della cartella, non solo `index.html`. Prima, se cambiavano solo script o
+  fogli di stile, la data restava ferma e IndexNow non segnalava la pagina.
+- `test:e2e:a11y` prova anche `/everest/` con la rotazione accesa e controlla
+  che i pulsanti della rotazione di `/everest/`, `/cellula-umana/` e
+  `/fiume-dalla-montagna-al-mare/` cambino nome e non abbiano `aria-pressed`.
+  In `/everest/` lo controlla anche su Pausa/Riprendi.
+
+### Fixed
+- `/everest/`: il pulsante della rotazione non ha più `aria-pressed`. Il nome
+  cambia già con il testo («Ruota il modello», «Ferma la rotazione») e un
+  lettore di schermo poteva dire «Ferma la rotazione, premuto». Lo stile da
+  acceso passa alla classe `on`, come nella cellula e nel fiume.
+- `/everest/`: stessa correzione per il pulsante Pausa/Riprendi delle schede
+  che scorrono da sole, che poteva dire «Riprendi lo scorrimento automatico,
+  premuto».
+
 ## 4.35.4 - 2026-12-28
 
 **Righe di testo più corte e colori ricorrenti in variabili.**

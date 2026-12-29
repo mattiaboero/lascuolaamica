@@ -310,6 +310,15 @@ export function decode(bytes,low){
 }`);
           return { contents: src, loader: 'js' };
         });
+        // Il nome dei due pulsanti cambia gia' con il testo («Ruota» e «Ferma»,
+        // «Pausa» e «Riprendi»): con aria-pressed in piu' direbbe «Ferma la
+        // rotazione, premuto».
+        b.onLoad({ filter: /[\\/]src[\\/]automatico\.js$/ }, async (args) => {
+          let src = await readFile(args.path, 'utf8');
+          src = cambia(src, "rotate.setAttribute('aria-pressed',String(orbit));", "rotate.classList.toggle('on',orbit);");
+          src = cambia(src, "  hold.setAttribute('aria-pressed',String(held));\n", '');
+          return { contents: src, loader: 'js' };
+        });
       },
     }],
     // Riduce il rilievo del progetto ai nodi letti da terrain(), con la stessa
@@ -343,13 +352,15 @@ export function decode(bytes,low){
       html = cambia(html, 'id="list" aria-label="Tutti i luoghi"', 'id="list" aria-label="Luoghi ' + this.attese + ', apri l’elenco"');
       // aria-label su un <div> senza ruolo non vale (WCAG 4.1.2).
       html = cambia(html, '<div id="pins" aria-label=', '<div id="pins" role="group" aria-label=');
+      for (const id of ['rotate', 'hold']) html = cambia(html, 'id="' + id + '" aria-pressed="false"', 'id="' + id + '"');
       html = cambia(html, '<script type="application/octet-stream" id="alt">@DEM@</script>\n', '');
       return cambia(html, '<script>/*JS*/</script>', '<script>/*APP*/</script>');
     },
     async css() {
       await this.rilievo();
       for (const f of ['inter.woff2', 'riserva.jpg']) await copyFile(path.join(SRC, 'dati', f), path.join(this.out, f));
-      const css = cambia(await read('src/style.css'), 'url(data:font/woff2;base64,@FONT@)', 'url(inter.woff2)');
+      let css = cambia(await read('src/style.css'), 'url(data:font/woff2;base64,@FONT@)', 'url(inter.woff2)');
+      for (const resto of ['{', ' [data-i]{']) css = cambia(css, '#rotate[aria-pressed=true]' + resto, '#rotate.on' + resto);
       return cambia(css, 'url(data:image/jpeg;base64,@PHOTO@)', 'url(riserva.jpg)');
     },
     async licenze() {

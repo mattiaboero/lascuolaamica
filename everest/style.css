@@ -30,8 +30,8 @@ h1{font-size:clamp(72px,min(7.5vw,12vh),124px);letter-spacing:-.061em;line-heigh
 #top{position:absolute;right:var(--edge);top:clamp(26px,4.4vh,62px)}
 #rotate{font-variant-numeric:tabular-nums}
 #rotate [data-i]{color:var(--sea)}
-#rotate[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-#rotate[aria-pressed=true] [data-i]{color:#b43e13}
+#rotate.on{background:var(--cream);color:var(--ink)}
+#rotate.on [data-i]{color:#b43e13}
 #autoBar{position:relative;display:flex;align-items:center;gap:12px;flex:none;padding:11px 58px 11px 18px;font-size:12px;color:#c5dbea;border-bottom:1px solid var(--line)}
 #hold{padding:0 12px;border-radius:10px;gap:6px;color:var(--cream);background:#ffffff16}
 #hold:hover{background:#ffffff2e}
