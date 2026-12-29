@@ -15,7 +15,8 @@
   //   Materie che non usano un campo lo lasciano undefined → core
   //   interpreta come feature disabilitata.
   //
-  // Vietato in questo file:
+  // Vietato in questo file e nei suoi pezzi in js/quiz/ (risposte, scelta,
+  // audio, ascolta, riepilogo, caricati prima del core):
   //   - if (config.subject === 'X') o equivalenti per-materia.
   //   - Branch hardcoded su lbKey/cursorKey/path materia.
   //
@@ -214,6 +215,29 @@
   const OPTIONS_GENERATOR = typeof cfg.optionsGenerator === 'string' ? cfg.optionsGenerator : '';
   const SOFTMAX_TOP_K = Math.max(3, Number(cfg.softmaxTopK || 6));
   const SOFTMAX_TEMPERATURE = Math.max(0.35, Number(cfg.softmaxTemperature || 1.25));
+  // Firme, scelta pesata, mescolamento e misure di sessione: js/quiz/scelta.js.
+  const {
+    hashText,
+    sigKey,
+    buildQuestionSignature,
+    clamp01,
+    round3,
+    normalizedEntropyFromCounts,
+    average,
+    rankWithScoredMap,
+    pickWithSoftmax,
+    buildRecentSet,
+    pickWeighted,
+    shuffle,
+  } = SA.quizScelta({ softmaxTopK: SOFTMAX_TOP_K, softmaxTemperature: SOFTMAX_TEMPERATURE });
+  // Confronto risposte, opzioni e testo dei pulsanti: js/quiz/risposte.js.
+  const { answersMatch, buildAnswerOptions, renderPrompt, renderAnswerButtonText } = SA.quizRisposte({
+    answerMode: ANSWER_MODE,
+    optionsGenerator: OPTIONS_GENERATOR,
+    renderMode: RENDER_MODE,
+    safeText,
+    shuffle,
+  });
   const TARGET_GRADE_WEIGHT = Math.max(1, Number(cfg.targetGradeWeight || 7));
   const CLASS_DISTANCE_WEIGHT = Math.max(0, Number(cfg.classDistanceWeight || 10));
   // A2 — adaptive difficulty (cross-session EMA, opt-out via cfg.adaptiveDifficulty:false)
@@ -403,8 +427,14 @@
   let streak = 0;
   let history = [];
   let answered = false;
-  let muted = storageGet(MUTED_KEY) === '1';
-  let audioCtx = null;
+  // Suoni e pulsante Audio (muted, AudioContext): js/quiz/audio.js.
+  const { warmAudio, playOk, playKo, playPerfect, toggleMute, syncMuteBtn } = SA.quizAudio({
+    mutedKey: MUTED_KEY,
+    storageGet,
+    storageSet,
+    debugWarn,
+    $,
+  });
   let baseScore = 0;
   let finalScore = 0;
   let bonusFactor = 1;
@@ -446,179 +476,6 @@
   function safeText(value, maxLen) {
     const txt = String(value ?? '').replace(/\s+/g, ' ').trim();
     return txt.slice(0, maxLen);
-  }
-
-  function parseNumericAnswer(value) {
-    const raw = String(value ?? '')
-      .replace(/\u00a0/g, ' ')
-      .replace(/\s+/g, '')
-      .trim();
-    if (!raw) return null;
-
-    const fractionMatch = raw.match(/^([+-]?\d+(?:[.,]\d+)?)\/([+-]?\d+(?:[.,]\d+)?)$/);
-    if (fractionMatch) {
-      const numerator = Number(fractionMatch[1].replace(',', '.'));
-      const denominator = Number(fractionMatch[2].replace(',', '.'));
-      if (Number.isFinite(numerator) && Number.isFinite(denominator) && denominator !== 0) {
-        return numerator / denominator;
-      }
-      return null;
-    }
-
-    if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(raw)) return null;
-    const parsed = Number(raw.replace(',', '.'));
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-
-  function normalizeComparableAnswer(value) {
-    if (ANSWER_MODE === 'numeric') {
-      const parsed = parseNumericAnswer(value);
-      if (parsed !== null) {
-        const stable = Math.abs(parsed) < 1e-12 ? 0 : parsed;
-        return `n:${String(Number(stable.toFixed(12)))}`;
-      }
-    }
-    return `t:${safeText(value, 160).toLowerCase()}`;
-  }
-
-  function answersMatch(left, right) {
-    return normalizeComparableAnswer(left) === normalizeComparableAnswer(right);
-  }
-
-  function inferNumericStep(rawAnswer, baseValue) {
-    const raw = String(rawAnswer ?? '').trim();
-    if (raw.includes('/')) return 0.5;
-    const decimalMatch = raw.match(/[.,](\d+)$/);
-    if (decimalMatch) {
-      return Math.pow(10, -decimalMatch[1].length);
-    }
-    const abs = Math.abs(baseValue);
-    if (abs >= 1000) return 100;
-    if (abs >= 100) return 10;
-    if (abs >= 20) return 5;
-    return 1;
-  }
-
-  function formatNumericLike(value, rawAnswer) {
-    const raw = String(rawAnswer ?? '').trim();
-    const decimalMatch = raw.match(/[.,](\d+)$/);
-    if (decimalMatch) {
-      const decimals = decimalMatch[1].length;
-      const fixed = Number(value).toFixed(decimals);
-      return raw.includes(',') ? fixed.replace('.', ',') : fixed;
-    }
-    if (raw.includes('/')) {
-      return String(Number(value.toFixed(3)));
-    }
-    return String(Math.round(Number(value)));
-  }
-
-  function fillGeneratedOptions(correctAnswer, options) {
-    if (OPTIONS_GENERATOR !== 'numeric-close') return options;
-    const parsed = parseNumericAnswer(correctAnswer);
-    if (parsed === null) return options;
-
-    const next = options.slice();
-    const step = inferNumericStep(correctAnswer, parsed);
-    const offsets = [step, -step, step * 2, -(step * 2), step * 10, -(step * 10), step * 3, -(step * 3)];
-    for (let i = 0; i < offsets.length && next.length < 4; i++) {
-      const candidate = formatNumericLike(parsed + offsets[i], correctAnswer);
-      if (!next.some((opt) => answersMatch(opt, candidate))) {
-        next.push(candidate);
-      }
-    }
-    return next;
-  }
-
-  function buildAnswerOptions(question) {
-    const rawOptions = [question && question.a, ...((question && question.d) || []).slice(0, 6)]
-      .map((opt) => String(opt ?? '').trim())
-      .filter(Boolean);
-    const deduped = [];
-    rawOptions.forEach((opt) => {
-      if (!deduped.some((seen) => answersMatch(seen, opt))) {
-        deduped.push(opt);
-      }
-    });
-    const filled = fillGeneratedOptions(question && question.a, deduped);
-    return shuffle(filled.slice(0, 4));
-  }
-
-  function renderPromptBilingual(target, text) {
-    if (!target) return;
-    const value = String(text || '').trim();
-    target.textContent = '';
-    target.removeAttribute('lang');
-    if (!value) return;
-
-    const quotedParts = value.split(/("[^"]+"|“[^”]+”)/g).filter(Boolean);
-    const wrapWhole = quotedParts.length <= 1;
-
-    if (wrapWhole) {
-      const span = document.createElement('span');
-      span.lang = 'en';
-      span.textContent = value;
-      target.appendChild(span);
-      return;
-    }
-
-    quotedParts.forEach((part) => {
-      const isAsciiQuote = part.length >= 2 && part.startsWith('"') && part.endsWith('"');
-      const isCurlyQuote = part.length >= 2 && part.startsWith('“') && part.endsWith('”');
-      if (isAsciiQuote || isCurlyQuote) {
-        const span = document.createElement('span');
-        span.lang = 'en';
-        span.textContent = part;
-        target.appendChild(span);
-      } else {
-        target.appendChild(document.createTextNode(part));
-      }
-    });
-  }
-
-  function renderPrompt(target, question) {
-    if (!target) return;
-    const text = question && question.q ? question.q : '';
-    // Una domanda in italiano (i bonus di inglese) non va letta con la voce inglese.
-    if (RENDER_MODE === 'bilingual' && !(question && question.promptLang === 'it')) {
-      renderPromptBilingual(target, text);
-      return;
-    }
-    target.textContent = text;
-    target.removeAttribute('lang');
-  }
-
-  function renderAnswerButtonText(button, text, answerLang) {
-    if (!button) return;
-    const value = String(text || '').trim();
-    button.textContent = '';
-    button.removeAttribute('lang');
-    button.removeAttribute('aria-label');
-    // Testo e lingua per «Ascolta», che non deve leggere il prefisso nascosto.
-    button.dataset.voce = value;
-    button.dataset.lingua = 'it';
-
-    // Il prefisso italiano sta in uno sr-only e la risposta in uno span
-    // lang="en": con l'aria-label italiano sul pulsante (lang="en") la voce
-    // inglese del lettore di schermo leggeva anche «Risposta in inglese».
-    if (RENDER_MODE === 'bilingual' && answerLang === 'en') {
-      const prefix = document.createElement('span');
-      prefix.className = 'sr-only';
-      prefix.textContent = 'Risposta in inglese: ';
-      const span = document.createElement('span');
-      span.lang = 'en';
-      span.textContent = value;
-      button.append(prefix, span);
-      button.dataset.lingua = 'en';
-      return;
-    }
-
-    button.textContent = value;
-    if (RENDER_MODE === 'bilingual' && answerLang === 'it') {
-      button.setAttribute('aria-label', `Risposta in italiano: ${value}`);
-    } else {
-      button.setAttribute('aria-label', `Risposta: ${value}`);
-    }
   }
 
   function prefersReducedMotion() {
@@ -718,40 +575,6 @@
       };
     });
     return out;
-  }
-
-  function hashText(text) {
-    let h = 0;
-    for (let i = 0; i < text.length; i++) {
-      h = (h * 31 + text.charCodeAt(i)) >>> 0;
-    }
-    return h.toString(36);
-  }
-
-  function normalizeSignatureText(value) {
-    return String(value ?? '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/\s+/g, ' ')
-      .replace(/[^\w\s]/g, '')
-      .trim();
-  }
-
-  // sessionUsed contiene gli id gia' usati nella partita. Le firme vengono
-  // aggiunte allo stesso insieme con un prefisso: gli id delle domande non
-  // iniziano mai per "sig:", quindi i due spazi di nomi non si sovrappongono.
-  // Serve perche' la firma e' hash(domanda|risposta): due domande diverse per
-  // id ma identiche nel testo e nella risposta potevano uscire entrambe nella
-  // stessa partita, e nel banco ce ne sono (sei coppie nella stessa classe).
-  function sigKey(q) {
-    return `sig:${q && q._sig}`;
-  }
-
-  function buildQuestionSignature(q) {
-    const qq = normalizeSignatureText(q && q.q);
-    const aa = normalizeSignatureText(q && q.a);
-    return hashText(`${qq}|${aa}`);
   }
 
   function normalizeGrade(value) {
@@ -1050,38 +873,6 @@
     } catch (e) {
       debugWarn('saveMetricsStore', e);
     }
-  }
-
-  function clamp01(value) {
-    if (!Number.isFinite(value)) return 0;
-    return Math.max(0, Math.min(1, value));
-  }
-
-  function round3(value) {
-    return Math.round((Number(value) || 0) * 1000) / 1000;
-  }
-
-  function normalizedEntropyFromCounts(countsObj) {
-    if (!countsObj || typeof countsObj !== 'object') return 0;
-    const values = Object.values(countsObj).map(Number).filter((n) => Number.isFinite(n) && n > 0);
-    if (values.length <= 1) return 0;
-    const total = values.reduce((acc, n) => acc + n, 0);
-    if (!total) return 0;
-    let entropy = 0;
-    for (let i = 0; i < values.length; i++) {
-      const p = values[i] / total;
-      entropy -= p * Math.log2(p);
-    }
-    const maxEntropy = Math.log2(values.length);
-    if (!Number.isFinite(maxEntropy) || maxEntropy <= 0) return 0;
-    return clamp01(entropy / maxEntropy);
-  }
-
-  function average(entries, key) {
-    if (!Array.isArray(entries) || !entries.length) return 0;
-    const nums = entries.map((row) => Number(row && row[key])).filter((n) => Number.isFinite(n));
-    if (!nums.length) return 0;
-    return nums.reduce((acc, n) => acc + n, 0) / nums.length;
   }
 
   function recordSessionQuality(quality, availableAreasCount) {
@@ -1598,56 +1389,6 @@
     return shuffle(seq).slice(0, total);
   }
 
-  function rankWithScoredMap(items, scoreFn) {
-    return items
-      .map((item, idx) => ({
-        item,
-        idx,
-        score: Number(scoreFn(item)) || 0
-      }))
-      .sort((a, b) => {
-        if (a.score !== b.score) return a.score - b.score;
-        return a.idx - b.idx;
-      })
-      .map((row) => row.item);
-  }
-
-  function pickWithSoftmax(candidates, scoreFn, topK = SOFTMAX_TOP_K, temperature = SOFTMAX_TEMPERATURE) {
-    if (!candidates.length) return null;
-    const scored = candidates
-      .map((item, idx) => ({
-        item,
-        idx,
-        score: Number(scoreFn(item)) || 0
-      }))
-      .sort((a, b) => {
-        if (a.score !== b.score) return a.score - b.score;
-        return a.idx - b.idx;
-      });
-
-    const narrowed = scored.slice(0, Math.min(topK, scored.length));
-    if (!narrowed.length) return scored[0].item;
-    const best = narrowed[0].score;
-    const tau = Math.max(0.25, temperature);
-    const weighted = narrowed.map((row) => ({
-      row,
-      w: Math.exp(-((row.score - best) / tau))
-    }));
-    const total = weighted.reduce((acc, x) => acc + x.w, 0);
-    if (!Number.isFinite(total) || total <= 0) return narrowed[0].item;
-    let r = Math.random() * total;
-    for (let i = 0; i < weighted.length; i++) {
-      r -= weighted[i].w;
-      if (r <= 0) return weighted[i].row.item;
-    }
-    return weighted[weighted.length - 1].row.item;
-  }
-
-  function buildRecentSet(list, count) {
-    if (!Array.isArray(list) || !list.length) return new Set();
-    return new Set(list.slice(-Math.max(0, count)));
-  }
-
   function candidateScore(q, targetGrade, areaWeakness, classNum) {
     const toPlan = Math.abs(Number(q._grade || targetGrade) - targetGrade);
     const toClass = questionClassDistance(q, classNum);
@@ -1661,25 +1402,6 @@
       }
     }
     return base + weaknessBoost + difficultyCost;
-  }
-
-  function pickWeighted(rows, fallbackValue) {
-    if (!Array.isArray(rows) || !rows.length) return fallbackValue || null;
-    const normalized = rows
-      .map((row) => ({
-        value: row && row.value !== undefined ? row.value : null,
-        weight: Math.max(0, Number(row && row.weight))
-      }))
-      .filter((row) => row.value !== null && Number.isFinite(row.weight) && row.weight > 0);
-    if (!normalized.length) return fallbackValue || rows[0].value || null;
-    const total = normalized.reduce((acc, row) => acc + row.weight, 0);
-    if (!Number.isFinite(total) || total <= 0) return fallbackValue || normalized[0].value;
-    let r = Math.random() * total;
-    for (let i = 0; i < normalized.length; i++) {
-      r -= normalized[i].weight;
-      if (r <= 0) return normalized[i].value;
-    }
-    return normalized[normalized.length - 1].value;
   }
 
   function buildSessionSlots(total, classPlan, areaMode, availableAreas, stats, cursor) {
@@ -3003,373 +2725,26 @@
     });
   }
 
-  // ---- C1: Progress summary ----
+  // Riepilogo dei progressi: js/quiz/riepilogo.js.
+  const { showProgressSummary, ensureProgressBtn } = SA.quizRiepilogo({
+    cfg,
+    areaLabels: AREA_LABELS,
+    loadStats,
+    loadLB,
+    safeText,
+    $,
+  });
 
-  function showProgressSummary() {
-    const stats = loadStats();
-    const lb = loadLB();
-    const subjectLabel = cfg.subject
-      || (cfg.questionsSource && (typeof cfg.questionsSource === 'string' ? cfg.questionsSource : cfg.questionsSource.subject))
-      || 'Materia';
-
-    $('progressOverlay')?.remove();
-    // <dialog> aperto con showModal(): il Tab resta dentro, Esc chiude e il
-    // focus torna a chi l'aveva aperto (fino alla 4.27.26 il Tab usciva dietro
-    // il velo, Esc non chiudeva e il focus finiva su BODY). Il velo e' il
-    // dialog stesso, il riquadro sta dentro.
-    const overlay = document.createElement('dialog');
-    overlay.id = 'progressOverlay';
-    overlay.className = 'progress-overlay';
-    overlay.setAttribute('aria-labelledby', 'progressTitle');
-
-    const inner = document.createElement('div');
-    inner.className = 'progress-modal-inner';
-
-    const h2 = document.createElement('h2');
-    h2.id = 'progressTitle';
-    h2.textContent = `Riepilogo progressi — ${safeText(subjectLabel, 32)}`;
-    inner.appendChild(h2);
-
-    const dateP = document.createElement('p');
-    dateP.className = 'progress-date';
-    dateP.textContent = `Generato il ${new Date().toLocaleDateString('it-IT')}`;
-    inner.appendChild(dateP);
-
-    const classKeys = Object.keys(stats.class || {}).sort();
-    if (classKeys.length) {
-      const h3c = document.createElement('h3');
-      h3c.textContent = 'Per classe';
-      inner.appendChild(h3c);
-      const ul = document.createElement('ul');
-      classKeys.forEach((cls) => {
-        const s = stats.class[cls];
-        const pct = s.asked ? Math.round(100 * s.correct / s.asked) : 0;
-        const li = document.createElement('li');
-        li.textContent = `Classe ${cls}ª — ${s.correct}/${s.asked} corrette (${pct}%)`;
-        ul.appendChild(li);
-      });
-      inner.appendChild(ul);
-    }
-
-    const areaEntries = Object.entries(stats.area || {}).sort(([, a], [, b]) => b.asked - a.asked);
-    if (areaEntries.length) {
-      const h3a = document.createElement('h3');
-      h3a.textContent = 'Per ambito';
-      inner.appendChild(h3a);
-      const ul = document.createElement('ul');
-      areaEntries.forEach(([area, s]) => {
-        const label = AREA_LABELS[area] || area;
-        const pct = s.asked ? Math.round(100 * s.correct / s.asked) : 0;
-        const li = document.createElement('li');
-        li.textContent = `${safeText(label, 48)} — ${s.correct}/${s.asked} corrette (${pct}%)`;
-        ul.appendChild(li);
-      });
-      inner.appendChild(ul);
-    }
-
-    if (lb.length) {
-      const h3g = document.createElement('h3');
-      h3g.textContent = 'Ultime partite';
-      inner.appendChild(h3g);
-      const table = document.createElement('table');
-      const caption = document.createElement('caption');
-      caption.className = 'sr-only';
-      caption.textContent = 'Ultime partite';
-      table.appendChild(caption);
-      const thead = document.createElement('thead');
-      const headerRow = document.createElement('tr');
-      // Su telefono «Esatte» ed «Errate» diventano ✓ e ✕ (la parola resta
-      // per i lettori di schermo): con le parole la tabella non entrava a 360px.
-      [['Data'], ['Ambito'], ['Classe'], ['Punti'], ['Esatte', '✓'], ['Errate', '✕']].forEach(([col, corto]) => {
-        const th = document.createElement('th');
-        th.scope = 'col';
-        if (corto) {
-          const lungo = document.createElement('span');
-          lungo.className = 'th-lungo';
-          lungo.textContent = col;
-          const breve = document.createElement('span');
-          breve.className = 'th-corto';
-          breve.setAttribute('aria-hidden', 'true');
-          breve.textContent = corto;
-          th.append(lungo, breve);
-        } else {
-          th.textContent = col;
-        }
-        headerRow.appendChild(th);
-      });
-      thead.appendChild(headerRow);
-      table.appendChild(thead);
-      const tbody = document.createElement('tbody');
-      lb.slice(0, 10).forEach((e) => {
-        const tr = document.createElement('tr');
-        [safeText(e.date, 16), safeText(e.area, 32), safeText(String(e.cls || '').replace(/^Classe\s+/i, ''), 12), e.final, e.correct, e.wrong].forEach((val) => {
-          const td = document.createElement('td');
-          td.textContent = val;
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      // Su telefono sei colonne non entrano: la tabella scorre nel riquadro.
-      const tableWrap = document.createElement('div');
-      tableWrap.className = 'progress-table-wrap';
-      tableWrap.tabIndex = 0;
-      tableWrap.setAttribute('role', 'region');
-      tableWrap.setAttribute('aria-label', 'Ultime partite');
-      tableWrap.appendChild(table);
-      inner.appendChild(tableWrap);
-    }
-
-    if (!classKeys.length && !areaEntries.length && !lb.length) {
-      const p = document.createElement('p');
-      p.textContent = 'Nessun dato registrato ancora. Gioca qualche partita!';
-      inner.appendChild(p);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'progress-actions';
-    const printBtn = document.createElement('button');
-    printBtn.type = 'button';
-    printBtn.className = 'progress-print-btn';
-    printBtn.textContent = 'Stampa';
-    printBtn.addEventListener('click', () => window.print());
-    actions.appendChild(printBtn);
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'progress-close-btn';
-    closeBtn.id = 'progressCloseBtn';
-    closeBtn.textContent = 'Chiudi';
-    actions.appendChild(closeBtn);
-    inner.appendChild(actions);
-
-    overlay.appendChild(inner);
-    // Chiudi, clic sul velo o Esc: il browser chiude e rimette il focus dov'era.
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay || e.target.id === 'progressCloseBtn') overlay.close();
-    });
-    overlay.addEventListener('close', () => overlay.remove());
-    document.body.appendChild(overlay);
-    overlay.showModal();
-    closeBtn.focus();
-  }
-
-  function ensureProgressBtn() {
-    if ($('progressBtn')) return;
-    const btns = document.querySelector('#screenResult .result-btns');
-    if (!btns) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'progressBtn';
-    btn.className = 'btn-progress';
-    btn.dataset.action = 'show-progress';
-    btn.textContent = 'Progressi';
-    btns.appendChild(btn);
-  }
-
-  function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const t = arr[i];
-      arr[i] = arr[j];
-      arr[j] = t;
-    }
-    return arr;
-  }
-
-  function getCtx() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    return audioCtx;
-  }
-
-  // Creare l'AudioContext costa 150-250 ms la prima volta (avvio del servizio
-  // audio del browser). Fatto al primo clic su una risposta, finiva tutto
-  // nell'INP di quel clic (audit SEO del 15/12/2026). Lo creiamo quando il
-  // browser è libero, dopo «Inizia!»: il bambino sta ancora leggendo la
-  // domanda. Safari lo crea sospeso perché è fuori da un gesto: note() lo
-  // riprende al clic, e resume() non blocca.
-  function warmAudio() {
-    if (muted || audioCtx) return;
-    const run = () => {
-      if (muted || audioCtx) return;
-      try {
-        getCtx();
-      } catch (e) {
-        debugWarn('warmAudio', e);
-      }
-    };
-    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 1500 });
-    else setTimeout(run, 300);
-  }
-
-  function note(freq, t, dur, vol) {
-    if (muted) return;
-    try {
-      const ctx = getCtx();
-      if (ctx.state === 'suspended') ctx.resume().catch((e) => debugWarn('resume', e));
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.frequency.value = freq;
-      g.gain.setValueAtTime(vol, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + dur);
-      osc.start(ctx.currentTime + t);
-      osc.stop(ctx.currentTime + t + dur + 0.05);
-    } catch (e) {
-      debugWarn('note', e);
-    }
-  }
-
-  function playOk() {
-    note(523, 0, 0.1, 0.24);
-    note(659, 0.1, 0.1, 0.24);
-    note(784, 0.2, 0.2, 0.24);
-  }
-  function playKo() {
-    note(330, 0, 0.15, 0.2);
-    note(262, 0.16, 0.25, 0.2);
-  }
-  function playPerfect() {
-    [523, 587, 659, 784, 880, 1047].forEach((f, i) => note(f, i * 0.07, 0.18, 0.24));
-  }
-
-  function toggleMute() {
-    muted = !muted;
-    storageSet(MUTED_KEY, muted ? '1' : '0');
-    syncMuteBtn();
-    warmAudio();
-  }
-
-  function syncMuteBtn() {
-    const btn = $('muteBtn');
-    if (!btn) return;
-    // Parola in uno span a parte: in partita, sul telefono, resta solo
-    // l'icona. Tutto dentro un solo span, come il testo semplice di prima: fra
-    // due figli di un pulsante flex lo spazio non si vedrebbe.
-    const inner = document.createElement('span');
-    const label = document.createElement('span');
-    label.className = 'icon-btn-label';
-    label.textContent = 'Audio';
-    inner.append(`${muted ? '🔇' : '🔊'} `, label);
-    btn.replaceChildren(inner);
-    btn.setAttribute('aria-label', muted ? 'Riattiva audio' : 'Disattiva audio');
-  }
-
-  // ---- Ascolta: lettura ad alta voce (docs/classe-prima.md) ----
-  // Solo voci locali, tramite SA.voice di shared.js: quelle remote mandano il
-  // testo a un server, e questo e' un sito per bambini. Senza voce italiana
-  // locale il bottone resta nascosto. Si parla solo dopo un tocco esplicito
-  // sul bottone.
-  const speech = typeof window.SpeechSynthesisUtterance === 'function' && window.speechSynthesis ? window.speechSynthesis : null;
-  let speakIt = false;
-  let speakOn = false;
-
-  const SPOKEN_OPS = { '+': 'più', '-': 'meno', '−': 'meno', '–': 'meno', '×': 'per', '÷': 'diviso', '>': 'maggiore di', '<': 'minore di', '=': 'uguale a', ':': 'diviso', x: 'per' };
-
-  // Solo il testo pronunciato: "3 + ___ = 5" -> "3 più quanto uguale a 5".
-  // I due punti e la x valgono "diviso" e "per" solo se spaziati ("10 : 2",
-  // "3 x 3"), non "di 5: 10".
-  function toSpokenText(text) {
-    return String(text || '')
-      .replace(/_{2,}|□/g, '?')
-      .replace(/([\d?])\s*([+\-−–×÷<>=])\s*(?=[\d?])/g, (m, left, op) => `${left} ${SPOKEN_OPS[op]} `)
-      .replace(/(\d)\s+([:x])\s+(?=\d)/g, (m, left, op) => `${left} ${SPOKEN_OPS[op]} `)
-      .replace(/(^|\s)\?(?=\s|$)/g, '$1quanto');
-  }
-
-  function speakKey() {
-    return `${CURSOR_KEY}_speak_c${selectedClass}_v1`;
-  }
-
-  function syncSpeakBtns() {
-    speakOn = speakIt && storageGet(speakKey()) === '1';
-    document.querySelectorAll('.speak-btn').forEach((btn) => {
-      btn.hidden = !speakIt;
-      btn.setAttribute('aria-pressed', String(speakOn));
-    });
-  }
-
-  function refreshSpeakVoices() {
-    speakIt = !!(SA.voice && SA.voice.available('it'));
-    if (!speakIt) stopSpeaking();
-    syncSpeakBtns();
-  }
-
-  function stopSpeaking() {
-    try {
-      if (speech) speech.cancel();
-    } catch (e) {
-      debugWarn('speech.cancel', e);
-    }
-  }
-
-  // Domanda e poi le risposte, nell'ordine dei bottoni. Le parti marcate
-  // lang="en" (inglese) usano una voce inglese locale, altrimenti si saltano.
-  function speakScreen(screen) {
-    if (!speakOn || !speakIt || !screen || !screen.classList.contains('active')) return;
-    const bonus = screen.id === 'screenBonusQuestion';
-    const textEl = $(bonus ? 'bonusText' : 'qText');
-    const answersEl = $(bonus ? 'bonusAnswers' : 'answers');
-    if (!textEl || !answersEl) return;
-    const parts = [];
-    textEl.childNodes.forEach((node) => parts.push([node.textContent, node.lang || textEl.lang]));
-    answersEl.querySelectorAll('.answer-btn').forEach((btn) => parts.push([btn.dataset.voce ?? btn.textContent, btn.dataset.lingua]));
-    stopSpeaking();
-    parts.forEach(([text, lang]) => {
-      SA.voice.speak(toSpokenText(text).trim(), { lang: lang === 'en' ? 'en' : 'it', rate: 0.9, queue: true });
-    });
-  }
-
-  // Con Ascolta acceso, dopo la risposta si sente anche l'esito, la risposta
-  // giusta (se era sbagliata) e la spiegazione: chi legge poco resta a meta'.
-  function speakAfterAnswer(isOk, correctBtn, explanation) {
-    const screen = $('screenGame');
-    if (!speakOn || !speakIt || !screen || !screen.classList.contains('active')) return;
-    const noEmoji = (t) => String(t || '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim();
-    const parts = [[noEmoji(ultimoEsito), 'it']];
-    if (!isOk && correctBtn) {
-      parts.push(['La risposta giusta è', 'it']);
-      parts.push([correctBtn.dataset.voce ?? correctBtn.textContent, correctBtn.dataset.lingua]);
-    }
-    if (explanation) parts.push([explanation, 'it']);
-    stopSpeaking();
-    parts.forEach(([text, lang]) => {
-      const spoken = toSpokenText(text).trim();
-      if (spoken) SA.voice.speak(spoken, { lang: lang === 'en' ? 'en' : 'it', rate: 0.9, queue: true });
-    });
-  }
-
-  function toggleSpeak(btn) {
-    speakOn = !speakOn;
-    storageSet(speakKey(), speakOn ? '1' : '0');
-    syncSpeakBtns();
-    if (speakOn) speakScreen(btn && btn.closest('.screen'));
-    else stopSpeaking();
-  }
-
-  function ensureSpeakBtns() {
-    if (!speech) return;
-    ['qText', 'bonusText'].forEach((id) => {
-      const textEl = $(id);
-      if (!textEl) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'icon-btn speak-btn';
-      btn.dataset.action = 'toggle-speak';
-      btn.textContent = '🗣️ Ascolta';
-      // Il nome accessibile contiene il testo visibile (WCAG 2.5.3).
-      btn.setAttribute('aria-label', 'Ascolta: leggi ad alta voce la domanda');
-      btn.hidden = true;
-      textEl.insertAdjacentElement('beforebegin', btn);
-    });
-    // shared.js arriva dopo questo file: l'evento parte quando SA.voice esiste.
-    document.addEventListener('sa:voices-change', refreshSpeakVoices);
-    refreshSpeakVoices();
-    window.addEventListener('pagehide', stopSpeaking);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopSpeaking();
-    });
-  }
+  // «Ascolta», lettura ad alta voce: js/quiz/ascolta.js.
+  const { syncSpeakBtns, stopSpeaking, speakScreen, speakAfterAnswer, toggleSpeak, ensureSpeakBtns } = SA.quizAscolta({
+    cursorKey: CURSOR_KEY,
+    storageGet,
+    storageSet,
+    debugWarn,
+    $,
+    getSelectedClass: () => selectedClass,
+    getUltimoEsito: () => ultimoEsito,
+  });
 
   // Tasti 1-4 per le quattro risposte, nell'ordine del DOM. Valgono solo con il
   // focus dentro la schermata di gioco (WCAG 2.1.4: un tasto a carattere

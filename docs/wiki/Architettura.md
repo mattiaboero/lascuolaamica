@@ -22,8 +22,13 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 
 | File | Ruolo |
 |---|---|
-| `shared.js` | Footer, modali, log aggiornamenti, palette colori |
+| `shared.js` | Costanti, service worker, avvio dell'interfaccia comune e superficie `SA`; il resto in `js/shared/` (archivio, voce, timer di gioco, tema, modali, pannelli del footer). `js/shared/movimento.js` è solo per le pagine in cartella: porta lì la scelta «Meno animazioni» |
 | `subject-quiz-core.js` | Motore quiz runtime condiviso per tutte le 8 materie |
+| `js/quiz/*.js` | Pezzi del motore caricati prima del core: risposte, scelta delle domande, audio, «Ascolta», riepilogo progressi |
+| `js/breakout/*.js` | Pezzi del gioco /breakout caricati prima di `js/breakout.js`: audio, domande, bonus, simulazione, disegno |
+| `js/bosco/*.js` | Pezzi del gioco /bosco caricati prima di `js/bosco.js`: banco parole, tinte, acqua, sessione, figure |
+| `js/sistema-solare/*.js` | Pezzi dell'interfaccia di /sistema-solare caricati prima di `js/sistema-solare.js`: strumenti, testi, ascolto, schede, cartellino, missioni |
+| `js/sistema-solare-motore/*.js` | Pezzi del motore WebGL di /sistema-solare caricati prima di `js/sistema-solare-motore.js`: calcolo, gpu, texture, geometria, camera, disegno |
 | `js/<subject>-page.js` | Config materia dichiarativa (`window.SA.subjectConfig`) |
 | `questions-loader.js` | Caricamento e parsing dataset JSON |
 | `sw.js` | Service Worker: cache PWA, fallback offline, clean URLs |
@@ -53,7 +58,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 
 ## Quiz engine
 
-- Un solo motore runtime: `subject-quiz-core.js`
+- Un solo motore runtime: `subject-quiz-core.js`, con cinque pezzi in `js/quiz/` (dalla 4.31.1). Ogni pezzo espone una funzione su `window.SA` (`SA.quizRisposte`, `SA.quizScelta`, `SA.quizAudio`, `SA.quizAscolta`, `SA.quizRiepilogo`) che il core chiama con la sua config e i suoi helper. Le pagine materia li caricano con `defer` prima del core, e sono nel precache di `sw.js`.
 - Un file config per materia: `js/<subject>-page.js`
 - Dataset domande: `json/<subject>.json` + `json/index.json`
 - Materie supportate: matematica, geografia, italiano, scienze, storia, civica, problemi, inglese
@@ -126,24 +131,26 @@ Riferimento storico: `CHANGELOG.md` release 4.11.0 e 4.12.0.
 
 ## Gioco arcade: Cervellino Spacca-Muri
 
-`/breakout` (`breakout.html` + `breakout.css` + `js/breakout.js`) è un rompi-mattoni ispirato a Breakout/Arkanoid, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**: non fa parte del quiz engine unificato, non usa `window.SA.subjectConfig`, non consuma `onBuildSession`/`onPickBonus`/`onScore`.
+`/breakout` (`breakout.html` + `breakout.css` + `js/breakout.js` con i pezzi in `js/breakout/`) è un rompi-mattoni ispirato a Breakout/Arkanoid, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**: non fa parte del quiz engine unificato, non usa `window.SA.subjectConfig`, non consuma `onBuildSession`/`onPickBonus`/`onScore`.
 
 **Punti di contatto con il resto del sito:**
 
 - **Domande**: usa `questions-loader.js` (`SA.questionsLoader.getSubjectRows`) per pescare dagli stessi `json/<materia>.json` delle 8 materie, filtrati per classe a inizio partita. Nessun dataset dedicato al gioco.
-- **Premi**: `js/rewards.js` espone `recordBreakout()` accanto a `recordGame()` — stesso `STORAGE_KEY`/stessa bacheca (`premi.html`), ma sotto-stato (`state.breakout`) e contatori separati da quelli quiz, così giocare non altera "partite totali" o "materie giocate". Registrazione **progressiva** durante la partita (muro abbattuto, salvataggio, nuovo bonus scoperto), non solo a fine partita, per non perdere il progresso se si esce con "Ricomincia"/"Cambia classe"/timer scaduto/cambio scheda — vedi `flushBreakoutProgress()` in `js/breakout.js`, invio a delta e idempotente sul conteggio partite.
-- **Service Worker**: `breakout.css` e `js/breakout.js` sono in `OPTIONAL_PRECACHE_URLS` di `sw.js`; la pagina `/breakout` va offline dopo la prima apertura, come le pagine materia.
+- **Premi**: `js/rewards.js` espone `recordBreakout()` accanto a `recordGame()` — stesso `STORAGE_KEY`/stessa bacheca (`premi.html`), ma sotto-stato (`state.breakout`) e contatori separati da quelli quiz, così giocare non altera "partite totali" o "materie giocate". Registrazione **progressiva** durante la partita (muro abbattuto, salvataggio, nuovo bonus scoperto), non solo a fine partita, per non perdere il progresso se si esce con "Ricomincia"/"Cambia classe"/timer scaduto/cambio scheda — vedi `flushBreakoutProgress()` in `js/breakout/bonus.js`, invio a delta e idempotente sul conteggio partite.
+- **Motore in più file (dalla 4.31.6).** `js/breakout.js` tiene configurazione, stato, utilità, ciclo dei fotogrammi, HUD, partita, input e `SA.breakout`. Cinque pezzi in `js/breakout/` si caricano prima con `defer`: `audio.js` (`SA.bkAudio`), `domande.js` (`SA.bkDomande`), `bonus.js` (`SA.bkBonus`), `simulazione.js` (`SA.bkSimulazione`) e `disegno.js` (`SA.bkDisegno`). Ogni pezzo riceve dal core la configurazione, `state` e le funzioni che usa; `SA.breakout` espone gli stessi nomi di prima.
+- **Service Worker**: `breakout.css`, `js/breakout.js` e i pezzi di `js/breakout/` sono in `OPTIONAL_PRECACHE_URLS` di `sw.js`; la pagina `/breakout` va offline dopo la prima apertura, come le pagine materia.
 - **Grafica**: mattoni/pallina/barra disegnati su canvas con gradienti pre-renderizzati (sprite offscreen riusati via `drawImage`, non ridisegnati ogni frame). Palette mattoni più vivace dei token testo del sito (lecito: sono grafica di gioco, soglia WCAG 1.4.11 non-text 3:1, non 4.5:1), con token separati (`--breakout-feedback-ok`/`-ko`) per gli usi testuali (overlay risposta, punteggio volante, simbolo capsula) che restano a 4.5:1. Effetti decorativi (particelle, squash/stretch, wobble capsula) rispettano il toggle "riduci animazioni" e `prefers-reduced-motion`; la fisica di gioco non ne è mai influenzata. Modalità Okabe-Ito: stessi 4 colori mattone certificati, nessuna differenza.
 - **Accessibilità**: overlay domanda con focus trap dedicato (Tab/Shift+Tab intrappolati nel dialog, focus iniziale sulla prima opzione, ripristino del focus precedente alla chiusura) — `aria-modal` da solo non impedisce a Tab di uscire dal dialog nei browser.
 
 ## Gioco di ortografia: Il Bosco delle Lettere
 
-`/bosco` (`bosco.html` + `bosco.css` + `js/bosco.js`) è un gioco di ortografia per la 2ª e la 3ª, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**, come il gioco arcade.
+`/bosco` (`bosco.html` + `bosco.css` + `js/bosco.js` con i pezzi in `js/bosco/`) è un gioco di ortografia per la 2ª e la 3ª, motore Canvas 2D vanilla **indipendente da `subject-quiz-core.js`**, come il gioco arcade.
 
 **Differenze rispetto a Spacca-Muri:**
 
-- **Dati propri.** Non usa `questions-loader.js`: il banco di 129 parole vive dentro `js/bosco.js` (`PAROLE`), con `skill`, classe, difficoltà, indizio e distrattori per parola. È l'unico contenuto del sito che non sta in `json/`, perché non è una domanda a risposta multipla ma una parola con un buco.
-- **Modello verificabile senza canvas.** `init()` esce subito se non trova `#boscoCanvas` e il modello è esposto su `SA.bosco`: `scripts/check_bosco.js` lo carica con `window`/`document` finti e verifica banco parole, confini della radura e simulazione dell'acqua. È in `npm run verify`.
+- **Dati propri.** Non usa `questions-loader.js`: il banco di 129 parole vive in `js/bosco/parole.js` (`PAROLE`), con `skill`, classe, difficoltà, indizio e distrattori per parola. È l'unico contenuto del sito che non sta in `json/`, perché non è una domanda a risposta multipla ma una parola con un buco.
+- **Motore in più file (dalla 4.31.2).** `js/bosco.js` tiene stato, scena, audio, DOM, gioco, disegno e input. Cinque pezzi in `js/bosco/` si caricano prima con `defer`: `parole.js` (`SA.boscoParole`), `tinte.js` (`SA.boscoTinte`), `acqua.js` (`SA.boscoWater`), `sessione.js` (`SA.boscoSessione`) e `figure.js` (`SA.boscoFigure`). Le funzioni ricevono dal core quello che usano (helper di storage, `scene`, `state`); `SA.bosco` espone gli stessi nomi di prima. Sono nel precache di `sw.js`.
+- **Modello verificabile senza canvas.** `init()` esce subito se non trova `#boscoCanvas` e il modello è esposto su `SA.bosco`: `scripts/check_bosco.js` carica i pezzi e il core con `window`/`document` finti e verifica banco parole, confini della radura e simulazione dell'acqua. È in `npm run verify`.
 - **Distrattori confondibili per costruzione.** `CONFUSIONI` elenca, per ciascuna delle 10 famiglie ortografiche, gli errori che i bambini fanno davvero (`GNI` per `GN`, `CU` per `QU`, la vocale nuda al posto di quella accentata). Il controllo verifica che i distrattori del banco restino dentro quelle famiglie invece di scivolare verso lettere a caso quando si aggiungono parole.
 - **Due modalità sullo stesso banco.** `parola` va dal suono al segno (parola bucata sul tabellone, cartelli nella radura), `suono` fa il contrario (gruppo sul tabellone, tre parole intere nella radura). La modalità scelta è in `localStorage` (`lascuolaamica_bosco_modalita_v1`), insieme a classe, audio e memoria delle abilità.
 - **Memoria per abilità e recupero spaziato.** `lascuolaamica_bosco_abilita_v1` tiene precisione e ultimo incontro per famiglia; `pescaPesata()` ripropone più spesso le famiglie deboli, `daRipassare()` le riporta dopo un intervallo.
@@ -157,7 +164,9 @@ Riferimento storico: `CHANGELOG.md` release 4.11.0 e 4.12.0.
 `/sistema-solare` (`sistema-solare.html` + `sistema-solare.css` + `js/sistema-solare*.js`) è un modello 3D del Sistema Solare per la 4ª e la 5ª, **indipendente da `subject-quiz-core.js`** e senza punteggi né timer di gioco: è uno strumento da esplorare, non un gioco a quiz.
 
 - **Motore WebGL 1 vanilla** (`js/sistema-solare-motore.js`, nessuna libreria): posizioni dagli elementi orbitali JPL (validi 1800-2050), lune da JPL Horizons, poli IAU, ISS da TLE, sonde Voyager da traiettorie JPL Horizons. Due modi di tempo: «movimento rallentato» (di partenza, velocità compresse per guardarle) e «tempo vero». Le scale di distanze e raggi sono compresse e la pagina lo dichiara.
+- **Motore in più file (dalla 4.31.4).** `js/sistema-solare-motore.js` tiene la preparazione di WebGL, il ciclo dei fotogrammi e l'oggetto restituito da `SA.SistemaMotore.crea()`. Sei pezzi in `js/sistema-solare-motore/` si caricano prima con `defer`: `calcolo.js` (`SA.ssCalcolo`: tempo, vettori, matrici, orbite, scale; senza stato, lo carica anche `scripts/check_sistema_solare.js`) e `gpu.js` (`SA.ssGpu`: shader, `compila`, mesh) si chiamano anche dagli altri pezzi; `texture.js`, `geometria.js`, `camera.js` e `disegno.js` (`SA.ssTexture`, `SA.ssGeometria`, `SA.ssCamera`, `SA.ssDisegno`) li chiama `crea()` con il contesto WebGL e lo stato della scena. Lo stato che cambia dopo la creazione si legge con una funzione: `getTexInArrivo`, `getFasce`.
 - **Interfaccia** (`js/sistema-solare.js`): vista immersiva a tutto schermo, schede per bambini, missioni, passaporto, viaggio guidato con voce, film delle Voyager. Se WebGL manca la pagina resta nella vista normale.
+- **Interfaccia in più file (dalla 4.31.3).** `js/sistema-solare.js` tiene dati, regia della scena (apertura, viaggio, film, confronti, etichette, tempo, vista), input e avvio. Sei pezzi in `js/sistema-solare/` si caricano prima con `defer`: `strumenti.js` (`SA.ssStrumenti`: DOM, numeri, annunci, memoria), `testi.js` (`SA.ssTesti`: numeri detti a parole), `ascolto.js` (`SA.ssAscolto`), `schede.js` (`SA.ssSchede`), `cartellino.js` (`SA.ssCartellino`) e `missioni.js` (`SA.ssMissioni`, anche il passaporto). Lo stato che cambia dopo la creazione si legge con una funzione: `getMotore`, `getPesoTerra`. `scripts/sw_versioni_smoke.js` rinomina `DATI.corpi` anche nei pezzi.
 - **Dati con fonte, generati.** `docs/sistema-solare/*.json` (ogni valore con URL e note, rivisti da revisori indipendenti) → `scripts/build_sistema_solare.py` → `js/sistema-solare-dati.json` e `assets/sistema-solare/voyager-traiettorie-v1.json`. Lo stesso script scrive in `sistema-solare.html`, fra i marcatori `SCHEDE` e `FAQ-JSONLD`, le schede di tutti i corpi, le FAQ (testo e `FAQPage` identici, da `faq.json`) e i crediti delle immagini: la pagina si legge anche senza JavaScript e dai crawler. Non si modificano a mano.
 - **Asset pesanti fuori dal precache.** Mappe (`assets/sistema-solare/*.webp` 2048×1024 e `basse/` 512×256), modelli (`*.bin`) e audio si scaricano quando servono; mappe e modelli finiscono nella cache stabile del Service Worker (`bin` è fra le estensioni stabili). `/assets/*` è immutabile: un file corretto cambia nome.
 - **Controlli:** `npm run check:sistema-solare` (build `--check` e `scripts/check_sistema_solare.js`: posizioni note, leggi di Keplero, coerenza fisica delle schede). È in `verify` e in `prepublish-check.sh`.

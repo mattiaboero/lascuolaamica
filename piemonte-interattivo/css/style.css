@@ -81,7 +81,7 @@ svg.icon { display: inline-block; flex: none; }
 .search-ic { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--ink-dim); display: inline-flex; pointer-events: none; }
 #search-input {
   width: 100%; height: 28px; padding: 0 34px 0 28px; border-radius: 14px; text-overflow: ellipsis; font: 13px var(--sans); color: var(--ink);
-  background: rgba(0,0,0,.35); border: 1px solid rgba(201,164,92,.5); outline: none;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(201,164,92,.8); outline: none;
   box-shadow: inset 0 1px 3px rgba(0,0,0,.5);
 }
 #search-input::placeholder { color: rgba(185,171,136,.75); }

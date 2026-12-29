@@ -338,6 +338,46 @@ header{text-align:center;margin-bottom:48px;}
   box-shadow:0 12px 40px rgba(16,38,77,.45),0 0 0 4px rgba(255,255,255,.3);
 }
 
+/* Video su Torino, piramide, Colosseo, fiume e fiore: uguali in entrambe le palette
+   come le cartine, testo bianco >=4.5:1 (npm run check:contrast). */
+.card-torino{
+  background:linear-gradient(145deg,#1d3d5c,#24496b);
+  box-shadow:0 12px 40px rgba(29,61,92,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-piramide{
+  background:linear-gradient(145deg,#7a5a10,#846212);
+  box-shadow:0 12px 40px rgba(122,90,16,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-colosseo{
+  background:linear-gradient(145deg,#8b3f4f,#934457);
+  box-shadow:0 12px 40px rgba(139,63,79,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-fiume{
+  background:linear-gradient(145deg,#12607a,#156984);
+  box-shadow:0 12px 40px rgba(18,96,122,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+/* Il fiore: il verde scuro della pagina del fiore, stessa regola delle altre. */
+.card-fiore{
+  background:linear-gradient(145deg,#1d6b4d,#21704f);
+  box-shadow:0 12px 40px rgba(29,107,77,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
+/* Tour Eiffel ed Everest: il rosso mattone e il blu notte delle due pagine. */
+.card-eiffel{
+  background:linear-gradient(145deg,#8a3a24,#94412a);
+  box-shadow:0 12px 40px rgba(138,58,36,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+.card-everest{
+  background:linear-gradient(145deg,#1c3a55,#2f5876);
+  box-shadow:0 12px 40px rgba(28,58,85,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
+/* Maple Farm: il verde dei prati del gioco. */
+.card-maple{
+  background:linear-gradient(145deg,#386542,#3f6e35);
+  box-shadow:0 12px 40px rgba(56,101,66,.45),0 0 0 4px rgba(255,255,255,.3);
+}
+
 .card-icon{font-size:4rem;display:block;margin-bottom:12px;animation:iconBob 2.5s ease-in-out;}
 .card-icon.math-icon{animation-delay:0s;}
 .card-icon.eng-icon{animation-delay:.4s;}
@@ -355,22 +395,21 @@ header{text-align:center;margin-bottom:48px;}
   font-size:2rem;color:white;
   text-wrap:balance;
   text-shadow:2px 2px 0 rgba(0,0,0,.15);
-  margin-bottom:6px;
+  /* in basso nel riquadro: su una, due o tre righe lo spazio fino alle
+     etichette e' sempre il margine (prima 25px su una riga, 6px su due) */
+  margin-bottom:25px;
   min-height:2.4em;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
 }
+/* Descrizione nascosta alla vista, come .sr-only: resta nel nome del link
+   per i lettori di schermo e nel testo della pagina. !important perche' la
+   regola Okabe di palette-okabe.css le da' un padding che la allargava. */
 .card-desc{
-  text-wrap:balance; /* niente <br> fissi: lasciavano parole sole a riga */
-  font-size:.9rem;font-weight:700;
-  color:rgba(255,255,255,.94);
-  margin-bottom:14px;line-height:1.4;
-  min-height:52px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-shadow:0 1px 4px rgba(0,0,0,.4);
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
 }
 .card-tags{
   display:flex;
@@ -421,6 +460,14 @@ header{text-align:center;margin-bottom:48px;}
 .card-nina .card-btn{color:#2b6a9e;}
 .card-italia .card-btn{color:#9c3b2c;}
 .card-piemonte .card-btn{color:#1f6b66;}
+.card-torino .card-btn{color:#1d3d5c;}
+.card-piramide .card-btn{color:#7a5a10;}
+.card-colosseo .card-btn{color:#8b3f4f;}
+.card-fiume .card-btn{color:#12607a;}
+.card-fiore .card-btn{color:#1d6b4d;}
+.card-eiffel .card-btn{color:#8a3a24;}
+.card-everest .card-btn{color:#1c3a55;}
+.card-maple .card-btn{color:#386542;}
 .card-btn:hover{transform:scale(1.05);}
 
 .seo-home{
@@ -443,11 +490,16 @@ header{text-align:center;margin-bottom:48px;}
   color:#2d3b55;
 }
 .seo-home p{margin-bottom:10px;}
+/* circa 80 caratteri per riga: erano 133 */
+.seo-home :is(p,li):not(.seo-facts){max-width:56ch;}
 .seo-home ul{
   margin:0 0 10px 0;
   padding-left:20px;
 }
-.seo-home li + li{margin-top:6px;}
+.seo-home li{margin-bottom:6px;break-inside:avoid;}
+@media(min-width:900px){
+  .seo-home ul{columns:2;column-gap:40px;}
+}
 .seo-home a{
   color:#2f56d8;
   font-weight:900;
@@ -530,7 +582,6 @@ html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .subject-card:focus
 @media(max-width:640px){
   .subject-card{min-height:auto;}
   .card-title{min-height:auto;}
-  .card-desc{min-height:auto;}
   .card-tags{min-height:auto;}
   .seo-home{
     padding:16px 14px;
@@ -802,7 +853,7 @@ html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .hero-cta-giochi{ba
   .subject-card::before,.subject-card::after{display:none;}
   .card-icon{font-size:2.2rem;margin-bottom:6px;}
   .card-title{font-size:1.15rem;min-height:0;margin-bottom:4px;}
-  .card-desc,.card-tags,.card-btn{display:none;}
+  .card-tags,.card-btn{display:none;}
   /* Fascia scura come le .tag delle schede grandi: sui gradienti chiari della
      palette Okabe-Ito il bianco da solo scendeva fino a 2,9:1. */
   .card-short{display:block;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.3);font-size:.85rem;font-weight:800;line-height:1.3;color:#fff;}

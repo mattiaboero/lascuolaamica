@@ -113,8 +113,9 @@ function controlla(opzioni) {
     // testo-tagliato
     const nascostoPerLettori = el.clientWidth <= 1 && el.clientHeight <= 1; // .sr-only
     if (!nascostoPerLettori && (['hidden', 'clip'].includes(st.overflowX) || ['hidden', 'clip'].includes(st.overflowY))) {
-      const taglioX = st.overflowX !== 'visible' && st.textOverflow !== 'ellipsis' && el.scrollWidth > el.clientWidth + 2;
-      const taglioY = st.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 2 && st.webkitLineClamp === 'none';
+      // auto e scroll non tagliano: si scorre
+      const taglioX = ['hidden', 'clip'].includes(st.overflowX) && st.textOverflow !== 'ellipsis' && el.scrollWidth > el.clientWidth + 2;
+      const taglioY = ['hidden', 'clip'].includes(st.overflowY) && el.scrollHeight > el.clientHeight + 2 && st.webkitLineClamp === 'none';
       if ((taglioX || taglioY) && testo(el) && el.clientHeight > 0) {
         // conta solo se il pezzo tagliato contiene testo
         const box = el.getBoundingClientRect();
@@ -122,6 +123,12 @@ function controlla(opzioni) {
         const walker = document.createTreeWalker(el, window.NodeFilter.SHOW_TEXT);
         for (let n = walker.nextNode(); n && !fuori; n = walker.nextNode()) {
           if (!n.textContent.trim() || !vis(n.parentElement)) continue;
+          // testo dentro un blocco .sr-only (1x1px): non si vede, non e' tagliato
+          let perLettori = false;
+          for (let a = n.parentElement; a && a !== el && !perLettori; a = a.parentElement) {
+            perLettori = a.clientWidth <= 1 && a.clientHeight <= 1 && cs(a).display !== 'inline';
+          }
+          if (perLettori) continue;
           const range = document.createRange();
           range.selectNodeContents(n);
           for (const q of range.getClientRects()) {
@@ -234,6 +241,13 @@ function controlla(opzioni) {
       if (escluso(sopra)) continue;
       // una finestra modale copre la pagina per scelta
       if (sopra.closest('[aria-modal="true"], dialog[open]') && !el.closest('[aria-modal="true"], dialog[open]')) continue;
+      // testo sotto il bordo di un riquadro che scorre: si raggiunge scorrendo
+      let scorre = false;
+      for (let a = el.parentElement; a && a !== document.body && !a.contains(sopra); a = a.parentElement) {
+        const q = a.getBoundingClientRect();
+        if (/auto|scroll/.test(cs(a).overflowY) && (y > q.bottom || y < q.top)) { scorre = true; break; }
+      }
+      if (scorre) continue;
       let sopraFisso = false;
       for (let a = sopra; a && a !== document.body; a = a.parentElement) {
         if (['fixed', 'sticky'].includes(cs(a).position)) { sopraFisso = true; break; }

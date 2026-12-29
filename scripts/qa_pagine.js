@@ -13,6 +13,9 @@
 // JavaScript, errori in console e richieste verso altri host (il sito non ne
 // deve fare).
 //
+// Le pagine in cartella (atlanti 3D, cartine, Maple Farm) fanno gli stessi giri
+// senza palette Okabe-Ito, che non hanno, e con i loro font.
+//
 // Le eccezioni stanno in ECCEZIONI, ognuna col suo motivo. Un'eccezione che non
 // scatta piu' fa fallire il controllo: va tolta.
 //
@@ -23,7 +26,10 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { fileServito, cspLocale } = require('./lib/percorso_sicuro.js');
+const CARTELLE = require('./lib/cartelle.js');
 const CSP = cspLocale(path.join(__dirname, '..'));
+const CSP_CARTELLE = Object.fromEntries(CARTELLE.map((d) => [d, cspLocale(path.join(__dirname, '..'), d)]));
+const { assesta } = require('./lib/assesta.js');
 const { controlla, attendiRender } = require('./lib/qa_regole.js');
 // QA_BROWSER=webkit fa girare gli stessi controlli nel motore di Safari.
 const playwright = require('playwright');
@@ -35,7 +41,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const ARGS = process.argv.slice(2);
 const RAPPORTO = ARGS.includes('--rapporto');
 const SOLO = ARGS.includes('--solo') ? ARGS[ARGS.indexOf('--solo') + 1].split(',') : null;
-const PAGINE = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && (!SOLO || SOLO.includes(f))).sort();
+const PAGINE = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort().concat(CARTELLE.map((d) => `${d}/`)).filter((f) => !SOLO || SOLO.includes(f));
 
 const TELEFONO = { isMobile: true, hasTouch: true };
 const MODI = [
@@ -55,6 +61,7 @@ const ESCLUDI = [
   '.ss-app', // Sistema Solare: scena WebGL a tutto schermo con pannelli sovrapposti per scelta
   'canvas', // i giochi disegnano su canvas
   '.skip-link', // compare solo col focus
+  '#veil', '.stem', '#wash', '.meter > .track', // cartelle: veli sulla scena, asta delle etichette, barra della missione
   '.ruota-telefono' // gioco di Nina in verticale: cartello «gira il telefono» a tutto schermo, per scelta
 ];
 
@@ -63,14 +70,16 @@ const ECCEZIONI = [];
 
 function serve() {
   const server = http.createServer((req, res) => {
-    const trovato = fileServito(ROOT, req.url) || fileServito(ROOT, `${req.url.split(/[?#]/)[0]}.html`);
+    const cartella = req.url.split('/')[1];
+    const csp = CSP_CARTELLE[cartella] || CSP;
+    const trovato = fileServito(ROOT, req.url.replace(/\/(?=[?#]|$)/, '/index.html')) || fileServito(ROOT, `${req.url.split(/[?#]/)[0]}.html`);
     if (!trovato) {
       res.writeHead(404);
       res.end();
       return;
     }
     const ext = path.extname(trovato.file);
-    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...(ext === '.html' && CSP ? { 'Content-Security-Policy': CSP } : {}) });
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...(ext === '.html' && csp ? { 'Content-Security-Policy': csp } : {}) });
     fs.createReadStream(trovato.file).pipe(res);
   });
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
@@ -94,6 +103,7 @@ async function giro(browser, base, pagina, modo) {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
     await attendiRender(page);
+    if (pagina.endsWith('/')) await assesta(page);
     trovati.push(...await page.evaluate(controlla, { escludi: ESCLUDI }));
     // le domande frequenti aperte: il testo chiuso nei <details> va visto
     const chiavi = new Set(trovati.map((t) => `${t.regola}|${t.dove}`));
@@ -113,7 +123,7 @@ async function giro(browser, base, pagina, modo) {
   } finally {
     await context.close();
   }
-  return trovati.map((t) => ({ ...t, pagina, modo: nome }));
+  return trovati.filter((t) => t.regola !== 'font-estraneo' || !pagina.endsWith('/')).map((t) => ({ ...t, pagina, modo: nome }));
 }
 
 async function main() {
@@ -121,7 +131,8 @@ async function main() {
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await playwright[MOTORE].launch();
   const coda = [];
-  for (const pagina of PAGINE) for (const modo of MODI) coda.push([pagina, modo]);
+  for (const pagina of PAGINE) for (const modo of MODI) if (!modo.query || !pagina.endsWith('/')) coda.push([pagina, modo]);
+  const giri = coda.length;
   const tutti = [];
   const inizio = Date.now();
   try {
@@ -143,7 +154,6 @@ async function main() {
     if (i >= 0) { usate.add(i); return false; }
     return true;
   });
-  const giri = PAGINE.length * MODI.length;
   errori.sort((a, b) => a.regola.localeCompare(b.regola) || a.pagina.localeCompare(b.pagina) || a.modo.localeCompare(b.modo));
   for (const e of errori) process.stdout.write(`ERRORE qa: ${e.regola} /${e.pagina} ${e.modo} ${e.dove} ${e.dettaglio}\n`);
   if (!SOLO) ECCEZIONI.forEach((e, i) => { if (!usate.has(i)) errori.push(e) && process.stdout.write(`ERRORE qa: eccezione non piu' usata, toglierla: ${JSON.stringify(e)}\n`); });
@@ -152,7 +162,7 @@ async function main() {
     process.stdout.write(`qa: ${errori.length} problemi su ${giri} giri (${secondi}s)\n`);
     process.exit(1);
   }
-  process.stdout.write(`${errori.length ? 'RAPPORTO' : 'OK'} qa: ${PAGINE.length} pagine x ${MODI.length} modi = ${giri} giri, ${errori.length} problemi (${secondi}s)\n`);
+  process.stdout.write(`${errori.length ? 'RAPPORTO' : 'OK'} qa: ${PAGINE.length} pagine, ${giri} giri, ${errori.length} problemi (${secondi}s)\n`);
 }
 
 main().catch((err) => {

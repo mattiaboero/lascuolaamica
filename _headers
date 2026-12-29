@@ -32,7 +32,7 @@
   Cross-Origin-Resource-Policy: same-origin
   X-DNS-Prefetch-Control: off
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), accelerometer=(), gyroscope=(), magnetometer=()
-  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types sa-sw-url sa-sw-import; default-src 'self'; script-src 'self'; style-src 'self' 'sha256-/gF4lcASFZxdEYA8HrmmZnC55lIee0fzC5HqTVW/ywI=' 'sha256-23Ehesr9kA7jzcWKRBiPvykIJAa46FFljXRywhzhBu8=' 'sha256-HdXqphzMOcaZGpV2hgyo5/QsrfT9J2qvAoczlj1QVzY=' 'sha256-KfEhdZG6c6ntky4w7cw54whDygzYlksoX+H9yRCR/Wc=' 'sha256-hA/+oNzzSgbW8pbrdVGcmNg8sdJQn24g2pEracbKu1g=' 'sha256-nFoogHY3RYWUiCekga8ijaXeSxe3iOPXdXn87A8+e0o=' 'sha256-p2rOdMMo6wwQheYz9zmxLjEfajKPq4oJ6ZEExGPqu2A=' 'sha256-s9t/0ZpYjoVbsR9aDaaO9t77BnJPftlw1VTT2RH2Rfs=' 'sha256-uCtFDu/qZRJhxrwF/d81MP1ytD0IwY97RvTy2f/yJ+I=' 'sha256-vaQGt1y94K047VVTBW6r6STDmGlzXSOJKWywyZYyh7M='; style-src-elem 'self' 'sha256-/gF4lcASFZxdEYA8HrmmZnC55lIee0fzC5HqTVW/ywI=' 'sha256-23Ehesr9kA7jzcWKRBiPvykIJAa46FFljXRywhzhBu8=' 'sha256-HdXqphzMOcaZGpV2hgyo5/QsrfT9J2qvAoczlj1QVzY=' 'sha256-KfEhdZG6c6ntky4w7cw54whDygzYlksoX+H9yRCR/Wc=' 'sha256-hA/+oNzzSgbW8pbrdVGcmNg8sdJQn24g2pEracbKu1g=' 'sha256-nFoogHY3RYWUiCekga8ijaXeSxe3iOPXdXn87A8+e0o=' 'sha256-p2rOdMMo6wwQheYz9zmxLjEfajKPq4oJ6ZEExGPqu2A=' 'sha256-s9t/0ZpYjoVbsR9aDaaO9t77BnJPftlw1VTT2RH2Rfs=' 'sha256-uCtFDu/qZRJhxrwF/d81MP1ytD0IwY97RvTy2f/yJ+I=' 'sha256-vaQGt1y94K047VVTBW6r6STDmGlzXSOJKWywyZYyh7M='; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types sa-sw-url sa-sw-import; default-src 'self'; script-src 'self'; style-src 'self' 'sha256-19R/KDE1/p+vbegobRCaZRyllds46OC4cxvcsn6j8YI=' 'sha256-CmHGmwlHCxRK0tJsyvJVJJRUqaNzybil99iZaAdb6cU=' 'sha256-EfBKuHNPxb9pHmcjlZxozQaipprWBlkaH3X4uTJhwTA=' 'sha256-IEauksiGl/ZGtnqOXdEikU0p1YAaTMYeptnPFHGilQc=' 'sha256-KfEhdZG6c6ntky4w7cw54whDygzYlksoX+H9yRCR/Wc=' 'sha256-PFvv8yPFDus58ZYKsAgpbCsfsNufWxf8zO8vh2xLZ80=' 'sha256-Z7iGcB+7WqKKeqfYgL18KuiQ0pFq54aGETwFv0/c4ow=' 'sha256-bGxV6+nhxrB6ryQQjtqm5QGniuecI6fFL7BGyjS+vb4=' 'sha256-l8dkxv9QdKkOdPvdrszLRpLuof1tt+CMga6oVywHEqA=' 'sha256-puC8Ssg4ElUd0ulV4MAJqsBS8bi5oapwzwiCsarVR40='; style-src-elem 'self' 'sha256-19R/KDE1/p+vbegobRCaZRyllds46OC4cxvcsn6j8YI=' 'sha256-CmHGmwlHCxRK0tJsyvJVJJRUqaNzybil99iZaAdb6cU=' 'sha256-EfBKuHNPxb9pHmcjlZxozQaipprWBlkaH3X4uTJhwTA=' 'sha256-IEauksiGl/ZGtnqOXdEikU0p1YAaTMYeptnPFHGilQc=' 'sha256-KfEhdZG6c6ntky4w7cw54whDygzYlksoX+H9yRCR/Wc=' 'sha256-PFvv8yPFDus58ZYKsAgpbCsfsNufWxf8zO8vh2xLZ80=' 'sha256-Z7iGcB+7WqKKeqfYgL18KuiQ0pFq54aGETwFv0/c4ow=' 'sha256-bGxV6+nhxrB6ryQQjtqm5QGniuecI6fFL7BGyjS+vb4=' 'sha256-l8dkxv9QdKkOdPvdrszLRpLuof1tt+CMga6oVywHEqA=' 'sha256-puC8Ssg4ElUd0ulV4MAJqsBS8bi5oapwzwiCsarVR40='; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 
 # /italia-interattiva: italciv (port all'Italia di usaciv di Andrej Karpathy, MIT)
 # scrive l'HTML con innerHTML e usa attributi style. Qui niente Trusted Types e
@@ -53,6 +53,41 @@
 /cellula-umana/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+# /fiume-dalla-montagna-al-mare (scripts/build_fiume.mjs), /colosseo e
+# /piramide-di-cheope (scripts/build_atlante_3d.mjs): atlanti 3D come la cellula, stessa CSP.
+/fiume-dalla-montagna-al-mare/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+/colosseo/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+/piramide-di-cheope/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+# /il-fiore (scripts/build_atlante_3d.mjs): stessa CSP degli altri atlanti 3D.
+/il-fiore/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+# /tour-eiffel ed /everest (scripts/build_atlante_3d.mjs): stessa CSP degli altri atlanti 3D.
+/tour-eiffel/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+/everest/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+# /maple-farm (scripts/build_maple_farm.mjs): gioco di inglese. Stessa CSP degli
+# atlanti, piu' media-src blob: per le registrazioni che un adulto importa dal
+# proprio dispositivo (Voci inglesi) e che restano nel browser.
+/maple-farm/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 
 /json/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai

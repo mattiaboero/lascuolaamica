@@ -62,6 +62,13 @@ INCLUDI=(
   '^italia-interattiva/'
   '^piemonte-interattivo/'
   '^cellula-umana/'
+  '^fiume-dalla-montagna-al-mare/'
+  '^colosseo/'
+  '^il-fiore/'
+  '^tour-eiffel/'
+  '^everest/'
+  '^maple-farm/'
+  '^piramide-di-cheope/'
 )
 
 cd "$BASE_DIR"

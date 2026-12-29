@@ -186,6 +186,36 @@ async function recordVecchio(browser) {
   return errors;
 }
 
+// e) Maple Farm: pagina autonoma con il suo pannello (scripts/maple-farm-pausa.js).
+async function mapleFarm(browser) {
+  const { context, page, errors } = await nuovaPagina(browser, { [TIMER_KEY]: '1' });
+  const pausa = () => page.evaluate(() => document.getElementById('pausa').open);
+  try {
+    await page.goto(`${BASE}/maple-farm/index.html`);
+    await page.waitForSelector('#loader', { state: 'detached' });
+    if (await leggi(page, WINDOW_KEY)) errors.push('/maple-farm: la sessione parte prima del primo tocco');
+    await page.locator('#settings').click();
+    if (!(await leggi(page, WINDOW_KEY))) errors.push('/maple-farm: la sessione non parte al primo tocco');
+    if (await pausa()) errors.push('/maple-farm: pausa aperta alla prima partita');
+
+    await page.clock.fastForward(30 * MIN + 2000);
+    await page.waitForFunction(() => document.getElementById('pausa').open, null, { timeout: 5000 });
+    const msg = await page.locator('#pausa p').textContent();
+    if (!/tra 60 minuti/.test(msg)) errors.push(`/maple-farm: messaggio di pausa «${msg}»`);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    // Al secondo Esc Chromium chiude la finestra: la pagina la riapre.
+    await page.waitForTimeout(200);
+    if (!(await pausa())) errors.push('/maple-farm: Esc chiude la pausa');
+
+    await page.clock.fastForward(60 * MIN);
+    await page.waitForFunction(() => !document.getElementById('pausa').open, null, { timeout: 5000 });
+  } finally {
+    await context.close();
+  }
+  return errors;
+}
+
 async function main() {
   const browser = await chromium.launch();
   let fail = 0;
@@ -193,7 +223,8 @@ async function main() {
     ['timer spento: si parte subito ovunque', timerSpento],
     ['timer acceso: 30 minuti, pausa di 60, di nuovo', timerAcceso],
     ['spegnere il timer durante la pausa sblocca', spentoInPausa],
-    ['record vecchio in pausa, timer spento: nessun blocco', recordVecchio]
+    ['record vecchio in pausa, timer spento: nessun blocco', recordVecchio],
+    ['Maple Farm: 30 minuti, pausa di 60, di nuovo', mapleFarm]
   ];
   try {
     for (const [nome, fn] of casi) {

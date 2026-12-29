@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Le regole di accordo grammaticale di lint_content.js sono regex, e una regex
+// Le regole di accordo grammaticale di lint_content.js (in
+// scripts/lint_content/regole.js) sono regex, e una regex
 // puo' smettere di funzionare senza che nessuno se ne accorga: e' successo con
 // "Gatto è un essere", dove il \b dopo "è" non fa mai match perche' in
 // JavaScript le lettere accentate non sono caratteri di parola, e la regola
@@ -12,9 +13,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 
-const LINT = path.join(__dirname, 'lint_content.js');
+// Dati dei controlli di lint_content.js: GRAMMATICA e liste di nomi.
+const REGOLE = path.join(__dirname, 'lint_content', 'regole.js');
 
 const SBAGLIATE = [
   'In un libro ci sono 26 pagine. Ne ho lette 1. Quante pagine mancano?',
@@ -249,19 +250,15 @@ const CORRETTE = [
 ];
 
 function caricaRegole() {
-  const src = fs.readFileSync(LINT, 'utf8');
-  const testa = src.slice(0, src.indexOf('function checkQuestion')) + '\nthis.__G = GRAMMATICA;';
-  const ctx = { module: {}, require, console, __dirname };
-  vm.createContext(ctx);
-  vm.runInContext(testa, ctx);
-  if (!Array.isArray(ctx.__G) || !ctx.__G.length) {
-    throw new Error('GRAMMATICA non trovata in lint_content.js');
+  const { GRAMMATICA } = require(REGOLE);
+  if (!Array.isArray(GRAMMATICA) || !GRAMMATICA.length) {
+    throw new Error('GRAMMATICA non trovata in lint_content/regole.js');
   }
-  return ctx.__G;
+  return GRAMMATICA;
 }
 
 
-// Le due liste di nomi propri in lint_content.js sono l'unico modo di sapere il
+// Le due liste di nomi propri in lint_content/regole.js sono l'unico modo di sapere il
 // genere del referente, e sono gia' rimaste indietro due volte mentre il corpus
 // cresceva (lotto 5 e lotto 7): la regola sembrava attiva e lasciava passare
 // "Irene ... gli applicano". Qui il corpus viene riletto a ogni build e ogni
@@ -275,7 +272,7 @@ const NON_NOMI = new Set(['Conti', 'Forse', 'Neri', 'Grecia', 'Neolitico', 'Oggi
 function controllaNomiClassificati(sorgente) {
   const lista = (nome) => {
     const m = sorgente.match(new RegExp(`const ${nome} = '([^']+)'`));
-    if (!m) throw new Error(`${nome} non trovata in lint_content.js`);
+    if (!m) throw new Error(`${nome} non trovata in lint_content/regole.js`);
     return new Set(m[1].split('|'));
   };
   const noti = new Set([...lista('NOMI_PERSONA_F'), ...lista('NOMI_PERSONA_M')]);
@@ -386,11 +383,11 @@ function main() {
     falsi.forEach((t) => console.error(`  - ${t} → ${regole.find((r) => scatta(r, t)).msg}`));
   }
 
-  const sconosciuti = controllaNomiClassificati(fs.readFileSync(LINT, 'utf8'));
+  const sconosciuti = controllaNomiClassificati(fs.readFileSync(REGOLE, 'utf8'));
   if (sconosciuti.length) {
     fallito = true;
     console.error('[ERROR] nomi propri nel corpus non classificati in NOMI_PERSONA_F / NOMI_PERSONA_M:');
-    sconosciuti.forEach((n) => console.error(`  - ${n} (aggiungilo alla lista giusta in lint_content.js)`));
+    sconosciuti.forEach((n) => console.error(`  - ${n} (aggiungilo alla lista giusta in lint_content/regole.js)`));
   }
 
   const refusi = controllaRefusi();

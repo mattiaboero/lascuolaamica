@@ -10,9 +10,13 @@ import { build } from 'esbuild';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { pulsanteRotazione } from './lib/pulsante_rotazione.mjs';
+import { atlanteSito, righeLegenda } from './lib/atlante_sito.mjs';
 
 const SRC = path.resolve(process.argv[2] || '../../cellula umana');
 const DST = path.resolve('cellula-umana');
+const rotazione = pulsanteRotazione('Ruota la cellula', 'Pausa: ferma la cellula');
+const sito = atlanteSito('cellula-umana');
 const read = (f) => readFile(path.join(SRC, f), 'utf8');
 const lib = (name) => path.join(SRC, 'node_modules', name);
 
@@ -49,14 +53,14 @@ await build({
   minify: true,
   legalComments: 'none',
   outfile: path.join(DST, 'app.js'),
-  plugins: [uuidSicuro],
+  plugins: [uuidSicuro, rotazione.plugin, righeLegenda],
 });
 const app = await readFile(path.join(DST, 'app.js'), 'utf8');
 if (/uuid=\w+\(\)/.test(app) && !app.includes('getRandomValues')) throw new Error('app.js: generateUUID di three non sostituita');
 
-const css = (await read('src/styles.css')).replace('data:font/woff2;base64,FONT_DATA', 'inter.woff2');
+const css = rotazione.css(await read('src/styles.css')).replace('data:font/woff2;base64,FONT_DATA', 'inter.woff2');
 if (css.includes('FONT_DATA')) throw new Error('styles.css: segnaposto del font non sostituito');
-await writeFile(path.join(DST, 'style.css'), css);
+await writeFile(path.join(DST, 'style.css'), sito.css(css));
 await copyFile(path.join(lib('@fontsource-variable/inter'), 'files/inter-latin-wght-normal.woff2'), path.join(DST, 'inter.woff2'));
 
 const [threeLic, interLic] = await Promise.all([
@@ -82,7 +86,7 @@ const statico = [
 if (Object.keys(parts).length !== 18) throw new Error('contents.js: attese 18 strutture, trovate ' + Object.keys(parts).length);
 
 const head = await readFile(path.resolve('scripts/cellula-umana-head.html'), 'utf8');
-let html = await read('src/template.html');
+let html = rotazione.html(await read('src/template.html'));
 html = html
   .replace(/<title>[\s\S]*?<\/title>\n/, '')
   .replace(/<link rel="icon"[^>]*>\n/, '')
@@ -93,5 +97,5 @@ html = html
 for (const resto of ['/*CSS*/', '/*JS*/', 'CREDITS -->', '<div id="body"></div>']) {
   if (html.includes(resto)) throw new Error('template.html: segnaposto non sostituito: ' + resto);
 }
-await writeFile(path.join(DST, 'index.html'), html);
+await writeFile(path.join(DST, 'index.html'), sito.html(html));
 console.log('cellula-umana/ costruita da ' + SRC);

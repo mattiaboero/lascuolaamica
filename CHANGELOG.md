@@ -1,11 +1,420 @@
 # Changelog Repo
 
-## Non rilasciato - 2026-12-19
+## Non rilasciato - 2026-12-29
 
 ### Changed
 - `_headers`: `X-Robots-Tag: noindex` su `lascuolaamica.pages.dev`, che
   serviva lo stesso sito di lascuolaamica.it senza noindex. Le anteprime dei
-  rami lo avevano gia', il dominio .it non cambia.
+  rami lo avevano già, il dominio .it non cambia.
+
+## 4.35.5 - 2026-12-29
+
+**Pulsanti di `/everest/` e date delle pagine in cartella nella sitemap.**
+
+### Changed
+- `sitemap.xml`: per una pagina in cartella il `<lastmod>` segue tutti i file
+  della cartella, non solo `index.html`. Prima, se cambiavano solo script o
+  fogli di stile, la data restava ferma e IndexNow non segnalava la pagina.
+- `test:e2e:a11y` prova anche `/everest/` con la rotazione accesa e controlla
+  che i pulsanti della rotazione di `/everest/`, `/cellula-umana/` e
+  `/fiume-dalla-montagna-al-mare/` cambino nome e non abbiano `aria-pressed`.
+  In `/everest/` lo controlla anche su Pausa/Riprendi.
+
+### Fixed
+- `/everest/`: il pulsante della rotazione non ha più `aria-pressed`. Il nome
+  cambia già con il testo («Ruota il modello», «Ferma la rotazione») e un
+  lettore di schermo poteva dire «Ferma la rotazione, premuto». Lo stile da
+  acceso passa alla classe `on`, come nella cellula e nel fiume.
+- `/everest/`: stessa correzione per il pulsante Pausa/Riprendi delle schede
+  che scorrono da sole, che poteva dire «Riprendi lo scorrimento automatico,
+  premuto».
+
+## 4.35.4 - 2026-12-28
+
+**Righe di testo più corte e colori ricorrenti in variabili.**
+
+### Changed
+- Testo in fondo alla home e riquadri per adulti nelle materie, in
+  `/breakout`, `/bosco` e `/gioco-tabelline`: circa 80 caratteri per riga
+  (erano 133 in home, 105-110 altrove). Da 900px in su gli elenchi della home
+  sono su due colonne.
+- `subject-quiz-theme.css`: i 53 colori che ricorrono nel foglio sono in
+  variabili (`--q-*`, `--ws-*`). Gli esadecimali scritti nelle regole passano
+  da 363 a 240: bianco, nero e tinte usate una volta sola. I colori a schermo
+  restano uguali in tutte e due le palette.
+
+## 4.35.3 - 2026-12-28
+
+**Pagine in cartella: ritorno al sito, testi e pulsanti sul telefono, «Meno animazioni», file più leggeri.**
+
+### Added
+- Ritorno a La Scuola Amica nelle sette pagine 3D: icona della casa, con il
+  nome del sito sugli schermi larghi.
+- `js/shared/movimento.js`: la scelta «Meno animazioni» del pannello Info vale
+  anche nelle dieci pagine in cartella, che non caricano `shared.js`. In Maple
+  Farm vale a ogni apertura; dal menu del gioco si possono riaccendere.
+- `scripts/cartelle_smoke.js` (dentro `test:e2e:a11y`): «Meno animazioni»,
+  ritorno al sito, testo da 12px in su e comandi da 44x44px a 390px.
+
+### Changed
+- `/everest/`: `rilievo.z` (4,6 MB) sostituito da `rilievo.bin` (1,1 MB) e
+  `rilievo-leggero.bin` (0,5 MB, telefono). Contengono solo i nodi che la mesh
+  legge: ogni vertice resta identico, e il build lo verifica. Fra un nodo e
+  l'altro la quota si interpola.
+- `/piramide-di-cheope/`: Libre Baskerville in WOFF2, da 301 a 109 KB.
+- Pagine 3D e Maple Farm sul telefono: testo da 12px in su, comandi da 44x44px.
+  Le etichette sul modello hanno un'area di tocco più grande di quella visibile.
+- `qa_pagine.js`, `check_contrasti.js` e Lighthouse coprono anche le cartelle.
+
+### Fixed
+- Contrasti sotto soglia trovati dai controlli estesi: numeri e campo di
+  ricerca delle due cartine, suggerimento del fiore, numeri della legenda di
+  cellula e fiume, anello di focus nella piramide e in Maple Farm.
+
+## 4.35.2 - 2026-12-28
+
+**Voce del fiore, contrasti delle materie e nomi dei pulsanti.**
+
+### Fixed
+- `/il-fiore/`: «Ascolta la scheda» usa `js/shared/voce.js`, quindi solo voci
+  con `localService`. Prima, senza una voce italiana installata, ripiegava
+  sulla prima disponibile, anche di rete, e il testo della scheda poteva uscire
+  dal dispositivo. Senza voce locale il pulsante non compare.
+- Schermata iniziale delle otto materie, solo palette standard: sottotitoli di
+  classe e ambito a colore pieno (erano a opacità 0,7, circa 3,1:1 da 768px in
+  su), link alle altre materie con `--accent-1` (4,2:1) ed etichette di
+  `/inglese` con il blu più scuro della regola di base (4,28:1).
+- Nomi accessibili che contengono il testo visibile (WCAG 2.5.3): rotazione in
+  `/cellula-umana/` e `/fiume-dalla-montagna-al-mare/`, elenco dei luoghi in
+  `/everest/`, titolo di `/tour-eiffel/`, livelli della mappa nelle due
+  cartine. Il pulsante della rotazione avvia e ferma: il nome cambia con il
+  testo («Ruota la cellula», «Pausa: ferma la cellula») e non ha più
+  `aria-pressed`.
+- `/il-fiore/`: `aria-pressed` non finisce più su `<body>` (WCAG 4.1.2).
+- `/everest/` e `/piramide-di-cheope/`: il contenitore delle etichette ha
+  `role="group"`; senza ruolo il suo `aria-label` non valeva (WCAG 4.1.2).
+
+### Changed
+- `check:speech`, `test:e2e:voci` e `test:e2e:a11y` coprono anche le pagine in
+  cartella (elenco in `scripts/lib/cartelle.js`); `check_contrasti.js` misura
+  anche la schermata iniziale delle materie.
+- Le correzioni alle pagine 3D stanno nei build in `scripts/`: i sorgenti dei
+  progetti non cambiano.
+
+## 4.35.1 - 2026-12-28
+
+**Link di `/ai-info` con un testo descrittivo.**
+
+### Fixed
+- `ai-info.html`: i link a `/faq` e `/chi-siamo` in «Riferimenti utili» hanno
+  un testo descrittivo («Domande frequenti», «Chi siamo») al posto dell'URL.
+  Lighthouse 13.9.0, arrivato con `@lhci/cli` 0.18, segnala i link che hanno
+  un URL completo come testo: la SEO della pagina era scesa a 0,92 e il run
+  giornaliero falliva dal 20/12/2026.
+
+## 4.35.0 - 2026-12-26
+
+**`/maple-farm/`: un gioco di inglese per le classi 2ª-5ª.**
+
+### Added
+- `maple-farm/`: il videogioco «Maple Farm» (canvas 2D e JavaScript senza
+  librerie). Una fattoria per classe, con 48 esercizi, 6 frasi a voce alta,
+  8 lettere e 8 ricerche ciascuna, e 475 registrazioni in inglese.
+- `scripts/build_maple_farm.mjs <cartella upload del progetto>` la costruisce.
+  I sorgenti del progetto non cambiano; le differenze sono nel build:
+  - testa SEO (`scripts/maple-farm-head.html`), `<h1>`, `<noscript>` e testo
+    statico (`scripts/maple-farm-info.html`), che si legge anche dal menu;
+  - nel menu, il ritorno alla home;
+  - immagini in WebP e font in WOFF2: da 7,8 a 2,3 MB al primo caricamento;
+  - i 19 effetti sonori sono sintetizzati da `scripts/suoni_maple_farm.py`.
+    Quelli del progetto vengono da Epidemic Sound e la licenza per un gioco
+    sul web non risulta verificata;
+  - contrasto dei pulsanti verdi oltre 4,5:1 e nomi accessibili uguali al
+    testo visibile;
+  - la guida per adulti non cita il D.M. 221/2025: il confronto con le nuove
+    Indicazioni non è ancora stato fatto.
+- Il timer di gioco facoltativo vale anche qui (`scripts/maple-farm-pausa.js`,
+  che riusa `js/shared/timer-gioco.js`). Lo prova `test:e2e:timer`.
+- Home: «Maple Farm» è la prima scheda dei giochi, con la voce nell'elenco e
+  `hasPart` nel JSON-LD.
+- `_headers` con la CSP degli atlanti 3D più `media-src blob:`, per le
+  registrazioni importate da «Voci inglesi»; export, sitemap e
+  `prepublish-check.sh` includono la cartella; niente precache. Le voci non
+  passano dal service worker: senza rete il gioco resta leggibile.
+
+### Changed
+- Cookie Policy e Privacy: la partita (`MapleFarm.1`) e l'archivio IndexedDB
+  delle registrazioni (`MapleFarmEnglish`).
+
+### Fixed
+- «Cancella dati locali» lasciava i progressi di Nina e le isole del vento
+  (`nina.isole.v1`). Ora toglie quelli e i dati di Maple Farm.
+
+## 4.34.0 - 2026-12-24
+
+**`/tour-eiffel/` ed `/everest/`: due nuovi approfondimenti in 3D.**
+
+### Added
+- `tour-eiffel/`: il progetto di `/Volumes/SSD 2TB/TOUR EIFFEL WEB` (Three.js
+  0.185.1, font Inter). La torre del 1889 con 21 strutture, 14 episodi di
+  storia con le fonti e un archivio di 6 fotografie e 7 tavole.
+- `everest/`: il progetto di `/Volumes/SSD 2TB/EVEREST` (Three.js 0.185.1,
+  fflate 0.8.3, font Inter). 32 luoghi, visita guidata, via sud e via nord,
+  vista delle quote e sei approfondimenti con le fonti.
+- `scripts/build_atlante_3d.mjs eiffel|everest <cartella>` le costruisce in
+  file separati, con la testa SEO di `scripts/tour-eiffel-head.html` e
+  `scripts/everest-head.html` e il testo statico in una finestra chiusa.
+  I sorgenti dei progetti non cambiano; le differenze sono nel build:
+  - Tour Eiffel: di Three.js entrano solo le classi usate; schede e archivio
+    mostrano anteprime WebP da 800 px, la scansione intera (fino a 1,4 MB) si
+    scarica solo aprendo il documento; aggiunti `<h1>` e `<noscript>`.
+  - Everest: il rilievo compresso (4,6 MB) è un file a parte, `rilievo.z`,
+    invece che in base64 dentro la pagina.
+- Home: schede «Tour Eiffel in 3D» dopo il Colosseo ed «Everest in 3D» dopo il
+  fiume, voci nell'elenco e `hasPart` nel JSON-LD.
+- `_headers` con la CSP degli altri atlanti 3D; export, sitemap e
+  `prepublish-check.sh` includono le cartelle; niente precache.
+
+## 4.33.1 - 2026-12-23
+
+**Esercizi su cinque pagine tabellina, come prova.**
+
+### Added
+- `/tabellina-del-16`, `-17`, `-22`, `-28` e `-48`: sezione «Esercizi sulla
+  tabellina del N» con otto domande (sei moltiplicazioni e due con il fattore
+  che manca) e la soluzione dentro `<details>`, senza JavaScript. Titolo e
+  description nominano gli esercizi. Le genera
+  `scripts/build_tabelline_pagine.py` (`PROVA_ESERCIZI`).
+- `info-pages.css`: nelle pagine tabellina le domande degli esercizi sono
+  grandi e in grassetto come il resto del testo.
+- Il motivo: da fine ottobre queste pagine hanno migliaia di impressioni e CTR
+  dello 0,1-0,2%, perché la tabella si legge già nel risultato di Google. Si
+  confrontano i clic con le altre pagine tabellina dopo quattro settimane, poi
+  si estende la sezione a tutte o si toglie.
+
+## 4.33.0 - 2026-12-22
+
+**`/il-fiore/`: il fiore in 3D.**
+
+### Added
+- Nuova pagina in `il-fiore/`: il progetto «Il fiore» di `/Volumes/SSD
+  2TB/FIORI/Sorgenti` (Three.js 0.186.1, font Nunito e Fredoka), con 16
+  schede sulle parti del fiore, le viste intero, sezione e scomposto, il
+  ciclo di vita in cinque tappe e un ripasso di nove domande. Senza WebGL 2
+  usa il renderer software del progetto.
+- `scripts/build_atlante_3d.mjs fiore <cartella>` la costruisce in file
+  separati (`app.js`, `style.css`, sei `.woff2`) con la testa SEO di
+  `scripts/il-fiore-head.html`; il testo statico per i motori va nella
+  finestra `#modalContent`, che l'app riempie a ogni apertura. Licenze di
+  Three.js, Nunito e Fredoka in `LICENSE.txt`. `og-image.png` è uno
+  screenshot della pagina a 1200x630.
+- Dalla guida della pagina è tolta la sezione «Da dove viene la lezione»
+  (pagine 20 e 21 del libro di scienze, appunti a matita e quattro link a
+  fonti in inglese); il pulsante «Guida e fonti» diventa «Guida». Lo fa il
+  build (`guida-senza-fonti`), non i sorgenti del progetto.
+- Home: scheda «Il fiore in 3D» (`.card-fiore`, verde scuro della pagina)
+  subito dopo il Sistema Solare, voce nell'elenco delle pagine e `hasPart`
+  nel JSON-LD.
+- `_headers` con la CSP degli altri atlanti 3D; export, sitemap e
+  `prepublish-check.sh` includono la cartella; niente precache.
+
+## 4.32.3 - 2026-12-22
+
+### Changed
+- `/piramide-di-cheope/`: ricostruita con `scripts/build_atlante_3d.mjs`
+  da `src/` del progetto aggiornato in `/Volumes/SSD 2TB/PIRAMIDE`. Cambiano
+  solo `index.html` e `app.js`, nei testi: tolta la scritta «ATLANTE 3D» dal
+  pulsante del logo e il prefisso «Atlante 3D · » dai sottotitoli con il
+  numero di schede e con Giza.
+
+## 4.32.2 - 2026-12-22
+
+### Fixed
+- Home: fra il titolo delle schede e le etichette sotto c'erano 25px se il
+  titolo stava su una riga e 6px se andava su due o tre (lo spazio della
+  descrizione, nascosta nella 4.32.1, non c'era piu'). `.card-title` in
+  `index.css` e nel CSS critico di `index.html` ha ora `align-items:flex-end`
+  e `margin-bottom:25px`: 25px per tutte le 20 schede, misurati a 1280px.
+  I titoli su una riga scendono in fondo al loro riquadro.
+
+## 4.32.1 - 2026-12-22
+
+### Changed
+- Home: la riga di descrizione sotto il titolo delle schede di materie e
+  giochi (`.card-desc`) non si vede piu', su nessuna larghezza. Le regole di
+  `index.css` e del CSS critico in `index.html` sono quelle di `.sr-only`: il
+  testo resta nell'HTML e nel nome del link, quindi i lettori di schermo lo
+  leggono anche sotto i 768px, dove prima era `display:none`. Le regole
+  hanno `!important`, perche' il padding della regola Okabe su `.card-desc`
+  allargava il blocco da 1px.
+- `scripts/lib/qa_regole.js`, regola `testo-tagliato`: il testo dentro un
+  blocco da 1x1px (`.sr-only`) non conta piu' come tagliato quando il
+  contenitore con `overflow:hidden` sborda per altri motivi. Prima ogni card
+  della home dava errore a 1280 e 1440px. `qa_regole_autotest.js` ha il caso
+  nella parte pulita.
+
+## 4.32.0 - 2026-12-22
+
+### Added
+- `/fiume-dalla-montagna-al-mare/`: la card 3D di geografia per la 3ª
+  approvata il 20/12, un plastico con un fiume immaginario dal ghiacciaio al
+  mare, 18 schede, quattro percorsi, «Segui la goccia», il taglio in sezione e
+  un quiz. Si costruisce con `scripts/build_fiume.mjs` dal progetto in
+  `/Volumes/SSD 2TB/fiume dalla montagna al mare`, come la cellula.
+- `/colosseo/` e `/piramide-di-cheope/`: i due atlanti 3D in Three.js
+  (Colosseo all'inizio del II secolo d.C., 29 schede e quiz a tre livelli;
+  Grande Piramide di Giza, 31 schede e visita in 13 tappe). Il nuovo
+  `scripts/build_atlante_3d.mjs` divide l'HTML unico dei progetti in
+  `index.html`, `app.js`, `style.css`, font e immagini in file separati, cosi'
+  reggono `script-src 'self'` e `font-src 'self'`. Come per la cellula,
+  `generateUUID` di three usa `crypto.getRandomValues` e il testo delle schede
+  va nel pannello nascosto per i motori di ricerca.
+- `/storia-di-torino`: pagina del video «La storia di Torino in 3D» con la
+  copertina in locale e il tasto play. Il link apre YouTube: la pagina non
+  incorpora il lettore e non fa richieste a YouTube. Ha i 46 capitoli con i
+  tempi, le fonti e un `VideoObject` nei dati strutturati. Sotto i 900px il
+  footer non mostra i social, come in `/tabelline`.
+- Le tre cartelle 3D hanno in `_headers` la stessa CSP della cellula e sono
+  nell'export, nella sitemap, in `llms.txt` e fuori dal grep dei pattern
+  pericolosi di `prepublish-check.sh`. `/storia-di-torino` entra nei controlli
+  di contrasto.
+
+### Changed
+- In home le card dei giochi sono su tre righe da quattro: cartina
+  dell'Italia, cartina del Piemonte, video su Torino, cellula; piramide,
+  Colosseo, Sistema Solare, fiume; Spacca-Muri, Tabelline, Nina, Bosco.
+
+## 4.31.6 - 2026-12-21
+
+### Changed
+- Il motore di Cervellino Spacca-Muri è diviso in più file senza cambiare
+  comportamento. `js/breakout.js` passa da 1.557 a 626 righe e tiene
+  configurazione, stato, ciclo dei fotogrammi, HUD, partita, input e
+  `SA.breakout`. Cinque pezzi in `js/breakout/`: `audio.js` (bip),
+  `domande.js` (pool di domande per classe, finestra della domanda,
+  salvataggio della pallina e bonus), `bonus.js` (capsule, bonus attivi,
+  mattoni di un colore, progressi dei trofei), `simulazione.js` (muro,
+  barra, pallina e passo di gioco) e `disegno.js` (colori, sprite,
+  particelle e scena sul canvas). Le righe spostate sono identiche.
+  `breakout.html` carica i pezzi con `defer` prima del motore e `sw.js` li
+  mette nel precache.
+
+## 4.31.5 - 2026-12-21
+
+### Changed
+- `shared.js`, caricato da tutte le 50 pagine, è diviso in più file senza
+  cambiare comportamento. Passa da 1.833 a 315 righe e tiene costanti,
+  registrazione del service worker, avvio dell'interfaccia comune e
+  superficie pubblica (`SA.motion`, `SA.ui`, `SA.playWindow`, `SA.voice`,
+  `SA.version`, `SA.urlVersione`). Sei pezzi in `js/shared/`:
+  `archivio.js` (URL con la versione, localStorage con riserva in memoria,
+  pulizia dei dati), `voce.js` (sintesi vocale con voci locali),
+  `timer-gioco.js`, `tema.js` (palette, movimento ridotto, theme-color,
+  stili degli interruttori), `modali.js` (finestre, focus di ritorno,
+  dialoghi in coda) e `pannelli.js` (Aggiornamenti, Progetto, hub Info del
+  footer). Le righe spostate sono identiche. Le pagine caricano i pezzi con
+  `defer` prima di `shared.js` e `sw.js` li mette nel precache.
+  `check_storage_helpers` e `check_speech_local` leggono i nuovi file.
+  `sync_csp_hashes.py` cerca gli stili iniettati anche nelle sottocartelle
+  di `js/`: lo stile degli interruttori dell'hub Info ora vive in
+  `js/shared/tema.js` e senza il suo hash la CSP lo bloccava.
+
+## 4.31.4 - 2026-12-20
+
+### Changed
+- Il motore WebGL del Sistema Solare 3D è diviso in più file, senza
+  cambiare comportamento. `js/sistema-solare-motore.js` passa da 1.878
+  a 480 righe e tiene la preparazione di WebGL, il ciclo dei fotogrammi
+  e l'oggetto restituito da `SA.SistemaMotore.crea()`. Sei pezzi in
+  `js/sistema-solare-motore/`: `calcolo.js` (tempo, vettori, matrici,
+  orbite, scale) e `gpu.js` (shader GLSL, `compila`, mesh), senza stato;
+  `texture.js` (mappe in due livelli), `geometria.js` (posizioni, ancore
+  del film, orbite, fasce, confronto), `camera.js` e `disegno.js`, che
+  `crea()` chiama con il contesto WebGL e lo stato della scena. Le righe
+  spostate sono identiche; il motore legge `texInArrivo` e `fasce` con
+  `getTexInArrivo()` e `getFasce()`. `sistema-solare.html` carica i pezzi
+  con `defer` prima del motore, `sw.js` li mette nel precache e
+  `scripts/check_sistema_solare.js` carica `calcolo.js` e `gpu.js`.
+
+## 4.31.3 - 2026-12-20
+
+### Changed
+- L'interfaccia del Sistema Solare 3D è divisa in più file, senza cambiare
+  comportamento. Da `js/sistema-solare.js` (2.421 righe, ora 1.495) escono
+  sei pezzi in `js/sistema-solare/`: `strumenti.js` (DOM, numeri e date,
+  annunci, movimento ridotto, memoria nel browser), `testi.js` (tipi,
+  distanze, durate, tempo della luce, temperature, assi inclinati),
+  `ascolto.js` (pulsanti «Ascolta»), `schede.js` (schede di corpi, sciami
+  e concetti, calcolatore «Tu su…»), `cartellino.js` (cartellino e
+  curiosità) e `missioni.js` (missioni e passaporto). Ogni pezzo espone
+  una funzione su `window.SA` che il core chiama con dati e helper. I
+  corpi delle funzioni sono gli stessi, tranne cinque letture di stato che
+  passano da una funzione: tre di `pesoTerra` (`getPesoTerra()`) e due di
+  `motore` nel cartellino (`getMotore()`). `sistema-solare.html` carica i
+  pezzi con `defer` prima del core, `sw.js` li mette nel precache e
+  `scripts/sw_versioni_smoke.js` rinomina `DATI.corpi` anche nei pezzi.
+- Solo sviluppo, nessun file in produzione: `scripts/lint_content.js` è
+  diviso in più file, con gli stessi errori e avvisi. Da 2.366 righe passa
+  a 149 (`checkQuestion`, `processSubject`, `main`). In
+  `scripts/lint_content/` vanno `regole.js` (errori comuni, regex, liste di
+  nomi, `GRAMMATICA`) e otto gruppi di controlli per argomento: `base`,
+  `testo`, `grammatica`, `consegna`, `opzioni`, `spiegazioni`, `matematica`
+  e `inglese`. I 101 controlli passano senza modifiche. Raggruppati per
+  argomento, i messaggi di una stessa domanda possono uscire in un ordine
+  diverso; numero di errori, avvisi e codice di uscita restano uguali.
+  `scripts/check_grammar_rules.js` prende `GRAMMATICA` con `require` da
+  `regole.js` invece di eseguire con `vm` la testa di `lint_content.js`,
+  e cerca lì le liste `NOMI_PERSONA_F` e `NOMI_PERSONA_M`. Esce con la
+  4.31.3 ma non tocca nessun file del sito.
+
+## 4.31.2 - 2026-12-20
+
+### Changed
+- Il gioco del bosco è diviso in più file, senza cambiare comportamento.
+  Da `js/bosco.js` (2.691 righe, ora 1.711) escono cinque pezzi in
+  `js/bosco/`: `parole.js` (banco parole, etichette, regole, confusioni,
+  messaggi d'errore), `tinte.js` (palette letta da `bosco.css`),
+  `acqua.js` (onde delle pozzanghere), `sessione.js` (memoria delle
+  abilità, round e partita) e `figure.js` (font a pixel, primitive di
+  disegno e personaggi). Ogni pezzo espone un oggetto o una funzione su
+  `window.SA`; `SA.bosco` espone gli stessi nomi di prima. `bosco.html`
+  carica i pezzi con `defer` prima del motore, `sw.js` li mette nel
+  precache e `scripts/check_bosco.js` li carica prima del core e cerca il
+  font in `js/bosco/figure.js`. Il canvas del bosco, a parità di parole
+  e tempo dei frame, ha gli stessi pixel di prima in palette standard e
+  Okabe-Ito.
+
+## 4.31.1 - 2026-12-19
+
+### Changed
+- Il motore dei quiz è diviso in più file, senza cambiare comportamento.
+  Da `subject-quiz-core.js` (3.427 righe, ora 2.801) escono cinque pezzi in
+  `js/quiz/`: `risposte.js` (confronto risposte, opzioni numeriche, testo
+  di domanda e pulsanti), `scelta.js` (firme, scelta pesata, softmax,
+  mescolamento, misure di sessione), `audio.js` (suoni e pulsante Audio),
+  `ascolta.js` («Ascolta») e `riepilogo.js` (finestra «Progressi»). Ogni
+  pezzo espone una funzione su `window.SA` che il core chiama con la sua
+  config e i suoi helper; i corpi delle funzioni sono gli stessi, tranne
+  due righe di `ascolta.js` che leggono classe ed esito con una funzione.
+  Le 8 pagine materia caricano i pezzi con `defer` prima del core e
+  `sw.js` li mette nel precache. `prepublish-check.sh` vieta i rami per
+  materia (`cfg.subject ===`) anche in `js/quiz/`.
+- Solo sviluppo: `scripts/indexnow.js` esclude anche le pagine con
+  `noindex` nel meta `bingbot`, oltre che nel meta `robots`. Niente bump
+  di versione.
+- Solo sviluppo, nessun file in produzione: `scripts/indexnow.js` invia
+  solo quando la produzione serve la release locale. Prima di inviare
+  confronta la `APP_VERSION` del repo con `app-version.js` in produzione e
+  riprova ogni 30 secondi per 15 minuti; allo scadere esce con 1 senza
+  inviare. Poi controlla ogni URL: risposta 200 senza redirect verso altro,
+  nessun `noindex` (header `X-Robots-Tag` o meta robots), canonical uguale
+  all'URL. Gli URL che non passano restano fuori con il motivo e lo script
+  esce con 1 dopo aver inviato gli altri. `--dry` fa le stesse verifiche;
+  `--senza-verifica` le salta con un avviso. Il 19/12/2026 IndexNow era
+  partito alle 19:40, prima del deploy della 4.31.0 (19:49): Bing ha letto
+  la 404 di `/cellula-umana/` e l'ha segnata come non indicizzabile. Test
+  senza rete in `scripts/check_indexnow.js`; regola nel punto 7 di
+  `docs/wiki/Runbook-Release.md`. Niente bump di versione.
 - Solo sviluppo, nessun file in produzione: `@lhci/cli` da 0.16 a 0.18.
   La 0.18 usa `chrome-launcher` 1.x, che non dipende più da `rimraf` 3 e
   quindi da `glob` 7.2.3 (avviso Dependabot 19, GHSA-c6wh-w8c3-cv3g,

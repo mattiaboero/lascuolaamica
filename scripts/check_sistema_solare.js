@@ -29,6 +29,11 @@ const ROOT = path.resolve(__dirname, '..');
 const sandbox = { window: {}, console };
 sandbox.window.window = sandbox.window;
 vm.createContext(sandbox);
+// Il motore chiama i suoi pezzi in js/sistema-solare-motore/ appena caricato:
+// si caricano prima, come fa la pagina.
+['calcolo.js', 'gpu.js'].forEach((f) => {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'sistema-solare-motore', f), 'utf8'), sandbox);
+});
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'sistema-solare-motore.js'), 'utf8'), sandbox);
 
 const DATI = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'sistema-solare-dati.json'), 'utf8'));

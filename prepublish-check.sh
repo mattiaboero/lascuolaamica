@@ -15,7 +15,7 @@ while IFS= read -r -d '' f; do HTML_FILES+=("$(basename "$f")"); done \
 # Pagine statiche che non dipendono da JS: un <noscript> qui sarebbe decorativo.
 NOSCRIPT_EXEMPT=("404.html" "link.html" "tabelline.html" "faq.html" "chi-siamo.html"
   "per-genitori.html" "per-insegnanti.html" "guida-compiti.html" "ai-info.html"
-  "accessibilita.html" "privacy.html" "cookie.html" "supporta.html")
+  "accessibilita.html" "privacy.html" "cookie.html" "supporta.html" "storia-di-torino.html")
 
 check_html_integrity() {
   local file="$1"
@@ -135,7 +135,9 @@ check_security_patterns() {
   # italia-interattiva/ e piemonte-interattivo/ sono italciv (port di usaciv, MIT), che costruisce l'HTML
   # con innerHTML. Ha una CSP sua in _headers: niente Trusted Types, ma
   # script-src 'self' senza inline ne' eval. Fuori solo da questo grep.
-  # Lo stesso vale per cellula-umana/ (atlante 3D, build da scripts/build_cellula_umana.mjs).
+  # Lo stesso vale per cellula-umana/ (atlante 3D, build da scripts/build_cellula_umana.mjs)
+  # e per gli altri atlanti 3D: fiume (scripts/build_fiume.mjs), Colosseo, piramide,
+  # fiore, Tour Eiffel ed Everest (scripts/build_atlante_3d.mjs).
   local findings=""
   findings=$(find . \
     -path './node_modules' -prune -o \
@@ -149,6 +151,13 @@ check_security_patterns() {
     -path './italia-interattiva' -prune -o \
     -path './piemonte-interattivo' -prune -o \
     -path './cellula-umana' -prune -o \
+    -path './fiume-dalla-montagna-al-mare' -prune -o \
+    -path './colosseo' -prune -o \
+    -path './piramide-di-cheope' -prune -o \
+    -path './il-fiore' -prune -o \
+    -path './tour-eiffel' -prune -o \
+    -path './everest' -prune -o \
+    -path './maple-farm' -prune -o \
     -type f \( -name '*.js' -o -name '*.html' \) -print0 \
     | xargs -0 grep -nE 'eval\(|new Function\(|document\.write\(|innerHTML[[:space:]]*=|javascript:' || true)
   if [[ -n "$findings" ]]; then
@@ -413,14 +422,15 @@ check_pwa_version_bump_for_precache_changes() {
 
 check_core_no_subject_branch() {
   local findings
-  findings=$(grep -nE 'config\.subject[[:space:]]*===|cfg\.subject[[:space:]]*===' subject-quiz-core.js \
-    | grep -vE '^[0-9]+:[[:space:]]*//' || true)
+  # Anche js/quiz/: i pezzi del motore spostati fuori dal core (dalla 4.31.1).
+  findings=$(grep -nHE 'config\.subject[[:space:]]*===|cfg\.subject[[:space:]]*===' subject-quiz-core.js js/quiz/*.js \
+    | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//' || true)
   if [[ -n "$findings" ]]; then
-    echo "[ERROR] subject-quiz-core.js: subject-specific branch detected"
+    echo "[ERROR] subject-quiz-core.js, js/quiz/: subject-specific branch detected"
     echo "$findings"
     status=1
   else
-    echo "[OK] subject-quiz-core.js: no subject-specific branches"
+    echo "[OK] subject-quiz-core.js, js/quiz/: no subject-specific branches"
   fi
 }
 

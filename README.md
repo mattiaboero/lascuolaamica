@@ -37,7 +37,7 @@ La Scuola Amica parte da un presupposto diverso: un bambino di 8 anni non dovreb
 
 ## Gioco arcade: Cervellino Spacca-Muri
 
-Un rompi-mattoni ispirato a Breakout/Arkanoid, su [/breakout](https://lascuolaamica.it/breakout). Motore Canvas 2D vanilla indipendente (`js/breakout.js`), nessuna dipendenza dal quiz engine condiviso.
+Un rompi-mattoni ispirato a Breakout/Arkanoid, su [/breakout](https://lascuolaamica.it/breakout). Motore Canvas 2D vanilla indipendente (`js/breakout.js`, con audio, domande, bonus, simulazione e disegno in `js/breakout/`), nessuna dipendenza dal quiz engine condiviso.
 
 Le domande dei bonus e del salvataggio pallina pescano dallo stesso pool delle 8 materie, filtrato per la classe scelta a inizio partita. 4 bonus (barra larga, +1 vita, distruggi un colore, pallina appiccicosa) si attivano solo rispondendo bene a una domanda — raccogliere la capsula non basta. Se la pallina cade, una domanda a sorpresa può salvarla prima di perdere una vita. 10 trofei dedicati, visibili nella bacheca premi insieme a quelli dei quiz.
 
@@ -45,7 +45,7 @@ Le domande dei bonus e del salvataggio pallina pescano dallo stesso pool delle 8
 
 ## Gioco di ortografia: Il Bosco delle Lettere
 
-Un gioco di ortografia su [/bosco](https://lascuolaamica.it/bosco), per la 2ª e la 3ª. Motore Canvas 2D vanilla indipendente (`js/bosco.js`), scena disegnata interamente via codice: nessuno sprite, nessuno sfondo raster.
+Un gioco di ortografia su [/bosco](https://lascuolaamica.it/bosco), per la 2ª e la 3ª. Motore Canvas 2D vanilla indipendente (`js/bosco.js`, con banco parole, tinte, acqua, sessione e figure in `js/bosco/`), scena disegnata interamente via codice: nessuno sprite, nessuno sfondo raster.
 
 Il bambino esplora una radura, raccoglie il cartello con il gruppo di lettere giusto e lo porta al tabellone. Due modi di giocare:
 
@@ -54,7 +54,7 @@ Il bambino esplora una radura, raccoglie il cartello con il gruppo di lettere gi
 
 Il banco è di 129 parole su 10 famiglie ortografiche — GN, GLI, SCE/SCI, CHE/CHI, GHE/GHI, QU, CQU, doppie, accento, vocale in mezzo — ciascuna con la sua regola in parole semplici e distrattori scelti fra gli errori che i bambini fanno davvero (`GNI` per `GN`, `CU` per `QU`, la vocale nuda al posto di quella accentata). Il gioco ricorda quali famiglie vanno meno bene e le ripropone più spesso, con recupero spaziato. Sintesi vocale per ascoltare la parola, sei premi dedicati nella bacheca condivisa.
 
-Il modello (parole, confini della radura, simulazione dell'acqua) è verificato da `scripts/check_bosco.js`, che carica `js/bosco.js` senza canvas.
+Il modello (parole, confini della radura, simulazione dell'acqua) è verificato da `scripts/check_bosco.js`, che carica `js/bosco/*.js` e `js/bosco.js` senza canvas.
 
 ---
 
@@ -81,7 +81,7 @@ I progressi vengono salvati localmente nel browser. Non c'è nessun server che l
 
 ## Architettura quiz unificata
 
-Il sito usa un solo motore runtime, [subject-quiz-core.js](subject-quiz-core.js), condiviso da tutte le 8 materie. Ogni materia espone soltanto una config dichiarativa in `js/<subject>-page.js`, mentre i dataset vivono in `json/<subject>.json` e `json/index.json`.
+Il sito usa un solo motore runtime, [subject-quiz-core.js](subject-quiz-core.js), condiviso da tutte le 8 materie, con alcuni pezzi in `js/quiz/` caricati prima del core. Ogni materia espone soltanto una config dichiarativa in `js/<subject>-page.js`, mentre i dataset vivono in `json/<subject>.json` e `json/index.json`.
 
 La panoramica tecnica e la guida per aggiungere una nuova materia sono documentate nella wiki:
 - [Architettura](docs/wiki/Architettura.md)
@@ -128,8 +128,14 @@ Nessun framework frontend. Nessuna dipendenza NPM a runtime.
 ├── subject-quiz-core.js    # Motore quiz condiviso per tutte le 8 materie
 ├── js/
 │   ├── breakout.js         # Motore Canvas 2D del gioco arcade
+│   ├── breakout/           # Pezzi del gioco arcade caricati prima del motore
 │   ├── bosco.js            # Motore Canvas 2D del gioco di ortografia
+│   ├── bosco/              # Pezzi del gioco di ortografia caricati prima del motore
+│   ├── sistema-solare/     # Pezzi dell'interfaccia del Sistema Solare caricati prima di sistema-solare.js
+│   ├── sistema-solare-motore/ # Pezzi del motore WebGL caricati prima di sistema-solare-motore.js
 │   ├── rewards.js          # Motore premi locale
+│   ├── quiz/               # Pezzi del motore quiz caricati prima del core
+│   ├── shared/             # Pezzi di shared.js caricati prima di shared.js
 │   └── <subject>-page.js   # Config materia dichiarativa
 ├── questions-loader.js     # Loader dataset JSON
 ├── sw.js                   # Service Worker
