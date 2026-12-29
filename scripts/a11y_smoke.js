@@ -4,8 +4,8 @@
 // Accessibilita' automatica (WCAG 2.2 AA con axe-core) e titoli senza emoji.
 // - axe su tutte le pagine (delle 25 tabellina-del-N solo la 27: escono
 //   dallo stesso modello, scripts/build_tabelline_pagine.py) piu' la partita
-//   di /matematica e le pagine in cartella (3D, cartine, Maple Farm; cellula e
-//   fiume anche con la rotazione accesa), a 320px (zoom al 400%) e a 1280px,
+//   di /matematica e le pagine in cartella (3D, cartine, Maple Farm; cellula,
+//   fiume ed Everest anche con la rotazione accesa), a 320px (zoom al 400%) e a 1280px,
 //   in tema chiaro e scuro (le cartelle non hanno un tema scuro: solo chiaro):
 //   zero violazioni. A 320 escono difetti che a 412 non si vedono (tabelle
 //   scorrevoli senza Tab, pulsanti scalati del gioco di Nina: 4.27.32).
@@ -39,13 +39,16 @@ const PROVE = [
   ...CARTELLE.map((d) => ({ nome: `/${d}/`, url: `/${d}/`, soloChiaro: true })),
   // Il pulsante della rotazione cambia testo da acceso: il nome deve seguirlo.
   // Con le etichette in moto la distanza fra i bersagli non si misura.
-  ...['cellula-umana', 'fiume-dalla-montagna-al-mare'].map((d) => ({
+  // Senza aria-pressed: con un nome che cambia direbbe «Ferma, premuto».
+  ...[['cellula-umana', '#spin'], ['fiume-dalla-montagna-al-mare', '#spin'], ['everest', '#rotate']].map(([d, pulsante]) => ({
     nome: `/${d}/ (rotazione accesa)`,
     url: `/${d}/`,
     soloChiaro: true,
     inMoto: true,
     prima: async (page) => {
-      await page.locator('#spin').click();
+      await page.locator(pulsante).click();
+      const premuto = await page.locator(pulsante).getAttribute('aria-pressed');
+      if (premuto !== null) throw new Error(`/${d}/: ${pulsante} ha aria-pressed="${premuto}"`);
     }
   })),
   {
