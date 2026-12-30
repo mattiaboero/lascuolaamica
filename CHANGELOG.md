@@ -1,6 +1,6 @@
 # Changelog Repo
 
-## 4.36.0 - 2026-12-29
+## 4.36.0 - 2026-12-30
 
 **Cortile, un social finto per usare i social sapendo che cosa può succedere, a
 sé e agli altri.**
@@ -22,7 +22,19 @@ sé e agli altri.**
 - Scheda in home e link in Per genitori, Per insegnanti, Cookie, Informazioni
   AI, `llms.txt` e sitemap.
 
+## 4.35.6 - 2026-12-30
+
+**Testi per adulti più grandi e larghi quanto il riquadro.**
+
 ### Changed
+- Riquadri per genitori e insegnanti nelle otto materie, in `/breakout`,
+  `/bosco`, `/gioco-tabelline` e `/sistema-solare`: il testo passa da 14 px a
+  16 px sul telefono e a 18 px sul computer, con la larghezza delle pagine
+  informative (68ch, erano 56ch). A 1280 px riempiva metà riquadro. Da 900 px
+  in su gli elenchi sono su due colonne.
+- Testo in fondo alla home: stesso corpo e stessa larghezza.
+- «Esplora altre materie» ha margini e titolo come i riquadri sopra.
+- `inglese.css`: tolte le regole che ripetevano quelle del foglio comune.
 - `_headers`: `X-Robots-Tag: noindex` su `lascuolaamica.pages.dev`, che
   serviva lo stesso sito di lascuolaamica.it senza noindex. Le anteprime dei
   rami lo avevano già, il dominio .it non cambia.

@@ -1,9 +1,20 @@
 [
  {
-  "date": "29 dicembre 2026 · Release 4.35.5 – 4.36.0",
+  "date": "30 dicembre 2026 · Release 4.36.0",
   "items": [
    "Nuovo gioco: Cortile, un social finto per capire che cosa può succedere online, a sé e agli altri. Ci sono 25 episodi, divisi fra bambini (con un adulto accanto), ragazzi, genitori e nonni. In home la sua scheda viene dopo le cartine.",
-   "In Cortile metti una bandierina su quello che non ti convince. Alla fine della giornata rivedi gli indizi e scopri che effetto hanno avuto le tue scelte sulle altre persone.",
+   "In Cortile metti una bandierina su quello che non ti convince. Alla fine della giornata rivedi gli indizi e scopri che effetto hanno avuto le tue scelte sulle altre persone."
+  ]
+ },
+ {
+  "date": "30 dicembre 2026 · Release 4.35.6",
+  "items": [
+   "In home, nelle materie e nei giochi i testi per i grandi sono più facili da leggere: le scritte sono più grandi e occupano tutto il riquadro."
+  ]
+ },
+ {
+  "date": "29 dicembre 2026 · Release 4.35.5",
+  "items": [
    "Nell’Everest in 3D, chi usa un lettore di schermo sente in modo chiaro cosa fanno i pulsanti che fermano e fanno ripartire la rotazione e le schede."
   ]
  },

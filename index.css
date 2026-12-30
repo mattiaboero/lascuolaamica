@@ -481,24 +481,25 @@ header{text-align:center;margin-bottom:48px;}
   width:100%;
   max-width:980px;
   margin:28px auto 0;
-  padding:20px 18px;
+  padding:clamp(20px,4vw,36px);
   border-radius:24px;
   background:rgba(255,255,255,.92);
   border:2px solid rgba(91,93,145,.18);
   box-shadow:0 8px 20px rgba(0,0,0,.12);
   color:#243041;
+  font-size:clamp(1rem,3.8vw,1.15rem);
   line-height:1.6;
 }
 .seo-home h2{
   font-family:'Fredoka One','Fredoka One Fallback', sans-serif;
-  font-size:1.28rem;
+  font-size:clamp(1.25rem,4vw,1.5rem);
   line-height:1.3;
   margin-bottom:10px;
   color:#2d3b55;
 }
 .seo-home p{margin-bottom:10px;}
-/* circa 80 caratteri per riga: erano 133 */
-.seo-home :is(p,li):not(.seo-facts){max-width:56ch;}
+/* Corpo e larghezza delle pagine informative: circa 85 caratteri per riga */
+.seo-home :is(p,li):not(.seo-facts){max-width:68ch;}
 .seo-home ul{
   margin:0 0 10px 0;
   padding-left:20px;
@@ -594,7 +595,6 @@ html:not([data-palette="okabe-ito"]) body:not(.rewards-page) .subject-card:focus
     padding:16px 14px;
     border-radius:18px;
   }
-  .seo-home h2{font-size:1.12rem;}
 }
 @media (hover:none){
   .subject-card:hover{transform:none;}

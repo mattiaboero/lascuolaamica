@@ -440,54 +440,12 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 
 /* ---------- Riquadri per gli adulti ---------- */
 
-/* Sotto gli altri giochi sono note in piccolo; qui li legge chi decide se far
-   giocare: corpo e misura delle pagine informative (info-pages.css). */
-main > .seo-static {
-  padding: clamp(18px, 4vw, 36px);
-}
-
-.seo-static :is(p, li) {
-  max-width: 68ch;
-}
-
-.seo-static p:not(.seo-etichetta) {
-  font-size: clamp(1rem, 3.8vw, 1.15rem);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.seo-static ul {
-  font-size: clamp(1rem, 3.8vw, 1.1rem);
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-
-.seo-static li + li {
-  margin-top: 8px;
-}
-
-.seo-static h2 {
-  font-size: clamp(1.25rem, 4vw, 1.5rem);
-}
-
-.seo-static h3 {
-  font-size: clamp(1.1rem, 3.8vw, 1.25rem);
-}
-
-.seo-faq-item summary {
-  font-size: clamp(1rem, 3.8vw, 1.1rem);
-}
-
+/* Il resto dello stile e' in subject-quiz-theme.css (.seo-static). */
 @media (min-width: 900px) {
-  .seo-static ul,
   .c-affiancate {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 36px;
-  }
-
-  .seo-static li + li {
-    margin-top: 0;
+    gap: 0 36px;
   }
 }
 
