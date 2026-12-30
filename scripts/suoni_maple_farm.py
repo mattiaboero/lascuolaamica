@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Sintetizza i 19 effetti sonori di /maple-farm/.
 
-Il progetto originale usa effetti di Epidemic Sound, la cui licenza per un
-videogioco sul web non risulta verificata: qui ogni suono nasce da calcoli
-(onde, rumore filtrato), senza campioni di terzi. Il seme e' fisso, quindi il
+Ogni suono nasce da calcoli (onde, rumore filtrato), senza campioni di terzi. Il seme e' fisso, quindi il
 risultato si puo' rigenerare.
 
 Uso: python3 scripts/suoni_maple_farm.py [cartella]   (default: maple-farm/sounds)

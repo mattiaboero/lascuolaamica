@@ -5,7 +5,7 @@
 // CSS, font e poster in linea: qui gli stessi pezzi diventano file separati, cosi'
 // la pagina regge script-src 'self' senza 'unsafe-inline'.
 //
-// Uso: node scripts/build_fiume.mjs "/Volumes/SSD 2TB/fiume dalla montagna al mare"
+// Uso: node scripts/build_fiume.mjs <cartella-del-progetto>
 // Nel progetto sorgente serve prima `npm ci` (three e Inter vengono da li').
 import { build } from 'esbuild';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';

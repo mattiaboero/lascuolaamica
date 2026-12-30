@@ -84,7 +84,7 @@ Per inglese il dataset include anche metadata opzionali usati dal core:
 Dalla revisione dell'ottobre 2026 ogni domanda attiva deve avere in `reports/revisione-qualita.json` un verdetto (`ok` o `riscritta`) sull'impronta del testo corrente: classe, enunciato, opzioni, risposta giusta e spiegazione. `npm run check:revisione` lo controlla ed è dentro `npm run verify`, quindi dentro il check `prepublish` richiesto su `main`.
 
 - Chi ritocca anche una virgola di una domanda attiva ne cambia l'impronta: la domanda va riletta (`node scripts/revisione_domande.js lotto --ids <id>`) prima del merge.
-- Il verdetto nasce da tre ruoli separati: un risolutore alla cieca che non vede la soluzione, un revisore che applica la rubrica, uno scrittore che riscrive le bocciate. Chi riscrive non approva. Alla terza bocciatura la domanda viene spenta. Procedura in `docs/revisione-domande/CICLO.md`.
+- Il verdetto nasce da tre ruoli separati: un risolutore alla cieca che non vede la soluzione, un revisore che applica la rubrica, uno scrittore che riscrive le bocciate. Chi riscrive non approva. Alla terza bocciatura la domanda viene spenta.
 - `check:revisione` blocca anche le **opzioni in serie**: se in una materia e classe più del 40% delle domande con quattro numeri consecutivi come opzioni ha la risposta giusta sul più grande (o sul più piccolo), si indovina senza fare il conto.
 - `npm run check:leggibilita` blocca enunciati, opzioni e spiegazioni oltre la lunghezza adatta alla classe.
 

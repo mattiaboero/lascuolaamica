@@ -83,9 +83,9 @@ Parametri essenziali della build automatica:
 | Build output directory | `export` |
 | `NODE_VERSION` | `24` o superiore, in Production e in Preview |
 
-> Le variabili del pannello valgono per ambiente. Se `NODE_VERSION` manca in Preview, le anteprime delle PR costruiscono con la versione Node predefinita di Cloudflare e non provano la build di produzione. È stato così fino al 06/10/2026.
+> Le variabili del pannello valgono per ambiente. Se `NODE_VERSION` manca in Preview, le anteprime delle PR costruiscono con la versione Node predefinita di Cloudflare e non provano la build di produzione.
 
-> Controllare nel pannello che l'output directory sia davvero `export`. Fino al 10/09/2026 non lo era: Cloudflare pubblicava la radice del repo, e dal sito si raggiungevano `package.json`, `scripts/`, `reports/`, `CHANGELOG.md` e l'audit SEO. Un segno per riconoscerlo: se i JS in produzione hanno lo stesso numero di righe dei sorgenti, non sono passati dall'export.
+> Controllare che l'output directory sia davvero `export`. Un segno per riconoscerlo: se i JS in produzione hanno lo stesso numero di righe dei sorgenti, non sono passati dall'export.
 
 ---
 
@@ -93,14 +93,7 @@ Parametri essenziali della build automatica:
 
 La wiki di GitHub è una copia di `docs/wiki/`. A ogni push su `main` che tocca quella cartella, il workflow `Sync Wiki` copia i file nel repository della wiki.
 
-| Parametro | Valore |
-|---|---|
-| Secret | `WIKI_SYNC_TOKEN` |
-| Tipo | personal access token classico |
-| Scope | `public_repo` |
-| Scadenza | 05/01/2027 |
-
-> Il token scade. Da quel giorno `Sync Wiki` fallisce finché il token non viene rigenerato e salvato di nuovo nel secret. Fino al 07/10/2026 aveva anche gli scope `repo` e `workflow`, che alla sincronizzazione non servono.
+Il workflow si può lanciare anche a mano da Actions.
 
 ---
 

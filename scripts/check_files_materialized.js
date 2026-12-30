@@ -2,13 +2,10 @@
 // Verifica che ogni file tracciato da git sia davvero sul disco, prima che
 // npm run verify cominci a fidarsene.
 //
-// Il repo vive in iCloud Drive, e iCloud sfratta i file lasciando segnaposti:
-// la dimensione dichiarata resta quella vera, ma leggerli restituisce zero
-// byte. Il 9 settembre 2026 e' successo a prepublish-check.sh: girava in un
-// istante, non stampava niente e usciva 0, e npm run verify risultava verde
-// senza aver eseguito un solo controllo. Un controllo che non parte esce 0
-// esattamente come uno che passa: per questo il sintomo si cerca qui, in testa
-// alla catena, invece di sperare che ogni script se ne accorga da solo.
+// Su un disco sincronizzato un file puo' restare come segnaposto: la dimensione
+// dichiarata e' quella vera, ma leggerlo restituisce zero byte. Un controllo che
+// non parte esce 0 esattamente come uno che passa: per questo il sintomo si
+// cerca qui, in testa alla catena.
 //
 // Il segno e' la differenza fra quanto dichiara stat() e quanto si riesce a
 // leggere. Non si usa il flag "dataless" del filesystem: Node non lo espone, e
@@ -73,7 +70,7 @@ function main() {
   const problemi = trovaSegnaposto(files, dimensioneSuDisco, byteLetti);
 
   if (problemi.length) {
-    console.error(`[ERROR] ${problemi.length} file tracciati non sono davvero sul disco (segnaposto iCloud?):`);
+    console.error(`[ERROR] ${problemi.length} file tracciati non sono davvero sul disco (segnaposto?):`);
     problemi.slice(0, 20).forEach(function (p) {
       console.error(`  ${p.file}: ${p.attesa} byte dichiarati, ${p.letti} letti`);
     });

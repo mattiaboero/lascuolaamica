@@ -1,16 +1,3 @@
-# Block vault paths erroneously deployed in v4.10.0 (BUG-FIX-008 cleanup)
-/00-Dashboard.md /404.html 404!
-/01-Progetto/* /404.html 404!
-/02-Release/* /404.html 404!
-/03-Task/* /404.html 404!
-/04-Reference/* /404.html 404!
-/05-Workflow/* /404.html 404!
-/06-Materie/* /404.html 404!
-/07-Dataset/* /404.html 404!
-/08-Bug-tracking/* /404.html 404!
-/09-Note-volanti/* /404.html 404!
-/templates/* /404.html 404!
-
 /index.html / 301
 /matematica.html /matematica 301
 /inglese.html /inglese 301
@@ -36,8 +23,7 @@
 /guida-compiti.html /guida-compiti 301
 /ai-info.html /ai-info 301
 /accessibilita.html /accessibilita 301
-# Pagina Satispay tolta nella 4.22.22 (niente piu' donazioni): dritti su
-# /supporta, senza passare dall'URL pulito.
+# Pagina non piu' attiva: dritti su /supporta, senza passare dall'URL pulito.
 /supporto-satispay /supporta 301
 /supporto-satispay/ /supporta 301
 /supporto-satispay.html /supporta 301

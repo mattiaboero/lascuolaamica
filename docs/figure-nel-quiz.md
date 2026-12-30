@@ -59,14 +59,14 @@ Senza `figure` la domanda è identica a prima. Le domande bonus (`bonus: true`) 
 - Tratti principali spessi almeno 3 unità, colori come sopra.
 - Il file comincia con `<svg` (niente prologo XML) e ha un `id` sugli elementi che portano la risposta (`lancetta-ore`, `lancetta-minuti`, `lato-1`, `lato-2`, `angolo-A`, `linea-B`, ...): servono a verificare la figura.
 - Le coordinate si calcolano, non si stimano. Nel pilota uno script usa e getta ha generato gli SVG, e un secondo script, senza usare i parametri del primo, ha riletto dai file le coordinate (angolo delle lancette, lati del goniometro, pallini, comandi dei tracciati) e ricavato la risposta di ogni domanda.
-- Eccezione: le figure della 1ª. Sono tante (circa 150 previste) e ripetono pochi modelli, quindi generatore e verificatore restano nel repo: `scripts/figure_classe_prima.py` e `scripts/verifica_figure_classe_prima.py` (vedi `docs/classe-prima.md`, P3). Le regole di questa pagina valgono lo stesso, e il verificatore le controlla.
+- Eccezione: le figure della 1ª. Sono tante (circa 150 previste) e ripetono pochi modelli, quindi generatore e verificatore restano nel repo: `scripts/figure_classe_prima.py` e `scripts/verifica_figure_classe_prima.py`. Le regole di questa pagina valgono lo stesso, e il verificatore le controlla.
 
 ## Aggiungere una domanda con figura
 
 1. Disegna l'SVG seguendo le regole sopra e aggiungilo a git.
 2. Nello shard JSONL aggiungi i due campi alla riga: `"figure":"orologio-4-30","figureAlt":"Un orologio con le lancette: ..."`. `ingest_generated.py` li porta nel dataset (li valida con la stessa regex e rifiuta la riga se manca `figureAlt`).
 3. Il testo della domanda deve avere senso insieme alla figura ("Che ore segna l'orologio della cucina?") e non deve nominare "la figura sopra" (lint). Stem unici anche fra domande con figure diverse: l'ingest salta un testo già presente, e la firma anti-ripetizione della partita è testo + risposta.
-4. Il resto della sequenza è quella di `docs/prompt-generazione-matematica.md` (ingest una volta, `sync_question_counts.py`, controlli).
+4. Il resto della sequenza è quella di `docs/wiki/Contenuti-e-Domande.md` (ingest una volta, `sync_question_counts.py`, controlli).
 5. Guarda la domanda nel browser a 375px e a 1280px prima del commit.
 
 ## Cose imparate in F9 (26 figure, 40 domande)

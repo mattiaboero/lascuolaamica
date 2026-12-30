@@ -26,8 +26,7 @@ PAGINA = Path(__file__).resolve().parents[1] / 'tabelline.html'
 MARCATORI = re.compile(r'(<!-- TABELLINE-11-100:INIZIO[^>]*-->\n)(.*?)( *<!-- TABELLINE-11-100:FINE -->)', re.S)
 RIENTRO = '      '
 
-# Prima tornata (28/10/2026): le tabelline con almeno 30 impressioni in Search
-# Console dal 29/9 al 26/10. In ordine crescente.
+# Le tabelline con una pagina propria, in ordine crescente.
 PAGINE_SINGOLE = (14, 16, 17, 20, 22, 23, 24, 26, 27, 28, 29, 32, 34, 35, 36,
                   42, 43, 45, 48, 52, 54, 56, 60, 64, 72)
 

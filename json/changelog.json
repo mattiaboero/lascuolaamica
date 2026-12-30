@@ -1,9 +1,10 @@
 [
  {
-  "date": "30 dicembre 2026 · Release 4.35.7",
+  "date": "30 dicembre 2026 · Release 4.35.8",
   "items": [
    "In home, nelle materie e nei giochi i testi per i grandi sono più facili da leggere: le scritte sono più grandi e occupano tutto il riquadro.",
-   "Dalla pagina di inglese e da «Per insegnanti» si arriva a Maple Farm, il gioco di inglese dalla 2ª alla 5ª."
+   "Dalla pagina di inglese e da «Per insegnanti» si arriva a Maple Farm, il gioco di inglese dalla 2ª alla 5ª.",
+   "Lavori interni: documentazione del progetto più corta, limitata a quello che serve per usare e modificare il sito."
   ]
  },
  {
@@ -468,7 +469,7 @@
  {
   "date": "5 settembre 2026 · Release 4.12.34 – 4.12.37",
   "items": [
-   "Nuova pagina dedicata alle tabelline dal 2 al 10, con la tabella completa, i video del canale YouTube Cecilia e il Papà Mattone e il collegamento diretto ai quiz. Ha una card sua in home, subito dopo Cervellino Spacca-Muri, e dal link ai quiz la pagina di matematica si apre con l'argomento già selezionato.",
+   "Nuova pagina dedicata alle tabelline dal 2 al 10, con la tabella completa, i video del canale YouTube e il collegamento diretto ai quiz. Ha una card sua in home, subito dopo Cervellino Spacca-Muri, e dal link ai quiz la pagina di matematica si apre con l'argomento già selezionato.",
    "Il livello «Campione» di inglese era bloccato per tutte le classi, perché nessuna domanda corrispondeva ai suoi filtri: ora è giocabile con 96 domande.",
    "La sessione «Ripassa i tuoi errori» non si blocca più sull'ultima domanda: arriva in fondo, mostra il risultato e salva il punteggio come una partita normale. Il contatore in alto mostra il numero reale di domande da rivedere invece di /10.",
    "Risolto: uscire dal gioco subito dopo l'ultima risposta, per tempo scaduto o aprendo la classifica, riportava dentro la schermata del bonus la partita appena lasciata."

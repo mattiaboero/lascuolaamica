@@ -209,8 +209,8 @@ def main():
         if t:
             c['tex_credito'] = t['credito']
             c['tex_tipo'] = t.get('tipo')
-        # Il Sole si disegna giallo-arancione (scelta di Mattia, 16/10/2026: come
-        # la miniatura del menu). La scheda dice che la sua luce e' bianca e che
+        # Il Sole si disegna giallo-arancione (come la
+        # miniatura del menu). La scheda dice che la sua luce e' bianca e che
         # il giallo e' un effetto dell'aria (NASA Space Place, "What color is the
         # Sun?"). Il colore qui serve solo alle miniature senza mappa.
         if d['tipo'] == 'stella':
@@ -233,8 +233,7 @@ def main():
                       'scheda': {'id': 'sgr-a', 'nome': 'Sagittarius A*', 'raggio_medio_km': r_km,
                                  'descrizione': bn['testo'], 'fonti': bn.get('fonti', [])}})
 
-    # Sonde Voyager (docs/sistema-solare/voyager.json, rivisto in
-    # revisione-voyager.json): corpi senza orbita, con la traiettoria vera che
+    # Sonde Voyager (docs/sistema-solare/voyager.json): corpi senza orbita, con la traiettoria vera che
     # la pagina scarica a parte. Scia bianca per Voyager 1, azzurra per Voyager 2.
     voy = carica('voyager.json')
     film = None

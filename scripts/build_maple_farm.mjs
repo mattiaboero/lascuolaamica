@@ -3,7 +3,7 @@
 // I sorgenti del progetto non cambiano: le differenze della versione del sito
 // stanno qui e il build si ferma se un pezzo atteso non c'e' piu'.
 //
-// Uso: node scripts/build_maple_farm.mjs "/Volumes/SSD 2TB/videogioco inglese/upload"
+// Uso: node scripts/build_maple_farm.mjs <cartella-del-progetto>
 // Servono cwebp, ffmpeg, Python 3 con NumPy, fontTools e brotli.
 //
 // Differenze dal progetto:
@@ -14,8 +14,7 @@
 // - sul telefono testo da 12 px in su e pulsanti da 44x44 px;
 // - contrasto dei pulsanti verdi e nomi accessibili uguali al testo visibile;
 // - immagini in WebP (da 7,6 a 2,2 MB) e font in WOFF2;
-// - effetti sonori sintetizzati da suoni_maple_farm.py: quelli del progetto sono di
-//   Epidemic Sound e la licenza per un gioco sul web non risulta verificata;
+// - effetti sonori sintetizzati da suoni_maple_farm.py;
 // - nella guida per adulti niente riferimento al D.M. 221/2025: il confronto con le
 //   nuove Indicazioni non e' ancora stato fatto.
 // og-image.png e' una schermata del gioco e non la tocca il build.

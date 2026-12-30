@@ -6,20 +6,12 @@
 // separati, cosi' la pagina regge script-src 'self' e font-src 'self'.
 // Stessa architettura di cellula-umana/ (scripts/build_cellula_umana.mjs).
 //
-// Uso:
-//   node scripts/build_atlante_3d.mjs colosseo "/Volumes/SSD 2TB/COLOSSEO"
-//   NODE_PATH="/Volumes/SSD 2TB/COLOSSEO/node_modules" \
-//     node scripts/build_atlante_3d.mjs piramide "/Volumes/SSD 2TB/PIRAMIDE"
-//   node scripts/build_atlante_3d.mjs fiore "/Volumes/SSD 2TB/FIORI/Sorgenti"
-// Il progetto della piramide non ha node_modules: usa three 0.185.1, la stessa
-// versione del Colosseo, quindi basta NODE_PATH. Per il fiore serve prima
-// `npm install` nella cartella Sorgenti (three 0.186.1, Nunito e Fredoka).
-//   node scripts/build_atlante_3d.mjs everest "/Volumes/SSD 2TB/EVEREST"
-//   NODE_PATH="/Volumes/SSD 2TB/EVEREST/node_modules" \
-//     node scripts/build_atlante_3d.mjs eiffel "/Volumes/SSD 2TB/TOUR EIFFEL WEB"
-// Everest vuole `npm install` nella sua cartella; la Tour Eiffel non ha
-// node_modules e usa lo stesso three 0.185.1 di Everest. Per le anteprime
-// delle immagini della Tour Eiffel serve ImageMagick (`magick`).
+// Uso: node scripts/build_atlante_3d.mjs <atlante> <cartella-del-progetto>
+// Atlanti: colosseo, piramide, fiore, everest, eiffel.
+// Piramide ed eiffel non hanno node_modules: serve NODE_PATH verso una cartella
+// con three 0.185.1. Per fiore (three 0.186.1, Nunito e Fredoka) ed everest prima
+// `npm install` nella cartella del progetto. Le anteprime delle immagini di
+// eiffel vogliono ImageMagick (`magick`).
 import { build } from 'esbuild';
 import { deflateSync, inflateSync } from 'node:zlib';
 import { readFile, writeFile, copyFile, mkdir } from 'node:fs/promises';
@@ -136,8 +128,8 @@ const PROGETTI = {
     // Il fiore non ha un pannello vuoto per il testo statico: va nella finestra
     // (chiusa) che l'app riempie a ogni apertura.
     contenitore: '<div id="modalContent"></div>',
-    // La guida chiude con il libro di scienze e gli appunti da cui e' nato il
-    // progetto e con quattro link esterni: sul sito la sezione non c'e'.
+    // La guida del progetto chiude con quattro link esterni: sul sito la
+    // sezione non c'e'.
     // Ascolta usa la stessa voce del sito (js/shared/voce.js): solo voci
     // installate, e senza il pulsante non si vede. Il progetto ripiega sulla
     // prima voce italiana, anche di rete.
@@ -148,7 +140,7 @@ const PROGETTI = {
           const src = await readFile(args.path, 'utf8');
           const sezione = /\n<h3>Da dove viene la lezione<\/h3>[\s\S]*?<\/ul>/;
           const trovata = src.match(sezione)?.[0] || '';
-          if (!trovata.includes('libro di scienze') || (trovata.match(/<li>/g) || []).length !== 4) {
+          if ((trovata.match(/<li>/g) || []).length !== 4) {
             throw new Error('src/app.js: sezione «Da dove viene la lezione» cambiata');
           }
           let app = src.replace(sezione, '');
