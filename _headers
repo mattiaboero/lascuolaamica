@@ -13,9 +13,7 @@
 # nessun valore statico puo' corrispondere. E comunque il sito promette ai
 # genitori che non usa strumenti di analisi o tracciamento.
 #
-# Va spento. E' spento dal 06/10/2026: sul piano gratuito il pannello non ha
-# l'interruttore, l'API si' (bot_management della zona, campo enable_js a false).
-# Spegnere Bot Fight Mode non basta.
+# Va spento nelle impostazioni della zona.
 
 # Cloudflare Pages aggiunge Access-Control-Allow-Origin: * a ogni risposta
 # (c'e' anche su lascuolaamica.pages.dev). Il sito non chiede niente da altre

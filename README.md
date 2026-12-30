@@ -183,7 +183,7 @@ Incatena i controlli che devono passare prima di ogni pubblicazione:
 
 | comando | che cosa verifica |
 |---|---|
-| `check:materialized` | che ogni file tracciato sia davvero sul disco (il repo vive in iCloud) |
+| `check:materialized` | che ogni file tracciato sia davvero sul disco |
 | `lint:js` / `lint:css` | ESLint e Stylelint |
 | `audit:json` | integrità e schema dei dataset |
 | `lint:content` | 93 regole su testo, opzioni e spiegazioni delle domande |
@@ -224,7 +224,7 @@ bash scripts/export_backup_outside_repo.sh "/percorso/assoluto/export-backup"
 - Build output directory: `export`
 - Variabile d'ambiente `NODE_VERSION`: `24` (o superiore, come in `engines`), impostata sia in Production sia in Preview
 
-Se l'output directory non è `export`, Cloudflare pubblica la radice del repo: è successo fino al 10/09/2026, con `scripts/`, `reports/` e `package.json` raggiungibili dal sito.
+L'output directory deve essere `export`: con un altro valore verrebbe pubblicata la radice del repo.
 - Regole di sicurezza e instradamento gestite nella configurazione di hosting del progetto
 
 ---

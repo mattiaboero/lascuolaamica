@@ -1,4 +1,4 @@
-// «Ascolta»: lettura ad alta voce di domanda, risposte ed esito (docs/classe-prima.md).
+// «Ascolta»: lettura ad alta voce di domanda, risposte ed esito.
 // subject-quiz-core.js lo carica prima di se' e chiama SA.quizAscolta con i suoi
 // helper. Classe scelta ed esito dell'ultima risposta cambiano durante la
 // partita: arrivano come funzioni e si leggono al momento della chiamata.
@@ -10,7 +10,7 @@
   SA.quizAscolta = function creaAscolta({ cursorKey, storageGet, storageSet, debugWarn, $, getSelectedClass, getUltimoEsito }) {
     const CURSOR_KEY = cursorKey;
 
-    // ---- Ascolta: lettura ad alta voce (docs/classe-prima.md) ----
+    // ---- Ascolta: lettura ad alta voce ----
     // Solo voci locali, tramite SA.voice di shared.js: quelle remote mandano il
     // testo a un server, e questo e' un sito per bambini. Senza voce italiana
     // locale il bottone resta nascosto. Si parla solo dopo un tocco esplicito

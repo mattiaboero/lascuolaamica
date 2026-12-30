@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Scrive una pagina per ogni tabellina di PAGINE_SINGOLE (build_tabelline.py).
 
-Le query di Search Console sono quasi tutte «tabellina del N», e /tabelline,
-che si chiama «Tabelline da 1 a 100», non prende clic (CTR 0,2% a ottobre
-2026). Ogni pagina risponde a una sola domanda: tabella da × 1 a × 20 e tre o
+Ogni pagina risponde a una sola domanda: tabella da × 1 a × 20 e tre o
 quattro trucchi per farla a mente, con gli esempi calcolati qui.
 
 Scrive tabellina-del-<N>.html nella radice e, in llms.txt, la riga che
@@ -45,11 +43,7 @@ def elenco(n: int, da_k: int, a_k: int) -> str:
     return ', '.join(str(n * k) for k in range(da_k, a_k + 1))
 
 
-# Prova di dicembre 2026: su queste pagine, le cinque con piu' impressioni in
-# Search Console, una sezione di esercizi e titoli che la nominano. Chi cerca
-# «tabellina del 16» legge la risposta su Google e non clicca (CTR 0,1-0,2%):
-# gli esercizi sono cio' che il risultato di Google non da'. Si confrontano i
-# clic con le altre pagine dopo quattro settimane, poi si estende o si toglie.
+# Pagine con una sezione di esercizi, nominata anche nel titolo.
 PROVA_ESERCIZI = (16, 17, 22, 28, 48)
 
 

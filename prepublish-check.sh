@@ -173,9 +173,9 @@ check_no_secret_leak() {
   # Guarda solo i file tracciati da git: sono quelli che finiscono su GitHub,
   # dove il repo e' pubblico. I file locali ignorati non riguardano nessuno.
   #
-  # Due famiglie di pattern, entrambe nate da cose viste davvero nel repo:
-  # - path della macchina di chi lavora (/Users/<nome>, /home/<nome>, C:\Users\):
-  #   un report SEO ne aveva uno, e rivela username e struttura del disco;
+  # Due famiglie di pattern:
+  # - path della macchina di chi lavora (/Users/<nome>, /home/<nome>,
+  #   /Volumes/<disco>, C:\Users\): rivelano username e struttura del disco;
   # - forme note di chiavi e token. Non tutte le chiavi hanno una forma
   #   riconoscibile, quindi questo controllo alza il costo di una svista, non
   #   e' una garanzia: una chiave senza prefisso passa lo stesso.
@@ -188,7 +188,7 @@ check_no_secret_leak() {
   fi
 
   local percorsi chiavi findings
-  percorsi='(/Users/|/home/)[A-Za-z0-9_-][A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+'
+  percorsi='(/Users/|/home/|/Volumes/)[A-Za-z0-9_-][A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+'
   chiavi='AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
 
   findings=$(git ls-files -z | xargs -0 grep -InE "$percorsi|$chiavi" || true)

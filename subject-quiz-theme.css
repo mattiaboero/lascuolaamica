@@ -1233,7 +1233,7 @@ html:has(#screenStart.active) {
   margin-bottom: 16px;
 }
 
-/* Ascolta (lettura ad alta voce, docs/classe-prima.md): eredita colori e
+/* Ascolta (lettura ad alta voce): eredita colori e
    variante Okabe da .icon-btn. Lo stato attivo e' un anello in currentColor,
    quindi nessun colore nuovo. */
 .speak-btn {
@@ -1270,7 +1270,7 @@ html[data-classe="1"] .speak-btn {
   margin-bottom: 8px;
 }
 
-/* Classe 1ª in gioco (docs/classe-prima.md, P4): domanda e figura nella prima
+/* Classe 1ª in gioco: domanda e figura nella prima
    schermata di un telefono, sopra il footer fisso. Si toglie cio' che a 6 anni
    non serve durante la partita (briciole, sottotitolo, riga «Domanda 1 di 10»,
    che resta per lo screen reader; i pallini mostrano gia' il progresso) e si
@@ -1343,7 +1343,7 @@ html[data-classe="1"][data-screen="screenGame"] .progress-dots {
   }
 }
 
-/* A 360x740 (misurato, docs/classe-prima.md) il fondo della figura tocca il
+/* A 360x740 (misurato) il fondo della figura tocca il
    footer fisso per poche domande: stringe ulteriormente pallini e margini
    sopra la card, misure soltanto, nessun colore. */
 @media (max-width: 379px) {
@@ -2929,7 +2929,7 @@ html:not([data-palette="okabe-ito"]) body.subject-problemi .title {
   color: #a04f20;
 }
 
-/* Voce 8 dell'audit SEO dell'11/09: a 1350x940 la barra fissa in fondo copre i
+/* A 1350x940 la barra fissa in fondo copre i
    pulsanti «Gioca» delle card (4 su 11, misurato). Su desktop la barra non
    serve - i link stanno in fondo alla pagina come ovunque - quindi da 900px in
    su il footer torna nel flusso e lo spazio riservato sparisce. Sotto i 900px
@@ -2960,7 +2960,7 @@ html:not([data-palette="okabe-ito"]) body.subject-problemi .title {
   }
 }
 
-/* Voce 15 dell'audit: su un telefono la scelta della classe finiva sotto la
+/* Su un telefono la scelta della classe finiva sotto la
    piega (a 375x812 i bottoni partivano oltre gli 812px), dopo sei righe di
    istruzioni. Le tre righe sulle regole della partita - numero di domande,
    punti, bonus - restano su schermo largo e nella FAQ, ma sotto i 600px non

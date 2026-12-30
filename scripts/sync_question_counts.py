@@ -13,7 +13,7 @@ fonte: `--check` lo verifica in prepublish, senza argomenti riscrive.
 Si contano solo le classi che la pagina della materia mostra (`classes` in
 `js/<materia>-page.js`, altrimenti 2-5 come `subject-quiz-core.js`). Le domande
 di 1ª restano fuori finche' la 1ª e' nascosta, ed entrano da sole quando la
-pagina la accende (docs/classe-prima.md).
+pagina la accende.
 """
 
 from __future__ import annotations

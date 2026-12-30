@@ -18,7 +18,7 @@
 
     // Creare l'AudioContext costa 150-250 ms la prima volta (avvio del servizio
     // audio del browser). Fatto al primo clic su una risposta, finiva tutto
-    // nell'INP di quel clic (audit SEO del 15/12/2026). Lo creiamo quando il
+    // nell'INP di quel clic. Lo creiamo quando il
     // browser è libero, dopo «Inizia!»: il bambino sta ancora leggendo la
     // domanda. Safari lo crea sospeso perché è fuori da un gesto: note() lo
     // riprende al clic, e resume() non blocca.

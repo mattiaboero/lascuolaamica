@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica indipendente delle figure di 1ª (docs/classe-prima.md, P3).
+"""Verifica indipendente delle figure di 1ª.
 
 Non importa il generatore e non legge i parametri dall'id: rilegge ogni
 assets/figure/c1-*.svg, ricava i fatti solo dalla geometria (quante forme e di

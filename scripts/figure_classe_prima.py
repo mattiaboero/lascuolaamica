@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure SVG per le domande di matematica di 1ª (docs/classe-prima.md, P3).
+"""Figure SVG per le domande di matematica di 1ª.
 
 L'id della figura contiene tutti i parametri: il generatore costruisce il
 disegno leggendo solo l'id. Stesso id, stesso file, byte per byte.

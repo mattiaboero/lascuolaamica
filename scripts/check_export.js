@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 // Verifica la cartella che Cloudflare pubblica (export/ di default).
 //
-// Due modi di sbagliare un export, entrambi gia' capitati a questo progetto:
+// Due modi di sbagliare un export:
 // dimenticare un file che il sito usa (pagina rotta, service worker che non si
-// installa) oppure pubblicare qualcosa di interno — nella v4.10.0 finirono
-// online le cartelle di un vault di appunti, e fino al 10/09/2026 erano online
-// scripts/, reports/, package.json e l'audit SEO con i dati di Search Console.
+// installa) oppure pubblicare qualcosa di interno.
 // Qui si controllano entrambe le direzioni, e i dataset.
 //
 // Uso: node scripts/check_export.js [cartella]
@@ -72,8 +70,7 @@ for (const m of sitemap.matchAll(/<loc>https:\/\/lascuolaamica\.it([^<]*)<\/loc>
 }
 
 // ------------------------------------------------------------ 4b. llms.txt
-// Ogni URL della sitemap deve comparire anche in llms.txt (G1 dell'audit SEO
-// dell'11/09/2026: 8 pagine su 22 mancavano e i crawler AI le ignoravano).
+// Ogni URL della sitemap deve comparire anche in llms.txt.
 const llms = fs.readFileSync(path.join(DST, 'llms.txt'), 'utf8');
 for (const m of sitemap.matchAll(/<loc>https:\/\/lascuolaamica\.it([^<]*)<\/loc>/g)) {
   const url = 'https://lascuolaamica.it' + (m[1] || '/').replace(/\/$/, '');

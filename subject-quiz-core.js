@@ -26,7 +26,7 @@
   //   3. Flow completamente diverso? → uno dei 3 hook autorizzati.
   //   4. Nessuna di sopra? → resta in page-side (pre/post processing).
   //
-  // Riferimento completo: docs/archive/refactor-quiz-engine-2026/extension-contract.md
+  // Riferimento completo: docs/wiki/Architettura.md
   // =========================================================================
 
   const SA = window.SA = window.SA || {};

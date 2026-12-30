@@ -1,12 +1,7 @@
 #!/usr/bin/env node
-// Revisione di qualita' delle domande (docs/PIANO-REVISIONE-DOMANDE.md).
-//
-// Il 07/10/2026 Mattia ha trovato in produzione «Non ho ___ soldi» con risposta
-// «nessun» e due domande sugli angoli che non capiva nemmeno un adulto. Le
-// revisioni fatte fin li' guardavano refusi e numeri, a campione, e chi
-// scriveva approvava. Qui ogni domanda attiva passa da due lettori diversi:
-// uno risponde senza conoscere la soluzione, l'altro applica la rubrica. Il
-// confronto lo fa questo script, non un modello.
+// Revisione di qualita' delle domande. Ogni domanda attiva passa da due lettori
+// diversi: uno risponde senza conoscere la soluzione, l'altro applica la
+// rubrica. Il confronto lo fa questo script.
 //
 // Il registro lega il verdetto all'impronta del testo: se la domanda cambia
 // anche di una virgola il verdetto decade.

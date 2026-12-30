@@ -97,7 +97,7 @@ Questa scelta non è per semplicità: è per controllabilità. Ogni file che arr
 - Stato attuale: `0/3` consumati
 - Config field passivi: illimitati
 - Vietato nel core: `if (cfg.subject === ...)`
-- Riferimento: [docs/archive/refactor-quiz-engine-2026/extension-contract.md](../archive/refactor-quiz-engine-2026/extension-contract.md)
+- Riferimento: il commento «Extension Contract» in `subject-quiz-core.js`
 
 ## Algoritmo di selezione domande
 
@@ -170,7 +170,6 @@ Riferimento storico: `CHANGELOG.md` release 4.11.0 e 4.12.0.
 - **Dati con fonte, generati.** `docs/sistema-solare/*.json` (ogni valore con URL e note, rivisti da revisori indipendenti) → `scripts/build_sistema_solare.py` → `js/sistema-solare-dati.json` e `assets/sistema-solare/voyager-traiettorie-v1.json`. Lo stesso script scrive in `sistema-solare.html`, fra i marcatori `SCHEDE` e `FAQ-JSONLD`, le schede di tutti i corpi, le FAQ (testo e `FAQPage` identici, da `faq.json`) e i crediti delle immagini: la pagina si legge anche senza JavaScript e dai crawler. Non si modificano a mano.
 - **Asset pesanti fuori dal precache.** Mappe (`assets/sistema-solare/*.webp` 2048×1024 e `basse/` 512×256), modelli (`*.bin`) e audio si scaricano quando servono; mappe e modelli finiscono nella cache stabile del Service Worker (`bin` è fra le estensioni stabili). `/assets/*` è immutabile: un file corretto cambia nome.
 - **Controlli:** `npm run check:sistema-solare` (build `--check` e `scripts/check_sistema_solare.js`: posizioni note, leggi di Keplero, coerenza fisica delle schede). È in `verify` e in `prepublish-check.sh`.
-- **Revisione e SEO:** `docs/sistema-solare/REVISIONE.md` (guida per fisico e bambini) e `docs/sistema-solare/AUDIT-SEO.md`.
 
 ## Dati
 
@@ -224,7 +223,7 @@ Tutto nella memoria locale del browser, tutto locale, niente server:
 - **Materie già aperte al cambio di versione** — `refetchOpenedJson` legge dalle cache vecchie quali file `json/` c'erano (anche nelle cartelle per classe) e li riscarica nella cache nuova; chi aveva il file intero di prima (`json/<materia>.json`, fino alla 4.25.0) riceve tutte le classi e il bonus di quella materia, all'install e di nuovo all'activate (tetto di 5 s). Riscarica, non copia; se un file non arriva resta fuori dall'offline fino alla prossima apertura con la rete. Controllo: `scripts/check_sw_opened_json.js`
 - **Solo le cache della versione corrente** — `cacheFirst` e i ripieghi offline cercano con `matchCurrent`, cioè solo in `KEEP_CACHE_NAMES`. `caches.match(request)` senza nome guarda tutte le cache dalla più vecchia: se ne resta una di una versione precedente risponde lei. Non usarlo in `sw.js`
 - **Pulizia anche fuori da activate** — su Safari, se l'app viene chiusa con un aggiornamento in attesa, alla riapertura il worker nuovo è attivo ma la pulizia di `activate` non c'è stata. All'install `rememberOlderCaches` annota le cache che esistevano già; alla prima richiesta servita `dropOlderCachesOnce` riporta le materie aperte e cancella solo quelle. Non si cancella «tutto ciò che non è mio» fuori da `activate`: un worker attivo toglierebbe la cache di una versione più nuova ancora in attesa
-- **Pagine HTML fuori dal precache** — alla prima installazione l'unica pagina scaricata è `/`; ai cambi di versione nessuna, se una cache vecchia ha già `/` (altrimenti `/` e basta). `ensureHome` garantisce `/` nella cache nuova anche se la copia manca. Precachate erano 25 richieste di pagina a ogni install e a ogni versione, che Cloudflare contava come visualizzazioni (circa 13 per visita). Una pagina entra in cache quando viene aperta (`networkFirstWithFallback`); al cambio di versione `carryVisitedHtml` copia le pagine HTML dalle cache vecchie alla nuova con `cache.match` e `cache.put`, senza rete, in `activate` e in `dropOlderCachesOnce`. CSS e JS delle pagine restano in precache. `check_sw_precache.js` blocca una pagina della sitemap rimessa in precache
+- **Pagine HTML fuori dal precache** — alla prima installazione l'unica pagina scaricata è `/`; ai cambi di versione nessuna, se una cache vecchia ha già `/` (altrimenti `/` e basta). `ensureHome` garantisce `/` nella cache nuova anche se la copia manca. Precachate erano 25 richieste di pagina a ogni install e a ogni versione. Una pagina entra in cache quando viene aperta (`networkFirstWithFallback`); al cambio di versione `carryVisitedHtml` copia le pagine HTML dalle cache vecchie alla nuova con `cache.match` e `cache.put`, senza rete, in `activate` e in `dropOlderCachesOnce`. CSS e JS delle pagine restano in precache. `check_sw_precache.js` blocca una pagina della sitemap rimessa in precache
 - **Fallback offline**: una pagina già visitata si apre dalla cache; una mai visitata ripiega sulla home
 - Strategie differenziate per contenuti statici e dati quiz
 

@@ -1,5 +1,5 @@
 {
- "nota": "Domande frequenti della pagina /sistema-solare. Testo visibile e FAQPage in JSON-LD si generano da qui (scripts/build_sistema_solare.py): restano identici. Ogni numero viene dalle schede della pagina, con la fonte indicata; i numeri che cambiano nel tempo hanno la data. Da far rileggere al fisico insieme alle schede.",
+ "nota": "Domande frequenti della pagina /sistema-solare. Testo visibile e FAQPage in JSON-LD si generano da qui (scripts/build_sistema_solare.py): restano identici. Ogni numero viene dalle schede della pagina, con la fonte indicata; i numeri che cambiano nel tempo hanno la data.",
  "domande": [
   {
    "domanda": "Quanti pianeti ci sono nel Sistema Solare?",

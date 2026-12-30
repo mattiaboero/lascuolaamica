@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-// Verifica che il vecchio handle del canale YouTube non torni nei file
-// pubblicati. Dalla 4.22.20 il canale e' @lascuolaamica: @ceciliaeilpapamattone
-// resta solo nelle voci storiche di CHANGELOG.md, che non viene pubblicato.
+// Verifica che nei file pubblicati l'unico canale YouTube sia @lascuolaamica.
 //
 // Gira in fondo a npm run verify, dopo npm run export, perche' guarda
 // export/: la cartella che Cloudflare pubblica.
@@ -10,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const EXPORT = path.join(__dirname, '..', 'export');
-const VECCHIO = /ceciliaeilpapamattone/i;
+const CANALE = /youtube\.com\/@([\w-]+(?:\.[\w-]+)*)/gi;
 
 function file(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(function (e) {
@@ -24,13 +22,19 @@ if (!fs.existsSync(EXPORT)) {
   process.exit(1);
 }
 
-const trovati = file(EXPORT).filter(function (p) {
-  return !path.basename(p).startsWith('._') && VECCHIO.test(fs.readFileSync(p, 'latin1'));
+let nostri = 0;
+const altri = [];
+file(EXPORT).forEach(function (p) {
+  if (path.basename(p).startsWith('._')) return;
+  for (const m of fs.readFileSync(p, 'latin1').matchAll(CANALE)) {
+    if (m[1].toLowerCase() === 'lascuolaamica') nostri++;
+    else altri.push('  ' + path.relative(EXPORT, p) + ': @' + m[1]);
+  }
 });
 
-if (trovati.length) {
-  console.error('check:export-canale: il vecchio canale @ceciliaeilpapamattone e\' ancora in:');
-  trovati.forEach(function (p) { console.error('  ' + path.relative(EXPORT, p)); });
+if (altri.length || !nostri) {
+  console.error('check:export-canale: ' + (altri.length ? 'canale diverso da @lascuolaamica in:' : 'nessun link al canale in export/'));
+  altri.forEach(function (r) { console.error(r); });
   process.exit(1);
 }
-console.log('check:export-canale: ok, nessun @ceciliaeilpapamattone in export/');
+console.log('check:export-canale: ok, solo @lascuolaamica in export/');

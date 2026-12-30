@@ -55,7 +55,7 @@ def blocco_eleven(nome, descrizione, curiosita):
     return '\n\n'.join(righe)
 
 
-# Solo questi hanno un audio registrato (scelta di Mattia, 16/10/2026): gli
+# Solo questi hanno un audio registrato: gli
 # altri corpi usano la voce del browser.
 CON_AUDIO = ['sole', 'mercurio', 'venere', 'terra', 'luna', 'iss', 'marte', 'fascia-asteroidi',
              'giove', 'saturno', 'urano', 'nettuno', 'fascia-kuiper']
