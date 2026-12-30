@@ -94,19 +94,6 @@
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
 }
 
-.seo-static ul {
-  margin: 0 0 8px;
-  padding-left: 18px;
-}
-
-
-.seo-faq-item p {
-  margin: 6px 0 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  font-weight: 400;
-}
-
 .class-selector-label {
   font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
   color: var(--accent-2);

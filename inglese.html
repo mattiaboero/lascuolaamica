@@ -35,7 +35,7 @@
 <link rel="preload" href="assets/fonts/fredoka-v17-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/nunito-v32-latin-900.woff2" as="font" type="font/woff2" crossorigin>
-<!-- CSS-CRITICO:INIZIO sorgenti=900cd3a2d40e14a9 -->
+<!-- CSS-CRITICO:INIZIO sorgenti=806ab6cfe7d318eb -->
 <style>:root{--ws-cartridge-buff:#fbf4e6;--ws-olive-buff:#f1e6cf;--ws-ivory:#fffdf7;--ws-cinnamon-border:#e7d8be;--ws-slate-black:#2c2a28;--ws-hays-russet:#6e6357;--ws-verdigris:#2f8e86;--ws-hortense-blue:#3c6e9f;--ws-terracotta:#dd6347;--ws-terracotta-ink:#c8553d;--ws-cossack-green:#2e8455;--ws-jasper-red:#c4452f;--ws-yellow-ocher:#c8881a;--ws-maize:#f2c14e;--info-blue:#2d6cdf;--info-blue-rgb:45 108 223;--subj-math-a:#6e57a6;--subj-math-b:#7a61b8;--subj-math-dec:#f2c14e;--subj-ita-a:#b33c4d;--subj-ita-b:#ca374a;--subj-ita-dec:#e0a526;--subj-geo-a:#327249;--subj-geo-b:#417b56;--subj-geo-dec:#3c6e9f;--subj-sto-a:#885d3b;--subj-sto-b:#8f6841;--subj-sto-dec:#c4452f;--subj-sci-a:#23716c;--subj-sci-b:#377a73;--subj-sci-dec:#f2c14e;--subj-eng-a:#2c6a9f;--subj-eng-b:#3774a5;--subj-eng-dec:#dd6347;--subj-prob-a:#a34d20;--subj-prob-b:#b05615;--subj-prob-dec:#2c8c86;--subj-civ-a:#1d7359;--subj-civ-b:#317c63;--subj-civ-dec:#c8881a;--subj-breakout-a:#993377;--subj-breakout-b:#b03b89;--subj-breakout-dec:#2f8e86;--subj-tabelline-a:#96631a;--subj-tabelline-b:#96661a;--subj-tabelline-dec:#2e6fa6;--subj-tabelline-text:#96631a;--subj-bosco-a:#55742f;--subj-bosco-b:#5c7a2e;--subj-bosco-dec:#dd6347;--subj-bosco-text:#55742f;--subj-breakout-text:#993377;--ease-out:cubic-bezier(0.23, 1, 0.32, 1);--radius-md:18px;--radius-lg:28px;--shadow-card:0 14px 34px rgba(44 42 40 / 0.16)}
 *,
 *::before,
@@ -89,30 +89,32 @@ to{transform:translateY(0);opacity:1}}
 .class-selector-label,
 .levels-title{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;color:var(--accent-2);font-size:1rem;margin:4px 0 12px;text-align:center}
 .intro-note{background:linear-gradient(135deg, #ffffff, #eef6ff);border:2px dashed rgba(42, 157, 143, 0.45);border-radius:16px;padding:12px 14px;color:#3c566f;font-weight:800;line-height:1.5;margin:0 0 14px;font-size:0.92rem;text-align:center;box-shadow:0 6px 14px rgba(0, 0, 0, 0.06)}
-.seo-static{width:100%;margin:0;padding:14px 16px;border-radius:16px;border:2px solid rgba(var(--info-blue-rgb) / 0.2);background:linear-gradient(140deg, #ffffff, #f5fbff);box-shadow:0 5px 12px rgba(0, 0, 0, 0.06);position:relative}
-.seo-static :is(p, li){max-width:56ch}
+.seo-static{width:100%;margin:0;padding:clamp(16px, 4vw, 36px);border-radius:16px;border:2px solid rgba(var(--info-blue-rgb) / 0.2);background:linear-gradient(140deg, #ffffff, #f5fbff);box-shadow:0 5px 12px rgba(0, 0, 0, 0.06);position:relative}
+.seo-static :is(p, li){max-width:68ch}
 .seo-static:last-child,
 .related-subjects:last-child{margin-bottom:14px}
 .seo-static .seo-etichetta{display:inline-block;margin:0 0 6px;line-height:inherit;padding:3px 10px;border-radius:999px;background:rgba(var(--info-blue-rgb) / 0.12);color:#2f5b85;font-weight:900;font-size:0.82rem;letter-spacing:0.2px}
-.seo-static h2{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-size:1rem;line-height:1.25;color:var(--accent-2);margin-bottom:8px}
-.seo-static p{font-size:0.9rem;line-height:1.45;color:var(--q-testo-guida);margin:0 0 8px}
-.seo-static ul{margin:0 0 8px 18px;color:var(--q-testo-guida);font-size:0.88rem;line-height:1.4}
-.seo-static li + li{margin-top:4px}
+.seo-static h2{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-size:clamp(1.25rem, 4vw, 1.5rem);line-height:1.25;color:var(--accent-2);margin-bottom:8px}
+.seo-static p{font-size:clamp(1rem, 3.8vw, 1.15rem);line-height:1.6;color:var(--q-testo-guida);margin:0 0 12px}
+.seo-static ul{margin:0 0 14px 18px;color:var(--q-testo-guida);font-size:clamp(1rem, 3.8vw, 1.1rem);line-height:1.5}
+.seo-static li + li{margin-top:8px}
+@media (min-width: 900px){.seo-static ul{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px 36px}
+.seo-static li + li{margin-top:0}}
 .seo-static a,
 .faq-answer a{color:var(--accent-2);font-weight:800;text-underline-offset:2px}
 .seo-faq-item,
 .seo-example-item{border-top:1px solid rgba(var(--info-blue-rgb) / 0.16);padding:0}
 .seo-faq-item summary,
-.seo-example-item summary{padding:12px 0;cursor:pointer;font-weight:800;font-size:0.9rem;color:var(--accent-2);line-height:1.3}
+.seo-example-item summary{padding:12px 0;cursor:pointer;font-weight:800;font-size:clamp(1rem, 3.8vw, 1.1rem);color:var(--accent-2);line-height:1.3}
 .seo-faq-item summary:hover,
 .seo-example-item summary:hover{text-decoration:underline}
 .seo-faq-item p,
-.seo-example-item p{margin:6px 0 0;font-size:0.88rem;line-height:1.45;color:var(--q-testo-guida)}
-.related-subjects{width:100%;margin:0;padding:14px 16px;border-radius:16px;border:2px solid rgba(var(--info-blue-rgb) / 0.18);background:linear-gradient(140deg, #ffffff, #f7fbff);box-shadow:0 5px 12px rgba(0, 0, 0, 0.05)}
-.related-subjects h2{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-size:1rem;color:var(--accent-2);margin:0 0 8px}
+.seo-example-item p{margin:6px 0 0;font-size:clamp(1rem, 3.8vw, 1.15rem);line-height:1.6;color:var(--q-testo-guida)}
+.related-subjects{width:100%;margin:0;padding:clamp(16px, 4vw, 36px);border-radius:16px;border:2px solid rgba(var(--info-blue-rgb) / 0.18);background:linear-gradient(140deg, #ffffff, #f7fbff);box-shadow:0 5px 12px rgba(0, 0, 0, 0.05)}
+.related-subjects h2{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;font-size:clamp(1.25rem, 4vw, 1.5rem);color:var(--accent-2);margin:0 0 8px}
 .related-subjects ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .related-subjects li{margin:0}
-.related-subjects a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:rgba(var(--info-blue-rgb) / 0.1);color:var(--accent-2);font-size:0.88rem;font-weight:800;text-decoration:none;transition:background 0.15s ease}
+.related-subjects a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:rgba(var(--info-blue-rgb) / 0.1);color:var(--accent-2);font-size:1rem;font-weight:800;text-decoration:none;transition:background 0.15s ease}
 .related-subjects a:hover,
 .related-subjects a:focus{background:rgba(var(--info-blue-rgb) / 0.2);text-decoration:underline}
 .class-selector-label{margin-top:4px}
@@ -318,8 +320,6 @@ html:not([data-palette="okabe-ito"]) .btn-replay{box-shadow:0 5px 0 color-mix(in
 .levels-wrap > *{position:relative;z-index:1}
 .levels-title{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;color:var(--accent-2);text-shadow:1px 1px 0 rgba(255, 255, 255, 0.7);font-size:1rem;margin-bottom:12px;text-align:center}
 .intro-note{background:linear-gradient(135deg, #ffffff, #eef6ff);border:2px dashed rgba(23, 163, 136, 0.45);border-radius:16px;padding:12px 14px;color:#3c566f;font-weight:800;line-height:1.5;margin:0 0 14px;font-size:0.92rem;text-align:center;box-shadow:0 6px 14px rgba(0, 0, 0, 0.06)}
-.seo-static ul{margin:0 0 8px;padding-left:18px}
-.seo-faq-item p{margin:6px 0 0;font-size:0.9rem;line-height:1.5;font-weight:400}
 .class-selector-label{font-family:'Fredoka One', 'Fredoka One Fallback', sans-serif;color:var(--accent-2);text-align:center;margin:4px 0 6px;font-size:0.95rem}
 .class-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px;margin:0 0 14px}
 .class-btn{background:linear-gradient(145deg, #ffffff, #f4fbff);border:3px solid rgba(255, 255, 255, 0.9);border-radius:16px;padding:11px 8px;font-family:'Nunito', 'Nunito Fallback', sans-serif;font-weight:900;color:#38556e;text-align:center;cursor:pointer;box-shadow:0 6px 0 rgba(0, 0, 0, 0.14), 0 12px 18px rgba(0, 0, 0, 0.1);transition:transform 0.15s, box-shadow 0.15s, border-color 0.15s}
@@ -471,7 +471,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
     "url": "https://lascuolaamica.it/"
   },
   "datePublished": "2026-04-27",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-30",
   "publisher": {
     "@id": "https://lascuolaamica.it/#organization"
   }
@@ -568,7 +568,7 @@ html:not([data-palette="okabe-ito"]) body.subject-inglese .seo-faq-item summary{
     }
   ],
   "datePublished": "2026-06-28",
-  "dateModified": "2026-12-28"
+  "dateModified": "2026-12-30"
 }
 </script>
 </head>
