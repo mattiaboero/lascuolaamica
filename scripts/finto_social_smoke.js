@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-// Cortile (/cortile), giocato davvero nel browser.
+// Il finto social (/finto-social), giocato davvero nel browser.
 // - Ogni episodio parte e arriva alla fine, sia con la prima sia con l'ultima
-//   scelta di ogni scena. Le strade una per una le percorre check_cortile.js.
+//   scelta di ogni scena. Le strade una per una le percorre check_finto_social.js.
 // - Su ogni schermata: le regole di layout di lib/qa_regole.js e axe WCAG 2.2
 //   AA; nessun errore JS o in console, nessun file mancante, nessuna richiesta
 //   verso altri host.
@@ -13,7 +13,7 @@
 // - A episodio finito il browser ha salvato solo l'elenco dei finiti.
 // - Timer dei genitori in pausa: l'episodio non parte.
 //
-// Uso: node scripts/cortile_smoke.js [--solo id-episodio]   (E2E_BASE_URL come run_e2e.sh)
+// Uso: node scripts/finto_social_smoke.js [--solo id-episodio]   (E2E_BASE_URL come run_e2e.sh)
 
 const fs = require('fs');
 const path = require('path');
@@ -28,16 +28,16 @@ const BASE = (process.env.E2E_BASE_URL || 'http://127.0.0.1:4173').replace(/\/+$
 const AXE = require.resolve('axe-core/axe.min.js');
 const i = process.argv.indexOf('--solo');
 const SOLO = i > 0 ? process.argv[i + 1] : '';
-const CHIAVE = 'scuolaAmica_cortile_v1';
+const CHIAVE = 'scuolaAmica_finto_social_v1';
 const problemi = new Set();
 
 const EPISODI = ['bambini', 'ragazzi', 'genitori', 'nonni'].flatMap((p) =>
-  JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'js', 'cortile', `${p}.json`), 'utf8')).episodi.map((e) => ({ percorso: p, id: e.id })))
+  JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'js', 'finto-social', `${p}.json`), 'utf8')).episodi.map((e) => ({ percorso: p, id: e.id })))
   .filter((e) => !SOLO || e.id === SOLO);
-const ATTESA = 500; // poco piu' di ATTESA_MS in js/cortile.js
+const ATTESA = 500; // poco piu' di ATTESA_MS in js/finto-social.js
 // La prima scena di un episodio con una foto da chiedere, per la prova del repost.
 const EPISODI_CON_PERSONE = ['bambini', 'ragazzi', 'genitori', 'nonni'].flatMap((p) =>
-  JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'js', 'cortile', `${p}.json`), 'utf8')).episodi.flatMap((e) => {
+  JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'js', 'finto-social', `${p}.json`), 'utf8')).episodi.flatMap((e) => {
     const s = e.scene[e.inizio];
     const post = (s.post || []).findIndex((x, n) => x.persone && !(s.scelte || []).some((c) => c.su === n && c.icona === 'repost'));
     return post < 0 ? [] : [{ percorso: p, id: e.id, post }];
@@ -52,7 +52,7 @@ async function apri(browser, opzioni, hash, prima) {
   page.on('response', (r) => { if (r.status() >= 400) problemi.add(`${hash}: HTTP ${r.status()} ${r.url()}`); });
   page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).host !== host) problemi.add(`${hash}: richiesta esterna ${r.url()}`); });
   if (prima) await page.addInitScript(prima);
-  await page.goto(`${BASE}/cortile.html${opzioni.query || ''}${hash}`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/finto-social.html${opzioni.query || ''}${hash}`, { waitUntil: 'networkidle' });
   await page.addScriptTag({ path: AXE });
   return { context, page };
 }
@@ -95,7 +95,7 @@ async function gioca(browser, episodio, modo) {
       await (modo.ultima ? scelte.last() : scelte.first()).click();
     }
     await esamina(page, `${nome} fine`);
-    const salvato = await page.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => /cortile/i.test(k))));
+    const salvato = await page.evaluate(() => JSON.stringify(Object.entries(localStorage).filter(([k]) => /finto_social/i.test(k))));
     if (salvato !== JSON.stringify([[CHIAVE, JSON.stringify([episodio.id])]])) problemi.add(`${nome}: nel browser resta ${salvato}`);
   } catch (e) {
     problemi.add(`${nome}: ${e.message.split('\n')[0]}`);
@@ -108,17 +108,17 @@ async function gioca(browser, episodio, modo) {
 async function comandi(browser) {
   const { context, page } = await apri(browser, { viewport: { width: 390, height: 844 } }, '#bambini/foto-di-leo');
   const focus = () => page.evaluate(() => document.activeElement.className);
-  if (await page.evaluate(() => document.activeElement.id) !== 'cortileTitolo') problemi.add('il focus non arriva al titolo dell\'episodio');
+  if (await page.evaluate(() => document.activeElement.id) !== 'socialTitolo') problemi.add('il focus non arriva al titolo dell\'episodio');
   await page.locator('.skip-link').focus();
   await page.keyboard.press('Enter');
   if (await page.evaluate(() => `${location.hash} ${document.activeElement.id}`) !== '#bambini/foto-di-leo contenuto-principale') problemi.add('«Vai al contenuto» esce dall\'episodio o non sposta il focus');
   await page.waitForTimeout(ATTESA);
   await page.locator('.c-post .c-bandierina').first().click();
-  if (await page.locator('#cortileBandierine').innerText() !== '1 bandierina') problemi.add('la bandierina non si conta');
+  if (await page.locator('#socialBandierine').innerText() !== '1 bandierina') problemi.add('la bandierina non si conta');
   await page.getByRole('button', { name: 'Altro sul post di Leo' }).first().click();
   await esamina(page, 'finestra del post');
   await page.getByRole('button', { name: 'Salva la prova' }).click();
-  if (await page.locator('#cortileProve').innerText() !== 'Prove (1)') problemi.add('la prova non si salva');
+  if (await page.locator('#socialProve').innerText() !== 'Prove (1)') problemi.add('la prova non si salva');
   const aiuto = page.locator('.c-barra .c-aiuto');
   await aiuto.click();
   if (!(await page.locator('dialog.c-finestra[open] a[href="tel:19696"]').count())) problemi.add('nell\'aiuto manca l\'1.96.96');
@@ -144,7 +144,7 @@ async function comandi(browser) {
   await page.getByRole('button', { name: 'Esci dall\'episodio' }).click();
   await page.getByRole('link', { name: /Da riprendere/ }).click();
   await page.waitForSelector('.c-titolo-scena');
-  if (await scena(page) !== titoli[2] || await page.locator('#cortileProve').innerText() !== 'Prove (1)') problemi.add('rientrando l\'episodio non riparte da dove era');
+  if (await scena(page) !== titoli[2] || await page.locator('#socialProve').innerText() !== 'Prove (1)') problemi.add('rientrando l\'episodio non riparte da dove era');
   await context.close();
 
   // Un cuore alla foto di Giada: il riepilogo dice che effetto le ha fatto.
@@ -214,13 +214,13 @@ async function main() {
     await browser.close();
   }
   if (problemi.size) {
-    problemi.forEach((p) => process.stdout.write(`[FAIL] cortile: ${p}\n`));
+    problemi.forEach((p) => process.stdout.write(`[FAIL] finto-social: ${p}\n`));
     process.exit(1);
   }
-  process.stdout.write(`[OK] cortile: ${EPISODI.length} episodi giocati in 3 modi, ${scene} schermate controllate\n`);
+  process.stdout.write(`[OK] finto-social: ${EPISODI.length} episodi giocati in 3 modi, ${scene} schermate controllate\n`);
 }
 
 main().catch((e) => {
-  process.stderr.write(`[FAIL] cortile: ${e.message}\n`);
+  process.stderr.write(`[FAIL] finto-social: ${e.message}\n`);
   process.exit(1);
 });

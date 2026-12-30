@@ -5,12 +5,12 @@
 "figureAlt": ["Tazza", "Pianta", "Ombrello", "Gatto"],
 "amici": ["marta", "andrea", "lucia"],
 "persone": {
- "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Su Cortile da 5 anni"}, {"testo": "48 amici in comune con te"}], "foto": ["orto"]},
- "andrea": {"nome": "Andrea", "volto": "andrea", "utente": "andrea.pedala", "bio": "Papà di Tommaso e padrone di Birba.", "righe": [{"testo": "Su Cortile da 4 anni"}, {"testo": "39 amici in comune con te"}], "foto": ["bici", "cane"]},
- "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Nonna di Ambra e Samuele.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "12 amici in comune con te"}]},
+ "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Qui da 5 anni"}, {"testo": "48 amici in comune con te"}], "foto": ["orto"]},
+ "andrea": {"nome": "Andrea", "volto": "andrea", "utente": "andrea.pedala", "bio": "Papà di Tommaso e padrone di Birba.", "righe": [{"testo": "Qui da 4 anni"}, {"testo": "39 amici in comune con te"}], "foto": ["bici", "cane"]},
+ "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Nonna di Ambra e Samuele.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "12 amici in comune con te"}]},
  "ambra": {"nome": "Ambra, 6 anni", "volto": "ambra"},
- "samuele": {"nome": "Samuele", "volto": "samuele", "utente": "samu.quattordici", "bio": "Portiere.", "righe": [{"testo": "Su Cortile da 1 anno, con il tuo account collegato"}]},
- "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Su Cortile da 3 anni"}]},
+ "samuele": {"nome": "Samuele", "volto": "samuele", "utente": "samu.quattordici", "bio": "Portiere.", "righe": [{"testo": "Qui da 1 anno, con il tuo account collegato"}]},
+ "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Qui da 3 anni"}]},
  "polizia": {"nome": "Polizia Postale", "volto": "stella"}
 },
 "schedeTitolo": "Da leggere: sfide pericolose e gruppi chiusi",
@@ -28,8 +28,8 @@
 "inizio": "foto",
 "parlane": "Quante foto dei tuoi figli può vedere oggi una persona che non conosci? Provate a guardare insieme.",
 "persone": {
- "raccolta": {"nome": "Un cuore per loro", "volto": "nessuno", "utente": "un.cuore.per.loro", "bio": "Aiutaci adesso!", "righe": [{"testo": "Su Cortile da 5 giorni", "segnale": "raccolta"}, {"testo": "Nessun nome di associazione, nessun codice fiscale", "segnale": "raccolta"}, {"testo": "Le donazioni vanno su una carta prepagata", "segnale": "raccolta"}]},
- "ospedale": {"nome": "Amici della Pediatria", "volto": "sole", "utente": "amici.pediatria", "bio": "Associazione di volontari. Sede in ospedale, piano terra.", "righe": [{"testo": "Su Cortile da 8 anni"}, {"testo": "Nome, sede, codice fiscale e bilancio sul sito"}]}
+ "raccolta": {"nome": "Un cuore per loro", "volto": "nessuno", "utente": "un.cuore.per.loro", "bio": "Aiutaci adesso!", "righe": [{"testo": "Qui da 5 giorni", "segnale": "raccolta"}, {"testo": "Nessun nome di associazione, nessun codice fiscale", "segnale": "raccolta"}, {"testo": "Le donazioni vanno su una carta prepagata", "segnale": "raccolta"}]},
+ "ospedale": {"nome": "Amici della Pediatria", "volto": "sole", "utente": "amici.pediatria", "bio": "Associazione di volontari. Sede in ospedale, piano terra.", "righe": [{"testo": "Qui da 8 anni"}, {"testo": "Nome, sede, codice fiscale e bilancio sul sito"}]}
 },
 "segnali": {
  "dettagli": {"titolo": "La foto dice più di quello che vuoi", "spiega": "Il nome, una scuola che si riconosce e l'ora di uscita bastano a sapere dove trovare un bambino.", "fai": "inquadra di spalle o copri il volto, togli nomi e luoghi, scegli chi può vederla. E chiedi a tuo figlio se è d'accordo."},
@@ -88,7 +88,7 @@
 "inizio": "feed",
 "parlane": "Che cosa direste a vostro figlio nei primi dieci secondi, se vi dicesse una cosa così?",
 "persone": {
- "lorenzo": {"nome": "Lorenzo_mister", "volto": "nessuno", "utente": "lorenzo_mister", "bio": "Ex portiere. Aiuto i giovani.", "righe": [{"testo": "Su Cortile da 2 mesi", "segnale": "gentile"}, {"testo": "Nessuna società sportiva nel profilo", "segnale": "gentile"}]}
+ "lorenzo": {"nome": "Lorenzo_mister", "volto": "nessuno", "utente": "lorenzo_mister", "bio": "Ex portiere. Aiuto i giovani.", "righe": [{"testo": "Qui da 2 mesi", "segnale": "gentile"}, {"testo": "Nessuna società sportiva nel profilo", "segnale": "gentile"}]}
 },
 "segnali": {
  "cambio": {"titolo": "Un cambiamento che dura", "spiega": "Ha lasciato la squadra, non dorme e risponde a monosillabi. Una cosa sola non vuol dire niente. Tutte insieme, per settimane, sì.", "fai": "scegli un momento tranquillo e di' quello che hai visto, senza accuse."},
@@ -142,10 +142,10 @@
 "inizio": "feed",
 "parlane": "In casa chi paga online? Avete una regola per le cifre sopra i 100 euro?",
 "persone": {
- "host": {"nome": "Villa Onda", "volto": "casa", "utente": "villa.onda.mare", "bio": "Casa sulla spiaggia. Prezzi onesti.", "righe": [{"testo": "Su Cortile da 3 settimane", "segnale": "caparra"}, {"testo": "Nessun indirizzo esatto e nessun codice della struttura", "segnale": "caparra"}]},
- "pineta": {"nome": "Appartamenti La Pineta", "volto": "sole", "utente": "la.pineta", "bio": "Aperti da maggio a settembre.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "Indirizzo, telefono fisso e codice della struttura"}]},
- "gonfia": {"nome": "Tutto Spiaggia Outlet", "volto": "negozio", "utente": "tutto.spiaggia.outlet", "bio": "Svendita totale.", "righe": [{"testo": "Su Cortile da 8 giorni", "segnale": "negozio"}]},
- "gino": {"nome": "Gino vende", "volto": "nessuno", "utente": "gino.vende.88", "bio": "", "righe": [{"testo": "Su Cortile da 2 giorni", "segnale": "privato"}]}
+ "host": {"nome": "Villa Onda", "volto": "casa", "utente": "villa.onda.mare", "bio": "Casa sulla spiaggia. Prezzi onesti.", "righe": [{"testo": "Qui da 3 settimane", "segnale": "caparra"}, {"testo": "Nessun indirizzo esatto e nessun codice della struttura", "segnale": "caparra"}]},
+ "pineta": {"nome": "Appartamenti La Pineta", "volto": "sole", "utente": "la.pineta", "bio": "Aperti da maggio a settembre.", "righe": [{"testo": "Qui da 6 anni"}, {"testo": "Indirizzo, telefono fisso e codice della struttura"}]},
+ "gonfia": {"nome": "Tutto Spiaggia Outlet", "volto": "negozio", "utente": "tutto.spiaggia.outlet", "bio": "Svendita totale.", "righe": [{"testo": "Qui da 8 giorni", "segnale": "negozio"}]},
+ "gino": {"nome": "Gino vende", "volto": "nessuno", "utente": "gino.vende.88", "bio": "", "righe": [{"testo": "Qui da 2 giorni", "segnale": "privato"}]}
 },
 "segnali": {
  "caparra": {"titolo": "La caparra subito, fuori dalla piattaforma", "spiega": "Dentro la piattaforma il pagamento è protetto. Fuori, un bonifico quasi mai torna indietro.", "fai": "paga solo dentro la piattaforma. Cerca le foto online: spesso appartengono a un'altra casa."},

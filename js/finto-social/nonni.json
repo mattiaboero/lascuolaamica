@@ -5,11 +5,11 @@
 "figureAlt": ["Occhiali", "Tazza", "Pianta", "Gatto"],
 "amici": ["teresa", "bruno", "chiara"],
 "persone": {
- "teresa": {"nome": "Teresa", "volto": "teresa", "utente": "teresa.balcone", "bio": "Gerani e burraco.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "Vi conoscete da trent'anni"}], "foto": ["orto"]},
- "bruno": {"nome": "Bruno", "volto": "bruno", "utente": "bruno.bocce", "bio": "Bocciofila del quartiere.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "Vi vedete il martedì alle bocce"}], "foto": ["nonno-panchina"]},
- "chiara": {"nome": "Chiara", "volto": "chiara", "utente": "chiara.balla", "bio": "Diciannove anni, due nonni e una bici.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "È nipote di Bruno e di Lucia"}], "foto": ["ballerina"]},
- "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Sciarpe su richiesta.", "righe": [{"testo": "Su Cortile da 1 anno"}]},
- "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Su Cortile da 5 anni"}]},
+ "teresa": {"nome": "Teresa", "volto": "teresa", "utente": "teresa.balcone", "bio": "Gerani e burraco.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "Vi conoscete da trent'anni"}], "foto": ["orto"]},
+ "bruno": {"nome": "Bruno", "volto": "bruno", "utente": "bruno.bocce", "bio": "Bocciofila del quartiere.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "Vi vedete il martedì alle bocce"}], "foto": ["nonno-panchina"]},
+ "chiara": {"nome": "Chiara", "volto": "chiara", "utente": "chiara.balla", "bio": "Diciannove anni, due nonni e una bici.", "righe": [{"testo": "Qui da 3 anni"}, {"testo": "È nipote di Bruno e di Lucia"}], "foto": ["ballerina"]},
+ "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Sciarpe su richiesta.", "righe": [{"testo": "Qui da 1 anno"}]},
+ "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Qui da 5 anni"}]},
  "dottoressa": {"nome": "Dottoressa Neri", "volto": "dottoressa"}
 },
 "schedeTitolo": "Anche fuori dal telefono",
@@ -169,7 +169,7 @@
 "inizio": "feed",
 "parlane": "Come si può dire a una persona cara che forse la stanno ingannando, senza farla sentire sciocca?",
 "persone": {
- "capitano": {"nome": "Capitano Edoardo", "volto": "capitano", "utente": "cap.edoardo.mare", "bio": "Vedovo. Il mare è la mia casa.", "righe": [{"testo": "Su Cortile da 2 mesi", "segnale": "veloce"}, {"testo": "Tre foto, tutte in divisa", "segnale": "veloce"}, {"testo": "I suoi amici sono quasi tutte persone sole sopra i 60 anni", "segnale": "veloce"}], "foto": ["capitano"]}
+ "capitano": {"nome": "Capitano Edoardo", "volto": "capitano", "utente": "cap.edoardo.mare", "bio": "Vedovo. Il mare è la mia casa.", "righe": [{"testo": "Qui da 2 mesi", "segnale": "veloce"}, {"testo": "Tre foto, tutte in divisa", "segnale": "veloce"}, {"testo": "I suoi amici sono quasi tutte persone sole sopra i 60 anni", "segnale": "veloce"}], "foto": ["capitano"]}
 },
 "segnali": {
  "veloce": {"titolo": "Un amore molto veloce", "spiega": "Parla di matrimonio dopo due mesi, senza che si siano mai visti.", "fai": "cerca le sue foto online e chiedi una videochiamata in un momento qualunque."},
@@ -215,10 +215,10 @@
 "inizio": "feed",
 "parlane": "A chi chiedi consiglio quando si tratta di soldi? Quella persona ci guadagna qualcosa?",
 "persone": {
- "futuro": {"nome": "Futuro Sereno Invest", "volto": "ciak", "utente": "futuro.sereno.invest", "bio": "Rendimenti garantiti.", "righe": [{"testo": "Su Cortile da 9 giorni", "segnale": "sicuro"}, {"testo": "Nessun nome di banca e nessuna autorizzazione", "segnale": "sicuro"}]},
+ "futuro": {"nome": "Futuro Sereno Invest", "volto": "ciak", "utente": "futuro.sereno.invest", "bio": "Rendimenti garantiti.", "righe": [{"testo": "Qui da 9 giorni", "segnale": "sicuro"}, {"testo": "Nessun nome di banca e nessuna autorizzazione", "segnale": "sicuro"}]},
  "consulente": {"nome": "Il consulente", "volto": "nessuno"},
- "filiale": {"nome": "Banca del Territorio", "volto": "negozio", "utente": "banca.territorio", "bio": "Filiale di Piazza Tasso.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "Si può andare di persona"}]},
- "gianni": {"nome": "Gianni", "volto": "foglia", "utente": "gianni.pesca", "bio": "Pesca e carte.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "Giocate a carte il venerdì"}]}
+ "filiale": {"nome": "Banca del Territorio", "volto": "negozio", "utente": "banca.territorio", "bio": "Filiale di Piazza Tasso.", "righe": [{"testo": "Qui da 6 anni"}, {"testo": "Si può andare di persona"}]},
+ "gianni": {"nome": "Gianni", "volto": "foglia", "utente": "gianni.pesca", "bio": "Pesca e carte.", "righe": [{"testo": "Qui da 3 anni"}, {"testo": "Giocate a carte il venerdì"}]}
 },
 "segnali": {
  "famoso": {"titolo": "Un video con un volto famoso", "spiega": "Il video può essere creato con l'intelligenza artificiale: la faccia è quella, le parole no.", "fai": "cerca la notizia sul sito ufficiale della persona o su un giornale. Se è vera, si trova."},
@@ -234,7 +234,7 @@
    {"di": "teresa", "quando": "Ieri", "testo": "Ho investito in tre vasi di gerani. Rendimento: tre vasi di gerani.", "cuori": 44, "risposte": ["Il migliore investimento", "Compro!", "E le zucchine?"]}
   ],
   "scelte": [{"testo": "Lascio il mio numero per informazioni", "icona": "spunta", "su": 0, "vai": "consulente1"}, {"testo": "Cerco se Ettore Vani lo ha detto davvero", "bene": true, "icona": "guarda", "su": 0, "vai": "ricerca"}, {"testo": "Chiedo a Bruno", "bene": true, "icona": "chiedi", "vai": "bruno"}]},
- "ricerca": {"tipo": "pagina", "forma": "sito", "indirizzo": "Ricerca: «Ettore Vani investimento»", "titolo": "Che cosa si trova", "vai": "gianni1", "avanti": "Torno su Cortile",
+ "ricerca": {"tipo": "pagina", "forma": "sito", "indirizzo": "Ricerca: «Ettore Vani investimento»", "titolo": "Che cosa si trova", "vai": "gianni1", "avanti": "Torno sul social",
   "righe": [{"testo": "«Ettore Vani: quel video è falso, non ho mai parlato di investimenti»"}, {"testo": "«Volti famosi e intelligenza artificiale: come riconoscere i video truffa»"}, {"testo": "«In questo video le labbra non seguono le parole. In altri non si nota niente: conta quello che promettono»"}]},
  "bruno": {"tipo": "chat", "con": "bruno", "titolo": "La chat con Bruno", "domanda": "Che cosa fai?",
   "messaggi": [{"di": "bruno", "testo": "Se ci fosse un modo sicuro di fare 3.000 euro al mese, secondo te lo direbbe a noi due?"}],
@@ -266,7 +266,7 @@
 "inizio": "feed",
 "parlane": "C'è qualcuno in famiglia che prende qualcosa senza averlo detto al medico? Come si può chiederglielo con garbo?",
 "persone": {
- "maestro": {"nome": "Maestro Aurelio", "volto": "maschera", "utente": "gocce.della.vita", "bio": "La verità che i medici nascondono.", "righe": [{"testo": "Su Cortile da 4 mesi", "segnale": "guarisce"}, {"testo": "Non dice se è medico o farmacista", "segnale": "guarisce"}, {"testo": "Vende gocce a 90 euro il flacone", "segnale": "guarisce"}], "foto": ["cura"]}
+ "maestro": {"nome": "Maestro Aurelio", "volto": "maschera", "utente": "gocce.della.vita", "bio": "La verità che i medici nascondono.", "righe": [{"testo": "Qui da 4 mesi", "segnale": "guarisce"}, {"testo": "Non dice se è medico o farmacista", "segnale": "guarisce"}, {"testo": "Vende gocce a 90 euro il flacone", "segnale": "guarisce"}], "foto": ["cura"]}
 },
 "segnali": {
  "guarisce": {"titolo": "Un prodotto che guarisce tutto", "spiega": "Ginocchia, pressione, tristezza: nessun prodotto cura malattie così diverse. Le testimonianze entusiaste si possono inventare.", "fai": "chiedi al farmacista o al medico che cosa c'è dentro."},

@@ -1,13 +1,13 @@
-// Cortile, il social finto di /cortile: feed, storie, chat, profili e riepilogo.
-// Un episodio e' un grafo di scene (js/cortile/<percorso>.json) collegate dalle
-// scelte. Il formato e' controllato da scripts/check_cortile.js.
+// Il finto social per fare pratica, /finto-social: feed, storie, chat, profili e riepilogo.
+// Un episodio e' un grafo di scene (js/finto-social/<percorso>.json) collegate dalle
+// scelte. Il formato e' controllato da scripts/check_finto_social.js.
 // Tutto con createElement: la CSP del sito ha Trusted Types.
 // Nel browser si salva solo l'elenco degli episodi finiti, mai le scelte.
 (function () {
   'use strict';
 
-  const CHIAVE = 'scuolaAmica_cortile_v1';
-  const radice = document.getElementById('cortile');
+  const CHIAVE = 'scuolaAmica_finto_social_v1';
+  const radice = document.getElementById('finto-social');
   if (!radice) return;
 
   const PERCORSI = {
@@ -17,7 +17,7 @@
     nonni: { nome: 'Nonni', chi: 'Per chi usa il telefono con meno pratica' }
   };
 
-  // Icone a tratto su griglia 24, disegnate per Cortile.
+  // Icone a tratto su griglia 24, disegnate per il finto social.
   const ICONE = {
     cuore: 'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z',
     commenta: 'M5 5h14v10h-8l-4 4v-4H5z',
@@ -112,18 +112,18 @@
 
   function illustrazione(nome, alt) {
     return el('picture', { class: 'c-foto' },
-      el('source', { type: 'image/avif', srcset: `assets/cortile/${nome}.avif` }),
-      el('img', { loading: 'lazy', decoding: 'async', width: '640', height: '640', alt: alt || '', src: `assets/cortile/${nome}.webp` }));
+      el('source', { type: 'image/avif', srcset: `assets/finto-social/${nome}.avif` }),
+      el('img', { loading: 'lazy', decoding: 'async', width: '640', height: '640', alt: alt || '', src: `assets/finto-social/${nome}.webp` }));
   }
 
   function miniatura(nome, classe) {
     return el('span', { class: `c-foto ${classe || 'c-foto-piccola'}` },
-      el('img', { loading: 'lazy', decoding: 'async', width: '200', height: '200', alt: '', src: `assets/cortile/mini/${nome}.webp` }));
+      el('img', { loading: 'lazy', decoding: 'async', width: '200', height: '200', alt: '', src: `assets/finto-social/mini/${nome}.webp` }));
   }
 
   function volto(chi, classe) {
     const p = persona(chi);
-    return el('img', { class: `c-volto ${classe || ''}`.trim(), src: `assets/cortile/volti/${p.volto || 'nessuno'}.webp`, alt: '', width: '96', height: '96', decoding: 'async' });
+    return el('img', { class: `c-volto ${classe || ''}`.trim(), src: `assets/finto-social/volti/${p.volto || 'nessuno'}.webp`, alt: '', width: '96', height: '96', decoding: 'async' });
   }
 
   function persona(chi) {
@@ -165,7 +165,7 @@
   // Avviso breve: unica regione live, sempre presente nella pagina. Resta
   // il tempo di leggerlo piano: circa dieci secondi per una frase di 80 lettere.
   function avvisa(testo) {
-    const a = document.getElementById('cortileAvviso');
+    const a = document.getElementById('socialAvviso');
     clearTimeout(avvisoTimer);
     a.textContent = '';
     avvisoTimer = setTimeout(() => {
@@ -178,7 +178,7 @@
     if (finestra.open) finestra.close();
     finestra.replaceChildren(
       el('div', { class: 'c-finestra-testa' },
-        el('h2', { id: 'cortileFinestraTitolo', testo: titolo }),
+        el('h2', { id: 'socialFinestraTitolo', testo: titolo }),
         el('button', { type: 'button', class: 'c-tondo', 'aria-label': 'Chiudi', onclick: () => finestra.close() }, icona('chiudi'))),
       el('div', { class: 'c-finestra-corpo' }, ...contenuto));
     finestra.showModal();
@@ -190,7 +190,7 @@
   }
 
   function segnaVoce(parla) {
-    const b = document.getElementById('cortileAscolta');
+    const b = document.getElementById('socialAscolta');
     if (!b) return;
     b.classList.toggle('is-attivo', parla);
     b.lastElementChild.textContent = parla ? 'Ferma' : 'Ascolta';
@@ -288,8 +288,8 @@
   function scelte(scena) {
     const lista = (scena.scelte || []).filter((s) => vale(s.se));
     const domanda = lista.length ? scena.domanda || 'Che cosa fai?' : scena.nota;
-    return el('div', { class: 'c-scelte', role: 'group', 'aria-label': domanda ? null : 'Vai avanti', 'aria-labelledby': domanda ? 'cortileDomanda' : null },
-      domanda ? el('p', { class: 'c-domanda', id: 'cortileDomanda', testo: domanda }) : null,
+    return el('div', { class: 'c-scelte', role: 'group', 'aria-label': domanda ? null : 'Vai avanti', 'aria-labelledby': domanda ? 'socialDomanda' : null },
+      domanda ? el('p', { class: 'c-domanda', id: 'socialDomanda', testo: domanda }) : null,
       (lista.length ? lista : [{ testo: scena.avanti || 'Continua', vai: scena.vai, muta: true }])
         .map((s) => pulsante(s.testo, s.icona || 'avanti', () => scegli(s), 'c-scelta')));
   }
@@ -566,14 +566,14 @@
     const corpo = el('div', { class: `c-scena c-scena-${scena.tipo}` }, titolo, scena.intro ? el('p', { class: 'c-intro', testo: scena.intro }) : null,
       DISEGNA[scena.tipo](scena, id), scelte(scena));
     telefono.replaceChildren(corpo);
-    const ora = document.getElementById('cortileOra');
+    const ora = document.getElementById('socialOra');
     if (scena.ora) ora.textContent = scena.ora === scena.titolo ? '' : scena.ora;
 
     // Dentro una chat che continua il punto da cui leggere e' il primo messaggio nuovo.
     const seguito = scena.tipo === 'chat' && partita.chat.righe.length > 1 && corpo.querySelector('.is-nuovo');
     if (primaVolta) {
       // Si comincia da chi sei e da che cosa sta succedendo.
-      document.getElementById('cortileTitolo').focus({ preventScroll: true });
+      document.getElementById('socialTitolo').focus({ preventScroll: true });
       telefono.closest('.c-gioco').scrollIntoView({ block: 'start' });
     } else if (seguito) {
       seguito.tabIndex = -1;
@@ -638,7 +638,7 @@
 
     telefono.replaceChildren(corpo);
     aggiornaBarra();
-    document.getElementById('cortileOra').textContent = 'Fine della giornata';
+    document.getElementById('socialOra').textContent = 'Fine della giornata';
     titolo.focus({ preventScroll: true });
     telefono.parentNode.scrollIntoView({ block: 'start' });
   }
@@ -646,12 +646,12 @@
   // ---------- Schermate ----------
 
   function aggiornaBarra() {
-    const b = document.getElementById('cortileBandierine');
+    const b = document.getElementById('socialBandierine');
     if (!b) return;
     const n = [...partita.pezzi.values()].filter((p) => p.segnato).length;
     b.textContent = n === 1 ? '1 bandierina' : `${n} bandierine`;
-    document.getElementById('cortileProve').textContent = `Prove (${partita.prove.length})`;
-    document.getElementById('cortilePrima').hidden = !partita.prima || ep.scene[partita.scena].tipo === 'fine';
+    document.getElementById('socialProve').textContent = `Prove (${partita.prove.length})`;
+    document.getElementById('socialPrima').hidden = !partita.prima || ep.scene[partita.scena].tipo === 'fine';
   }
 
   // La scena appena lasciata, da rileggere: senza pulsanti, perche' la scelta e' fatta.
@@ -665,7 +665,7 @@
   }
 
   function leggi() {
-    if (document.getElementById('cortileAscolta').classList.contains('is-attivo')) { zitto(); return; }
+    if (document.getElementById('socialAscolta').classList.contains('is-attivo')) { zitto(); return; }
     // I pulsanti dei post non si leggono: solo racconto, messaggi e scelte.
     const copia = telefono.cloneNode(true);
     copia.querySelectorAll('.c-azioni, .c-bandierina, .c-storie, .c-autore .sr-only, svg').forEach((n) => n.remove());
@@ -682,30 +682,30 @@
 
   function gioca(episodio) {
     ep = episodio;
-    document.documentElement.classList.add('cortile-in-gioco');
+    document.documentElement.classList.add('finto-social-in-gioco');
     telefono = el('div', { class: 'c-telefono-corpo' });
     const ascolta = pulsante('Ascolta', 'ascolta', leggi, 'c-ascolta');
-    ascolta.id = 'cortileAscolta';
+    ascolta.id = 'socialAscolta';
     ascolta.hidden = !(window.SA && window.SA.voice && window.SA.voice.available('it'));
     const indietro = pulsante('Rileggi la scena prima', 'guarda', rileggi);
-    indietro.id = 'cortilePrima';
+    indietro.id = 'socialPrima';
     indietro.hidden = true;
-    radice.replaceChildren(el('section', { class: 'c-gioco', id: 'cortileGioco', 'aria-labelledby': 'cortileTitolo' },
+    radice.replaceChildren(el('section', { class: 'c-gioco', id: 'socialGioco', 'aria-labelledby': 'socialTitolo' },
       el('div', { class: 'c-lato' },
-        el('h2', { id: 'cortileTitolo', tabindex: '-1', testo: ep.titolo }),
+        el('h2', { id: 'socialTitolo', tabindex: '-1', testo: ep.titolo }),
         el('p', { class: 'c-ruolo', testo: ep.ruolo }),
         el('p', { testo: ep.intro }),
         el('p', { class: 'c-regola' }, icona('bandierina'), el('span', { testo: 'Quando qualcosa non ti convince, mettici una bandierina. Alla fine si vede che cosa c\'era sotto.' }))),
       el('div', { class: 'c-telefono' },
         el('div', { class: 'c-barra' },
           el('button', { type: 'button', class: 'c-tondo', 'aria-label': 'Esci dall\'episodio', onclick: () => { location.hash = percorso; } }, icona('esci')),
-          el('p', { class: 'c-marchio' }, el('strong', { testo: 'Cortile' }), el('span', { class: 'c-simulazione', testo: 'Simulazione' })),
+          el('p', { class: 'c-marchio' }, el('strong', { testo: 'Il finto social' }), el('span', { class: 'c-simulazione', testo: 'Simulazione' })),
           pulsante('Aiuto vero', 'telefona', apriAiuto, 'c-aiuto')),
-        el('div', { class: 'c-testata' }, el('p', { class: 'c-ora', id: 'cortileOra' }), ascolta),
+        el('div', { class: 'c-testata' }, el('p', { class: 'c-ora', id: 'socialOra' }), ascolta),
         telefono,
         el('div', { class: 'c-strumenti' },
-          el('span', { class: 'c-conto' }, icona('bandierina'), el('span', { id: 'cortileBandierine', testo: '0 bandierine' })),
-          el('button', { type: 'button', onclick: apriProve }, icona('prova'), el('span', { id: 'cortileProve', testo: 'Prove (0)' })),
+          el('span', { class: 'c-conto' }, icona('bandierina'), el('span', { id: 'socialBandierine', testo: '0 bandierine' })),
+          el('button', { type: 'button', onclick: apriProve }, icona('prova'), el('span', { id: 'socialProve', testo: 'Prove (0)' })),
           indietro))));
     // Chi torna in un episodio lasciato a meta' riparte dalla stessa scena.
     if (sospese.has(ep.id)) {
@@ -719,15 +719,15 @@
 
   function schede() {
     if (!dati.schede) return null;
-    return el('section', { class: 'c-schede', 'aria-labelledby': 'cortileSchede' },
-      el('h3', { id: 'cortileSchede', testo: dati.schedeTitolo }), el('p', { testo: dati.schedeIntro }),
+    return el('section', { class: 'c-schede', 'aria-labelledby': 'socialSchede' },
+      el('h3', { id: 'socialSchede', testo: dati.schedeTitolo }), el('p', { testo: dati.schedeIntro }),
       dati.schede.map((s) => el('details', { class: 'c-scheda' }, el('summary', { testo: s.titolo }),
         elenco(s.testo).map((t) => el('p', { testo: t })), s.fai ? el('ul', {}, s.fai.map((f) => el('li', { testo: f }))) : null)));
   }
 
   function mostraPercorso() {
     ep = null;
-    document.documentElement.classList.remove('cortile-in-gioco');
+    document.documentElement.classList.remove('finto-social-in-gioco');
     const fatti = finiti();
     const titolo = el('h2', { class: 'c-percorso-titolo', tabindex: '-1', testo: dati.titolo });
     if (!dati.figure.includes(figura)) figura = dati.figure[0];
@@ -738,7 +738,7 @@
       el('fieldset', { class: 'c-figure' }, el('legend', { testo: 'Scegli la tua figura' }),
         dati.figure.map((f, i) => el('label', {},
           el('input', { type: 'radio', name: 'figura', value: f, checked: f === figura, onchange: () => { figura = f; } }),
-          el('img', { src: `assets/cortile/volti/${f}.webp`, alt: dati.figureAlt[i], width: '96', height: '96' })))),
+          el('img', { src: `assets/finto-social/volti/${f}.webp`, alt: dati.figureAlt[i], width: '96', height: '96' })))),
       el('ol', { class: 'c-episodi' }, dati.episodi.map((e) => el('li', {},
         el('a', { href: `#${percorso}/${e.id}` },
           miniatura(e.copertina, 'c-arco'),
@@ -771,7 +771,7 @@
       percorso = '';
       delete finestra.dataset.percorso;
       ep = null;
-      document.documentElement.classList.remove('cortile-in-gioco');
+      document.documentElement.classList.remove('finto-social-in-gioco');
       delete radice.dataset.percorso;
       radice.replaceChildren(...inizio);
       if (!primo) {
@@ -788,7 +788,7 @@
     if (!archivio.has(nuovo)) {
       radice.replaceChildren(el('p', { class: 'c-attesa', role: 'status', testo: `Apro il percorso ${PERCORSI[nuovo].nome}…` }));
       try {
-        const url = `js/cortile/${nuovo}.json`;
+        const url = `js/finto-social/${nuovo}.json`;
         const r = await fetch(window.SA && window.SA.urlVersione ? window.SA.urlVersione(url) : url);
         if (!r.ok) throw new Error(String(r.status));
         archivio.set(nuovo, await r.json());
@@ -809,10 +809,10 @@
   }
 
   function avvia() {
-    finestra = el('dialog', { class: 'c-finestra', 'aria-labelledby': 'cortileFinestraTitolo' });
+    finestra = el('dialog', { class: 'c-finestra', 'aria-labelledby': 'socialFinestraTitolo' });
     finestra.addEventListener('click', (e) => { if (e.target === finestra) finestra.close(); });
     document.body.append(finestra);
-    document.getElementById('cortileAiuto').addEventListener('click', apriAiuto);
+    document.getElementById('socialAiuto').addEventListener('click', apriAiuto);
     // L'hash qui e' la strada del gioco: il salto al contenuto non deve cambiarlo.
     document.querySelector('.skip-link').addEventListener('click', (e) => {
       e.preventDefault();
@@ -822,7 +822,7 @@
     });
     if (window.SA && window.SA.voice) {
       document.addEventListener(window.SA.voice.eventName, () => {
-        const b = document.getElementById('cortileAscolta');
+        const b = document.getElementById('socialAscolta');
         if (b) b.hidden = !window.SA.voice.available('it');
       });
     }

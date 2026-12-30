@@ -1,10 +1,10 @@
-# Piano: «Cortile», il finto social della Scuola Amica
+# Piano: «Il finto social per fare pratica»
 
-Bozza del 29 dicembre 2026. Il nome «Cortile» è provvisorio: va controllato che non sia già di un'app o di un marchio. Il codice è nel branch `feat/cortile`: dove il gioco si discosta da questo testo, vale il gioco.
+Bozza del 29 dicembre 2026. Il nome l'ha scelto Mattia il 30 dicembre 2026: fino a quel giorno il gioco si chiamava «Cortile». Il codice è nel branch `feat/cortile`: dove il gioco si discosta da questo testo, vale il gioco.
 
 ## Scopo
 
-Fissato da Mattia il 29 dicembre 2026. Cortile serve a rendere consapevoli genitori e bambini dei pericoli dei social, e di come si può fare male agli altri usandoli in modo improprio. Non demonizza i social e non spaventa.
+Fissato da Mattia il 29 dicembre 2026. Il gioco serve a rendere consapevoli genitori e bambini dei pericoli dei social, e di come si può fare male agli altri usandoli in modo improprio. Non demonizza i social e non spaventa.
 
 Per i testi vuol dire tre cose:
 
@@ -14,16 +14,16 @@ Per i testi vuol dire tre cose:
 
 ## 1. In breve
 
-Cortile è un social inventato in cui si gioca una giornata alla volta. Il giocatore scorre post e storie, mette like, commenta, riposta, condivide e chatta. Fra i contenuti normali ce n'è qualcuno che nasconde un problema: la foto di un compagno presa senza permesso, un profilo falso, un codice da non dare a nessuno. Ogni scelta ha una conseguenza che si vede nel feed. Alla fine si rivede la giornata e si scopre quali segnali c'erano.
+È un social inventato in cui si gioca una giornata alla volta. Il giocatore scorre post e storie, mette like, commenta, riposta, condivide e chatta. Fra i contenuti normali ce n'è qualcuno che nasconde un problema: la foto di un compagno presa senza permesso, un profilo falso, un codice da non dare a nessuno. Ogni scelta ha una conseguenza che si vede nel feed. Alla fine si rivede la giornata e si scopre quali segnali c'erano.
 
 I percorsi sono quattro, con lo stesso motore e storie diverse:
 
 | Percorso | Per chi | Come si apre |
 |---|---|---|
 | Bambini | 8-10 anni, con un adulto accanto | Card in home «Con un adulto» |
-| Ragazzi | 11-17 anni | Dalla pagina di Cortile |
-| Genitori | Chi ha figli o alunni | Da `/per-genitori` e dalla pagina di Cortile |
-| Nonni | Chi usa il telefono con meno pratica | Da `/per-genitori` e dalla pagina di Cortile |
+| Ragazzi | 11-17 anni | Dalla pagina del gioco |
+| Genitori | Chi ha figli o alunni | Da `/per-genitori` e dalla pagina del gioco |
+| Nonni | Chi usa il telefono con meno pratica | Da `/per-genitori` e dalla pagina del gioco |
 
 La ricerca ha dato 55 casi. 48 diventano 25 episodi, gli altri 7 diventano schede di lettura (sezione 6). Propongo di pubblicare per primi 6 episodi, che toccano tutti e quattro i percorsi.
 
@@ -65,7 +65,7 @@ Tre indicazioni dagli studi hanno guidato il progetto:
 
 ## 4. Come si gioca
 
-Un episodio dura una giornata di Cortile, con 8-12 contenuti. Tre o quattro portano avanti la storia, gli altri sono vita normale: una torta, una gita, un cane.
+Un episodio dura una giornata, con 8-12 contenuti. Tre o quattro portano avanti la storia, gli altri sono vita normale: una torta, una gita, un cane.
 
 1. **Si apre il telefono.** Il giocatore sceglie una figura disegnata. Non scrive il proprio nome.
 2. **Si scorre.** Arrivano post, storie, notifiche e messaggi.
@@ -74,7 +74,7 @@ Un episodio dura una giornata di Cortile, con 8-12 contenuti. Tre o quattro port
 5. **Si rivede la giornata.** I segnali compaiono sui post dove si trovavano, con una frase di spiegazione e la cosa da fare nella realtà.
 6. **Si può rigiocare** con un'altra scelta o, in alcuni episodi, dal punto di vista di un altro personaggio.
 
-| Funzione | Come funziona in Cortile | Che cosa insegna |
+| Funzione | Come funziona nel gioco | Che cosa insegna |
 |---|---|---|
 | Feed e storie | Contenuti in ordine, poi «Hai visto tutto» | Guardare chi pubblica e perché |
 | Like | Fa salire il post nel feed degli altri personaggi | Anche un cuore spinge un'offesa |
@@ -252,18 +252,18 @@ In grassetto quelli della prima pubblicazione.
 
 ## 8. Come si costruisce
 
-Una pagina nella radice del sito, `/cortile`, sul modello di `/gioco-tabelline`. Così valgono la CSP più severa, i moduli comuni e i controlli QA e di accessibilità, che leggono da soli le pagine della radice.
+Una pagina nella radice del sito, `/finto-social`, sul modello di `/gioco-tabelline`. Così valgono la CSP più severa, i moduli comuni e i controlli QA e di accessibilità, che leggono da soli le pagine della radice.
 
 | File | Contenuto |
 |---|---|
-| `cortile.html`, `cortile.css` | Pagina, testo statico per genitori e insegnanti, stile |
-| `js/cortile.js` | Motore: feed, chat, profilo, scelte, riepilogo. Costruisce tutto con `createElement` |
-| `js/cortile/bambini.json` e uno per ogni altro percorso | Episodi |
-| `assets/cortile/` | Illustrazioni AVIF e WebP |
-| `scripts/check_cortile.js` | Controllo degli episodi |
-| `scripts/cortile_smoke.js` | Partita completa nel browser |
+| `finto-social.html`, `finto-social.css` | Pagina, testo statico per genitori e insegnanti, stile |
+| `js/finto-social.js` | Motore: feed, chat, profilo, scelte, riepilogo. Costruisce tutto con `createElement` |
+| `js/finto-social/bambini.json` e uno per ogni altro percorso | Episodi |
+| `assets/finto-social/` | Illustrazioni AVIF e WebP |
+| `scripts/check_finto_social.js` | Controllo degli episodi |
+| `scripts/finto_social_smoke.js` | Partita completa nel browser |
 
-I dati vanno in `js/cortile/` e non in `json/`: gli script del quiz trattano ogni `json/*.json` come una materia, e l'export pubblica solo certi nomi nelle sottocartelle di `json/`. C'è già il precedente di `js/sistema-solare-dati.json`.
+I dati vanno in `js/finto-social/` e non in `json/`: gli script del quiz trattano ogni `json/*.json` come una materia, e l'export pubblica solo certi nomi nelle sottocartelle di `json/`. C'è già il precedente di `js/sistema-solare-dati.json`.
 
 Un episodio è un elenco di scene collegate dalle scelte:
 
@@ -296,11 +296,11 @@ Un episodio è un elenco di scene collegate dalle scelte:
 
 **Altri file da aggiornare.** `index.html`, `per-genitori.html`, `per-insegnanti.html`, `cookie.html`, `_redirects`, `sw.js`, `scripts/generate_sitemap.py`, `lighthouserc.json`, `llms.txt`, `package.json`, `scripts/check_contrasti.js`, changelog e versione. In `docs/wiki/Sicurezza-Privacy-e-Minori.md` va corretta la frase sull'età, perché il pubblico si allarga.
 
-**Test in CI.** Per eseguire `cortile_smoke.js` a ogni PR serve un passo in `.github/workflows/e2e.yml`, il workflow da cui dipende il merge. Lo aggiungo solo con il tuo permesso esplicito.
+**Test in CI.** Per eseguire `finto_social_smoke.js` a ogni PR serve un passo in `.github/workflows/e2e.yml`, il workflow da cui dipende il merge. Lo aggiungo solo con il tuo permesso esplicito.
 
 ## 9. Contatti di aiuto
 
-Controllati il 29 dicembre 2026. Vanno ricontrollati a ogni release che tocca Cortile.
+Controllati il 29 dicembre 2026. Vanno ricontrollati a ogni release che tocca il gioco.
 
 | Contatto | Per che cosa |
 |---|---|
@@ -316,7 +316,7 @@ Nel percorso Bambini compaiono solo 112, 1.96.96 e 114, scritti come testo, con 
 
 ## 10. Controllo dei contenuti
 
-**In automatico.** `check_cortile.js` verifica che ogni scelta porti a una scena esistente, che tutte le scene siano raggiungibili e che ogni strada arrivi al riepilogo. Controlla anche che ogni segnale abbia una spiegazione, che ci sia almeno un contenuto onesto per episodio, che nei testi non ci siano link o marchi veri e che ogni caso della sezione 6 sia coperto.
+**In automatico.** `check_finto_social.js` verifica che ogni scelta porti a una scena esistente, che tutte le scene siano raggiungibili e che ogni strada arrivi al riepilogo. Controlla anche che ogni segnale abbia una spiegazione, che ci sia almeno un contenuto onesto per episodio, che nei testi non ci siano link o marchi veri e che ogni caso della sezione 6 sia coperto.
 
 **In lettura.** Come per le domande del quiz, un risolutore gioca l'episodio senza conoscere le soluzioni e un revisore diverso da chi ha scritto controlla testo e consigli.
 
@@ -342,9 +342,9 @@ La parte più lunga sono testi e illustrazioni, non il codice. Per questo la fas
 
 | Decisione | La mia proposta |
 |---|---|
-| Il percorso Ragazzi sta su La Scuola Amica? | Sì, dentro `/cortile` e senza card propria in home. L'alternativa è un sito separato |
+| Il percorso Ragazzi sta su La Scuola Amica? | Sì, dentro `/finto-social` e senza card propria in home. L'alternativa è un sito separato |
 | Da che età il percorso Bambini? | Da 8 anni, con un adulto |
-| Nome | «Cortile», dopo un controllo su app e marchi |
+| Nome | «Il finto social per fare pratica», scelto da Mattia il 30 dicembre 2026 |
 | Illustrazioni | Personaggi disegnati, uno stile solo. Da decidere chi li realizza e con quale licenza |
 | Esperto | Contattarlo durante la fase 0, perché i tempi di risposta non dipendono da noi |
 

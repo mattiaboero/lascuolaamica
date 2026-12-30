@@ -2,22 +2,22 @@
 
 ## 4.36.0 - 2026-12-30
 
-**Cortile, un social finto per usare i social sapendo che cosa può succedere, a
-sé e agli altri.**
+**Il finto social per fare pratica: usare i social sapendo che cosa può
+succedere, a sé e agli altri.**
 
 ### Added
-- `/cortile`: simulazione di un social in quattro percorsi, bambini (6
+- `/finto-social`: simulazione di un social in quattro percorsi, bambini (6
   episodi), ragazzi (9), genitori (4, più 3 schede), nonni (6, più 6 schede).
-  Motore in `js/cortile.js`, episodi in `js/cortile/<percorso>.json`, stile in
-  `cortile.css`, illustrazioni in `assets/cortile/`. Alla fine di ogni episodio
+  Motore in `js/finto-social.js`, episodi in `js/finto-social/<percorso>.json`, stile in
+  `finto-social.css`, illustrazioni in `assets/finto-social/`. Alla fine di ogni episodio
   si rivedono gli indizi e l'effetto delle proprie scelte sulle altre persone.
   Il browser salva solo l'elenco degli episodi finiti
-  (`scuolaAmica_cortile_v1`).
-- `sw.js`: al cambio di versione tornano nella cache nuova anche gli episodi di
-  Cortile già aperti, come i JSON delle materie.
-- `check:cortile`, dentro `verify`: percorre ogni strada di ogni episodio e
+  (`scuolaAmica_finto_social_v1`).
+- `sw.js`: al cambio di versione tornano nella cache nuova anche gli episodi del
+  finto social già aperti, come i JSON delle materie.
+- `check:finto-social`, dentro `verify`: percorre ogni strada di ogni episodio e
   controlla scene, segnali, casi coperti, testi alternativi e immagini.
-- `test:e2e:cortile`: gioca tutti gli episodi nel browser, in tre modi e a tre
+- `test:e2e:finto-social`: gioca tutti gli episodi nel browser, in tre modi e a tre
   larghezze, con axe a ogni schermata. Gira in CI nel job `smoke`.
 - Scheda in home e link in Per genitori, Per insegnanti, Cookie, Informazioni
   AI, `llms.txt` e sitemap.

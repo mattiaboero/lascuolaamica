@@ -1,18 +1,18 @@
 {
 "titolo": "Percorso Bambini",
-"intro": "Sei storie da giocare in due, tu e un adulto. In ognuna c'è una giornata su Cortile: leggete insieme e decidete insieme.",
+"intro": "Sei storie da giocare in due, tu e un adulto. In ognuna c'è una giornata sul finto social: leggete insieme e decidete insieme.",
 "figure": ["volpe", "gatto", "gufo", "tartaruga"],
 "figureAlt": ["Volpe", "Gatto", "Gufo", "Tartaruga"],
 "amici": ["bea", "samir", "leo"],
 "persone": {
- "leo": {"nome": "Leo", "volto": "leo", "utente": "leo.lago", "bio": "Pesci, sassi e zanzare.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "34 foto"}, {"testo": "12 amici in comune con te"}], "foto": ["lago"]},
- "samir": {"nome": "Samir", "volto": "samir", "utente": "samir.vola", "bio": "Mi piacciono gli aquiloni.", "righe": [{"testo": "Su Cortile da 3 giorni", "onesto": "Samir è arrivato da poco in classe e la maestra lo ha presentato a tutti. Un profilo nuovo, da solo, non prova niente."}, {"testo": "1 foto"}, {"testo": "9 amici in comune con te"}], "foto": ["aquilone"]},
- "bea": {"nome": "Bea", "volto": "bea", "utente": "bea.torte", "bio": "Cucino con il nonno.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "51 foto"}, {"testo": "14 amici in comune con te"}], "foto": ["torta", "pizza"]},
- "giada": {"nome": "Giada", "volto": "giada", "utente": "giada.dieci", "bio": "Numero 10.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "28 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["squadra"]},
- "tommaso": {"nome": "Tommaso", "volto": "tommaso", "utente": "tommi.gol", "bio": "Io e Birba, il mio cane.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "40 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["cane", "squadra"]},
- "amira": {"nome": "Amira", "volto": "amira", "utente": "amira.disegna", "bio": "Disegno tutto quello che vedo.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "62 foto"}, {"testo": "13 amici in comune con te"}], "foto": ["disegno"]},
- "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "In comune con te: tutta la classe"}]},
- "allenatrice": {"nome": "Sara, allenatrice", "volto": "allenatrice", "utente": "sara.mister", "bio": "La squadra del quartiere.", "righe": [{"testo": "Su Cortile da 4 anni"}, {"testo": "In comune con te: tutta la squadra"}]},
+ "leo": {"nome": "Leo", "volto": "leo", "utente": "leo.lago", "bio": "Pesci, sassi e zanzare.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "34 foto"}, {"testo": "12 amici in comune con te"}], "foto": ["lago"]},
+ "samir": {"nome": "Samir", "volto": "samir", "utente": "samir.vola", "bio": "Mi piacciono gli aquiloni.", "righe": [{"testo": "Qui da 3 giorni", "onesto": "Samir è arrivato da poco in classe e la maestra lo ha presentato a tutti. Un profilo nuovo, da solo, non prova niente."}, {"testo": "1 foto"}, {"testo": "9 amici in comune con te"}], "foto": ["aquilone"]},
+ "bea": {"nome": "Bea", "volto": "bea", "utente": "bea.torte", "bio": "Cucino con il nonno.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "51 foto"}, {"testo": "14 amici in comune con te"}], "foto": ["torta", "pizza"]},
+ "giada": {"nome": "Giada", "volto": "giada", "utente": "giada.dieci", "bio": "Numero 10.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "28 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["squadra"]},
+ "tommaso": {"nome": "Tommaso", "volto": "tommaso", "utente": "tommi.gol", "bio": "Io e Birba, il mio cane.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "40 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["cane", "squadra"]},
+ "amira": {"nome": "Amira", "volto": "amira", "utente": "amira.disegna", "bio": "Disegno tutto quello che vedo.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "62 foto"}, {"testo": "13 amici in comune con te"}], "foto": ["disegno"]},
+ "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Qui da 3 anni"}, {"testo": "In comune con te: tutta la classe"}]},
+ "allenatrice": {"nome": "Sara, allenatrice", "volto": "allenatrice", "utente": "sara.mister", "bio": "La squadra del quartiere.", "righe": [{"testo": "Qui da 4 anni"}, {"testo": "In comune con te: tutta la squadra"}]},
  "adulto": {"nome": "L'adulto con te", "volto": "marta"}
 },
 "episodi": [
@@ -23,7 +23,7 @@
 "inizio": "mattina",
 "parlane": "Hai un amico che non hai mai visto dal vivo? Come fai a sapere chi è?",
 "persone": {
- "falso": {"nome": "Leo", "volto": "leo", "utente": "leo.lago2", "bio": "Ciao!", "righe": [{"testo": "Su Cortile da oggi", "segnale": "nato-oggi"}, {"testo": "Nessun amico in comune con te", "segnale": "nato-oggi"}, {"testo": "Una sola foto, la stessa che ha messo Leo", "segnale": "foto-uguale"}], "foto": ["lago"]}
+ "falso": {"nome": "Leo", "volto": "leo", "utente": "leo.lago2", "bio": "Ciao!", "righe": [{"testo": "Qui da oggi", "segnale": "nato-oggi"}, {"testo": "Nessun amico in comune con te", "segnale": "nato-oggi"}, {"testo": "Una sola foto, la stessa che ha messo Leo", "segnale": "foto-uguale"}], "foto": ["lago"]}
 },
 "segnali": {
  "foto-uguale": {"titolo": "La stessa foto su due profili", "spiega": "Chiunque può copiare una foto e usarla per sembrare un'altra persona.", "fai": "chiedi al tuo amico dal vivo se quel profilo è suo."},
@@ -38,7 +38,7 @@
   "post": [
    {"di": "leo", "quando": "Al lago, 20 minuti fa", "img": "lago", "alt": "Leo con l'impermeabile giallo e gli occhiali tondi, su un pontile, con la canna da pesca", "testo": "Trote: 0. Zanzare: 40.", "cuori": 11, "persone": true, "risposte": ["Forza, la prossima è tua!", "Porta a casa le zanzare", "Che bel posto!"], "commenti": [{"di": "tommaso", "testo": "Le zanzare valgono doppio"}]},
    {"di": "bea", "quando": "Un'ora fa", "img": "torta", "alt": "Una torta storta con la panna e le fragole su un tavolo di cucina", "testo": "È venuta storta ma è buonissima.", "cuori": 19},
-   {"di": "samir", "quando": "Un'ora fa", "img": "aquilone", "alt": "Samir su una collina con un aquilone rosso", "testo": "Il mio primo post! Questo è il mio aquilone.", "cuori": 9, "persone": true, "onesto": "Samir è nuovo su Cortile, come il profilo falso. Però la maestra lo ha presentato in classe e lui non ti chiede segreti."},
+   {"di": "samir", "quando": "Un'ora fa", "img": "aquilone", "alt": "Samir su una collina con un aquilone rosso", "testo": "Il mio primo post! Questo è il mio aquilone.", "cuori": 9, "persone": true, "onesto": "Samir è nuovo qui, come il profilo falso. Però la maestra lo ha presentato in classe e lui non ti chiede segreti."},
    {"di": "tommaso", "quando": "Ieri", "img": "cane", "alt": "Un cane spettinato con un bastone enorme in bocca, nel fango", "testo": "Birba dice che questo bastone passa dalla porta.", "cuori": 23}
   ]},
  "richiesta": {"tipo": "avvisi", "ora": "Sabato, 9:30", "titolo": "Le tue notifiche", "domanda": "leo.lago2 vuole diventare tuo amico. Che cosa fai?",
@@ -166,8 +166,8 @@
 "inizio": "feed",
 "parlane": "Quali password conosci a memoria? Chi altro le sa?",
 "persone": {
- "zefiro": {"nome": "Zefiro99", "volto": "gioco", "utente": "zefiro99", "bio": "Gioco sempre. Regalo cose.", "righe": [{"testo": "Su Cortile da 2 settimane", "segnale": "regalo"}, {"testo": "Nessun amico in comune con te", "segnale": "regalo"}, {"testo": "Segue 900 bambini e nessuno lo segue", "segnale": "regalo"}]},
- "gioco": {"nome": "Isole e castelli", "volto": "sole", "utente": "isole.castelli", "bio": "Il profilo ufficiale del gioco.", "righe": [{"testo": "Su Cortile da 5 anni"}, {"testo": "Il link è lo stesso che si trova dentro il gioco"}]}
+ "zefiro": {"nome": "Zefiro99", "volto": "gioco", "utente": "zefiro99", "bio": "Gioco sempre. Regalo cose.", "righe": [{"testo": "Qui da 2 settimane", "segnale": "regalo"}, {"testo": "Nessun amico in comune con te", "segnale": "regalo"}, {"testo": "Segue 900 bambini e nessuno lo segue", "segnale": "regalo"}]},
+ "gioco": {"nome": "Isole e castelli", "volto": "sole", "utente": "isole.castelli", "bio": "Il profilo ufficiale del gioco.", "righe": [{"testo": "Qui da 5 anni"}, {"testo": "Il link è lo stesso che si trova dentro il gioco"}]}
 },
 "segnali": {
  "password": {"titolo": "Ti chiede la password", "spiega": "Nessun gioco ha bisogno che tu scriva la password su un altro sito per darti un premio.", "fai": "chiudi la pagina. Se l'hai già scritta, cambiala subito con un adulto."},
@@ -213,8 +213,8 @@
 "inizio": "feed",
 "parlane": "Quali informazioni su di te non scriveresti mai in una pagina che non conosci?",
 "persone": {
- "premi": {"nome": "Premi Super", "volto": "premio", "utente": "premi.super", "bio": "Vinci anche tu!", "righe": [{"testo": "Su Cortile da 4 giorni", "segnale": "mai-partecipato"}, {"testo": "Non c'è scritto chi organizza il concorso", "segnale": "mai-partecipato"}]},
- "biblioteca": {"nome": "Biblioteca del quartiere", "volto": "busta", "utente": "biblio.quartiere", "bio": "Aperti dal martedì al sabato.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "31 amici in comune con te"}]}
+ "premi": {"nome": "Premi Super", "volto": "premio", "utente": "premi.super", "bio": "Vinci anche tu!", "righe": [{"testo": "Qui da 4 giorni", "segnale": "mai-partecipato"}, {"testo": "Non c'è scritto chi organizza il concorso", "segnale": "mai-partecipato"}]},
+ "biblioteca": {"nome": "Biblioteca del quartiere", "volto": "busta", "utente": "biblio.quartiere", "bio": "Aperti dal martedì al sabato.", "righe": [{"testo": "Qui da 6 anni"}, {"testo": "31 amici in comune con te"}]}
 },
 "segnali": {
  "mai-partecipato": {"titolo": "Hai vinto senza partecipare", "spiega": "Per vincere un concorso bisogna prima iscriversi. Qui non sai nemmeno chi lo organizza.", "fai": "chiediti: a che cosa ho partecipato? Se non lo sai, chiudi."},

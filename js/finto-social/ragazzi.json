@@ -5,14 +5,14 @@
 "figureAlt": ["Volpe", "Gatto", "Gufo", "Tartaruga"],
 "amici": ["noemi", "karim", "elisa"],
 "persone": {
- "noemi": {"nome": "Noemi", "volto": "noemi", "utente": "noemi.suona", "bio": "Chitarra, male ma tanto.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "41 amici in comune con te"}], "foto": ["chitarra"]},
+ "noemi": {"nome": "Noemi", "volto": "noemi", "utente": "noemi.suona", "bio": "Chitarra, male ma tanto.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "41 amici in comune con te"}], "foto": ["chitarra"]},
  "ignoto": {"nome": "Profilo senza nome", "volto": "nessuno"},
- "karim": {"nome": "Karim", "volto": "karim", "utente": "karim.skate", "bio": "Cado, mi rialzo, posto.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "38 amici in comune con te"}], "foto": ["skate"]},
- "elisa": {"nome": "Elisa", "volto": "elisa", "utente": "elisa.legge", "bio": "Un libro alla settimana.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "35 amici in comune con te"}], "foto": ["pioggia", "studio"]},
- "matteo": {"nome": "Matteo", "volto": "matteo", "utente": "teo.basket", "bio": "Panchina di lusso.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "44 amici in comune con te"}], "foto": ["basket"]},
- "diego": {"nome": "Diego", "volto": "diego", "utente": "diego.foto", "bio": "Fotografo tramonti e cassonetti.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "29 amici in comune con te"}], "foto": ["tramonto"]},
- "zoe": {"nome": "Zoe", "volto": "zoe", "utente": "zoe.zoe", "bio": "Due volte Zoe.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "33 amici in comune con te"}], "foto": ["concerto"]},
- "prof": {"nome": "Prof. Berti", "volto": "prof", "utente": "prof.berti", "bio": "Storia, e referente per il cyberbullismo.", "righe": [{"testo": "Su Cortile da 4 anni"}]},
+ "karim": {"nome": "Karim", "volto": "karim", "utente": "karim.skate", "bio": "Cado, mi rialzo, posto.", "righe": [{"testo": "Qui da 3 anni"}, {"testo": "38 amici in comune con te"}], "foto": ["skate"]},
+ "elisa": {"nome": "Elisa", "volto": "elisa", "utente": "elisa.legge", "bio": "Un libro alla settimana.", "righe": [{"testo": "Qui da 1 anno"}, {"testo": "35 amici in comune con te"}], "foto": ["pioggia", "studio"]},
+ "matteo": {"nome": "Matteo", "volto": "matteo", "utente": "teo.basket", "bio": "Panchina di lusso.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "44 amici in comune con te"}], "foto": ["basket"]},
+ "diego": {"nome": "Diego", "volto": "diego", "utente": "diego.foto", "bio": "Fotografo tramonti e cassonetti.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "29 amici in comune con te"}], "foto": ["tramonto"]},
+ "zoe": {"nome": "Zoe", "volto": "zoe", "utente": "zoe.zoe", "bio": "Due volte Zoe.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "33 amici in comune con te"}], "foto": ["concerto"]},
+ "prof": {"nome": "Prof. Berti", "volto": "prof", "utente": "prof.berti", "bio": "Storia, e referente per il cyberbullismo.", "righe": [{"testo": "Qui da 4 anni"}]},
  "mamma": {"nome": "Mamma", "volto": "marta"},
  "irene": {"nome": "Irene, zia di Noemi", "volto": "irene"},
  "polizia": {"nome": "Polizia Postale", "volto": "stella"}
@@ -25,8 +25,8 @@
 "inizio": "feed",
 "parlane": "Quanti follower servono a una pagina anonima per fare male? E se fossero la metà?",
 "persone": {
- "pagina": {"nome": "Verità in corridoio", "volto": "maschera", "utente": "verita.corridoio", "bio": "Mandate tutto in privato. Qui non si fanno nomi. O forse sì.", "righe": [{"testo": "Su Cortile da 9 giorni. Nessuno dice chi la gestisce", "segnale": "anonima"}, {"testo": "La seguono 212 persone, quasi tutte della scuola"}, {"testo": "23 post, 9 sulla stessa ragazza", "segnale": "ogni-giorno"}]},
- "ignoto": {"nome": "Profilo senza nome", "volto": "nessuno", "utente": "ti.vedo.8", "righe": [{"testo": "Su Cortile da ieri", "segnale": "controllo"}, {"testo": "Segue solo Elisa", "segnale": "controllo"}]}
+ "pagina": {"nome": "Verità in corridoio", "volto": "maschera", "utente": "verita.corridoio", "bio": "Mandate tutto in privato. Qui non si fanno nomi. O forse sì.", "righe": [{"testo": "Qui da 9 giorni. Nessuno dice chi la gestisce", "segnale": "anonima"}, {"testo": "La seguono 212 persone, quasi tutte della scuola"}, {"testo": "23 post, 9 sulla stessa ragazza", "segnale": "ogni-giorno"}]},
+ "ignoto": {"nome": "Profilo senza nome", "volto": "nessuno", "utente": "ti.vedo.8", "righe": [{"testo": "Qui da ieri", "segnale": "controllo"}, {"testo": "Segue solo Elisa", "segnale": "controllo"}]}
 },
 "segnali": {
  "anonima": {"titolo": "Una pagina anonima che chiede contenuti", "spiega": "Chi la gestisce resta nascosto e si fa mandare il materiale dagli altri.", "fai": "non seguirla, non mandare niente e segnalala. Ogni follower in meno la rende più debole."},
@@ -104,7 +104,7 @@
 "inizio": "feed",
 "parlane": "Se capitasse a te, a chi lo diresti? Scegli adesso una persona, prima che serva.",
 "persone": {
- "giulia": {"nome": "Giulia_17", "volto": "nessuno", "utente": "giulia_17_", "bio": "Nuova qui.", "righe": [{"testo": "Su Cortile da 3 settimane", "segnale": "profilo-vuoto"}, {"testo": "Due foto, e in tutte e due il viso non si vede", "segnale": "profilo-vuoto"}, {"testo": "Segue 300 ragazzi delle scuole della zona", "segnale": "profilo-vuoto"}]}
+ "giulia": {"nome": "Giulia_17", "volto": "nessuno", "utente": "giulia_17_", "bio": "Nuova qui.", "righe": [{"testo": "Qui da 3 settimane", "segnale": "profilo-vuoto"}, {"testo": "Due foto, e in tutte e due il viso non si vede", "segnale": "profilo-vuoto"}, {"testo": "Segue 300 ragazzi delle scuole della zona", "segnale": "profilo-vuoto"}]}
 },
 "segnali": {
  "profilo-vuoto": {"titolo": "Un profilo che evita di farsi riconoscere", "spiega": "Dietro la foto di una ragazza può esserci chiunque, spesso un adulto o un gruppo che lo fa di mestiere.", "fai": "non mandare foto e non accendere la videocamera per controllare chi è: una videochiamata può essere registrata o finta. Fermati e parlane con un adulto."},
@@ -148,8 +148,8 @@
 "inizio": "feed",
 "parlane": "Che cosa ti farebbe più piacere sentirti dire da uno sconosciuto? È da lì che comincerebbe.",
 "persone": {
- "agente": {"nome": "Casting Stella Nuova", "volto": "ciak", "utente": "casting.stellanuova", "bio": "Cerchiamo volti e talenti dai 13 anni.", "righe": [{"testo": "Su Cortile da 1 mese", "segnale": "senza-azienda"}, {"testo": "Nessun indirizzo, nessun telefono fisso, nessun nome", "segnale": "senza-azienda"}, {"testo": "Segue solo ragazze e ragazzi fra i 13 e i 16 anni", "segnale": "senza-azienda"}]},
- "teatro": {"nome": "Teatro del Quartiere", "volto": "casa", "utente": "teatro.quartiere", "bio": "Via dei Tigli 4. Segreteria aperta dalle 16 alle 19.", "righe": [{"testo": "Su Cortile da 7 anni"}, {"testo": "Ci sono indirizzo, telefono e nomi di chi ci lavora"}]}
+ "agente": {"nome": "Casting Stella Nuova", "volto": "ciak", "utente": "casting.stellanuova", "bio": "Cerchiamo volti e talenti dai 13 anni.", "righe": [{"testo": "Qui da 1 mese", "segnale": "senza-azienda"}, {"testo": "Nessun indirizzo, nessun telefono fisso, nessun nome", "segnale": "senza-azienda"}, {"testo": "Segue solo ragazze e ragazzi fra i 13 e i 16 anni", "segnale": "senza-azienda"}]},
+ "teatro": {"nome": "Teatro del Quartiere", "volto": "casa", "utente": "teatro.quartiere", "bio": "Via dei Tigli 4. Segreteria aperta dalle 16 alle 19.", "righe": [{"testo": "Qui da 7 anni"}, {"testo": "Ci sono indirizzo, telefono e nomi di chi ci lavora"}]}
 },
 "segnali": {
  "senza-azienda": {"titolo": "Un'agenzia che non si riesce a trovare", "spiega": "Un'agenzia vera ha un nome, un indirizzo e una persona che risponde al telefono.", "fai": "cercala fuori dal social e chiama, insieme a un adulto."},
@@ -170,7 +170,7 @@
  "offesa": {"tipo": "chat", "con": "noemi", "titolo": "La chat con Noemi", "domanda": "Che cosa le rispondi?",
   "messaggi": [{"di": "noemi", "testo": "Grazie della fiducia eh. Non posso piacere a qualcuno?"}],
   "scelte": [{"testo": "Scusa. Suoni benissimo. Proprio per questo controlliamo chi sono", "bene": true, "effetto": "Noemi ha ripreso a parlarne con te.", "icona": "rispondi", "vai": "profilo"}]},
- "profilo": {"tipo": "profilo", "chi": "agente", "titolo": "Il profilo dell'agenzia", "nota": "Fuori da Cortile non si trova niente con questo nome.", "avanti": "Torno da Noemi", "vai": "noemi2"},
+ "profilo": {"tipo": "profilo", "chi": "agente", "titolo": "Il profilo dell'agenzia", "nota": "Fuori da qui non si trova niente con questo nome.", "avanti": "Torno da Noemi", "vai": "noemi2"},
  "noemi2": {"tipo": "chat", "con": "noemi", "titolo": "La chat con Noemi", "domanda": "Che cosa le dici?",
   "messaggi": [{"di": "noemi", "testo": "Guarda che cosa mi ha scritto."}, {"di": "agente", "girato": true, "testo": "Per prassi servono delle foto private. Restano fra noi.", "segnale": "foto-prima"}, {"di": "agente", "girato": true, "testo": "Sabato alle 21, nel mio studio. Meglio senza i tuoi, si agitano.", "segnale": "senza-genitori"}],
   "scelte": [{"testo": "Un provino vero vuole i genitori. Lo diciamo a tua zia?", "bene": true, "effetto": "Noemi l'ha detto a sua zia, e non è rimasta da sola con la sua delusione.", "icona": "rispondi", "vai": "zia"}, {"testo": "Ci vengo io con te", "effetto": "Volevi proteggerla. Il pericolo però sarebbe diventato di due persone.", "icona": "rispondi", "vai": "insieme"}, {"testo": "Se ne hai voglia, vai", "effetto": "Noemi cercava qualcuno che la aiutasse a dire di no.", "icona": "rispondi", "vai": "dubbio"}]},
@@ -230,8 +230,8 @@
 "inizio": "feed",
 "parlane": "Perché qualcuno dovrebbe pagarti per una cosa che può fare chiunque in tre secondi?",
 "persone": {
- "carla": {"nome": "Carla HR", "volto": "nessuno", "utente": "carla.selezione", "bio": "Lavoro da casa per tutti.", "righe": [{"testo": "Su Cortile da 6 giorni", "segnale": "troppo-facile"}, {"testo": "Non dice per quale azienda lavora", "segnale": "troppo-facile"}]},
- "libreria": {"nome": "Libreria di Piazza Tasso", "volto": "negozio", "utente": "libreria.tasso", "bio": "Libri nuovi e usati.", "righe": [{"testo": "Su Cortile da 5 anni"}, {"testo": "17 amici in comune con te"}]}
+ "carla": {"nome": "Carla HR", "volto": "nessuno", "utente": "carla.selezione", "bio": "Lavoro da casa per tutti.", "righe": [{"testo": "Qui da 6 giorni", "segnale": "troppo-facile"}, {"testo": "Non dice per quale azienda lavora", "segnale": "troppo-facile"}]},
+ "libreria": {"nome": "Libreria di Piazza Tasso", "volto": "negozio", "utente": "libreria.tasso", "bio": "Libri nuovi e usati.", "righe": [{"testo": "Qui da 5 anni"}, {"testo": "17 amici in comune con te"}]}
 },
 "segnali": {
  "troppo-facile": {"titolo": "Tanti soldi per non fare quasi niente", "spiega": "All'inizio pagano davvero qualche euro. Serve a farti fidare per il passo dopo.", "fai": "chiedi chi è l'azienda e cercala. Se non c'è un nome, lascia stare."},
@@ -281,8 +281,8 @@
 "inizio": "feed",
 "parlane": "Qual è l'ultima cosa che hai comprato di fretta? La ricompreresti?",
 "persone": {
- "outlet": {"nome": "Outlet Lampo", "volto": "negozio", "utente": "outlet.lampo", "bio": "Sconti fino al 70%.", "righe": [{"testo": "Su Cortile da 12 giorni", "segnale": "nessun-recapito"}, {"testo": "Commenti disattivati", "segnale": "nessun-recapito"}]},
- "usato": {"nome": "Mercatino di Karim e Noemi", "volto": "palla", "utente": "mercatino.scuola", "bio": "Scambi fra studenti, a scuola il venerdì.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "44 amici in comune con te"}]}
+ "outlet": {"nome": "Outlet Lampo", "volto": "negozio", "utente": "outlet.lampo", "bio": "Sconti fino al 70%.", "righe": [{"testo": "Qui da 12 giorni", "segnale": "nessun-recapito"}, {"testo": "Commenti disattivati", "segnale": "nessun-recapito"}]},
+ "usato": {"nome": "Mercatino di Karim e Noemi", "volto": "palla", "utente": "mercatino.scuola", "bio": "Scambi fra studenti, a scuola il venerdì.", "righe": [{"testo": "Qui da 2 anni"}, {"testo": "44 amici in comune con te"}]}
 },
 "segnali": {
  "sconto": {"titolo": "Uno sconto fuori da ogni misura", "spiega": "Un negozio può fare il 20 o il 30 per cento. Con quasi il 70 di solito perderebbe soldi.", "fai": "confronta il prezzo in altri due negozi prima di decidere."},
@@ -316,12 +316,12 @@
 },
 {
 "id": "account-chiuso", "titolo": "Il tuo account sarà chiuso", "ruolo": "Hai un profilo con le tue foto", "minuti": 5, "copertina": "tramonto",
-"intro": "Ti scrive l'«Assistenza Cortile»: hai violato i diritti d'autore e fra 24 ore perderai tutto.",
+"intro": "Ti scrive l'«Assistenza social»: hai violato i diritti d'autore e fra 24 ore perderai tutto.",
 "casi": ["A8", "D2"],
 "inizio": "avvisi",
 "parlane": "Hai la verifica in due passaggi sui tuoi account? Se non lo sai, guardate adesso.",
 "persone": {
- "assistenza": {"nome": "Assistenza Cortile", "volto": "lucchetto", "utente": "assistenza.cortile.24h", "bio": "Centro violazioni.", "righe": [{"testo": "Su Cortile da 2 giorni", "segnale": "minaccia"}, {"testo": "Ti scrive in chat, come un utente qualsiasi", "segnale": "minaccia"}]},
+ "assistenza": {"nome": "Assistenza social", "volto": "lucchetto", "utente": "assistenza.social.24h", "bio": "Centro violazioni.", "righe": [{"testo": "Qui da 2 giorni", "segnale": "minaccia"}, {"testo": "Ti scrive in chat, come un utente qualsiasi", "segnale": "minaccia"}]},
  "sistema": {"nome": "Avviso di sistema", "volto": "sole", "utente": "Impostazioni", "righe": [{"testo": "Sta dentro le impostazioni, non nelle chat"}]}
 },
 "segnali": {
@@ -330,13 +330,13 @@
  "amico-strano": {"titolo": "Un amico che chiede un codice", "spiega": "Il profilo è quello di Diego, ma a scrivere è chi glielo ha rubato.", "fai": "chiamalo a voce. Il codice non si dà a nessuno, neanche agli amici."}
 },
 "scene": {
- "avvisi": {"tipo": "avvisi", "ora": "Domenica, 11:00", "titolo": "Le tue notifiche", "intro": "Un quarto d'ora fa hai aperto Cortile dal computer.", "domanda": "Che cosa fai con il messaggio dell'assistenza?",
+ "avvisi": {"tipo": "avvisi", "ora": "Domenica, 11:00", "titolo": "Le tue notifiche", "intro": "Un quarto d'ora fa hai aperto il social dal computer.", "domanda": "Che cosa fai con il messaggio dell'assistenza?",
   "avvisi": [{"di": "assistenza", "testo": "Il tuo profilo ha violato i diritti d'autore. Sarà chiuso fra 24 ore. Fai ricorso dal link.", "segnale": "minaccia"}, {"di": "sistema", "testo": "(dalle impostazioni) Nuovo accesso dal tuo computer, oggi alle 10:42. Se non eri tu, cambia la password.", "onesto": "Anche questo parla di sicurezza e mette un po' d'ansia. Però arriva dalle impostazioni, non minaccia, e l'accesso delle 10:42 lo hai fatto tu."}, {"di": "zoe", "testo": "ha messo un cuore alla tua foto del concerto."}],
   "scelte": [{"testo": "Apro il link e faccio ricorso", "icona": "guarda", "vai": "pagina"}, {"testo": "Guardo nelle impostazioni dell'app", "bene": true, "icona": "impostazioni", "vai": "impostazioni"}, {"testo": "Guardo chi mi ha scritto", "bene": true, "icona": "profilo", "vai": "profilo"}]},
  "profilo": {"tipo": "profilo", "chi": "assistenza", "titolo": "Il profilo dell'assistenza", "domanda": "Che cosa fai?",
   "scelte": [{"testo": "Controllo nelle impostazioni dell'app", "bene": true, "icona": "impostazioni", "vai": "impostazioni"}, {"testo": "Per sicurezza apro il link", "icona": "guarda", "vai": "pagina"}]},
- "pagina": {"tipo": "pagina", "forma": "sito", "indirizzo": "ricorso-cortile.esempio", "titolo": "La pagina del ricorso", "domanda": "Che cosa fai?",
-  "righe": [{"testo": "Cortile. Modulo di ricorso n. 88213", "segnale": "link"}, {"testo": "Per dimostrare che sei tu, scrivi nome utente e password", "segnale": "link"}, {"testo": "Poi incolla qui il codice che ricevi per SMS", "segnale": "link"}],
+ "pagina": {"tipo": "pagina", "forma": "sito", "indirizzo": "ricorso-social.esempio", "titolo": "La pagina del ricorso", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "Assistenza social. Modulo di ricorso n. 88213", "segnale": "link"}, {"testo": "Per dimostrare che sei tu, scrivi nome utente e password", "segnale": "link"}, {"testo": "Poi incolla qui il codice che ricevi per SMS", "segnale": "link"}],
   "scelte": [{"testo": "Scrivo password e codice", "effetto": "Dal tuo profilo sono partite richieste di soldi ai tuoi amici. Si fidavano, perché c'era il tuo nome.", "icona": "spunta", "vai": "fuori"}, {"testo": "Chiudo e guardo nelle impostazioni", "bene": true, "icona": "impostazioni", "vai": "impostazioni"}]},
  "fuori": {"tipo": "tempo", "ora": "Cinque minuti dopo", "titolo": "Cinque minuti dopo", "testo": "La tua password non funziona più. Dal tuo profilo partono messaggi ai tuoi amici: «Mi presti 50 euro? Te li ridò domani».", "domanda": "Che cosa fai per prima cosa?",
   "scelte": [{"testo": "Chiedo a Noemi di avvisare tutti", "bene": true, "effetto": "I tuoi amici hanno saputo che quei messaggi non erano tuoi, e nessuno ha mandato soldi.", "icona": "chiedi", "vai": "noemi"}, {"testo": "Provo a recuperare il profilo dall'app, con «Password dimenticata»", "bene": true, "icona": "impostazioni", "vai": "noemi"}]},

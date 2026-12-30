@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Controlla gli episodi di /cortile (js/cortile/<percorso>.json): percorre ogni
+// Controlla gli episodi di /finto-social (js/finto-social/<percorso>.json): percorre ogni
 // strada possibile, scena per scena e scelta per scelta, e verifica che arrivi
-// al riepilogo. Il formato e' quello letto da js/cortile.js.
+// al riepilogo. Il formato e' quello letto da js/finto-social.js.
 'use strict';
 
 const fs = require('fs');
@@ -155,7 +155,7 @@ function main() {
   let episodi = 0;
   let stati = 0;
   for (const nome of PERCORSI) {
-    const dati = JSON.parse(fs.readFileSync(path.join(RADICE, 'js', 'cortile', `${nome}.json`), 'utf8'));
+    const dati = JSON.parse(fs.readFileSync(path.join(RADICE, 'js', 'finto-social', `${nome}.json`), 'utf8'));
     visita(dati, nome, (m) => errori.push(m), immagini);
     dati.figure.forEach((f) => immagini.add(`volti/${f}`));
     if (dati.figure.length !== dati.figureAlt.length) errori.push(`${nome}: figure e figureAlt di lunghezza diversa`);
@@ -175,14 +175,14 @@ function main() {
   CASI.filter((c) => !coperti.has(c)).forEach((c) => errori.push(`caso ${c} non coperto`));
   for (const f of immagini) {
     const file = f.startsWith('volti/') ? [`${f}.webp`] : [`${f}.webp`, `${f}.avif`];
-    file.forEach((x) => { if (!fs.existsSync(path.join(RADICE, 'assets', 'cortile', x))) errori.push(`manca assets/cortile/${x}`); });
+    file.forEach((x) => { if (!fs.existsSync(path.join(RADICE, 'assets', 'finto-social', x))) errori.push(`manca assets/finto-social/${x}`); });
   }
-  mini.forEach((f) => { if (!fs.existsSync(path.join(RADICE, 'assets', 'cortile', 'mini', `${f}.webp`))) errori.push(`manca assets/cortile/mini/${f}.webp`); });
+  mini.forEach((f) => { if (!fs.existsSync(path.join(RADICE, 'assets', 'finto-social', 'mini', `${f}.webp`))) errori.push(`manca assets/finto-social/mini/${f}.webp`); });
   if (errori.length) {
-    console.error(`check_cortile: ${errori.length} problemi\n- ${errori.join('\n- ')}`);
+    console.error(`check_finto_social: ${errori.length} problemi\n- ${errori.join('\n- ')}`);
     process.exit(1);
   }
-  console.log(`check_cortile: ${episodi} episodi, ${CASI.length} casi coperti, ${stati} situazioni percorse, ${immagini.size} immagini presenti.`);
+  console.log(`check_finto_social: ${episodi} episodi, ${CASI.length} casi coperti, ${stati} situazioni percorse, ${immagini.size} immagini presenti.`);
 }
 
 main();

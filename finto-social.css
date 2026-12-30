@@ -1,8 +1,8 @@
-/* Cortile, il social finto (/cortile). Le regole stanno sotto .cortile e
+/* Il finto social per fare pratica (/finto-social). Le regole stanno sotto .finto-social e
    .c-finestra: la pagina usa anche tokens.css, subject-quiz-theme.css e
    utilities.css. Ogni percorso ha la sua tinta, presa dalle materie. */
 
-.cortile,
+.finto-social,
 .c-finestra {
   --tinta: var(--subj-civ-a);
   --tinta-chiara: color-mix(in srgb, var(--tinta) 10%, var(--ws-ivory));
@@ -12,7 +12,7 @@
   line-height: 1.5;
 }
 
-.cortile {
+.finto-social {
   width: 100%;
   max-width: 940px;
   margin: 0 auto 14px;
@@ -20,46 +20,46 @@
 }
 
 /* Il percorso si carica dopo: quello che sta sotto non deve saltare. */
-.cortile[data-percorso] {
+.finto-social[data-percorso] {
   min-height: 100svh;
 }
 
 .c-porta-ragazzi,
-:is(.cortile, .c-finestra)[data-percorso="ragazzi"] {
+:is(.finto-social, .c-finestra)[data-percorso="ragazzi"] {
   --tinta: var(--subj-eng-a);
 }
 
 .c-porta-genitori,
-:is(.cortile, .c-finestra)[data-percorso="genitori"] {
+:is(.finto-social, .c-finestra)[data-percorso="genitori"] {
   --tinta: var(--subj-prob-a);
 }
 
 .c-porta-nonni,
-:is(.cortile, .c-finestra)[data-percorso="nonni"] {
+:is(.finto-social, .c-finestra)[data-percorso="nonni"] {
   --tinta: var(--subj-math-a);
 }
 
-html[data-palette="okabe-ito"] .cortile,
+html[data-palette="okabe-ito"] .finto-social,
 html[data-palette="okabe-ito"] .c-finestra {
   --tinta: var(--eng-a);
 }
 
 html[data-palette="okabe-ito"] .c-porta-ragazzi,
-html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="ragazzi"] {
+html[data-palette="okabe-ito"] :is(.finto-social, .c-finestra)[data-percorso="ragazzi"] {
   --tinta: var(--math-a);
 }
 
 html[data-palette="okabe-ito"] .c-porta-genitori,
-html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="genitori"] {
+html[data-palette="okabe-ito"] :is(.finto-social, .c-finestra)[data-percorso="genitori"] {
   --tinta: var(--ita-a);
 }
 
 html[data-palette="okabe-ito"] .c-porta-nonni,
-html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"] {
+html[data-palette="okabe-ito"] :is(.finto-social, .c-finestra)[data-percorso="nonni"] {
   --tinta: #7f4569;
 }
 
-.cortile button,
+.finto-social button,
 .c-finestra button {
   font: inherit;
   color: inherit;
@@ -69,9 +69,9 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   touch-action: manipulation;
 }
 
-.cortile h2,
-.cortile h3,
-.cortile h4,
+.finto-social h2,
+.finto-social h3,
+.finto-social h4,
 .c-finestra h2,
 .c-finestra h3 {
   font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
@@ -202,7 +202,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   font-weight: 800;
 }
 
-.cortile .c-aiuto {
+.finto-social .c-aiuto {
   background: var(--ws-slate-black);
   color: #fff;
 }
@@ -231,7 +231,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   gap: 10px;
 }
 
-.cortile .c-scelta,
+.finto-social .c-scelta,
 .c-finestra .c-scelta {
   display: flex;
   align-items: center;
@@ -253,12 +253,12 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 }
 
 @media (hover: hover) {
-  .cortile .c-scelta:hover,
+  .finto-social .c-scelta:hover,
   .c-finestra .c-scelta:hover {
     background: var(--tinta-chiara);
   }
 
-  .cortile .c-aiuto:hover {
+  .finto-social .c-aiuto:hover {
     background: #000;
   }
 
@@ -269,7 +269,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   }
 }
 
-.cortile .c-scelta:active,
+.finto-social .c-scelta:active,
 .c-finestra .c-scelta:active {
   transform: scale(0.985);
 }
@@ -549,11 +549,11 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   text-underline-offset: 3px;
 }
 
-.cortile .c-ascolta {
+.finto-social .c-ascolta {
   margin: 0 -10px 0 auto;
 }
 
-.cortile .c-ascolta.is-attivo {
+.finto-social .c-ascolta.is-attivo {
   background: var(--ws-maize);
 }
 
@@ -580,13 +580,13 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 
 /* Il focus arriva qui da programma, per chi usa un lettore di schermo: non sono
    comandi, quindi niente contorno. */
-.cortile .c-titolo-scena:focus,
-.cortile .c-percorso-titolo:focus,
-.cortile .c-ingresso h2:focus,
-.cortile .c-lato h2:focus,
-.cortile .c-errore h2:focus,
-.cortile .is-segnalato p:focus,
-.cortile .c-messaggio:focus {
+.finto-social .c-titolo-scena:focus,
+.finto-social .c-percorso-titolo:focus,
+.finto-social .c-ingresso h2:focus,
+.finto-social .c-lato h2:focus,
+.finto-social .c-errore h2:focus,
+.finto-social .is-segnalato p:focus,
+.finto-social .c-messaggio:focus {
   outline: none;
   box-shadow: none;
 }
@@ -636,8 +636,8 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 
 /* In partita la pagina si fa piccola: titolo solo per chi usa un lettore di
    schermo, testi per adulti e pulsanti di testata nascosti. */
-.cortile-in-gioco header,
-.cortile-in-gioco .header-row {
+.finto-social-in-gioco header,
+.finto-social-in-gioco .header-row {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -645,13 +645,13 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   clip-path: inset(50%);
 }
 
-.cortile-in-gioco .header-row,
-.cortile-in-gioco .seo-static {
+.finto-social-in-gioco .header-row,
+.finto-social-in-gioco .seo-static {
   display: none;
 }
 
 /* Fra 768 e 899px il pie' di pagina e' fisso e coprirebbe la fine della scena. */
-.cortile-in-gioco .site-footer {
+.finto-social-in-gioco .site-footer {
   position: static;
 }
 
@@ -780,7 +780,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   overflow-wrap: anywhere;
 }
 
-.cortile .c-bandierina,
+.finto-social .c-bandierina,
 .c-finestra .c-bandierina {
   display: inline-flex;
   align-items: center;
@@ -803,14 +803,14 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 /* Il testo «Non mi convince» sta scritto sui post; in chat, avvisi e righe si
    ripeterebbe a ogni riga: resta la sola icona, e il nome lo dice il lettore di
    schermo. Nel percorso Nonni e' scritto sempre. */
-.cortile:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina {
+.finto-social:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina {
   width: 44px;
   padding: 0;
   justify-content: center;
 }
 
-.cortile:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina-testo,
-:is(.cortile, .c-finestra):not([data-percorso="nonni"]) .c-azione-nome {
+.finto-social:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina-testo,
+:is(.finto-social, .c-finestra):not([data-percorso="nonni"]) .c-azione-nome {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -819,7 +819,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   white-space: nowrap;
 }
 
-.cortile .c-bandierina[aria-pressed="true"],
+.finto-social .c-bandierina[aria-pressed="true"],
 .c-finestra .c-bandierina[aria-pressed="true"] {
   background: var(--ws-maize);
   border-color: var(--ws-slate-black);
@@ -1313,7 +1313,7 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   color: #fff;
 }
 
-.cortile .c-parlane h4 {
+.finto-social .c-parlane h4 {
   margin: 0 0 4px;
   color: #fff;
 }
@@ -1445,11 +1445,11 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 }
 
 /* Nonni: testo piu' grande fin dall'inizio, e il nome sotto ogni icona. */
-:is(.cortile, .c-finestra)[data-percorso="nonni"] {
+:is(.finto-social, .c-finestra)[data-percorso="nonni"] {
   font-size: 1.15rem;
 }
 
-:is(.cortile, .c-finestra)[data-percorso="nonni"] .c-bandierina {
+:is(.finto-social, .c-finestra)[data-percorso="nonni"] .c-bandierina {
   font-size: 0.9em;
 }
 
