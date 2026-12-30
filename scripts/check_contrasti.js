@@ -40,8 +40,10 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const MATERIE = ['matematica', 'italiano', 'inglese', 'storia', 'geografia', 'scienze', 'civica', 'problemi'];
+// Cortile disegna percorsi ed episodi dall'hash: uno per tinta, piu' il feed e la chat.
+const CORTILE = ['/cortile#bambini/dopo-la-partita', '/cortile#ragazzi/il-provino', '/cortile#genitori', '/cortile#nonni/vota-la-ballerina'];
 const ALTRE = ['/faq', '/per-genitori', '/per-insegnanti', '/privacy', '/cookie', '/accessibilita', '/supporta', '/chi-siamo',
-  '/ai-info', '/guida-compiti', '/tabelline', '/tabellina-del-27', '/bosco', '/breakout', '/sistema-solare', '/gioco-tabelline', '/storia-di-torino', '/link', '/404'];
+  '/ai-info', '/guida-compiti', '/tabelline', '/tabellina-del-27', '/bosco', '/breakout', '/sistema-solare', '/gioco-tabelline', '/cortile', ...CORTILE, '/storia-di-torino', '/link', '/404'];
 const CARTELLE = require('./lib/cartelle.js').map((d) => `/${d}/`);
 const { assesta } = require('./lib/assesta.js');
 const TUTTE = ['/', '/premi', ...MATERIE.map((m) => `/${m}`), ...ALTRE, ...CARTELLE];
@@ -317,7 +319,8 @@ async function giro(browser, base, pagina, palette, viewport) {
   });
   const page = await context.newPage();
   try {
-    await page.goto(`${base}${pagina}${palette === 'okabe-ito' ? '?palette=okabe-ito' : ''}`, { waitUntil: 'networkidle', timeout: 60000 });
+    const [indirizzo, hash = ''] = pagina.split(/(?=#)/);
+    await page.goto(`${base}${indirizzo}${palette === 'okabe-ito' ? '?palette=okabe-ito' : ''}${hash}`, { waitUntil: 'networkidle', timeout: 60000 });
     if (palette === 'okabe-ito') {
       await page.waitForFunction(() => document.documentElement.dataset.palette === 'okabe-ito'
         && [...document.styleSheets].some((s) => s.href && s.href.includes('palette-okabe.css')), null, { timeout: 10000 });

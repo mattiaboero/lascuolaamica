@@ -1,0 +1,1491 @@
+/* Cortile, il social finto (/cortile). Le regole stanno sotto .cortile e
+   .c-finestra: la pagina usa anche tokens.css, subject-quiz-theme.css e
+   utilities.css. Ogni percorso ha la sua tinta, presa dalle materie. */
+
+.cortile,
+.c-finestra {
+  --tinta: var(--subj-civ-a);
+  --tinta-chiara: color-mix(in srgb, var(--tinta) 10%, var(--ws-ivory));
+  --bordo: color-mix(in srgb, var(--tinta) 28%, var(--ws-ivory));
+  color: var(--ws-slate-black);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cortile {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto 14px;
+  scroll-margin-top: 12px;
+}
+
+/* Il percorso si carica dopo: quello che sta sotto non deve saltare. */
+.cortile[data-percorso] {
+  min-height: 100svh;
+}
+
+.c-porta-ragazzi,
+:is(.cortile, .c-finestra)[data-percorso="ragazzi"] {
+  --tinta: var(--subj-eng-a);
+}
+
+.c-porta-genitori,
+:is(.cortile, .c-finestra)[data-percorso="genitori"] {
+  --tinta: var(--subj-prob-a);
+}
+
+.c-porta-nonni,
+:is(.cortile, .c-finestra)[data-percorso="nonni"] {
+  --tinta: var(--subj-math-a);
+}
+
+html[data-palette="okabe-ito"] .cortile,
+html[data-palette="okabe-ito"] .c-finestra {
+  --tinta: var(--eng-a);
+}
+
+html[data-palette="okabe-ito"] .c-porta-ragazzi,
+html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="ragazzi"] {
+  --tinta: var(--math-a);
+}
+
+html[data-palette="okabe-ito"] .c-porta-genitori,
+html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="genitori"] {
+  --tinta: var(--ita-a);
+}
+
+html[data-palette="okabe-ito"] .c-porta-nonni,
+html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"] {
+  --tinta: #7f4569;
+}
+
+.cortile button,
+.c-finestra button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cortile h2,
+.cortile h3,
+.cortile h4,
+.c-finestra h2,
+.c-finestra h3 {
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.icona {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icona-altro {
+  stroke-width: 3.5;
+}
+
+/* ---------- Le quattro porte ---------- */
+
+.c-ingresso {
+  background: var(--ws-ivory);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.c-ingresso > h2 {
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  color: var(--tinta);
+}
+
+.c-ingresso > p {
+  max-width: 62ch;
+  margin-top: 8px;
+}
+
+.c-porte {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+  margin: 22px 0;
+}
+
+.c-porte a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* L'arco del portone: un solo contorno, l'immagine dentro. */
+.c-arco {
+  display: block;
+  overflow: hidden;
+  border-radius: 999px 999px 14px 14px;
+  background: var(--tinta-chiara);
+}
+
+.c-porte .c-arco {
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 5px var(--ws-ivory), 0 0 0 9px var(--tinta);
+  margin: 9px;
+}
+
+.c-arco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease-out);
+}
+
+.c-porte strong {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.c-porte span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+@media (hover: hover) {
+  .c-porte a:hover img,
+  .c-episodi a:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- Pulsanti ---------- */
+
+.c-aiuto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.cortile .c-aiuto {
+  background: var(--ws-slate-black);
+  color: #fff;
+}
+
+.c-tondo {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.c-indietro {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--tinta);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+.c-scelte {
+  display: grid;
+  gap: 10px;
+}
+
+.cortile .c-scelta,
+.c-finestra .c-scelta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 800;
+  line-height: 1.3;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.c-scelta .icona {
+  color: var(--tinta);
+}
+
+@media (hover: hover) {
+  .cortile .c-scelta:hover,
+  .c-finestra .c-scelta:hover {
+    background: var(--tinta-chiara);
+  }
+
+  .cortile .c-aiuto:hover {
+    background: #000;
+  }
+
+  .c-tondo:hover,
+  .c-azione:hover,
+  .c-bandierina:hover {
+    background: var(--tinta-chiara);
+  }
+}
+
+.cortile .c-scelta:active,
+.c-finestra .c-scelta:active {
+  transform: scale(0.985);
+}
+
+/* ---------- Un percorso ---------- */
+
+.c-percorso {
+  display: grid;
+  gap: 24px;
+  background: var(--ws-ivory);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(18px, 4vw, 36px);
+}
+
+.c-percorso > .c-aiuto {
+  justify-self: start;
+}
+
+.c-percorso-titolo {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  color: var(--tinta);
+}
+
+.c-percorso-testa p {
+  max-width: 62ch;
+  margin-top: 6px;
+}
+
+.c-figure {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.c-figure legend {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.c-figure label {
+  position: relative;
+  cursor: pointer;
+}
+
+.c-figure input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.c-figure img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--ws-ivory);
+  box-shadow: 0 0 0 2px var(--bordo);
+}
+
+.c-figure input:checked + img {
+  box-shadow: 0 0 0 4px var(--tinta);
+}
+
+.c-figure input:focus-visible + img {
+  outline: 3px solid var(--ws-slate-black);
+  outline-offset: 5px;
+}
+
+.c-episodi {
+  list-style: none;
+  border-top: 1px solid var(--bordo);
+}
+
+.c-episodi li {
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-episodi a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.c-episodi .c-arco {
+  width: 72px;
+  height: 84px;
+  flex: none;
+  box-shadow: 0 0 0 3px var(--tinta);
+  margin: 3px;
+}
+
+.c-episodio-testo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.c-episodio-testo strong {
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
+  font-size: 1.15em;
+  line-height: 1.25;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.c-episodio-nota {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--ws-hays-russet);
+  font-size: 0.9em;
+}
+
+.c-fatto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.c-fatto .icona {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.c-schede h3 {
+  font-size: 1.25em;
+  color: var(--tinta);
+}
+
+.c-schede > p {
+  max-width: 62ch;
+  margin: 6px 0 12px;
+}
+
+.c-scheda {
+  border-top: 1px solid var(--bordo);
+}
+
+.c-scheda:last-child {
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-scheda summary {
+  padding: 12px 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.c-scheda p,
+.c-scheda ul {
+  max-width: 62ch;
+  margin: 0 0 10px;
+}
+
+.c-scheda ul {
+  padding-left: 20px;
+}
+
+/* ---------- Il telefono ---------- */
+
+.c-gioco {
+  display: grid;
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+  gap: 18px;
+  scroll-margin-top: 12px;
+}
+
+/* Alto quasi quanto lo schermo: la barra in fondo resta ferma da una scena all'altra. */
+.c-telefono {
+  display: grid;
+  grid-template: auto auto 1fr auto / minmax(0, 1fr);
+  min-height: calc(100dvh - 24px);
+  scroll-margin-top: 12px;
+  background: var(--ws-ivory);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 6px var(--tinta), var(--shadow-card);
+  margin: 6px;
+}
+
+/* sticky: uscita e aiuto vero restano a portata di mano per tutta la scena */
+.c-barra {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--ws-ivory);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-marchio {
+  flex: 1 1 96px;
+  line-height: 1.15;
+}
+
+.c-marchio strong {
+  display: block;
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
+  font-size: 1.3em;
+  color: var(--tinta);
+}
+
+.c-simulazione {
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--ws-hays-russet);
+}
+
+.c-barra .c-aiuto {
+  padding: 8px 14px;
+  font-size: 0.95em;
+}
+
+.c-testata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 8px 18px 4px;
+}
+
+.c-ora {
+  color: var(--ws-hays-russet);
+  font-weight: 700;
+  font-size: 0.95em;
+}
+
+/* Lo stesso aspetto per «Ascolta» e per i comandi in fondo. */
+.c-ascolta,
+.c-strumenti > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.92em;
+  font-weight: 700;
+}
+
+.c-ascolta[hidden],
+.c-strumenti > [hidden] {
+  display: none;
+}
+
+.c-ascolta,
+.c-strumenti button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cortile .c-ascolta {
+  margin: 0 -10px 0 auto;
+}
+
+.cortile .c-ascolta.is-attivo {
+  background: var(--ws-maize);
+}
+
+.c-scena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 18px;
+  padding: 4px 18px 22px;
+  animation: c-entra 260ms var(--ease-out);
+}
+
+@keyframes c-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.c-titolo-scena {
+  font-size: 1.45em;
+  color: var(--tinta);
+}
+
+/* Il focus arriva qui da programma, per chi usa un lettore di schermo: non sono
+   comandi, quindi niente contorno. */
+.cortile .c-titolo-scena:focus,
+.cortile .c-percorso-titolo:focus,
+.cortile .c-ingresso h2:focus,
+.cortile .c-lato h2:focus,
+.cortile .c-errore h2:focus,
+.cortile .is-segnalato p:focus,
+.cortile .c-messaggio:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.c-domanda {
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
+.c-strumenti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--bordo);
+}
+
+.c-lato {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: var(--ws-ivory);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.c-lato h2 {
+  font-size: 1.5em;
+  color: var(--tinta);
+}
+
+.c-ruolo {
+  font-weight: 800;
+}
+
+.c-regola {
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bordo);
+}
+
+.c-regola .icona {
+  color: var(--tinta);
+}
+
+/* In partita la pagina si fa piccola: titolo solo per chi usa un lettore di
+   schermo, testi per adulti e pulsanti di testata nascosti. */
+.cortile-in-gioco header,
+.cortile-in-gioco .header-row {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cortile-in-gioco .header-row,
+.cortile-in-gioco .seo-static {
+  display: none;
+}
+
+/* Fra 768 e 899px il pie' di pagina e' fisso e coprirebbe la fine della scena. */
+.cortile-in-gioco .site-footer {
+  position: static;
+}
+
+/* ---------- Feed ---------- */
+
+.c-volto {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tinta-chiara);
+}
+
+.c-volto-grande {
+  width: 84px;
+  height: 84px;
+}
+
+.c-foto {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--tinta-chiara);
+}
+
+.c-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.c-due-foto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.c-arco.c-foto img {
+  height: 100%;
+}
+
+.c-foto.c-arco {
+  border-radius: 999px 999px 14px 14px;
+}
+
+.c-foto-piccola {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 10px;
+}
+
+.c-storie {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -18px;
+  padding: 8px 14px;
+  scrollbar-width: thin;
+}
+
+.c-storia {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 80px;
+  padding: 6px 2px;
+  font-size: 0.85em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.c-storia img {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--ws-ivory);
+  box-shadow: 0 0 0 3px var(--tinta);
+}
+
+.c-storia.is-vista img {
+  box-shadow: 0 0 0 2px var(--bordo);
+}
+
+.c-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-post.is-segnalato {
+  padding: 14px 0;
+  color: var(--ws-hays-russet);
+}
+
+.c-post-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.c-autore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.c-autore strong {
+  overflow-wrap: anywhere;
+}
+
+.c-utente {
+  display: block;
+  color: var(--ws-hays-russet);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.cortile .c-bandierina,
+.c-finestra .c-bandierina {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--ws-hays-russet);
+  border: 1px solid var(--bordo);
+}
+
+.c-bandierina .icona {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+/* Il testo «Non mi convince» sta scritto sui post; in chat, avvisi e righe si
+   ripeterebbe a ogni riga: resta la sola icona, e il nome lo dice il lettore di
+   schermo. Nel percorso Nonni e' scritto sempre. */
+.cortile:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
+.cortile:not([data-percorso="nonni"]) :is(.c-chat, .c-avvisi, .c-righe, .c-commenti) .c-bandierina-testo,
+:is(.cortile, .c-finestra):not([data-percorso="nonni"]) .c-azione-nome {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cortile .c-bandierina[aria-pressed="true"],
+.c-finestra .c-bandierina[aria-pressed="true"] {
+  background: var(--ws-maize);
+  border-color: var(--ws-slate-black);
+  color: var(--ws-slate-black);
+}
+
+.c-bandierina[aria-pressed="true"] .icona {
+  fill: currentcolor;
+}
+
+.c-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: -10px;
+}
+
+.c-azione {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.c-azione-altro {
+  margin-left: auto;
+}
+
+.c-azione[aria-pressed="true"] .icona {
+  fill: var(--ws-jasper-red);
+  stroke: var(--ws-jasper-red);
+}
+
+.c-testo {
+  overflow-wrap: anywhere;
+}
+
+.c-testo-grande {
+  font-size: 1.2em;
+}
+
+.c-sponsor {
+  font-size: 0.88em;
+  color: var(--ws-hays-russet);
+}
+
+.c-commenti {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95em;
+}
+
+.c-commenti:empty {
+  display: none;
+}
+
+.c-commenti li > span:first-child {
+  flex: 1;
+}
+
+.c-commenti li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.c-finito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ws-hays-russet);
+  font-weight: 700;
+}
+
+/* ---------- Chat ---------- */
+
+.c-chat-testa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-chat-testa p {
+  line-height: 1.25;
+}
+
+.c-gruppo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+}
+
+.c-chat {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.c-messaggio {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  scroll-margin: 80px;
+}
+
+.c-messaggio .c-volto {
+  width: 32px;
+  height: 32px;
+}
+
+.c-messaggio.is-mio {
+  justify-self: end;
+  max-width: 85%;
+}
+
+/* Nonni: la bandierina ha il testo, quindi va sotto il fumetto. */
+[data-percorso="nonni"] .c-messaggio:not(.is-mio) {
+  flex-wrap: wrap;
+}
+
+[data-percorso="nonni"] .c-messaggio .c-fumetto {
+  flex: 0 1 calc(100% - 40px);
+}
+
+[data-percorso="nonni"] .c-messaggio .c-bandierina {
+  margin-left: 40px;
+}
+
+.c-avviso-foto {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tinta);
+  font-size: 0.9em;
+}
+
+.c-messaggio.is-nuovo {
+  animation: c-entra 300ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 350ms);
+}
+
+.c-fumetto {
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  min-width: 0;
+  gap: 4px;
+  justify-items: start;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--tinta-chiara);
+  overflow-wrap: anywhere;
+}
+
+.c-fumetto strong {
+  font-size: 0.88em;
+  color: var(--tinta);
+}
+
+.c-fumetto .c-foto {
+  width: 240px;
+  max-width: 100%;
+}
+
+.is-mio .c-fumetto {
+  background: var(--tinta);
+  color: #fff;
+  border-radius: 18px 18px 4px;
+}
+
+/* ---------- Avvisi, profili, pagine ---------- */
+
+.c-avvisi,
+.c-righe,
+.c-voce,
+.c-contatti,
+.c-prove,
+.c-segnali,
+.c-onesti {
+  list-style: none;
+}
+
+.c-avvisi li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-avvisi li > span {
+  flex: 1 1 150px;
+}
+
+.c-righe li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.c-righe li > span:first-child {
+  flex: 1 1 150px;
+  overflow-wrap: anywhere;
+}
+
+.c-righe li:last-child {
+  border-bottom: 0;
+}
+
+.c-profilo {
+  display: grid;
+  gap: 12px;
+}
+
+.c-profilo-testa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.c-profilo-testa > div {
+  display: grid;
+  gap: 6px;
+}
+
+.c-profilo-nome {
+  font-weight: 800;
+  font-size: 1.15em;
+}
+
+.c-profilo-foto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.c-pagina {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  padding: 0 16px 6px;
+  overflow: hidden;
+}
+
+.c-pagina .c-foto {
+  margin-top: 14px;
+}
+
+.c-indirizzo {
+  margin: 0 -16px;
+  padding: 10px 16px;
+  background: var(--tinta-chiara);
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+.c-indirizzo + * {
+  margin-top: 10px;
+}
+
+.c-pagina-carta {
+  background: #fffbe8;
+}
+
+/* ---------- Fuori dal telefono ---------- */
+
+.c-voce {
+  display: grid;
+  gap: 14px;
+}
+
+.c-voce li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.c-voce li > div {
+  display: grid;
+  gap: 6px;
+}
+
+.c-voce li:not(.c-racconto) p:first-child {
+  padding-top: 9px;
+}
+
+.c-tempo {
+  font-size: 1.15em;
+}
+
+/* La facciata del cortile di notte: ogni finestra accesa e' una persona. */
+.c-casa {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr)); /* solo 1fr: in Safari le finestre escono dalla casa */
+  align-items: start;
+  gap: 7px 6px;
+  padding: 18px 16px 0;
+  background: #22384f;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 14px solid #16273a;
+}
+
+.c-casa span {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 4px;
+  border-radius: 40% 40% 2px 2px;
+  background: #3a526b;
+}
+
+.c-casa .c-luce {
+  background: #ffd877;
+  animation: c-accendi 400ms var(--ease-out) backwards;
+  animation-delay: var(--ritardo);
+}
+
+@keyframes c-accendi {
+  from {
+    background: #3a526b;
+  }
+}
+
+.c-visto {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-weight: 700;
+}
+
+.c-visto strong {
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-weight: 400;
+  font-size: 2.4em;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.c-impostazioni {
+  display: grid;
+  gap: 16px;
+}
+
+.c-impostazioni fieldset {
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+
+.c-impostazioni legend {
+  padding: 0 6px;
+  font-weight: 800;
+}
+
+.c-impostazioni label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.c-impostazioni input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tinta);
+}
+
+/* ---------- Riepilogo ---------- */
+
+.c-scena-fine h4 {
+  margin-top: 10px;
+  font-size: 1.25em;
+  color: var(--tinta);
+}
+
+.c-scena-fine h5 {
+  font-size: 1.08em;
+  font-weight: 800;
+}
+
+.c-esito {
+  font-family: 'Fredoka One', 'Fredoka One Fallback', sans-serif;
+  font-size: 1.35em;
+  line-height: 1.25;
+}
+
+/* Che cosa e' cambiato per gli altri: la scelta, poi l'effetto. */
+.c-effetti {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.c-effetti li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--tinta-chiara);
+}
+
+.c-anche-a-te {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.c-segnali,
+.c-onesti {
+  display: grid;
+  gap: 22px;
+}
+
+.c-segnali li,
+.c-onesti li {
+  display: grid;
+  gap: 6px;
+}
+
+.c-segnali li + li,
+.c-onesti li + li {
+  padding-top: 20px;
+  border-top: 1px solid var(--bordo);
+}
+
+.c-stato {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--bordo);
+  font-size: 0.88em;
+  font-weight: 800;
+}
+
+.c-stato .icona {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.is-trovato .c-stato {
+  background: var(--ws-maize);
+  border-color: var(--ws-slate-black);
+}
+
+.c-cita {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--tinta-chiara);
+  font-size: 0.95em;
+}
+
+.c-cita p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.c-nota {
+  color: var(--ws-hays-russet);
+  font-size: 0.95em;
+}
+
+.c-parlane {
+  padding: 14px 18px 18px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: #fff;
+}
+
+.cortile .c-parlane h4 {
+  margin: 0 0 4px;
+  color: #fff;
+}
+
+.c-errore,
+.c-attesa {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--ws-ivory);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Finestre ---------- */
+
+.c-finestra {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100vw - 24px));
+  max-height: min(86dvh, 760px);
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--ws-ivory);
+  box-shadow: 0 24px 60px rgb(20 20 20 / 0.35);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.c-finestra::backdrop {
+  background: rgb(28 30 34 / 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.c-finestra[open] {
+  animation: c-entra 200ms var(--ease-out);
+}
+
+.c-finestra-testa {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ws-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px 4px 20px;
+}
+
+.c-finestra-testa h2 {
+  font-size: 1.25em;
+  color: var(--tinta);
+}
+
+.c-finestra-corpo {
+  display: grid;
+  gap: 14px;
+  padding: 4px 20px 22px;
+}
+
+.c-finestra-corpo > .c-bandierina {
+  justify-self: start;
+}
+
+.c-contatti,
+.c-prove {
+  display: grid;
+  gap: 14px;
+}
+
+.c-contatti li,
+.c-prove li {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bordo);
+}
+
+.c-contatti a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 48px;
+  color: var(--tinta);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+.c-contatti .c-chiama {
+  margin-top: 6px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #fff;
+  text-decoration: none;
+}
+
+.c-finestra .c-scheda ul {
+  max-width: none;
+  padding: 0;
+}
+
+.c-finestra > .c-finestra-corpo > .c-scena {
+  padding: 0;
+}
+
+.c-avviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--ws-slate-black);
+  color: #fff;
+  font-weight: 700;
+}
+
+.c-avviso:empty {
+  display: none;
+}
+
+/* Nonni: testo piu' grande fin dall'inizio, e il nome sotto ogni icona. */
+:is(.cortile, .c-finestra)[data-percorso="nonni"] {
+  font-size: 1.15rem;
+}
+
+:is(.cortile, .c-finestra)[data-percorso="nonni"] .c-bandierina {
+  font-size: 0.9em;
+}
+
+[data-percorso="nonni"] .c-azioni {
+  justify-content: space-between;
+}
+
+[data-percorso="nonni"] .c-azione {
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 0;
+}
+
+[data-percorso="nonni"] .c-azione-nome {
+  font-size: 0.82em;
+}
+
+[data-percorso="nonni"] .c-azione-altro {
+  margin-left: 0;
+}
+
+/* ---------- Schermi larghi ---------- */
+
+@media (min-width: 700px) {
+  .c-porte {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .c-porte .c-arco {
+    aspect-ratio: 4 / 5;
+  }
+
+  .c-episodi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .c-gioco {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+
+  .c-telefono {
+    grid-row: 1;
+    min-height: min(calc(100dvh - 48px), 760px);
+  }
+
+  .c-lato {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: 24px;
+  }
+
+  .c-lato h2 {
+    font-size: 2em;
+  }
+}

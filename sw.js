@@ -105,6 +105,7 @@ const OPTIONAL_PRECACHE_URLS = [
   '/bosco.css',
   '/sistema-solare.css',
   '/gioco-tabelline.css',
+  '/cortile.css',
   '/faq.css',
   '/info-pages.css',
   '/link.css',
@@ -149,6 +150,7 @@ const OPTIONAL_PRECACHE_URLS = [
   '/js/gioco-tabelline-livelli.js',
   '/js/gioco-tabelline-motore.js',
   '/js/gioco-tabelline.js',
+  '/js/cortile.js',
   '/js/faq-page.js',
   '/palette-okabe.css',
   '/robots.txt',
@@ -256,7 +258,7 @@ function canCacheResponse(response) {
 // bonus.json, e in cache finiscono solo le classi aperte. Chi aveva in cache
 // il file intero di prima (json/<materia>.json, tutte le classi) ritrova
 // offline tutte le classi di quella materia, nel formato nuovo.
-const OPENED_JSON_RE = /^\/json\/(?:[^/]+\/)?[^/]+\.json$/;
+const OPENED_JSON_RE = /^\/(?:json\/(?:[^/]+\/)?|js\/cortile\/)[^/]+\.json$/;
 const WHOLE_SUBJECT_JSON_RE = /^\/json\/([a-z]+)\.json$/;
 const NOT_A_SUBJECT = new Set(['index', 'changelog']);
 const SUBJECT_JSON_PARTS = ['c1', 'c2', 'c3', 'c4', 'c5', 'bonus'];

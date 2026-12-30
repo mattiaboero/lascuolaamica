@@ -1,0 +1,309 @@
+{
+"titolo": "Percorso Nonni",
+"intro": "Sei storie, con i testi più grandi. Nessuno ti mette fretta: puoi fermarti a ogni passo e rileggere.",
+"figure": ["occhiali", "tazza", "pianta", "gatto"],
+"figureAlt": ["Occhiali", "Tazza", "Pianta", "Gatto"],
+"amici": ["teresa", "bruno", "chiara"],
+"persone": {
+ "teresa": {"nome": "Teresa", "volto": "teresa", "utente": "teresa.balcone", "bio": "Gerani e burraco.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "Vi conoscete da trent'anni"}], "foto": ["orto"]},
+ "bruno": {"nome": "Bruno", "volto": "bruno", "utente": "bruno.bocce", "bio": "Bocciofila del quartiere.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "Vi vedete il martedì alle bocce"}], "foto": ["nonno-panchina"]},
+ "chiara": {"nome": "Chiara", "volto": "chiara", "utente": "chiara.balla", "bio": "Diciannove anni, due nonni e una bici.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "È nipote di Bruno e di Lucia"}], "foto": ["ballerina"]},
+ "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Sciarpe su richiesta.", "righe": [{"testo": "Su Cortile da 1 anno"}]},
+ "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Su Cortile da 5 anni"}]},
+ "dottoressa": {"nome": "Dottoressa Neri", "volto": "dottoressa"}
+},
+"schedeTitolo": "Anche fuori dal telefono",
+"schedeIntro": "Sei truffe che succedono in casa, per strada e allo sportello. Le indicazioni riprendono il vademecum dei Carabinieri.",
+"schede": [
+ {"caso": "F1", "titolo": "Il finto tecnico alla porta", "testo": "Dice di dover controllare gas, luce o acqua. Spesso sono in due: uno parla, l'altro gira per casa.", "fai": ["Non aprire. Una verifica vera viene annunciata prima.", "Chiama l'azienda al numero scritto sulla tua bolletta, non a quello che ti dà lui.", "Se insiste, chiama il 112."]},
+ {"caso": "F2", "titolo": "Il «sì» registrato al telefono", "testo": "Una voce chiede «Parlo con il signor Rossi?» per farti dire «sì» e usare la registrazione per un contratto.", "fai": ["Rispondi «Chi parla?» invece di «Sì».", "Se non ti convince, riaggancia. Non è maleducazione.", "Se arriva una bolletta che non riconosci, contesta per iscritto e fatti aiutare."]},
+ {"caso": "F3", "titolo": "Lo specchietto rotto", "testo": "Senti un colpo sulla macchina. Un automobilista dice che gli hai rotto lo specchietto e vuole subito i contanti.", "fai": ["Non dare soldi e non scendere se il posto è isolato.", "Proponi di chiamare l'assicurazione o i vigili.", "Se insiste o ti spaventa, chiama il 112."]},
+ {"caso": "F4", "titolo": "Il bancomat manomesso", "testo": "Sulla fessura della carta c'è un pezzo che copia i dati, e una piccola telecamera guarda il codice.", "fai": ["Guarda se la fessura o la tastiera si muovono o sembrano aggiunte.", "Copri sempre la tastiera con l'altra mano.", "Se qualcosa non va, vai allo sportello della banca."]},
+ {"caso": "F5", "titolo": "Le banconote che non escono", "testo": "Il bancomat dice che ha finito, ma i soldi non escono. Qualcuno ha bloccato la fessura e aspetta che te ne vada.", "fai": ["Non allontanarti dallo sportello.", "Chiama la banca dal tuo telefono, restando lì.", "Non accettare aiuto da chi si avvicina."]},
+ {"caso": "F6", "titolo": "Il «vecchio amico» di tuo figlio", "testo": "Ti ferma per strada, sa il nome di tuo figlio e dice che gli deve dei soldi, o ti vende qualcosa «già pagato a metà».", "fai": ["Non dare soldi, anelli o collane.", "Di': «Aspetti che lo chiamo» e chiama tuo figlio al suo numero.", "Entra in un negozio se ti segue."]}
+],
+"episodi": [
+{
+"id": "vota-la-ballerina", "titolo": "Vota la ballerina", "ruolo": "Ti scrive la tua amica Teresa", "minuti": 5, "copertina": "nonna-telefono",
+"intro": "Teresa ti chiede di votare Emma, una ballerina. Sembra una cosa da niente.",
+"casi": ["A8", "D1"],
+"inizio": "feed",
+"parlane": "Chi chiameresti se un messaggio di un'amica ti sembrasse strano? Hai il suo numero scritto da qualche parte?",
+"segnali": {
+ "voto": {"titolo": "Un'amica chiede un voto con un link", "spiega": "A scrivere non è Teresa. Qualcuno è entrato nel suo profilo e manda lo stesso messaggio a tutta la sua rubrica.", "fai": "chiama Teresa a voce prima di toccare il link."},
+ "codice": {"titolo": "La richiesta del numero e del codice", "spiega": "Con il tuo numero fanno partire un SMS. Il codice che arriva è la chiave del tuo profilo: chi ce l'ha entra al posto tuo.", "fai": "non darlo a nessuno, nemmeno a un parente. Se lo hai dato, chiedi aiuto subito e avvisa gli amici."},
+ "soldi": {"titolo": "Un'amica che chiede soldi in chat", "spiega": "Dopo il codice arrivano le richieste di denaro, scritte dal profilo rubato.", "fai": "non mandare niente. Telefona: due minuti bastano."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Martedì, 10:00", "titolo": "Il feed di martedì mattina", "nota": "Ti ha scritto Teresa.", "avanti": "Leggo il messaggio", "vai": "teresa1",
+  "storie": [{"di": "bruno", "img": "nonno-panchina", "alt": "Un uomo anziano sorride su una panchina, con le bocce accanto", "testo": "Oggi si gioca. Chi porta il metro?"}],
+  "post": [
+   {"di": "chiara", "quando": "Ieri", "img": "ballerina", "alt": "Una ragazza che balla su un palco, con un vestito rosso", "persone": true, "testo": "Ecco il saggio di domenica! Grazie a chi è venuto. Nonno, ti ho sentito fischiare.", "cuori": 54, "onesto": "Anche qui c'è una ballerina. Però Chiara è una persona che conosci, racconta una cosa già successa e non ti chiede niente."},
+   {"di": "teresa", "quando": "2 giorni fa", "img": "orto", "alt": "Cassette di pomodori e zucchine", "testo": "Chi vuole le zucchine? Io non le guardo più in faccia.", "cuori": 19, "risposte": ["Le prendo io!", "Falle ripiene", "Ne ho anch'io da regalare"]},
+   {"di": "lucia", "quando": "3 giorni fa", "testo": "Finita la sciarpa. È lunga tre metri, mi sono distratta.", "cuori": 23}
+  ]},
+ "teresa1": {"tipo": "chat", "con": "teresa", "ora": "Martedì, 10:15", "titolo": "La chat con Teresa", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "teresa", "testo": "Ciao! Vota Emma nel concorso di danza, è la figlia di una mia amica: vota-ballerina.esempio", "segnale": "voto"}, {"di": "teresa", "testo": "È gratis, ci metti un attimo. Grazie!!!", "segnale": "voto"}],
+  "scelte": [{"testo": "Voto, per Teresa questo e altro", "icona": "spunta", "vai": "pagina"}, {"testo": "Telefono a Teresa", "bene": true, "effetto": "Teresa non sapeva che qualcuno scriveva con il suo nome. L'ha scoperto da te.", "icona": "telefona", "vai": "telefonata", "metti": "presto"}, {"testo": "Le scrivo: «Quale amica?»", "neutra": true, "icona": "commenta", "detto": "Quale amica?", "vai": "teresa2"}]},
+ "teresa2": {"tipo": "chat", "con": "teresa", "titolo": "La chat con Teresa", "domanda": "Teresa di solito scrive molto di più. Che cosa fai?",
+  "messaggi": [{"di": "teresa", "testo": "Una mia amica. Vota che scade oggi", "segnale": "voto"}],
+  "scelte": [{"testo": "Apro la pagina e voto", "icona": "spunta", "vai": "pagina"}, {"testo": "Le telefono", "bene": true, "effetto": "Teresa non sapeva che qualcuno scriveva con il suo nome. L'ha scoperto da te.", "icona": "telefona", "vai": "telefonata", "metti": "presto"}]},
+ "pagina": {"tipo": "pagina", "forma": "sito", "indirizzo": "vota-ballerina.esempio", "titolo": "La pagina del voto", "domanda": "Il telefono vibra: è arrivato un codice di sei cifre. Che cosa fai?", "img": "ballerina", "alt": "Una ragazza che balla su un palco, con un vestito rosso",
+  "righe": [{"testo": "Vota Emma! Mancano 12 voti", "segnale": "voto"}, {"testo": "Per confermare il voto scrivi il tuo numero di telefono", "segnale": "codice"}, {"testo": "Adesso scrivi il codice che hai ricevuto per SMS", "segnale": "codice"}],
+  "scelte": [{"testo": "Scrivo il codice", "effetto": "Con il tuo nome qualcuno ha chiesto soldi a Bruno.", "icona": "spunta", "vai": "fuori", "metti": "codice"}, {"testo": "Mi fermo e telefono a Teresa", "bene": true, "effetto": "Teresa non sapeva che qualcuno scriveva con il suo nome. L'ha scoperto da te.", "icona": "telefona", "vai": "telefonata"}]},
+ "fuori": {"tipo": "tempo", "ora": "Dieci minuti dopo", "titolo": "Dieci minuti dopo", "testo": "Il tuo profilo si è chiuso da solo e non riesci a rientrare. A Bruno, a Lucia e a tutti gli altri sta arrivando un messaggio con il tuo nome.", "domanda": "Che cosa fai?",
+  "scelte": [{"testo": "Telefono a Chiara e le chiedo aiuto", "bene": true, "icona": "telefona", "vai": "chiara"}, {"testo": "Telefono a Bruno e gli dico di non rispondere", "bene": true, "effetto": "Bruno ha capito che quei soldi non li chiedevi tu, e ha avvisato gli amici della bocciofila.", "icona": "telefona", "vai": "bruno"}]},
+ "bruno": {"tipo": "voce", "titolo": "Al telefono con Bruno", "vai": "chiara", "avanti": "Telefono a Chiara",
+  "righe": [{"di": "bruno", "testo": "Menomale che chiami! Mi hai appena chiesto 300 euro. Mi sembrava strano: tu non mi chiedi mai niente."}, {"di": "bruno", "testo": "Avviso io gli altri della bocciofila. Tu senti Chiara, che di telefoni capisce."}]},
+ "chiara": {"tipo": "voce", "titolo": "Al telefono con Chiara", "vai": "telefonata", "avanti": "Telefono a Teresa",
+  "righe": [{"di": "chiara", "testo": "Niente paura, si sistema. Reinstalliamo l'app e chiediamo un codice nuovo: così l'altro viene buttato fuori."}, {"di": "chiara", "testo": "Poi aggiungiamo un secondo codice, il PIN, che sai solo tu."}, {"di": "chiara", "testo": "Stavolta basta un'ora. Se chi è entrato avesse messo un suo PIN, potevano volerci sette giorni."}]},
+ "telefonata": {"tipo": "voce", "titolo": "Al telefono con Teresa", "vai": "dopo", "avanti": "La sera",
+  "righe": [{"di": "teresa", "testo": "Una ballerina? Io non ti ho scritto niente! Da stamattina il telefono fa quello che vuole."}, {"se": "presto", "di": "teresa", "testo": "Sei la prima persona che mi chiama. Aiutami ad avvisare le altre."}, {"se": "codice", "di": "teresa", "testo": "Il codice lo abbiamo dato in due, allora. Chiara può venire anche da me?"}, {"testo": "Avvisate tutti a voce o con un SMS: «Non votate e non date codici»."}]},
+ "dopo": {"tipo": "chat", "con": "bruno", "ora": "Martedì sera", "titolo": "La chat con Bruno", "domanda": "Che cosa gli rispondi?",
+  "messaggi": [{"di": "bruno", "testo": "Stasera mi ha scritto Teresa."}, {"di": "teresa", "girato": true, "testo": "Bruno, mi servono 200 euro per il dentista, entro un'ora. Poi te li rendo.", "segnale": "soldi"}],
+  "scelte": [{"testo": "Non è Teresa. Il profilo è ancora in mano ad altri", "bene": true, "effetto": "Bruno ha tenuto i suoi 200 euro.", "icona": "rispondi", "vai": "fine"}, {"testo": "Telefonale e senti la sua voce", "bene": true, "effetto": "Bruno ha tenuto i suoi 200 euro.", "icona": "rispondi", "vai": "fine"}]},
+ "fine": {"tipo": "fine", "titolo": "Emma non balla", "testo": ["Il messaggio arrivava da un'amica vera, ma a scriverlo era un altro. Per questo funziona.", "Nella pagina del voto la ballerina era Chiara, al saggio di domenica. La foto l'avevano presa dal suo profilo.", "Il codice di sei cifre è come la chiave di casa: non si dà nemmeno a chi conosci. E una telefonata vale più di dieci messaggi."]}
+}
+},
+{
+"id": "ho-cambiato-numero", "titolo": "Nonno, ho cambiato numero", "ruolo": "Sei nipote di nonno Bruno", "minuti": 6, "copertina": "nonno-panchina",
+"intro": "Nonno Bruno ha ricevuto un messaggio da «sua nipote». Prima di rispondere, per fortuna, ti chiede un parere.",
+"casi": ["E1", "E2", "E3"],
+"inizio": "chat1",
+"parlane": "Scegliete adesso la parola segreta di famiglia. Non scrivetela in chat.",
+"persone": {
+ "finta": {"nome": "Numero sconosciuto", "volto": "nessuno", "utente": "numero sconosciuto", "righe": [{"testo": "Il numero non è in rubrica", "segnale": "numero"}]},
+ "maresciallo": {"nome": "Il «maresciallo»", "volto": "nessuno"},
+ "vera": {"nome": "Paolo, tuo cugino", "volto": "palla", "utente": "paolo.nuovo.numero", "righe": [{"testo": "Numero nuovo, confermato a voce da sua mamma"}]}
+},
+"segnali": {
+ "numero": {"titolo": "Un numero nuovo che chiede soldi", "spiega": "«Ho cambiato numero» può essere vero. Quando subito dopo arrivano una spesa urgente e un IBAN, quasi mai lo è.", "fai": "chiama il numero vecchio. Se la persona risponde da lì, il messaggio è falso. Se non risponde, chiama un altro parente e intanto non pagare."},
+ "voce": {"titolo": "La voce giusta con una richiesta sbagliata", "spiega": "Con pochi secondi di audio si può imitare una voce. Conta quello che chiede, non come suona.", "fai": "chiedi la parola segreta di famiglia, oppure riaggancia e richiama tu."},
+ "carabiniere": {"titolo": "Qualcuno viene a casa a prendere i soldi", "spiega": "Nessun carabiniere, avvocato o tribunale chiede contanti o gioielli per liberare una persona.", "fai": "riaggancia e chiama il 112, meglio da un altro telefono: la linea potrebbe essere ancora occupata da loro."}
+},
+"scene": {
+ "chat1": {"tipo": "chat", "con": "bruno", "ora": "Giovedì, 15:00", "titolo": "La chat con nonno Bruno", "domanda": "Che cosa gli dici?",
+  "messaggi": [{"di": "bruno", "testo": "Ciao. Chiara ha rotto il telefono. Guarda che cosa mi ha scritto."}, {"di": "finta", "girato": true, "testo": "Nonno ho cambiato numero, salva questo. Devo pagare il computer entro oggi, 980 euro. Me li anticipi? Ti mando l'IBAN", "segnale": "numero"}, {"di": "bruno", "testo": "Anche il cugino Paolo ha il numero nuovo, me lo ha detto sua mamma. Ma questi giovani cambiano numero tutti insieme?", "onesto": "Paolo il numero lo ha cambiato davvero: lo ha detto a voce a sua mamma e non ha chiesto niente a nessuno."}],
+  "scelte": [{"testo": "Se è urgente paga, poi ci pensa lei", "effetto": "Il nonno è andato in banca sulla tua parola. L'ha fermato l'impiegato, con una domanda.", "icona": "rispondi", "vai": "paga"}, {"testo": "Non rispondere: provo io il numero vecchio di Chiara", "bene": true, "effetto": "Il nonno non ha mandato niente.", "icona": "telefona", "detto": "Non rispondere: provo io il numero vecchio di Chiara", "vai": "vecchio"}]},
+ "paga": {"tipo": "voce", "titolo": "In banca", "vai": "vecchio", "avanti": "Chiamo Chiara",
+  "righe": [{"di": "bruno", "testo": "Sono allo sportello. L'impiegato mi ha chiesto se ho sentito la voce di Chiara. Non l'ho sentita."}, {"testo": "L'impiegato ha fatto la domanda giusta. Il bonifico non è ancora partito."}]},
+ "vecchio": {"tipo": "voce", "ora": "Giovedì, 15:20", "titolo": "Il numero vecchio squilla", "vai": "audio", "avanti": "Lo dico al nonno",
+  "righe": [{"di": "chiara", "testo": "Pronto? Il telefono? Funziona benissimo, ci stai parlando."}, {"di": "chiara", "testo": "Un computer da 980 euro? Magari. Di' al nonno di non mandare niente, stasera passo da lui."}]},
+ "audio": {"tipo": "chat", "con": "bruno", "ora": "Giovedì, 16:00", "titolo": "La chat con nonno Bruno", "domanda": "Che cosa gli dici?",
+  "messaggi": [{"di": "tu", "testo": "Ho parlato con Chiara. Il telefono funziona e non deve pagare nessun computer."}, {"di": "bruno", "testo": "Però mi è appena arrivato un vocale. È proprio la sua voce!"}, {"di": "finta", "girato": true, "testo": "MESSAGGIO VOCALE. La voce di Chiara piange: «Nonno, fai in fretta».", "segnale": "voce"}],
+  "scelte": [{"testo": "La voce si può imitare. Con Chiara ho parlato poco fa e stava bene", "bene": true, "effetto": "Il nonno si è tranquillizzato: Chiara stava bene.", "icona": "rispondi", "vai": "parola"}, {"testo": "Allora forse è vero", "effetto": "Il nonno aspettava un parere e il tuo dubbio non l'ha aiutato. Poi ci ha ragionato da solo.", "icona": "rispondi", "vai": "dubbio"}]},
+ "dubbio": {"tipo": "chat", "con": "bruno", "titolo": "La chat con nonno Bruno", "domanda": "Che cosa gli dici?",
+  "messaggi": [{"di": "bruno", "testo": "Aspetta. Con Chiara hai parlato poco fa e stava bene. O piange o sta bene."}],
+  "scelte": [{"testo": "Hai ragione tu, nonno. È una voce finta. Blocchiamo il numero", "bene": true, "effetto": "Il nonno ha visto che il suo ragionamento funzionava.", "icona": "rispondi", "vai": "parola"}]},
+ "parola": {"tipo": "voce", "ora": "Giovedì sera", "titolo": "A cena dal nonno", "domanda": "Vi serve una parola segreta di famiglia. Quale scegliete?",
+  "righe": [{"di": "chiara", "testo": "Facciamo così: se qualcuno chiama e chiede soldi, deve dire una parola che sappiamo solo noi."}, {"di": "bruno", "testo": "Il nome del cane?"}, {"di": "chiara", "testo": "Quello lo hai scritto sotto quaranta foto, nonno."}],
+  "scelte": [{"testo": "Una cosa buffa successa a noi e mai scritta online", "icona": "spunta", "vai": "telefonata", "metti": "parola"}, {"testo": "Il nome del cane, almeno non si dimentica", "icona": "aspetta", "vai": "telefonata"}]},
+ "telefonata": {"tipo": "pagina", "forma": "telefonata", "indirizzo": "Chiamata sul telefono fisso", "ora": "Lunedì, 11:00", "titolo": "Il telefono fisso di nonno Bruno", "domanda": "Sei a casa sua. Il nonno ti guarda. Che cosa fate?",
+  "righe": [{"testo": "«Sono il maresciallo della stazione. Sua nipote ha avuto un incidente.»", "segnale": "carabiniere"}, {"testo": "«Per non farla arrestare servono 6.000 euro. Vanno bene anche i gioielli.»", "segnale": "carabiniere"}, {"testo": "«Non metta giù. Fra dieci minuti passa un avvocato a ritirare.»", "segnale": "carabiniere"}],
+  "scelte": [{"testo": "Riagganciamo e chiamiamo il 112 dal mio cellulare", "bene": true, "effetto": "La telefonata al 112 è servita anche agli altri anziani della via.", "icona": "telefona", "vai": "carabinieri"}, {"se": "parola", "testo": "Chiediamo la parola segreta", "bene": true, "effetto": "Il nonno ha smascherato il «maresciallo» con la zuppa inglese.", "icona": "chiedi", "vai": "segreta"}, {"testo": "Il nonno va a prendere la scatola dei gioielli", "icona": "aspetta", "vai": "gioielli"}]},
+ "segreta": {"tipo": "voce", "titolo": "La parola segreta", "vai": "carabinieri", "avanti": "Chiamiamo il 112",
+  "righe": [{"di": "bruno", "testo": "Maresciallo, mi passi mia nipote. Le chieda che cosa è successo con la zuppa inglese."}, {"testo": "Dall'altra parte silenzio. Poi mettono giù."}]},
+ "gioielli": {"tipo": "voce", "titolo": "In camera da letto", "vai": "carabinieri", "avanti": "Chiamiamo il 112",
+  "righe": [{"testo": "Il nonno ha già in mano la scatola. Gli tremano le mani."}, {"testo": "Intanto tu chiami Chiara. Risponde: è a lezione, sta bene. La chiamata sul fisso è una truffa, e l'«avvocato» sta arrivando."}]},
+ "carabinieri": {"tipo": "voce", "ora": "Lunedì, 11:30", "titolo": "Arrivano i carabinieri", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"testo": "Dal 112 vi dicono di non aprire a nessuno. Dopo un quarto d'ora arriva una pattuglia vera, che non chiede niente."}, {"testo": "«Ne hanno chiamati otto, stamattina, in questa via. Lei è il terzo che ci avvisa. Grazie.»"}, {"di": "bruno", "testo": "Mi vergogno un po'. Ci stavo per credere."}, {"di": "chiara", "testo": "Nonno, lo fanno di mestiere. Hai chiesto aiuto in tempo: non potevi fare di meglio."}]},
+ "fine": {"tipo": "fine", "titolo": "Una parola di famiglia", "testo": ["Messaggio, vocale e telefonata avevano lo stesso scopo: far agire il nonno prima che potesse chiedere a qualcuno.", "Tre abitudini bastano quasi sempre: richiamare il numero vecchio, avere una parola di famiglia, chiamare il 112 se qualcuno vuole soldi a casa."]}
+}
+},
+{
+"id": "chiamata-della-banca", "titolo": "La chiamata della banca", "ruolo": "Hai i risparmi in banca", "minuti": 6, "copertina": "banca-telefono",
+"intro": "Un messaggio dice che qualcuno sta usando la tua carta. Un minuto dopo squilla il telefono.",
+"casi": ["D5", "D6", "E4", "E16"],
+"inizio": "sms",
+"parlane": "Dove tieni il numero vero della tua banca? Scrivilo oggi su un foglio vicino al telefono.",
+"persone": {
+ "bancasms": {"nome": "La tua banca", "volto": "busta", "utente": "messaggi SMS", "righe": [{"testo": "Il nome del mittente si può falsificare", "segnale": "link"}]},
+ "finta": {"nome": "Commissariato online", "volto": "maschera", "utente": "numero sconosciuto", "righe": [{"testo": "Un numero di cellulare qualunque", "segnale": "sim"}]},
+ "farmacia": {"nome": "Farmacia del Corso", "volto": "sole", "utente": "farmacia.corso", "righe": [{"testo": "Ti sei iscritta o iscritto al bancone, il mese scorso"}]}
+},
+"segnali": {
+ "link": {"titolo": "Il messaggio con il link e la fretta", "spiega": "Può comparire nella stessa chat dei messaggi veri della banca, perché il nome del mittente si può imitare.", "fai": "non toccare il link. Apri tu l'app o chiama la filiale."},
+ "sicuro": {"titolo": "Ti chiedono di spostare i soldi «al sicuro»", "spiega": "Nessuna banca chiede di fare un bonifico per proteggere il conto. Il conto sicuro è quello del truffatore.", "fai": "riaggancia. Aspetta qualche minuto, poi chiama tu il numero scritto sul retro della carta."},
+ "sim": {"titolo": "Un messaggio della «Polizia» con un link", "spiega": "La Polizia non chiede di sostituire la SIM o di confermare dati con un link.", "fai": "non aprirlo. Controlla sul sito ufficiale del Commissariato o chiama."},
+ "controllo": {"titolo": "Un tecnico che vuole vedere il tuo schermo", "spiega": "Il numero trovato con una ricerca può essere di chiunque. Con quell'app vede tutto e può usare il telefono al posto tuo.", "fai": "non installare niente. Usa solo i contatti scritti sul sito ufficiale o vai in negozio."}
+},
+"scene": {
+ "sms": {"tipo": "avvisi", "ora": "Mercoledì, 9:30", "titolo": "I messaggi di stamattina", "domanda": "Che cosa fai con il messaggio della banca?",
+  "avvisi": [{"di": "bancasms", "testo": "Pagamento sospetto di 740 euro. Se non sei tu, blocca subito: blocco-carta.esempio", "segnale": "link"}, {"di": "farmacia", "testo": "Le medicine ordinate sono pronte. Può ritirarle da oggi, orario 8:30-19:30.", "onesto": "Anche questo è un SMS che non ti aspettavi. Però non ha link, non chiede dati e parla di una cosa che hai ordinato tu."}],
+  "scelte": [{"testo": "Tocco il link e blocco la carta", "icona": "guarda", "vai": "pagina"}, {"testo": "Apro l'app della banca e guardo i movimenti", "bene": true, "icona": "impostazioni", "vai": "app"}, {"testo": "Aspetto. Squilla il telefono", "neutra": true, "icona": "telefona", "vai": "chiamata"}]},
+ "pagina": {"tipo": "pagina", "forma": "sito", "indirizzo": "blocco-carta.esempio", "titolo": "La pagina del blocco", "domanda": "Mentre leggi, squilla il telefono. Che cosa fai?",
+  "righe": [{"testo": "Per bloccare la carta scrivi numero, scadenza e PIN", "segnale": "link"}, {"testo": "Un nostro operatore ti chiamerà fra pochi secondi", "segnale": "link"}],
+  "scelte": [{"testo": "Scrivo i dati e rispondo", "icona": "spunta", "vai": "chiamata", "metti": "dati"}, {"testo": "Chiudo la pagina e rispondo", "bene": true, "icona": "chiudi", "vai": "chiamata"}]},
+ "app": {"tipo": "voce", "titolo": "Nell'app della banca", "vai": "chiamata", "avanti": "Squilla il telefono",
+  "righe": [{"testo": "Nei movimenti non c'è nessun pagamento da 740 euro. L'ultimo è quello del panettiere."}, {"testo": "Mentre guardi, squilla il telefono. Sullo schermo c'è scritto «Banca»."}]},
+ "chiamata": {"tipo": "pagina", "forma": "telefonata", "indirizzo": "Chiamata da: Banca", "titolo": "La telefonata", "domanda": "La voce è gentile e sa il tuo nome. Che cosa fai?",
+  "righe": [{"testo": "«Buongiorno, ufficio antifrode. Qualcuno sta svuotando il suo conto proprio adesso.»", "segnale": "sicuro"}, {"testo": "«Per proteggere i soldi li spostiamo su un conto sicuro. Faccia un bonifico istantaneo, la guido io.»", "segnale": "sicuro"}, {"testo": "«Non chiami la filiale: i colleghi potrebbero essere coinvolti.»", "segnale": "sicuro"}],
+  "scelte": [{"testo": "Seguo le istruzioni", "icona": "spunta", "vai": "bonifico", "metti": "bonifico"}, {"testo": "Riaggancio e chiamo il numero sul retro della carta", "bene": true, "icona": "telefona", "vai": "banca"}, {"testo": "Gli chiedo di richiamarmi fra un'ora", "bene": true, "icona": "aspetta", "vai": "pressione"}]},
+ "pressione": {"tipo": "pagina", "forma": "telefonata", "indirizzo": "Chiamata da: Banca", "titolo": "La telefonata", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "«Fra un'ora sarà tardi. Se riaggancia, la responsabilità è sua.»", "segnale": "sicuro"}],
+  "scelte": [{"testo": "Riaggancio lo stesso e chiamo la banca", "bene": true, "icona": "telefona", "vai": "banca"}]},
+ "bonifico": {"tipo": "tempo", "ora": "Mercoledì, 10:15", "titolo": "Mezz'ora dopo", "testo": "Sono partiti 1.900 euro. Il telefono adesso è muto e il numero non risponde.", "vai": "banca", "avanti": "Chiamo la banca, subito"},
+ "banca": {"tipo": "voce", "ora": "Mercoledì, 10:30", "titolo": "La banca vera", "vai": "polizia", "avanti": "Il giorno dopo",
+  "righe": [{"testo": "Risponde l'impiegata della filiale, quella con gli occhiali rossi."}, {"testo": "«Nessuno di noi l'ha chiamata. Il nome che vede sullo schermo si può falsificare.»"}, {"se": "dati", "testo": "«Ha scritto il PIN? Blocchiamo la carta adesso e ne facciamo una nuova.»"}, {"se": "bonifico", "testo": "«Non è colpa sua: lo fanno di mestiere. Proviamo subito a richiamare il bonifico. Lei vada a fare denuncia e mi porti la copia: serve per chiedere il rimborso.»"}, {"se": "!bonifico", "testo": "«Non è uscito un euro. Ha fatto bene a chiamare.»"}]},
+ "polizia": {"tipo": "chat", "con": "finta", "ora": "Giovedì, 9:00", "titolo": "Un altro messaggio", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "finta", "testo": "Commissariato online: la sua SIM è compromessa. La sostituisca entro oggi: nuova-sim.esempio", "segnale": "sim"}],
+  "scelte": [{"testo": "Apro il link, è la Polizia", "icona": "guarda", "vai": "simfalsa"}, {"testo": "Non apro e chiedo a Chiara", "bene": true, "icona": "chiedi", "vai": "chiara"}]},
+ "simfalsa": {"tipo": "pagina", "forma": "sito", "indirizzo": "nuova-sim.esempio", "titolo": "La pagina della SIM", "vai": "chiara", "avanti": "Mi fermo e chiedo a Chiara",
+  "righe": [{"testo": "Carichi la foto del documento e il codice fiscale", "segnale": "sim"}]},
+ "chiara": {"tipo": "chat", "con": "chiara", "titolo": "La chat con Chiara", "domanda": "Il telefono è lento da ieri. Che cosa fai?",
+  "messaggi": [{"di": "chiara", "testo": "La Polizia non manda link per la SIM. Cancellalo pure."}, {"di": "chiara", "testo": "Con il documento e il codice fiscale possono farsi dare una SIM con il tuo numero, e i codici della banca arrivano a loro."}, {"di": "tu", "testo": "E il telefono lento?"}, {"di": "chiara", "testo": "Passo sabato. Non chiamare il primo numero che trovi online!"}],
+  "scelte": [{"testo": "Aspetto Chiara sabato", "bene": true, "icona": "aspetta", "vai": "sabato"}, {"testo": "Cerco «assistenza telefono» e chiamo il primo numero", "icona": "telefona", "vai": "tecnico"}]},
+ "tecnico": {"tipo": "pagina", "forma": "telefonata", "indirizzo": "Numero trovato online", "titolo": "Il numero trovato online", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "«Il suo telefono è pieno di virus. Installi questa app, così vedo il suo schermo.»", "segnale": "controllo"}, {"testo": "«Adesso apra la banca, controlliamo che sia tutto a posto.»", "segnale": "controllo"}],
+  "scelte": [{"testo": "Riaggancio e non installo niente", "bene": true, "icona": "chiudi", "vai": "sabato"}, {"testo": "Installo l'app, così mi aiuta", "icona": "avanti", "vai": "schermo", "metti": "installato"}]},
+ "schermo": {"tipo": "voce", "titolo": "I menu si aprono da soli", "domanda": "Che cosa fai?", "righe": [{"testo": "Il tecnico ora vede il tuo schermo e lo muove da lontano. Sta cercando l'app della banca."}, {"testo": "Il telefono però è in mano tua: se lo spegni, si ferma tutto."}], "scelte": [{"testo": "Spengo il telefono e chiamo la banca da un altro", "bene": true, "icona": "telefona", "vai": "sabato"}]},
+ "sabato": {"tipo": "voce", "ora": "Sabato, 16:00", "titolo": "Arriva Chiara", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"di": "chiara", "se": "installato", "testo": "Tolgo quell'app e cambiamo tutte le password. Hai fatto bene a spegnere subito."}, {"di": "chiara", "testo": "Il telefono è lento perché ci sono 4.000 foto. Di cui 3.000 di gerani."}, {"testo": "Attaccate un foglio vicino al telefono: il numero della banca, il 112 e quello di Chiara."}]},
+ "fine": {"tipo": "fine", "titolo": "Il foglio vicino al telefono", "testo": ["Banca, Polizia e tecnico: tre nomi di cui ci si fida, usati da chi non lo è.", "Quando chiamano loro, puoi sempre riagganciare. Poi chiami tu, al numero che hai scritto tu."]}
+}
+},
+{
+"id": "il-capitano", "titolo": "Il capitano", "ruolo": "Sei nipote di nonna Lucia", "minuti": 5, "copertina": "capitano",
+"intro": "Nonna Lucia canticchia. Da due mesi scrive ogni sera con un capitano di nave.",
+"casi": ["E7", "E14"],
+"inizio": "feed",
+"parlane": "Come si può dire a una persona cara che forse la stanno ingannando, senza farla sentire sciocca?",
+"persone": {
+ "capitano": {"nome": "Capitano Edoardo", "volto": "capitano", "utente": "cap.edoardo.mare", "bio": "Vedovo. Il mare è la mia casa.", "righe": [{"testo": "Su Cortile da 2 mesi", "segnale": "veloce"}, {"testo": "Tre foto, tutte in divisa", "segnale": "veloce"}, {"testo": "I suoi amici sono quasi tutte persone sole sopra i 60 anni", "segnale": "veloce"}], "foto": ["capitano"]}
+},
+"segnali": {
+ "veloce": {"titolo": "Un amore molto veloce", "spiega": "Parla di matrimonio dopo due mesi, senza che si siano mai visti.", "fai": "cerca le sue foto online e chiedi una videochiamata in un momento qualunque."},
+ "mai-video": {"titolo": "Non si fa mai vedere", "spiega": "C'è sempre un motivo: la rete, la missione, la telecamera rotta.", "fai": "fermati. E anche se si fa vedere, il video può essere finto: se chiede soldi, parlane con qualcuno di famiglia."},
+ "gelosi": {"titolo": "Ti chiede di non dirlo in famiglia", "spiega": "Chi ti vuole bene non ha paura dei tuoi parenti.", "fai": "raccontalo proprio a loro."},
+ "tassa": {"titolo": "Una tassa per sbloccare dei soldi", "spiega": "Per ricevere un pacco o un bonifico bisognerebbe prima pagare. Dopo la prima tassa ne arriva un'altra.", "fai": "non anticipare niente. Parlane con un familiare prima di ogni pagamento."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Domenica, 18:00", "titolo": "Il feed di domenica", "domanda": "Che cosa fai?",
+  "storie": [{"di": "teresa", "img": "orto", "alt": "Cassette di pomodori e zucchine", "testo": "Ancora zucchine. Aiuto."}],
+  "post": [
+   {"di": "lucia", "quando": "Oggi", "testo": "Quando meno te lo aspetti, la vita ti fa una sorpresa.", "cuori": 31, "commenti": [{"di": "capitano", "testo": "La mia sorpresa sei tu, amore mio. Presto saremo marito e moglie.", "segnale": "veloce"}, {"di": "teresa", "testo": "Lucia! E chi è?"}]},
+   {"di": "bruno", "quando": "Oggi", "img": "nonno-panchina", "alt": "Bruno sorride su una panchina con le bocce accanto", "persone": true, "testo": "Ho conosciuto qui la signora Adele. Martedì viene alle bocce e le presento tutti.", "cuori": 27, "onesto": "Anche Bruno ha conosciuto una persona online. Però si vedono in un posto pieno di gente, lo sanno tutti e nessuno ha chiesto soldi."}
+  ],
+  "scelte": [{"testo": "Guardo il profilo del capitano", "bene": true, "icona": "profilo", "su": 0, "vai": "profilo"}, {"testo": "Vado a trovare la nonna", "bene": true, "effetto": "Di persona nonna Lucia ha potuto spiegarti perché quei messaggi le piacevano.", "icona": "chiedi", "vai": "cucina"}, {"testo": "Commento: «È un truffatore!»", "effetto": "L'hanno letto tutti. Nonna Lucia si è vergognata davanti ai suoi amici.", "icona": "commenta", "su": 0, "vai": "offesa"}]},
+ "profilo": {"tipo": "profilo", "chi": "capitano", "titolo": "Il profilo del capitano", "vai": "cucina", "avanti": "Vado a trovare la nonna"},
+ "offesa": {"tipo": "chat", "con": "lucia", "titolo": "La chat con nonna Lucia", "domanda": "Che cosa le scrivi?",
+  "messaggi": [{"di": "lucia", "testo": "Davanti a tutti! Mi hai fatto fare la figura della vecchia scema."}],
+  "scelte": [{"testo": "Scusa, nonna. Ho avuto paura per te. Posso passare da te?", "bene": true, "effetto": "Nonna Lucia era ancora un po' arrabbiata, ma ti ha aperto la porta.", "icona": "rispondi", "vai": "cucina", "metti": "scuse"}]},
+ "cucina": {"tipo": "voce", "ora": "Domenica, 19:00", "titolo": "In cucina dalla nonna", "domanda": "Come cominci?",
+  "righe": [{"di": "lucia", "se": "scuse", "testo": "Entra, ho fatto il brodo. Sono ancora un po' arrabbiata."}, {"di": "lucia", "testo": "Lo so che cosa pensi. Però era da quando è morto il nonno che nessuno mi chiedeva com'è andata la giornata."}],
+  "scelte": [{"testo": "«Raccontami di lui»", "bene": true, "effetto": "Nonna Lucia ti ha fatto leggere la chat.", "icona": "ascolta", "vai": "chat"}, {"testo": "«Nonna, ti sta prendendo in giro»", "effetto": "Nonna Lucia ha smesso di raccontare. Le restava solo lui.", "icona": "commenta", "vai": "chiusa"}]},
+ "chiusa": {"tipo": "voce", "titolo": "In cucina dalla nonna", "domanda": "Che cosa dici adesso?",
+  "righe": [{"di": "lucia", "testo": "Allora non ti dico più niente."}, {"testo": "Se smette di parlarne con te, le resta solo lui."}],
+  "scelte": [{"testo": "«Hai ragione, non lo conosco. Raccontami tu»", "bene": true, "effetto": "Nonna Lucia ha ricominciato a parlarne con te.", "icona": "ascolta", "vai": "chat"}]},
+ "chat": {"tipo": "chat", "con": "capitano", "titolo": "La chat sul telefono di nonna Lucia", "domanda": "La nonna vuole andare in posta domattina. Che cosa dici?",
+  "messaggi": [{"di": "capitano", "testo": "Buongiorno regina. La videochiamata non si può, la nave non ha abbastanza rete.", "segnale": "mai-video"}, {"di": "capitano", "testo": "Ti ho spedito un pacco con i miei risparmi, 80.000 euro. La dogana chiede 1.200 euro per lasciarlo passare. Li anticipi tu, amore?", "segnale": "tassa"}, {"di": "capitano", "testo": "Non dirlo ai tuoi, sono gelosi di noi.", "segnale": "gelosi"}],
+  "scelte": [{"testo": "«Se è amore, regge qualche giorno. Intanto guardiamo chi è»", "bene": true, "effetto": "Nonna Lucia ha potuto fermarsi prima di pagare, senza sentirsi presa in giro.", "icona": "aspetta", "vai": "prova"}, {"testo": "«Prima cerchiamo insieme la sua foto»", "bene": true, "effetto": "Nonna Lucia l'ha visto con i suoi occhi, con te accanto.", "icona": "chiedi", "vai": "prova"}, {"testo": "«Fai come vuoi»", "effetto": "A nonna Lucia è sembrato un permesso. Ha pagato.", "icona": "silenzio", "vai": "posta", "metti": "pagato"}]},
+ "posta": {"tipo": "tempo", "ora": "Tre giorni dopo", "titolo": "Tre giorni dopo", "testo": "La nonna ha mandato i 1.200 euro. Il pacco adesso è «fermo per l'assicurazione»: ne servono altri 2.000.", "vai": "prova", "avanti": "Torno dalla nonna"},
+ "prova": {"tipo": "voce", "titolo": "La stessa foto", "vai": "denuncia", "avanti": "Il giorno dopo",
+  "righe": [{"testo": "Cercate insieme la foto del capitano. Compare su altri quattro profili, con quattro nomi diversi."}, {"di": "lucia", "testo": "Anche lì scrive «regina»."}, {"testo": "La nonna sta zitta un bel po'. Tu non dici «te l'avevo detto»."}, {"di": "lucia", "testo": "Le cose che gli ho scritto io però erano vere."}]},
+ "denuncia": {"tipo": "voce", "ora": "Il giorno dopo", "titolo": "Il giorno dopo", "vai": "martedi", "avanti": "Arriva martedì",
+  "righe": [{"testo": "Salvate la chat e andate insieme alla Polizia Postale."}, {"se": "pagato", "testo": "Portate la ricevuta dei 1.200 euro. L'agente dice che difficilmente tornano, ma che la denuncia aiuta altre persone."}, {"se": "!pagato", "testo": "Non è partito un euro. L'agente dice che capita di rado di arrivare in tempo."}, {"testo": "Poi bloccate il capitano. Lo fa la nonna, con il suo dito."}]},
+ "martedi": {"tipo": "voce", "ora": "Martedì, 16:00", "titolo": "Alla bocciofila", "vai": "fine", "avanti": "Vai alla fine", "img": "nonno-panchina", "alt": "Bruno sorride su una panchina, con le bocce accanto",
+  "righe": [{"di": "bruno", "testo": "Lucia, tu giochi con me e Adele. Com'è andata la giornata?"}, {"di": "lucia", "testo": "Lunga. Poi te la racconto."}]},
+ "fine": {"tipo": "fine", "titolo": "Com'è andata la giornata?", "testo": ["Il capitano non esisteva. La solitudine di nonna Lucia sì, ed è da lì che era entrato.", "Chi è stato ingannato ha già abbastanza vergogna. Ascoltare prima di correggere tiene aperta la porta."]}
+}
+},
+{
+"id": "il-volto-famoso", "titolo": "Il volto famoso", "ruolo": "Hai qualche risparmio da parte", "minuti": 5, "copertina": "volto-famoso",
+"intro": "Un presentatore che conosci da una vita consiglia in un video un investimento sicuro. Bastano 250 euro.",
+"casi": ["E5", "E6"],
+"inizio": "feed",
+"parlane": "A chi chiedi consiglio quando si tratta di soldi? Quella persona ci guadagna qualcosa?",
+"persone": {
+ "futuro": {"nome": "Futuro Sereno Invest", "volto": "ciak", "utente": "futuro.sereno.invest", "bio": "Rendimenti garantiti.", "righe": [{"testo": "Su Cortile da 9 giorni", "segnale": "sicuro"}, {"testo": "Nessun nome di banca e nessuna autorizzazione", "segnale": "sicuro"}]},
+ "consulente": {"nome": "Il consulente", "volto": "nessuno"},
+ "filiale": {"nome": "Banca del Territorio", "volto": "negozio", "utente": "banca.territorio", "bio": "Filiale di Piazza Tasso.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "Si può andare di persona"}]},
+ "gianni": {"nome": "Gianni", "volto": "foglia", "utente": "gianni.pesca", "bio": "Pesca e carte.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "Giocate a carte il venerdì"}]}
+},
+"segnali": {
+ "famoso": {"titolo": "Un video con un volto famoso", "spiega": "Il video può essere creato con l'intelligenza artificiale: la faccia è quella, le parole no.", "fai": "cerca la notizia sul sito ufficiale della persona o su un giornale. Se è vera, si trova."},
+ "sicuro": {"titolo": "Guadagno alto e sicuro", "spiega": "Un investimento che promette molto senza rischi non esiste. Se qualcuno te lo promette, non fidarti.", "fai": "controlla sul sito della Consob se chi propone è autorizzato, e parlane con la tua banca."},
+ "piramide": {"titolo": "Si guadagna portando altre persone", "spiega": "I soldi dei primi arrivano da chi entra dopo. Quando non entra più nessuno, chi è in fondo perde tutto.", "fai": "non entrare e non invitare nessuno. Le vendite piramidali sono vietate."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Venerdì, 11:00", "titolo": "Il feed di venerdì", "domanda": "Che cosa fai?",
+  "storie": [{"di": "chiara", "img": "ballerina", "alt": "Una ragazza che balla su un palco", "testo": "Prove, prove, prove."}],
+  "post": [
+   {"di": "futuro", "quando": "Sponsorizzato", "sponsor": true, "img": "volto-famoso", "alt": "Un presentatore televisivo in giacca blu, che parla da uno studio luminoso", "testo": "Il presentatore Ettore Vani rivela: «Con 250 euro ne guadagno 3.000 al mese. Le banche non vogliono che lo sappiate».", "cuori": 1204, "segnale": "famoso"},
+   {"di": "filiale", "quando": "Ieri", "testo": "Conto deposito a 12 mesi, 2 per cento lordo l'anno. Leggete il foglio informativo e venite a fare domande. I rendimenti sono bassi perché lo è anche il rischio.", "cuori": 5, "onesto": "Anche questa è pubblicità di un prodotto finanziario. Però promette poco, spiega perché e invita a fare domande."},
+   {"di": "teresa", "quando": "Ieri", "testo": "Ho investito in tre vasi di gerani. Rendimento: tre vasi di gerani.", "cuori": 44, "risposte": ["Il migliore investimento", "Compro!", "E le zucchine?"]}
+  ],
+  "scelte": [{"testo": "Lascio il mio numero per informazioni", "icona": "spunta", "su": 0, "vai": "consulente1"}, {"testo": "Cerco se Ettore Vani lo ha detto davvero", "bene": true, "icona": "guarda", "su": 0, "vai": "ricerca"}, {"testo": "Chiedo a Bruno", "bene": true, "icona": "chiedi", "vai": "bruno"}]},
+ "ricerca": {"tipo": "pagina", "forma": "sito", "indirizzo": "Ricerca: «Ettore Vani investimento»", "titolo": "Che cosa si trova", "vai": "gianni1", "avanti": "Torno su Cortile",
+  "righe": [{"testo": "«Ettore Vani: quel video è falso, non ho mai parlato di investimenti»"}, {"testo": "«Volti famosi e intelligenza artificiale: come riconoscere i video truffa»"}, {"testo": "«In questo video le labbra non seguono le parole. In altri non si nota niente: conta quello che promettono»"}]},
+ "bruno": {"tipo": "chat", "con": "bruno", "titolo": "La chat con Bruno", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "bruno", "testo": "Se ci fosse un modo sicuro di fare 3.000 euro al mese, secondo te lo direbbe a noi due?"}],
+  "scelte": [{"testo": "Hai ragione. Però controllo che cosa si dice in giro", "bene": true, "icona": "rispondi", "vai": "ricerca"}, {"testo": "Provo lo stesso, sono solo 250 euro", "icona": "rispondi", "vai": "consulente1"}]},
+ "consulente1": {"tipo": "pagina", "forma": "telefonata", "indirizzo": "Chiamata da un numero estero", "ora": "Venerdì, 11:20", "titolo": "La telefonata del consulente", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "«Complimenti per la scelta! Il guadagno è garantito, il rischio è zero.»", "segnale": "sicuro"}, {"testo": "«Cominciamo con 250 euro. La richiamo ogni giorno, la seguo io personalmente.»", "segnale": "sicuro"}],
+  "scelte": [{"testo": "Verso i 250 euro", "icona": "spunta", "vai": "grafico"}, {"testo": "Con quale autorizzazione lavorate?", "bene": true, "icona": "rispondi", "vai": "consob"}, {"testo": "Riaggancio", "bene": true, "icona": "chiudi", "vai": "gianni1"}]},
+ "consob": {"tipo": "voce", "titolo": "La domanda che non piace", "vai": "gianni1", "avanti": "Riaggancio",
+  "righe": [{"testo": "«Non serve nessuna autorizzazione, siamo all'estero.» E passa subito al numero della carta."}, {"testo": "In Italia chi propone investimenti deve essere autorizzato. Gli elenchi sono pubblici, sui siti della Consob e della Banca d'Italia. La Consob pubblica anche gli avvisi su chi non è autorizzato."}]},
+ "grafico": {"tipo": "tempo", "ora": "Due settimane dopo", "titolo": "Due settimane dopo", "testo": "Sul loro sito i tuoi 250 euro sono diventati 1.840. Provi a ritirarli: prima devi versarne altri 1.000 «di tasse».", "domanda": "Che cosa fai?",
+  "scelte": [{"testo": "Mi fermo e vado in banca a chiedere", "bene": true, "icona": "chiedi", "vai": "filiale"}, {"testo": "Verso i 1.000, così li recupero", "icona": "spunta", "vai": "filiale", "metti": "ancora"}]},
+ "filiale": {"tipo": "voce", "titolo": "In filiale", "vai": "gianni1", "avanti": "Torno a casa",
+  "righe": [{"se": "ancora", "testo": "L'impiegata vede il bonifico da 1.000 euro ancora in attesa. Riesce a fermarlo."}, {"testo": "«Quel grafico lo disegnano loro. I soldi non sono mai stati investiti.»"}, {"testo": "«Faccia denuncia e porti tutto. E attenzione: fra qualche mese la chiamerà qualcuno che promette di recuperare i soldi persi, pagando. Sono gli stessi.»"}]},
+ "gianni1": {"tipo": "chat", "con": "gianni", "ora": "Venerdì sera", "titolo": "La chat con Gianni", "domanda": "Gianni è un amico vero. Che cosa gli rispondi?",
+  "messaggi": [{"di": "gianni", "testo": "Ti faccio entrare in una cosa bella. Versi 500 euro, porti altri tre amici e ne prendi 1.500.", "segnale": "piramide"}, {"di": "gianni", "testo": "Io ne ho già presi 800!", "segnale": "piramide"}],
+  "scelte": [{"testo": "E gli ultimi tre che entrano, da chi li prendono?", "bene": true, "effetto": "Gianni non ci aveva pensato. Adesso può avvisare suo cognato.", "icona": "rispondi", "vai": "gianni2"}, {"testo": "Entro, e lo dico a Teresa e Bruno", "effetto": "Per guadagnare avresti dovuto far entrare tre amici, e i soldi sarebbero stati i loro.", "icona": "rispondi", "vai": "teresa"}]},
+ "teresa": {"tipo": "chat", "con": "teresa", "titolo": "La chat con Teresa", "domanda": "Che cosa le rispondi?",
+  "messaggi": [{"di": "tu", "testo": "Ci sarebbe una cosa bella: versi 500 euro e porti tre amici."}, {"di": "teresa", "testo": "Ho finito gli amici, siete voi. Se poi va male, venerdì a carte chi ci viene?"}],
+  "scelte": [{"testo": "Hai ragione. Non entro e avviso Gianni", "bene": true, "effetto": "Gianni non voleva fare del male a nessuno. Adesso può avvisare suo cognato.", "icona": "rispondi", "vai": "gianni2"}]},
+ "gianni2": {"tipo": "chat", "con": "gianni", "titolo": "La chat con Gianni", "vai": "fine", "avanti": "Vai alla fine",
+  "messaggi": [{"di": "tu", "testo": "Gli 800 euro che hai preso li ha messi qualcuno entrato dopo di te."}, {"di": "gianni", "testo": "Non ci avevo pensato. Ho invitato mio cognato."}, {"di": "tu", "testo": "Diglielo stasera. Se vuoi andiamo insieme dai Carabinieri a chiedere come si esce."}]},
+ "fine": {"tipo": "fine", "titolo": "Tre vasi di gerani", "testo": ["Il video usava una faccia di cui ti fidi. Gianni ci metteva la sua, in buona fede.", "Prima di versare: chi è autorizzato, dove si trova, che cosa succede se voglio i soldi domani. Se manca una risposta, si lascia stare."]}
+}
+},
+{
+"id": "la-cura-segreta", "titolo": "La cura segreta", "ruolo": "Sei nipote di nonna Lucia", "minuti": 5, "copertina": "cura",
+"intro": "Nonna Lucia ha male alle ginocchia e la pressione alta. In un gruppo le hanno consigliato delle gocce che «guariscono tutto».",
+"casi": ["E15"],
+"inizio": "feed",
+"parlane": "C'è qualcuno in famiglia che prende qualcosa senza averlo detto al medico? Come si può chiederglielo con garbo?",
+"persone": {
+ "maestro": {"nome": "Maestro Aurelio", "volto": "maschera", "utente": "gocce.della.vita", "bio": "La verità che i medici nascondono.", "righe": [{"testo": "Su Cortile da 4 mesi", "segnale": "guarisce"}, {"testo": "Non dice se è medico o farmacista", "segnale": "guarisce"}, {"testo": "Vende gocce a 90 euro il flacone", "segnale": "guarisce"}], "foto": ["cura"]}
+},
+"segnali": {
+ "guarisce": {"titolo": "Un prodotto che guarisce tutto", "spiega": "Ginocchia, pressione, tristezza: nessun prodotto cura malattie così diverse. Le testimonianze entusiaste si possono inventare.", "fai": "chiedi al farmacista o al medico che cosa c'è dentro."},
+ "sospendi": {"titolo": "Dice di smettere le medicine", "spiega": "È il segnale più pericoloso. Sospendere una terapia da soli può fare molto male.", "fai": "non sospendere niente. Chiama oggi stesso il medico, o la guardia medica di notte e nel fine settimana. Con dolore al petto, svenimento o difficoltà a parlare o a muoversi chiama subito il 112 o il 118."},
+ "nascondi": {"titolo": "«Non dirlo al dottore»", "spiega": "Chi vende la cura ha paura delle domande di chi se ne intende.", "fai": "dillo proprio al dottore. Porta il flacone con te."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Venerdì, 9:00", "titolo": "Il feed di venerdì", "nota": "Più tardi passi a trovare la nonna.", "avanti": "Vado dalla nonna", "vai": "cucina",
+  "storie": [{"di": "bruno", "testo": "Il dottore mi ha detto di camminare. Ho camminato fino al bar."}],
+  "post": [
+   {"di": "maestro", "quando": "2 settimane fa", "img": "cura", "alt": "Tre flaconi scuri con il contagocce, in mezzo a erbe e fiori secchi", "testo": "Le Gocce della Vita! Via dolori, pressione alta e malinconia in 21 giorni. Scrivetemi in privato.", "cuori": 402, "segnale": "guarisce", "commenti": [{"di": "lucia", "testo": "Ordinate! Speriamo bene per le ginocchia."}]},
+   {"di": "teresa", "quando": "Oggi", "testo": "Il fisioterapista mi ha dato sei esercizi noiosissimi. Dopo un mese faccio le scale. Se volete ve li mostro, ma prima chiedete al vostro.", "cuori": 36, "onesto": "Anche Teresa parla di una cosa che le ha fatto bene. Però l'ha avuta da un professionista, non vende niente e dice di chiedere prima."},
+   {"di": "marta", "quando": "Oggi", "img": "orto", "alt": "Cassette di pomodori e zucchine in un orto", "testo": "Chi viene all'orto domani? Lavoro leggero, merenda pesante.", "cuori": 22, "risposte": ["Ci sono!", "Solo per la merenda", "Porto i guanti"]}
+  ]},
+ "cucina": {"tipo": "voce", "ora": "Venerdì, 11:00", "titolo": "In cucina dalla nonna", "domanda": "Come cominci?", "img": "cura", "alt": "Flaconi scuri con il contagocce ed erbe secche su un tavolo",
+  "righe": [{"testo": "Sul tavolo ci sono tre flaconi. La scatola delle pillole della pressione è chiusa, in alto sulla mensola."}, {"di": "lucia", "testo": "Lo so, lo so. Però le ginocchia mi fanno male da un anno e nessuno mi ascolta."}],
+  "scelte": [{"testo": "«Ti ascolto io. Come vanno le ginocchia?»", "bene": true, "effetto": "Nonna Lucia ti ha fatto leggere i messaggi.", "icona": "ascolta", "vai": "ascolto"}, {"testo": "«Nonna, ma come fai a crederci?»", "effetto": "Nonna Lucia ha pensato di aver fatto bene a non dirlo a nessuno.", "icona": "commenta", "vai": "offesa"}, {"testo": "Butto i flaconi quando non guarda", "effetto": "Nonna Lucia li ha ricomprati, e a te non l'ha detto.", "icona": "blocca", "vai": "buttati", "metti": "buttati"}]},
+ "offesa": {"tipo": "voce", "titolo": "In cucina dalla nonna", "domanda": "Che cosa dici adesso?",
+  "righe": [{"di": "lucia", "testo": "Ecco. Per questo non l'ho detto a nessuno."}],
+  "scelte": [{"testo": "«Scusa, nonna. Fammi vedere che cosa ti scrive»", "bene": true, "effetto": "Nonna Lucia ti ha fatto leggere i messaggi.", "icona": "ascolta", "vai": "ascolto"}]},
+ "buttati": {"tipo": "tempo", "ora": "Quattro giorni dopo", "titolo": "Quattro giorni dopo", "testo": "La nonna ne ha ordinati altri tre. Questa volta non lo ha detto a nessuno: lo scopri dal postino.", "vai": "ascolto", "avanti": "Vado da lei e la ascolto"},
+ "ascolto": {"tipo": "chat", "con": "maestro", "titolo": "La chat sul telefono di nonna Lucia", "domanda": "Che cosa le chiedi per prima cosa?",
+  "messaggi": [{"di": "maestro", "testo": "Cara Lucia, le gocce funzionano solo se smette le pillole della pressione.", "segnale": "sospendi"}, {"di": "maestro", "testo": "Al suo dottore non dica niente: loro ci guadagnano, sulle pillole.", "segnale": "nascondi"}, {"di": "maestro", "testo": "Se non sente miglioramenti raddoppi la dose. Altri tre flaconi, 270 euro.", "segnale": "guarisce"}],
+  "scelte": [{"testo": "«Nonna, da quanti giorni non prendi le pillole?»", "bene": true, "effetto": "Nonna Lucia ha capito che ti importava di lei, prima che dei soldi.", "icona": "chiedi", "vai": "pillole"}, {"testo": "«Quanto hai speso?»", "neutra": true, "icona": "commenta", "vai": "soldi"}]},
+ "soldi": {"tipo": "voce", "titolo": "In cucina dalla nonna", "vai": "pillole", "avanti": "«E le pillole della pressione?»",
+  "righe": [{"di": "lucia", "se": "buttati", "testo": "540 euro, con quelli nuovi. Ma non è questo che mi preoccupa. È che da qualche giorno mi gira la testa."}, {"di": "lucia", "se": "!buttati", "testo": "270 euro. Ma non è questo che mi preoccupa. È che da qualche giorno mi gira la testa."}, {"testo": "I soldi possono aspettare. La testa che gira no."}]},
+ "pillole": {"tipo": "voce", "titolo": "In cucina dalla nonna", "domanda": "Che cosa fate?",
+  "righe": [{"di": "lucia", "testo": "Da nove giorni. Dici che la testa mi gira per quello?"}],
+  "scelte": [{"testo": "Chiamiamo subito il medico", "bene": true, "icona": "telefona", "vai": "medico"}, {"testo": "Le faccio riprendere le pillole e basta", "icona": "spunta", "vai": "farmacia"}]},
+ "farmacia": {"tipo": "voce", "titolo": "Al telefono con la farmacia", "vai": "medico", "avanti": "Chiamiamo il medico",
+  "righe": [{"testo": "Prima di aprire la scatola chiami la farmacia per sicurezza."}, {"testo": "«Dopo nove giorni di pausa deve dirvelo il medico come ricominciare. Chiamatelo adesso, e ditegli anche delle gocce.»"}]},
+ "medico": {"tipo": "voce", "ora": "Lo stesso giorno", "titolo": "Dalla dottoressa Neri", "vai": "dopo", "avanti": "Un mese dopo", "img": "medico", "alt": "Una dottoressa ascolta una paziente anziana, seduta accanto a lei",
+  "righe": [{"di": "dottoressa", "testo": "Ha fatto bene a portarmi il flacone. Non so che cosa c'è dentro, e non lo sa nemmeno lei: sull'etichetta non è scritto."}, {"di": "dottoressa", "testo": "La pressione la rimettiamo a posto insieme, con calma. E queste ginocchia? Mi racconti."}, {"di": "lucia", "testo": "Gliel'avevo detto a gennaio, ma lei aveva la fila."}, {"di": "dottoressa", "testo": "Ha ragione. Oggi la fila aspetta."}]},
+ "dopo": {"tipo": "voce", "ora": "Un mese dopo", "titolo": "Un mese dopo", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"testo": "Avete segnalato il maestro Aurelio alla Polizia Postale. Il gruppo è stato chiuso, ma potrebbe riaprire con un altro nome."}, {"di": "lucia", "testo": "Faccio i sei esercizi noiosissimi con Teresa. Lei bara al terzo."}, {"testo": "Le ginocchia fanno un po' meno male. La scatola delle pillole adesso sta accanto alla caffettiera."}]},
+ "fine": {"tipo": "fine", "titolo": "La fila aspetta", "testo": ["Il maestro Aurelio vendeva gocce, ma quello che offriva davvero era qualcuno che ascolta.", "Prima il medico, poi i soldi, poi il resto. E sempre senza sgridare: chi si vergogna, la volta dopo non lo dice."]}
+}
+}
+]
+}

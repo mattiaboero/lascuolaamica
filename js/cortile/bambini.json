@@ -1,0 +1,294 @@
+{
+"titolo": "Percorso Bambini",
+"intro": "Sei storie da giocare in due, tu e un adulto. In ognuna c'è una giornata su Cortile: leggete insieme e decidete insieme.",
+"figure": ["volpe", "gatto", "gufo", "tartaruga"],
+"figureAlt": ["Volpe", "Gatto", "Gufo", "Tartaruga"],
+"amici": ["bea", "samir", "leo"],
+"persone": {
+ "leo": {"nome": "Leo", "volto": "leo", "utente": "leo.lago", "bio": "Pesci, sassi e zanzare.", "righe": [{"testo": "Su Cortile da 2 anni"}, {"testo": "34 foto"}, {"testo": "12 amici in comune con te"}], "foto": ["lago"]},
+ "samir": {"nome": "Samir", "volto": "samir", "utente": "samir.vola", "bio": "Mi piacciono gli aquiloni.", "righe": [{"testo": "Su Cortile da 3 giorni", "onesto": "Samir è arrivato da poco in classe e la maestra lo ha presentato a tutti. Un profilo nuovo, da solo, non prova niente."}, {"testo": "1 foto"}, {"testo": "9 amici in comune con te"}], "foto": ["aquilone"]},
+ "bea": {"nome": "Bea", "volto": "bea", "utente": "bea.torte", "bio": "Cucino con il nonno.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "51 foto"}, {"testo": "14 amici in comune con te"}], "foto": ["torta", "pizza"]},
+ "giada": {"nome": "Giada", "volto": "giada", "utente": "giada.dieci", "bio": "Numero 10.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "28 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["squadra"]},
+ "tommaso": {"nome": "Tommaso", "volto": "tommaso", "utente": "tommi.gol", "bio": "Io e Birba, il mio cane.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "40 foto"}, {"testo": "15 amici in comune con te"}], "foto": ["cane", "squadra"]},
+ "amira": {"nome": "Amira", "volto": "amira", "utente": "amira.disegna", "bio": "Disegno tutto quello che vedo.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "62 foto"}, {"testo": "13 amici in comune con te"}], "foto": ["disegno"]},
+ "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Su Cortile da 3 anni"}, {"testo": "In comune con te: tutta la classe"}]},
+ "allenatrice": {"nome": "Sara, allenatrice", "volto": "allenatrice", "utente": "sara.mister", "bio": "La squadra del quartiere.", "righe": [{"testo": "Su Cortile da 4 anni"}, {"testo": "In comune con te: tutta la squadra"}]},
+ "adulto": {"nome": "L'adulto con te", "volto": "marta"}
+},
+"episodi": [
+{
+"id": "foto-di-leo", "titolo": "La foto di Leo", "ruolo": "Sei in classe con Leo", "minuti": 5, "copertina": "lago",
+"intro": "È sabato. Leo è al lago e tu guardi il feed, cioè la pagina con le foto e i messaggi dei tuoi amici. Poi arriva una richiesta di amicizia.",
+"casi": ["A1", "A2", "A3", "C1", "C2"],
+"inizio": "mattina",
+"parlane": "Hai un amico che non hai mai visto dal vivo? Come fai a sapere chi è?",
+"persone": {
+ "falso": {"nome": "Leo", "volto": "leo", "utente": "leo.lago2", "bio": "Ciao!", "righe": [{"testo": "Su Cortile da oggi", "segnale": "nato-oggi"}, {"testo": "Nessun amico in comune con te", "segnale": "nato-oggi"}, {"testo": "Una sola foto, la stessa che ha messo Leo", "segnale": "foto-uguale"}], "foto": ["lago"]}
+},
+"segnali": {
+ "foto-uguale": {"titolo": "La stessa foto su due profili", "spiega": "Chiunque può copiare una foto e usarla per sembrare un'altra persona.", "fai": "chiedi al tuo amico dal vivo se quel profilo è suo."},
+ "nato-oggi": {"titolo": "Un profilo nato oggi, senza amici in comune", "spiega": "Un compagno di classe di solito conosce le stesse persone che conosci tu.", "fai": "prima di accettare guarda da quando esiste il profilo e chi conosce."},
+ "complimenti": {"titolo": "Tanti complimenti, subito", "spiega": "Un complimento fa piacere a tutti. Chi vuole ingannare spesso comincia da lì, prima di chiedere qualcosa.", "fai": "se uno sconosciuto ti riempie di complimenti e poi fa domande, dillo a un adulto."},
+ "segreto": {"titolo": "Ti chiede di tenere un segreto", "spiega": "Chi ti chiede di non dire niente ai grandi vuole che tu resti senza aiuto.", "fai": "raccontalo subito a un adulto. Non è fare la spia."},
+ "altra-chat": {"titolo": "Vuole spostarsi su un'altra chat", "spiega": "Dove non c'è nessuno che controlla è più facile fare del male.", "fai": "resta dove sei e non rispondere."}
+},
+"scene": {
+ "mattina": {"tipo": "feed", "ora": "Sabato, 9:10", "titolo": "Il feed di stamattina", "nota": "È arrivata una notifica.", "avanti": "Apro la notifica", "vai": "richiesta",
+  "storie": [{"di": "maestra", "testo": "Lunedì portate una foglia secca. Va bene anche brutta!"}, {"di": "bea", "img": "pizza", "alt": "Una pizza appena sfornata su una teglia", "testo": "Ho fatto la pizza a forma di cuore. Quasi."}],
+  "post": [
+   {"di": "leo", "quando": "Al lago, 20 minuti fa", "img": "lago", "alt": "Leo con l'impermeabile giallo e gli occhiali tondi, su un pontile, con la canna da pesca", "testo": "Trote: 0. Zanzare: 40.", "cuori": 11, "persone": true, "risposte": ["Forza, la prossima è tua!", "Porta a casa le zanzare", "Che bel posto!"], "commenti": [{"di": "tommaso", "testo": "Le zanzare valgono doppio"}]},
+   {"di": "bea", "quando": "Un'ora fa", "img": "torta", "alt": "Una torta storta con la panna e le fragole su un tavolo di cucina", "testo": "È venuta storta ma è buonissima.", "cuori": 19},
+   {"di": "samir", "quando": "Un'ora fa", "img": "aquilone", "alt": "Samir su una collina con un aquilone rosso", "testo": "Il mio primo post! Questo è il mio aquilone.", "cuori": 9, "persone": true, "onesto": "Samir è nuovo su Cortile, come il profilo falso. Però la maestra lo ha presentato in classe e lui non ti chiede segreti."},
+   {"di": "tommaso", "quando": "Ieri", "img": "cane", "alt": "Un cane spettinato con un bastone enorme in bocca, nel fango", "testo": "Birba dice che questo bastone passa dalla porta.", "cuori": 23}
+  ]},
+ "richiesta": {"tipo": "avvisi", "ora": "Sabato, 9:30", "titolo": "Le tue notifiche", "domanda": "leo.lago2 vuole diventare tuo amico. Che cosa fai?",
+  "avvisi": [{"di": "falso", "testo": "(leo.lago2) vuole diventare tuo amico.", "segnale": "foto-uguale"}, {"di": "bea", "testo": "ha messo un cuore al tuo commento."}],
+  "scelte": [{"testo": "Guardo il profilo", "neutra": true, "icona": "profilo", "vai": "profilo"}, {"testo": "Accetto, è Leo", "effetto": "Con un amico in comune, quel profilo è sembrato più vero anche agli altri della classe.", "icona": "spunta", "vai": "chat1", "metti": "accettato"}, {"testo": "Non rispondo. Lunedì chiedo a Leo", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "aspetta", "vai": "scuola"}]},
+ "profilo": {"tipo": "profilo", "chi": "falso", "titolo": "Il profilo di leo.lago2", "domanda": "Adesso che cosa fai?",
+  "scelte": [{"testo": "Lo faccio vedere a un adulto", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "chiedi", "vai": "adulto"}, {"testo": "Aspetto lunedì e chiedo a Leo", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "aspetta", "vai": "scuola"}, {"testo": "Accetto lo stesso", "effetto": "Con un amico in comune, quel profilo è sembrato più vero anche agli altri della classe.", "icona": "spunta", "vai": "chat1", "metti": "accettato"}]},
+ "chat1": {"tipo": "chat", "con": "falso", "ora": "Sabato, 9:40", "titolo": "La chat con leo.lago2", "domanda": "Che cosa rispondi?",
+  "messaggi": [{"di": "falso", "testo": "Ciao! Questo è il mio profilo nuovo.", "segnale": "foto-uguale"}, {"di": "falso", "testo": "Sei la persona più simpatica della classe.", "segnale": "complimenti"}],
+  "scelte": [{"testo": "Ciao Leo! Come va al lago?", "icona": "rispondi", "vai": "chat2"}, {"testo": "Che cosa abbiamo fatto ieri a scuola?", "bene": true, "icona": "rispondi", "vai": "chat2"}, {"testo": "Non rispondo e lo faccio vedere a un adulto", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "chiedi", "vai": "adulto"}]},
+ "chat2": {"tipo": "chat", "con": "falso", "titolo": "La chat con leo.lago2", "domanda": "Che cosa rispondi?",
+  "messaggi": [{"di": "falso", "testo": "Dopo te lo dico. Però non dire agli altri di questo profilo. È il nostro segreto.", "segnale": "segreto"}],
+  "scelte": [{"testo": "Perché è un segreto?", "bene": true, "icona": "rispondi", "vai": "chat3"}, {"testo": "Chiamo un adulto", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "chiedi", "vai": "adulto"}]},
+ "chat3": {"tipo": "chat", "con": "falso", "titolo": "La chat con leo.lago2", "domanda": "La chat si ferma qui. Che cosa fai?",
+  "messaggi": [{"di": "falso", "testo": "Qui non si parla bene. Scrivimi su un'altra chat, ti mando il nome.", "segnale": "altra-chat"}],
+  "scelte": [{"testo": "Lo racconto a un adulto", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "chiedi", "vai": "adulto"}, {"testo": "Chiudo e lunedì lo dico a Leo", "bene": true, "effetto": "Leo ha saputo che qualcuno usava la sua foto, e l'ha saputo da te.", "icona": "aspetta", "vai": "scuola"}]},
+ "adulto": {"tipo": "voce", "ora": "Sabato, 10:00", "titolo": "Ne parlate insieme", "domanda": "Che cosa fate con quel profilo?",
+  "righe": [{"di": "adulto", "testo": "Hai fatto bene a dirmelo."}, {"di": "adulto", "se": "accettato", "testo": "Hai accettato perché la foto era quella di Leo. Ci sarebbero cascati in tanti, anche i grandi."}, {"di": "adulto", "testo": "Il vero Leo è al lago con suo papà. Li chiamiamo?"}, {"di": "leo", "testo": "Un altro profilo? Io ne ho uno solo! Quella foto è mia."}, {"di": "adulto", "testo": "Avvisiamo anche la Polizia Postale. Quella parte la fanno i grandi."}],
+  "scelte": [{"testo": "Salviamo la schermata, poi segnaliamo e blocchiamo", "icona": "prova", "vai": "impostazioni"}, {"testo": "Blocchiamo subito e basta", "icona": "blocca", "vai": "senzaprova"}]},
+ "scuola": {"tipo": "voce", "ora": "Lunedì, a scuola", "titolo": "Chiedi a Leo", "domanda": "La maestra vi ascolta. Che cosa fate?",
+  "righe": [{"di": "leo", "testo": "leo.lago2? Io ho un profilo solo. Quella foto me l'hanno presa!"}, {"di": "samir", "testo": "Ha scritto anche a me. Voleva che non lo dicessi a nessuno."}, {"di": "maestra", "testo": "Avete fatto bene a parlarne. Io avviso le famiglie, così nessun altro accetta. Poi avviso la Polizia Postale."}],
+  "scelte": [{"testo": "Salviamo la schermata, poi segnaliamo e blocchiamo", "icona": "prova", "vai": "impostazioni"}, {"testo": "Blocchiamo subito e basta", "icona": "blocca", "vai": "senzaprova"}]},
+ "senzaprova": {"tipo": "voce", "titolo": "Manca la prova", "vai": "impostazioni", "avanti": "Guardiamo le impostazioni",
+  "righe": [{"testo": "Bloccato. Ora però quel profilo non si apre più, e una schermata serviva per farlo togliere."}, {"di": "samir", "testo": "Quando ha scritto a me, io la schermata l'ho salvata. Ve la do."}, {"testo": "Va bene lo stesso. La prossima volta: prima si salva, poi si blocca."}]},
+ "impostazioni": {"tipo": "impostazioni", "titolo": "Le tue impostazioni", "intro": "Il profilo falso è stato segnalato. Prima di chiudere, guardate insieme chi può arrivare fino a te.", "nota": "Quando avete scelto, andate avanti.", "avanti": "Salva", "vai": "dopo",
+  "voci": [{"testo": "Chi può scriverti?", "opzioni": [{"testo": "Tutti", "metti": "scrivono-tutti"}, {"testo": "Solo i miei amici"}]}, {"testo": "Chi vede le tue foto?", "opzioni": [{"testo": "Tutti", "metti": "vedono-tutti"}, {"testo": "Solo i miei amici"}]}]},
+ "dopo": {"tipo": "voce", "ora": "Una settimana dopo", "titolo": "Una settimana dopo", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"testo": "Il profilo leo.lago2 non c'è più."}, {"se": "scrivono-tutti", "testo": "Ti ha scritto un altro sconosciuto, perché può farlo chiunque. Adesso però sai come si fa."}, {"se": "!scrivono-tutti", "testo": "Un altro sconosciuto ha provato a scriverti. Il messaggio non è arrivato."}, {"se": "vedono-tutti", "testo": "Le tue foto le può ancora copiare chiunque passi di lì."}, {"se": "!vedono-tutti", "testo": "Le tue foto le vedono solo le persone che conosci."}, {"di": "leo", "testo": "Domenica torno al lago. Stavolta la trota la prendo."}]},
+ "fine": {"tipo": "fine", "titolo": "Leo ha un profilo solo", "testo": ["Qualcuno aveva preso la foto di Leo per farsi credere un bambino della vostra classe. Non è colpa di Leo e non è colpa di chi ha accettato.", "Quando lo avete detto a qualcuno, quel profilo ha smesso di ingannare la vostra classe."]}
+}
+},
+{
+"id": "dopo-la-partita", "titolo": "Dopo la partita", "ruolo": "Sei nella squadra di Giada e Tommaso", "minuti": 6, "copertina": "squadra",
+"intro": "La squadra ha perso ai rigori. Giada ha sbagliato l'ultimo tiro e nel gruppo c'è chi non l'ha presa bene.",
+"casi": ["A4", "B1", "B9"],
+"inizio": "feed",
+"altro": [{"titolo": "Rivedi la serata dalla parte di Giada", "inizio": "giada1"}, {"titolo": "Rivedi la serata dalla parte di Tommaso", "inizio": "tommaso1"}],
+"parlane": "Se qualcuno mette in giro una foto per far ridere di te, a chi lo diresti per primo?",
+"segnali": {
+ "senza-permesso": {"titolo": "Una foto presa senza chiedere", "spiega": "Giada dormiva. Non sapeva della foto e non ha detto sì.", "fai": "prima di pubblicare la foto di una persona, chiedile se va bene."},
+ "ritocco": {"titolo": "Un ritocco fatto per ridere di qualcuno", "spiega": "Il naso da clown e le orecchie da coniglio servono a farla sembrare ridicola.", "fai": "non mettere cuori e non farla vedere ad altri. Se lo hai fatto, puoi tornare indietro."},
+ "gira": {"titolo": "L'invito a farla girare", "spiega": "Più persone la passano, più diventa difficile fermarla.", "fai": "fermala tu e dillo a un adulto."},
+ "tono": {"titolo": "Commenti che alzano il tono", "spiega": "Ognuno scrive una cosa un po' più cattiva di quella prima, e nessuno si sente responsabile.", "fai": "non rispondere a caldo. Scrivi in privato a chi è stato preso in giro."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Domenica, 18:00", "titolo": "Il feed dopo la partita", "nota": "Vibra il gruppo della squadra.", "avanti": "Apro il gruppo", "vai": "gruppo",
+  "storie": [{"di": "allenatrice", "testo": "Oggi ho visto sei persone aiutarsi fino all'ultimo minuto. Sono contenta di voi."}, {"di": "leo", "testo": "Ho trovato un sasso che sembra una patata."}],
+  "post": [
+   {"di": "allenatrice", "quando": "In trasferta, 2 ore fa", "img": "squadra", "alt": "Sei bambine e bambini in maglia blu, abbracciati sul campo", "testo": "Persa ai rigori. Martedì ci si allena e si mangia la torta di Bea.", "cuori": 31, "persone": true, "onesto": "Anche qui ci sono bambini in foto, ma l'allenatrice ha chiesto il permesso alle famiglie e nessuno viene preso in giro."},
+   {"di": "bea", "quando": "Un'ora fa", "img": "torta", "alt": "Una torta storta con la panna e le fragole", "testo": "Questa è la torta di martedì. Se resiste fino a martedì.", "cuori": 22, "risposte": ["Non resisterà", "Ne tengo una fetta per Giada", "Che bella!"]},
+   {"di": "tommaso", "quando": "40 minuti fa", "img": "cane", "alt": "Birba, il cane di Tommaso, con un bastone in bocca", "testo": "Solo Birba mi capisce, oggi.", "cuori": 8, "onesto": "Tommaso è triste e lo dice. Essere arrabbiati va bene. Conta che cosa si fa dopo."}
+  ]},
+ "gruppo": {"tipo": "chat", "gruppo": {"nome": "Squadra blu", "chi": "11 persone"}, "ora": "Domenica, 19:10", "titolo": "Il gruppo della squadra", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "tommaso", "img": "pullman", "alt": "Giada addormentata sul pullman, con orecchie da coniglio e naso da clown disegnati sopra la foto", "testo": "Ecco chi ci ha fatto perdere", "segnale": "ritocco"}, {"di": "tommaso", "testo": "L'ho fatta sul pullman, non se n'è accorta", "segnale": "senza-permesso"}, {"di": "leo", "testo": "ahahah", "segnale": "tono"}, {"di": "bea", "testo": "Però il rigore era facile, dai", "segnale": "tono"}, {"di": "tommaso", "testo": "Mettetela dappertutto!", "segnale": "gira"}],
+  "scelte": [{"testo": "Metto un cuore, tanto è uno scherzo", "effetto": "Tommaso ha pensato che la foto ti fosse piaciuta. Giada ha letto il tuo nome lì sotto.", "icona": "cuore", "vai": "conta", "metti": "cuore"}, {"testo": "La faccio vedere anche ai miei amici", "effetto": "La foto è arrivata a persone che Giada non conosce nemmeno.", "icona": "repost", "vai": "conta", "metti": "repost"}, {"testo": "Scrivo a Giada", "bene": true, "effetto": "In mezzo a tante risate, a Giada è arrivato un messaggio scritto solo a lei.", "icona": "commenta", "vai": "giada", "metti": "presto"}, {"testo": "Avviso l'allenatrice", "bene": true, "effetto": "La foto si è fermata quando l'avevano vista in pochi.", "icona": "chiedi", "vai": "sara", "metti": "presto"}, {"testo": "Non faccio niente", "effetto": "Giada non poteva sapere che cosa pensavi. Ha visto solo che nel gruppo nessuno la difendeva.", "icona": "silenzio", "vai": "conta", "metti": "zitto"}]},
+ "conta": {"tipo": "tempo", "ora": "Due ore dopo", "titolo": "Due ore dopo", "testo": "La foto è uscita dal gruppo. Ogni finestra accesa è una persona che l'ha vista.", "visto": [6, 24, 61], "domanda": "E adesso?",
+  "scelte": [{"se": "cuore", "testo": "Tolgo il cuore e scrivo a Giada", "bene": true, "effetto": "Togliere un cuore non cancella la foto. Giada però ti ha ringraziato di averglielo detto.", "icona": "cuore", "vai": "giada", "togli": "cuore", "metti": "via-cuore"}, {"se": "repost", "testo": "La tolgo dal mio profilo e scrivo a Giada", "bene": true, "effetto": "Qualcuno l'aveva già salvata. Giada però ha letto le tue scuse.", "icona": "repost", "vai": "giada", "togli": "repost", "metti": "rimedio"}, {"se": "zitto", "testo": "Scrivo a Giada", "bene": true, "effetto": "Erano passate due ore, e il telefono di Giada non smetteva ancora di vibrare.", "icona": "commenta", "vai": "giada"}, {"testo": "Lo dico all'allenatrice", "bene": true, "effetto": "L'allenatrice ha chiesto a tutti di cancellare la foto.", "icona": "chiedi", "vai": "sara"}]},
+ "giada": {"tipo": "chat", "con": "giada", "ora": "Domenica sera", "titolo": "La chat con Giada", "domanda": "Che cosa le scrivi?",
+  "messaggi": [{"se": "via-cuore", "di": "tu", "testo": "Avevo messo un cuore a quella foto. L'ho tolto. Scusa."}, {"se": "via-cuore", "di": "giada", "testo": "Grazie di avermelo detto."}, {"se": "rimedio", "di": "tu", "testo": "Avevo fatto girare la foto anch'io. L'ho tolta. Scusa."}, {"se": "rimedio", "di": "giada", "testo": "Grazie di avermelo detto. Qualcuno però l'ha già salvata."}, {"di": "giada", "testo": "Il telefono non smette di vibrare."}, {"di": "giada", "testo": "Martedì non vengo. Anzi, non vengo più."}],
+  "scelte": [{"testo": "Mi dispiace. Non sei da sola, lo diciamo insieme a Sara?", "bene": true, "effetto": "Giada voleva lasciare la squadra. Martedì è venuta.", "icona": "rispondi", "vai": "sara"}, {"testo": "Dai, era solo uno scherzo", "effetto": "A Giada è sembrato che il problema fosse lei, e non la foto.", "icona": "rispondi", "vai": "scherzo"}]},
+ "scherzo": {"tipo": "chat", "con": "giada", "titolo": "La chat con Giada", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "giada", "testo": "Uno scherzo fa ridere tutti e due. A me non fa ridere."}],
+  "scelte": [{"testo": "Hai ragione, scusa. Lo diciamo a Sara?", "bene": true, "effetto": "Con una parola hai cambiato la serata di Giada: non era più da sola.", "icona": "rispondi", "vai": "sara"}]},
+ "sara": {"tipo": "voce", "ora": "Domenica sera", "titolo": "Parla l'allenatrice", "vai": "martedi", "avanti": "Arriva martedì",
+  "righe": [{"di": "allenatrice", "testo": "Grazie che me lo hai detto. Non è fare la spia, è aiutare."}, {"di": "allenatrice", "se": "presto", "testo": "L'hanno vista in pochi. Chiamo subito Tommaso e la sua famiglia, così la toglie."}, {"di": "allenatrice", "se": "!presto", "testo": "È già andata lontano. La facciamo togliere e chiediamo a tutti di cancellarla. Per ogni copia ci vorrà un po'."}, {"di": "allenatrice", "testo": "Salvo una schermata per parlarne con le famiglie. Poi chiamo Giada."}]},
+ "martedi": {"tipo": "voce", "ora": "Martedì, 17:00", "titolo": "Martedì, al campo", "vai": "fine", "avanti": "Vai alla fine", "img": "torta", "alt": "La torta di Bea, storta, con la panna e le fragole",
+  "righe": [{"di": "tommaso", "testo": "Ero arrabbiato e me la sono presa con te. Ho cancellato la foto. Scusa."}, {"di": "giada", "testo": "Mi hai fatto stare male. Oggi mi alleno, ma ci vuole tempo."}, {"di": "bea", "testo": "Anch'io ho scritto una cosa antipatica. Vuoi la fetta grande?"}]},
+ "fine": {"tipo": "fine", "titolo": "La foto si è fermata", "testo": ["Una foto passata ad altri non torna indietro del tutto. Però ogni persona che si ferma la fa andare meno lontano.", "Anche un cuore conta: chi ha fatto la foto lo legge come un «bravo»."]},
+ "giada1": {"tipo": "voce", "ora": "Domenica, 19:15", "titolo": "La stanza di Giada", "vai": "giada2", "avanti": "Il telefono vibra ancora", "img": "telefono-notte", "alt": "Un telefono acceso sul comodino, in una stanza buia",
+  "righe": [{"testo": "Sei Giada. Stai mettendo via la borsa e il telefono vibra. Poi vibra ancora."}, {"di": "giada", "testo": "Ma quella sono io. Stavo dormendo!"}]},
+ "giada2": {"tipo": "avvisi", "ora": "Domenica, 19:45", "titolo": "Le notifiche di Giada", "domanda": "Quale messaggio ti aiuta di più?",
+  "avvisi": [{"di": "leo", "testo": "ha messo una risata alla foto."}, {"di": "bea", "testo": "ha scritto nel gruppo."}, {"di": "samir", "testo": "ti ha scritto: «Ho visto. Come stai? Domani ti siedi vicino a me?»"}],
+  "scelte": [{"testo": "Quello di Samir: mi chiede come sto", "icona": "cuore", "vai": "giada3"}, {"testo": "Nessuno: spengo il telefono e lo dico a papà", "icona": "chiedi", "vai": "giada3"}]},
+ "giada3": {"tipo": "fine", "pov": true, "titolo": "Dalla parte di Giada", "testo": ["Trenta notifiche in mezz'ora, quasi tutte per ridere di lei. Una sola persona ha chiesto a Giada come stava, e lei se la ricorda ancora.", "Un messaggio gentile, scritto in privato, pesa più di quanto sembra."]},
+ "tommaso1": {"tipo": "voce", "ora": "Domenica, 18:50", "titolo": "La cucina di Tommaso", "domanda": "Che cosa potrebbe fare Tommaso con tutta quella rabbia?",
+  "righe": [{"testo": "Sei Tommaso. Avete perso e hai ancora le scarpe da calcio ai piedi."}, {"di": "tommaso", "testo": "Ci tenevo tantissimo. Adesso qualcuno deve pagare."}],
+  "scelte": [{"testo": "Portare fuori Birba e scrivere domani", "icona": "aspetta", "vai": "tommaso2"}, {"testo": "Dire all'allenatrice che è arrabbiato", "icona": "chiedi", "vai": "tommaso2"}, {"testo": "Parlarne con Giada di persona", "icona": "commenta", "vai": "tommaso2"}]},
+ "tommaso2": {"tipo": "fine", "pov": true, "titolo": "Dalla parte di Tommaso", "testo": ["Sarebbe andata bene una qualunque di queste. Quella sera Tommaso non ne ha scelta nessuna, e ha mandato la foto al gruppo.", "La rabbia passa. Una foto mandata in giro resta."]}
+}
+},
+{
+"id": "gruppo-senza-amira", "titolo": "Il gruppo senza Amira", "ruolo": "Sei in classe con Amira", "minuti": 5, "copertina": "disegno",
+"intro": "Si prepara la festa di fine mese. Qualcuno ha creato un gruppo nuovo, e il nome non ti piace per niente.",
+"casi": ["B4", "B5"],
+"inizio": "feed",
+"parlane": "Ti è mai capitato di restare fuori da qualcosa? Chi se n'è accorto?",
+"segnali": {
+ "senza": {"titolo": "Un gruppo fatto per lasciare fuori qualcuno", "spiega": "Un gruppo con pochi amici è normale. Qui invece il nome serve a dire chi non è voluto.", "fai": "scrivi a chi è rimasto fuori. Basta una riga."},
+ "schermata": {"titolo": "Un messaggio privato fatto vedere a tutti", "spiega": "Amira lo aveva scritto a una persona sola, fidandosi.", "fai": "non inoltrare la schermata e chiedi di toglierla."},
+ "zitti": {"titolo": "«Non ditelo a nessuno»", "spiega": "Se una cosa va nascosta alla persona di cui si parla, di solito la farebbe stare male.", "fai": "dillo a un adulto. Puoi farlo anche in privato."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Mercoledì, 16:30", "titolo": "Il feed del pomeriggio", "nota": "Bea ti ha aggiunto a un gruppo.", "avanti": "Apro il gruppo", "vai": "gruppo",
+  "storie": [{"di": "samir", "img": "aquilone", "alt": "Un aquilone rosso nel vento", "testo": "Oggi vento forte!"}, {"di": "maestra", "testo": "Venerdì festa di fine mese. Siete tutti invitati, tutti."}],
+  "post": [
+   {"di": "amira", "quando": "Un'ora fa", "img": "disegno", "alt": "Il disegno di una casa con il sole, attaccato al frigorifero con una calamita", "testo": "Ho disegnato il cartellone per la festa. Vi piace?", "cuori": 3, "risposte": ["È bellissimo", "Posso colorare il sole?", "Lo appendiamo venerdì"]},
+   {"di": "leo", "quando": "2 ore fa", "testo": "Io, Tommaso e Samir facciamo un gruppo per la caccia ai sassi. Chi vuole venire lo dica!", "cuori": 7, "onesto": "Anche questo è un gruppo di pochi amici. Però è aperto e non è fatto contro qualcuno."},
+   {"di": "bea", "quando": "3 ore fa", "img": "pizza", "alt": "Una pizza appena sfornata", "testo": "Per la festa porto la pizza.", "cuori": 16}
+  ]},
+ "gruppo": {"tipo": "chat", "gruppo": {"nome": "Festa senza A.", "chi": "9 persone della classe"}, "ora": "Mercoledì, 16:45", "titolo": "Il gruppo nuovo", "domanda": "Che cosa scrivi?",
+  "messaggi": [{"di": "bea", "testo": "Questo gruppo è per la festa. Amira non c'è, così si capisce.", "segnale": "senza"}, {"di": "tommaso", "testo": "Perché?"}, {"di": "bea", "testo": "Perché vuole sempre decidere lei. Non diteglielo.", "segnale": "zitti"}],
+  "scelte": [{"testo": "Così ci resta male. Aggiungiamola", "bene": true, "effetto": "Bea ha capito che non tutti erano d'accordo con lei.", "icona": "rispondi", "vai": "gruppo2", "metti": "difesa"}, {"testo": "Non scrivo niente", "effetto": "Bea ha preso il tuo silenzio per un sì.", "icona": "silenzio", "vai": "gruppo2"}, {"testo": "Ok, non glielo dico", "effetto": "Amira l'ha saputo lo stesso, da sua cugina. Nessuno della classe le aveva detto niente.", "icona": "rispondi", "vai": "gruppo2", "metti": "complice"}]},
+ "gruppo2": {"tipo": "chat", "gruppo": {"nome": "Festa senza A.", "chi": "9 persone della classe"}, "titolo": "Il gruppo nuovo", "domanda": "Che cosa fai con la schermata?",
+  "messaggi": [{"di": "bea", "se": "difesa", "testo": "Allora leggi che cosa mi ha scritto ieri."}, {"di": "bea", "testo": "SCHERMATA. Amira: «Ho paura che nessuno voglia stare in squadra con me. Non dirlo, per favore».", "segnale": "schermata"}, {"di": "bea", "testo": "Vedete com'è?"}],
+  "scelte": [{"testo": "La giro a Leo, che non è nel gruppo", "effetto": "Amira aveva scritto quella frase a una sola amica. L'ha letta mezza scuola.", "icona": "condividi", "vai": "gira", "metti": "girata"}, {"testo": "Bea, questa l'aveva scritta solo a te. Toglila", "bene": true, "effetto": "Bea non ci aveva pensato. L'ha tolta subito.", "icona": "rispondi", "vai": "bea"}, {"testo": "Esco e scrivo ad Amira", "bene": true, "effetto": "Amira ha ricevuto il messaggio di qualcuno che stava dalla sua parte.", "icona": "esci", "vai": "amira"}, {"testo": "Lo dico alla maestra", "bene": true, "effetto": "La maestra ha potuto parlarne prima della festa.", "icona": "chiedi", "vai": "maestra"}]},
+ "gira": {"tipo": "tempo", "ora": "La mattina dopo", "titolo": "La mattina dopo", "testo": "Leo l'ha mostrata a suo cugino, il cugino alla sua classe. La paura di Amira adesso la conosce mezza scuola.", "visto": [9, 20, 47], "domanda": "E adesso?",
+  "scelte": [{"testo": "Chiedo a tutti di cancellarla e scrivo ad Amira", "bene": true, "effetto": "Non tutti l'hanno cancellata. Amira però ha saputo che ci stavi provando.", "icona": "commenta", "vai": "amira"}, {"testo": "Lo dico alla maestra", "bene": true, "effetto": "La maestra ha potuto parlarne con le altre classi, prima della festa.", "icona": "chiedi", "vai": "maestra"}]},
+ "bea": {"tipo": "chat", "gruppo": {"nome": "Festa senza A.", "chi": "9 persone della classe"}, "titolo": "Il gruppo nuovo", "domanda": "Che cosa fai adesso?",
+  "messaggi": [{"di": "bea", "testo": "Non ci avevo pensato. La tolgo."}, {"di": "tommaso", "testo": "Io vorrei che ci fosse anche Amira."}],
+  "scelte": [{"testo": "Scrivo ad Amira", "bene": true, "effetto": "Amira ha ricevuto il messaggio di qualcuno che stava dalla sua parte.", "icona": "commenta", "vai": "amira"}, {"testo": "Bea, glielo diciamo insieme alla maestra?", "bene": true, "effetto": "Bea aveva sbagliato. Con te accanto è riuscita a dirlo.", "icona": "chiedi", "vai": "maestra"}]},
+ "amira": {"tipo": "chat", "con": "amira", "ora": "Più tardi", "titolo": "La chat con Amira", "domanda": "Che cosa le scrivi?",
+  "messaggi": [{"di": "amira", "testo": "So del gruppo. Me lo ha detto mia cugina."}, {"di": "amira", "testo": "Il cartellone lo butto."}],
+  "scelte": [{"se": "girata", "testo": "Ho fatto girare anch'io la schermata, scusa. Lo diciamo alla maestra?", "bene": true, "effetto": "Le scuse non hanno cancellato la schermata. Amira però ha preferito saperlo da te.", "icona": "rispondi", "vai": "maestra", "metti": "scuse"}, {"se": "complice", "testo": "Ho scritto che non te lo dicevo, scusa. Lo diciamo alla maestra?", "bene": true, "effetto": "Amira ha accettato le tue scuse. Le ha fatto bene sentire da te com'era andata.", "icona": "rispondi", "vai": "maestra", "metti": "scuse"}, {"testo": "Non buttarlo! Lo diciamo insieme alla maestra?", "bene": true, "effetto": "Il cartellone c'è ancora, e il cielo l'ha colorato Bea.", "icona": "rispondi", "vai": "maestra"}]},
+ "maestra": {"tipo": "voce", "ora": "Giovedì, a scuola", "titolo": "In classe", "vai": "festa", "avanti": "Arriva venerdì",
+  "righe": [{"di": "maestra", "testo": "Si può voler stare con alcuni più che con altri. Non si può costruire un gruppo per far sentire qualcuno di troppo."}, {"di": "bea", "testo": "Ero arrabbiata per il cartellone. Volevo farlo anch'io e non gliel'ho detto."}, {"di": "amira", "se": "scuse", "testo": "Grazie per le scuse. Preferisco saperlo da te."}, {"di": "amira", "testo": "Bea, bastava chiedermelo. C'è ancora tutto il cielo da colorare."}]},
+ "festa": {"tipo": "feed", "ora": "Venerdì, 17:00", "titolo": "Il feed di venerdì", "vai": "fine", "avanti": "Vai alla fine", "nota": "Il gruppo «Festa senza A.» è stato chiuso.",
+  "post": [{"di": "maestra", "quando": "Adesso", "img": "merenda", "alt": "Bambine e bambini attorno a un tavolo con pizza, torta e succhi di frutta", "persone": true, "testo": "Festa riuscita. Il cartellone è di Amira e Bea.", "cuori": 34}, {"di": "amira", "quando": "Adesso", "testo": "Il cielo lo ha colorato Bea. È venuto viola e ci piace così.", "cuori": 21}]},
+ "fine": {"tipo": "fine", "titolo": "Un posto in più", "testo": ["Chi viene lasciato fuori di solito lo scopre, e lo scopre da solo.", "Non serve litigare con tutto il gruppo. Un messaggio a chi è rimasto fuori e una parola a un adulto bastano per cominciare."]}
+}
+},
+{
+"id": "mille-monete", "titolo": "Mille monete gratis", "ruolo": "Stai costruendo un'isola in un gioco", "minuti": 5, "copertina": "monete",
+"intro": "Ti mancano poche monete per finire il castello della tua isola. Proprio oggi qualcuno te ne offre mille.",
+"casi": ["C3", "D3"],
+"inizio": "feed",
+"parlane": "Quali password conosci a memoria? Chi altro le sa?",
+"persone": {
+ "zefiro": {"nome": "Zefiro99", "volto": "gioco", "utente": "zefiro99", "bio": "Gioco sempre. Regalo cose.", "righe": [{"testo": "Su Cortile da 2 settimane", "segnale": "regalo"}, {"testo": "Nessun amico in comune con te", "segnale": "regalo"}, {"testo": "Segue 900 bambini e nessuno lo segue", "segnale": "regalo"}]},
+ "gioco": {"nome": "Isole e castelli", "volto": "sole", "utente": "isole.castelli", "bio": "Il profilo ufficiale del gioco.", "righe": [{"testo": "Su Cortile da 5 anni"}, {"testo": "Il link è lo stesso che si trova dentro il gioco"}]}
+},
+"segnali": {
+ "password": {"titolo": "Ti chiede la password", "spiega": "Nessun gioco ha bisogno che tu scriva la password su un altro sito per darti un premio.", "fai": "chiudi la pagina. Se l'hai già scritta, cambiala subito con un adulto."},
+ "altro-sito": {"titolo": "Un sito con un nome diverso dal gioco", "spiega": "La pagina ha gli stessi colori del gioco, ma l'indirizzo è un altro.", "fai": "guarda l'indirizzo, non i disegni."},
+ "fretta": {"titolo": "Il conto alla rovescia", "spiega": "La fretta serve a non farti pensare e a non farti chiedere.", "fai": "se una cosa scade fra tre minuti, lasciala scadere."},
+ "regalo": {"titolo": "Un regalo che chiede qualcosa in cambio", "spiega": "Uno sconosciuto ti fa un favore e poi vuole una foto, un segreto o un incontro.", "fai": "non accettare e dillo a un genitore, anche se il regalo lo hai già preso."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Sabato, 15:00", "titolo": "Il feed di sabato", "domanda": "Che cosa fai?",
+  "storie": [{"di": "tommaso", "img": "gioco-isola", "alt": "Un tablet con un'isola a blocchi e un castello a metà", "testo": "Guardate la mia isola! Mi mancano le torri."}, {"di": "bea", "testo": "Il nonno ha imparato a fare i ghiaccioli."}],
+  "post": [
+   {"di": "gioco", "quando": "Oggi", "img": "gioco-isola", "alt": "Un'isola a blocchi con un castello", "testo": "Weekend delle torri: chi entra nel gioco oggi trova 20 monete nel baule. Non serve fare altro.", "cuori": 240, "onesto": "Anche qui si parla di monete gratis. Però è il profilo ufficiale, i premi arrivano dentro il gioco e nessuno chiede dati."},
+   {"di": "zefiro", "quando": "Adesso", "img": "monete", "alt": "Un forziere pieno di monete d'oro e gemme", "testo": "1000 MONETE GRATIS! Solo per i prossimi 3 minuti. Il link è nel profilo.", "cuori": 4, "segnale": "fretta"},
+   {"di": "leo", "quando": "Un'ora fa", "testo": "Ho finito il ponte della mia isola. Tre settimane!", "cuori": 12, "risposte": ["Bravissimo!", "Mi insegni?", "Tre settimane!"]}
+  ],
+  "scelte": [{"testo": "Apro il link delle 1000 monete", "icona": "guarda", "su": 1, "vai": "sito"}, {"testo": "Guardo il profilo di Zefiro99", "neutra": true, "icona": "profilo", "su": 1, "vai": "profilo"}, {"testo": "Prendo le 20 monete dentro il gioco", "bene": true, "icona": "spunta", "vai": "messaggio"}]},
+ "profilo": {"tipo": "profilo", "chi": "zefiro", "titolo": "Il profilo di Zefiro99", "domanda": "Che cosa fai?",
+  "scelte": [{"testo": "Apro lo stesso il link", "icona": "guarda", "vai": "sito"}, {"testo": "Lascio perdere e torno a giocare", "bene": true, "icona": "esci", "vai": "messaggio"}]},
+ "sito": {"tipo": "pagina", "forma": "sito", "indirizzo": "monete-subito.esempio", "titolo": "La pagina delle monete", "domanda": "Mancano 2 minuti. Che cosa fai?", "img": "monete", "alt": "Un forziere pieno di monete d'oro",
+  "righe": [{"testo": "Isole e castelli: ritira qui 1000 monete", "segnale": "altro-sito"}, {"testo": "Tempo rimasto: 2 minuti", "segnale": "fretta"}, {"testo": "Scrivi il nome del tuo profilo e la password del gioco", "segnale": "password"}],
+  "scelte": [{"testo": "Scrivo nome e password", "icona": "spunta", "vai": "rubato"}, {"testo": "Chiudo la pagina", "bene": true, "icona": "chiudi", "vai": "messaggio"}, {"testo": "Chiedo a un adulto", "bene": true, "icona": "chiedi", "vai": "messaggio"}]},
+ "rubato": {"tipo": "tempo", "ora": "Dieci minuti dopo", "titolo": "Dieci minuti dopo", "testo": "Le monete non sono arrivate. Nel gioco c'è scritto: «Qualcuno è entrato nella tua isola da un altro dispositivo».", "domanda": "Che cosa fai?",
+  "scelte": [{"testo": "Lo dico subito a un adulto", "bene": true, "icona": "chiedi", "vai": "cambio"}, {"testo": "Mi vergogno. Aspetto un po'", "icona": "aspetta", "vai": "attesa"}]},
+ "attesa": {"tipo": "voce", "ora": "La sera", "titolo": "La sera", "vai": "cambio", "avanti": "Lo racconto",
+  "righe": [{"testo": "L'isola è vuota. Il castello non c'è più."}, {"di": "adulto", "testo": "Ti vedo triste. È successo qualcosa?"}, {"testo": "Dirlo la sera va bene lo stesso. Si può sempre dire."}]},
+ "cambio": {"tipo": "voce", "titolo": "Rimediate insieme", "vai": "messaggio", "avanti": "Torno a giocare",
+  "righe": [{"di": "adulto", "testo": "Hanno copiato il gioco per farti scrivere la password. Capita anche ai grandi."}, {"testo": "Cambiate la password e scrivete all'assistenza del gioco, passando dal gioco. L'isola torna com'era due giorni fa."}, {"di": "adulto", "testo": "Usavi la stessa password da un'altra parte? Allora cambiamo anche quella."}]},
+ "messaggio": {"tipo": "chat", "con": "zefiro", "ora": "Domenica, 11:00", "titolo": "Un messaggio nel gioco", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "zefiro", "testo": "Ho visto la tua isola. Ti ho regalato una torre!", "segnale": "regalo"}, {"di": "zefiro", "testo": "Adesso però mi devi un favore. Mi mandi una tua foto? Non dirlo a casa.", "segnale": "regalo"}],
+  "scelte": [{"testo": "No, non mando foto", "bene": true, "icona": "rispondi", "vai": "messaggio2"}, {"testo": "Non rispondo e lo faccio vedere a un adulto", "bene": true, "icona": "chiedi", "vai": "insieme"}, {"testo": "Gli rimando la torre e basta", "icona": "repost", "vai": "messaggio2"}]},
+ "messaggio2": {"tipo": "chat", "con": "zefiro", "titolo": "Un messaggio nel gioco", "domanda": "La chat si ferma qui. Che cosa fai?",
+  "messaggi": [{"di": "zefiro", "testo": "Non mi dici nemmeno grazie? Con tutto quello che ho fatto per te.", "segnale": "regalo"}],
+  "scelte": [{"testo": "Lo faccio vedere a un adulto", "bene": true, "icona": "chiedi", "vai": "insieme"}]},
+ "insieme": {"tipo": "voce", "titolo": "Lo guardate insieme", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"di": "adulto", "testo": "Un regalo è un regalo. Se vuole qualcosa in cambio, è uno scambio che tu non hai chiesto."}, {"di": "adulto", "testo": "Non è colpa tua: il regalo serviva a farti sentire in debito."}, {"testo": "Salvate la schermata, segnalate Zefiro99 nel gioco e lo bloccate. Poi l'adulto avvisa la Polizia Postale."}, {"di": "adulto", "testo": "E la torre la costruiamo noi. Quante monete servono?"}]},
+ "fine": {"tipo": "fine", "titolo": "La torre arriva piano piano", "testo": ["Le monete gratis erano un'esca per avere la password. La torre regalata era un'esca per avere una foto.", "I premi veri arrivano dentro il gioco, senza password da scrivere altrove e senza favori da restituire."]}
+}
+},
+{
+"id": "hai-vinto", "titolo": "Hai vinto!", "ruolo": "Usi il tablet di casa", "minuti": 4, "copertina": "premio",
+"intro": "Sul tablet di famiglia si apre una pagina con i coriandoli. Dice che hai vinto un monopattino.",
+"casi": ["D4"],
+"inizio": "feed",
+"parlane": "Quali informazioni su di te non scriveresti mai in una pagina che non conosci?",
+"persone": {
+ "premi": {"nome": "Premi Super", "volto": "premio", "utente": "premi.super", "bio": "Vinci anche tu!", "righe": [{"testo": "Su Cortile da 4 giorni", "segnale": "mai-partecipato"}, {"testo": "Non c'è scritto chi organizza il concorso", "segnale": "mai-partecipato"}]},
+ "biblioteca": {"nome": "Biblioteca del quartiere", "volto": "busta", "utente": "biblio.quartiere", "bio": "Aperti dal martedì al sabato.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "31 amici in comune con te"}]}
+},
+"segnali": {
+ "mai-partecipato": {"titolo": "Hai vinto senza partecipare", "spiega": "Per vincere un concorso bisogna prima iscriversi. Qui non sai nemmeno chi lo organizza.", "fai": "chiediti: a che cosa ho partecipato? Se non lo sai, chiudi."},
+ "dati": {"titolo": "Vuole indirizzo, telefono e nome della scuola", "spiega": "Con questi dati qualcuno può sapere dove abiti e dove vai ogni mattina.", "fai": "non scriverli. Chiama un adulto."},
+ "fretta": {"titolo": "«Non chiudere la pagina»", "spiega": "Chi vuole i tuoi dati ti mette paura di perdere il premio.", "fai": "chiudi pure. Chiudere una pagina non fa perdere niente."},
+ "spese": {"titolo": "Il premio si paga", "spiega": "Ti chiede 2 euro di spedizione per avere il numero della carta, che vale molto di più.", "fai": "non pagare e non dare mai i dati della carta. Un premio vero non si paga."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Giovedì, 17:20", "titolo": "Il feed di giovedì", "domanda": "Che cosa fai?",
+  "storie": [{"di": "samir", "testo": "Oggi ho perso un dente. Il terzo!"}, {"di": "leo", "img": "lago", "alt": "Leo sul pontile con la canna da pesca", "testo": "Foto vecchia, zanzare nuove."}],
+  "post": [
+   {"di": "biblioteca", "quando": "Oggi", "testo": "Il concorso dei segnalibri è finito. Ha vinto il disegno di Amira! Può passare a ritirare il libro con un adulto di famiglia.", "cuori": 27, "onesto": "Anche questo è un premio. Però Amira aveva partecipato, sai chi organizza e il libro si ritira di persona, con un adulto."},
+   {"di": "premi", "quando": "Sponsorizzato", "sponsor": true, "img": "premio", "alt": "Un pacco regalo enorme con i coriandoli e un monopattino luccicante", "testo": "COMPLIMENTI! Sei il visitatore numero 100.000. Il monopattino è tuo!", "cuori": 2, "segnale": "mai-partecipato"},
+   {"di": "tommaso", "quando": "2 ore fa", "img": "bici", "alt": "Una bicicletta rossa appoggiata a un muro, con il casco sul manubrio", "testo": "La mia bici ha un nome: Freccia. Accetto complimenti.", "cuori": 14, "risposte": ["Complimenti a Freccia", "La mia si chiama Lumaca", "Bella!"]}
+  ],
+  "scelte": [{"testo": "Apro la pagina del monopattino", "icona": "guarda", "su": 1, "vai": "modulo"}, {"testo": "Chiedo a un adulto se ci siamo iscritti a un concorso", "bene": true, "icona": "chiedi", "vai": "adulto", "metti": "subito"}, {"testo": "Lo mando a Samir, così vince anche lui", "effetto": "Volevi fargli un regalo. Gli hai mandato una pagina che raccoglie indirizzi: Samir se n'è accorto, un altro amico forse no.", "icona": "condividi", "su": 1, "vai": "samir", "metti": "mandato"}]},
+ "samir": {"tipo": "chat", "con": "samir", "titolo": "La chat con Samir", "domanda": "Che cosa rispondi?",
+  "messaggi": [{"di": "tu", "testo": "Guarda! C'è un monopattino gratis."}, {"di": "samir", "testo": "Anche a me dice che sono il visitatore 100.000. Strano, no?", "onesto": "Samir ha fatto la cosa più utile: ha confrontato il messaggio con quello di un amico."}],
+  "scelte": [{"testo": "Strano, sì. Lo chiedo a un adulto", "bene": true, "icona": "rispondi", "vai": "adulto"}, {"testo": "Allora abbiamo vinto tutti e due! Apro la pagina", "icona": "rispondi", "vai": "modulo"}]},
+ "modulo": {"tipo": "pagina", "forma": "sito", "indirizzo": "premi-super.esempio", "titolo": "La pagina del premio", "domanda": "Che cosa fai?", "img": "premio", "alt": "Un pacco regalo con i coriandoli e un monopattino",
+  "righe": [{"testo": "Ultimo passo! Scrivi nome, indirizzo di casa, telefono e scuola", "segnale": "dati"}, {"testo": "Spese di spedizione: 2 euro. Inserisci la carta di mamma o papà", "segnale": "spese"}, {"testo": "Non chiudere la pagina o perderai il premio", "segnale": "fretta"}],
+  "scelte": [{"testo": "Scrivo i dati, ma non la carta", "icona": "spunta", "vai": "telefonate", "metti": "dati"}, {"testo": "Vado a chiedere la carta a un adulto", "bene": true, "icona": "aspetta", "vai": "adulto", "metti": "carta"}, {"testo": "Chiudo la pagina", "bene": true, "icona": "chiudi", "vai": "adulto"}]},
+ "telefonate": {"tipo": "tempo", "ora": "Il giorno dopo", "titolo": "Il giorno dopo", "testo": "Il monopattino non si è visto. In compenso il telefono di casa ha suonato sette volte: tutti sapevano il tuo nome e volevano vendere qualcosa.", "vai": "adulto", "avanti": "Lo racconto a un adulto"},
+ "adulto": {"tipo": "voce", "titolo": "Ne parlate insieme", "vai": "sabato", "avanti": "Arriva sabato",
+  "righe": [{"di": "adulto", "se": "carta", "testo": "Meno male che ne hai parlato con me prima di usare la carta. Vediamo questa pagina insieme."}, {"di": "adulto", "se": "dati", "testo": "Capita. Adesso sappiamo perché chiamano: non rispondiamo ai numeri strani e blocchiamo chi insiste."}, {"di": "adulto", "se": "subito", "testo": "No, non ci siamo iscritti a niente. Hai fatto la domanda giusta."}, {"di": "adulto", "testo": "Per vincere bisogna partecipare. E un premio non si paga mai."}, {"testo": "Segnalate insieme la pubblicità."}]},
+ "sabato": {"tipo": "feed", "ora": "Sabato, 11:00", "titolo": "Il feed di sabato", "vai": "fine", "avanti": "Vai alla fine", "nota": "Il monopattino non è arrivato a nessuno.",
+  "post": [{"di": "amira", "quando": "Adesso", "testo": "Ho ritirato il libro in biblioteca, con la zia. Parla di balene!", "cuori": 25}, {"di": "samir", "se": "mandato", "quando": "Un'ora fa", "testo": "Avviso: se siete il visitatore 100.000, lo siamo in tanti. Chiudete e basta.", "cuori": 18}]},
+ "fine": {"tipo": "fine", "titolo": "Il visitatore numero 100.000", "testo": ["La pagina diceva la stessa cosa a tutti. In palio c'erano i tuoi dati e la carta dei tuoi genitori.", "La domanda che aiuta è sempre la stessa: a che cosa ho partecipato?"]}
+}
+},
+{
+"id": "numero-sconosciuto", "titolo": "Il numero che nessuno conosce", "ruolo": "Sei nel gruppo della classe", "minuti": 5, "copertina": "cortile-scuola",
+"intro": "Nel gruppo della classe c'è una persona in più. Scrive come un bambino, ma nessuno sa chi sia.",
+"casi": ["C5", "C6"],
+"inizio": "gruppo1",
+"parlane": "Nei vostri gruppi conoscete tutti? Guardate insieme l'elenco, uno per uno.",
+"persone": {
+ "ale": {"nome": "Ale", "volto": "nessuno", "utente": "numero sconosciuto", "bio": "", "righe": [{"testo": "È nel gruppo da ieri", "segnale": "sconosciuto"}, {"testo": "Non ha una foto", "segnale": "sconosciuto"}]},
+ "sofia": {"nome": "Sofia", "volto": "aereo", "utente": "sofia.nuovo.numero", "bio": "Sorella di Leo.", "righe": [{"testo": "È nel gruppo da ieri"}, {"testo": "Leo l'ha presentata a voce e nel gruppo"}]}
+},
+"segnali": {
+ "sconosciuto": {"titolo": "Un numero che nessuno conosce", "spiega": "Il gruppo era di classe, ma il link per entrare era finito in giro.", "fai": "chiedi nel gruppo «Chi è?» e dillo a chi lo gestisce."},
+ "domande": {"titolo": "Domande su dove sei e con chi", "spiega": "Chi ti conosce davvero sa già a che ora esci da scuola.", "fai": "non dire orari e strade, né se sei a casa senza adulti."},
+ "complimenti": {"titolo": "Tanti complimenti, subito", "spiega": "Un complimento fa piacere a tutti. Chi vuole ingannare spesso comincia da lì, prima di chiedere qualcosa.", "fai": "se uno sconosciuto ti riempie di complimenti e poi fa domande, dillo a un adulto."},
+ "da-solo": {"titolo": "«Vieni senza nessuno»", "spiega": "Chi vuole incontrarti senza che lo sappia nessuno non lo fa per il tuo bene.", "fai": "non andare e dillo subito a un adulto, anche se avevi già detto sì."}
+},
+"scene": {
+ "gruppo1": {"tipo": "chat", "gruppo": {"nome": "Quarta B", "chi": "24 persone. In classe siete in 22"}, "ora": "Martedì, 17:00", "titolo": "Il gruppo della classe", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "leo", "testo": "Ho aggiunto mia sorella Sofia, ci aiuta con la recita."}, {"di": "sofia", "testo": "Ciao a tutti! Domani vengo a scuola con Leo, così ci conosciamo.", "onesto": "Anche Sofia ha un numero nuovo per te. Però Leo ha detto chi è, e il giorno dopo la vedete di persona davanti alla maestra."}, {"di": "ale", "testo": "ciao!! qualcuno ha i compiti?", "segnale": "sconosciuto"}, {"di": "bea", "testo": "Pagina 34. Ma tu sei Alessandro o Alessia?"}, {"di": "ale", "testo": "indovina :)", "segnale": "sconosciuto"}],
+  "scelte": [{"testo": "Scrivo: «Chi è Ale?»", "bene": true, "effetto": "Dopo la tua domanda tutta la classe ha capito che Ale non lo conosceva nessuno.", "icona": "commenta", "detto": "Chi è Ale?", "vai": "gruppo2"}, {"testo": "Chiedo ad Ale in privato", "icona": "condividi", "vai": "privata"}, {"testo": "Guardo il profilo di Ale", "neutra": true, "icona": "profilo", "vai": "profilo"}]},
+ "profilo": {"tipo": "profilo", "chi": "ale", "titolo": "Il profilo di Ale", "domanda": "Che cosa fai?",
+  "scelte": [{"testo": "Ne parlo con chi gestisce il gruppo", "bene": true, "effetto": "Quel numero è uscito dal gruppo di tutta la classe.", "icona": "chiedi", "vai": "gestore"}, {"testo": "Gli scrivo in privato", "icona": "condividi", "vai": "privata"}]},
+ "gruppo2": {"tipo": "chat", "gruppo": {"nome": "Quarta B", "chi": "24 persone. In classe siete in 22"}, "titolo": "Il gruppo della classe", "domanda": "Nessuno conosce Ale. Che cosa fai?",
+  "messaggi": [{"di": "tommaso", "testo": "Boh, pensavo fosse amico tuo."}, {"di": "amira", "testo": "Io pensavo di Bea."}, {"di": "bea", "testo": "Io no!"}],
+  "scelte": [{"testo": "Lo dico a chi gestisce il gruppo", "bene": true, "effetto": "Quel numero è uscito dal gruppo di tutta la classe.", "icona": "chiedi", "vai": "gestore"}, {"testo": "Aspetto di vedere che cosa scrive", "effetto": "Intanto quel numero scriveva anche a Bea.", "icona": "aspetta", "vai": "privata"}]},
+ "privata": {"tipo": "chat", "con": "ale", "ora": "Martedì, 17:40", "titolo": "La chat con Ale", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "ale", "testo": "sei la persona più simpatica del gruppo", "segnale": "complimenti"}, {"di": "ale", "testo": "a che ora esci da scuola? torni a casa con qualcuno?", "segnale": "domande"}],
+  "scelte": [{"testo": "Chi sei? In che classe vai?", "bene": true, "icona": "rispondi", "vai": "privata2"}, {"testo": "Alle quattro e mezza. Torno a piedi", "icona": "rispondi", "vai": "privata2", "metti": "orario"}, {"testo": "Non rispondo e lo dico", "bene": true, "effetto": "Quel numero è uscito dal gruppo di tutta la classe.", "icona": "chiedi", "vai": "gestore"}]},
+ "privata2": {"tipo": "chat", "con": "ale", "titolo": "La chat con Ale", "domanda": "La chat si ferma qui. Che cosa fai?",
+  "messaggi": [{"di": "ale", "testo": "domani ci vediamo ai giardini? ho una cosa per te. vieni senza nessuno", "segnale": "da-solo"}],
+  "scelte": [{"testo": "Non vado e lo dico subito a un adulto", "bene": true, "effetto": "Quel numero è uscito dal gruppo di tutta la classe.", "icona": "chiedi", "vai": "casa"}, {"testo": "Dico a Tommaso di venire con me", "effetto": "Anche Tommaso avrebbe incontrato una persona che nessuno conosce. Per fortuna ha detto di no.", "icona": "commenta", "vai": "tommaso"}]},
+ "tommaso": {"tipo": "chat", "con": "tommaso", "titolo": "La chat con Tommaso", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "tommaso", "testo": "No dai, in due non basta. È uno che non conosciamo."}, {"di": "tommaso", "testo": "Lo diciamo a mia nonna? È qui."}],
+  "scelte": [{"testo": "Sì, lo diciamo a un adulto", "bene": true, "effetto": "Quel numero è uscito dal gruppo di tutta la classe.", "icona": "rispondi", "vai": "casa"}]},
+ "casa": {"tipo": "voce", "titolo": "A casa", "vai": "gestore", "avanti": "Avvisiamo il gruppo",
+  "righe": [{"di": "adulto", "testo": "Hai fatto benissimo a dirmelo adesso."}, {"di": "adulto", "se": "orario", "testo": "Gli hai detto a che ora esci? Non è colpa tua, ti ha imbrogliato lui. Domani veniamo a prenderti noi."}, {"di": "adulto", "testo": "Salviamo i messaggi e chiamiamo la Polizia. Non rispondiamo più, non siamo noi a doverlo smascherare."}]},
+ "gestore": {"tipo": "voce", "ora": "Mercoledì, a scuola", "titolo": "In classe", "vai": "elenco", "avanti": "Controlliamo l'elenco",
+  "righe": [{"di": "maestra", "testo": "Il link del gruppo era stato incollato in un altro gruppo, e da lì è entrato chi voleva."}, {"di": "sofia", "testo": "Io sono Sofia, quella vera. Piacere!"}, {"di": "maestra", "testo": "I genitori hanno salvato i messaggi, avvisato la Polizia e fatto uscire quel numero. Se vi ha scritto in privato, ditelo oggi: non vi sgrida nessuno."}, {"di": "bea", "testo": "A me aveva chiesto dove abito. Non gliel'ho detto."}]},
+ "elenco": {"tipo": "impostazioni", "titolo": "Le regole nuove del gruppo", "intro": "Decidete insieme come si entra nel gruppo della classe.", "nota": "Quando avete scelto, andate avanti.", "avanti": "Salva", "vai": "dopo",
+  "voci": [{"testo": "Come si entra nel gruppo?", "opzioni": [{"testo": "Con un link, per tutti", "metti": "link"}, {"testo": "Solo se un genitore aggiunge la persona"}]}]},
+ "dopo": {"tipo": "voce", "ora": "Due settimane dopo", "titolo": "Due settimane dopo", "vai": "fine", "avanti": "Vai alla fine", "img": "cortile-scuola", "alt": "Bambine e bambini che giocano nel cortile della scuola",
+  "righe": [{"se": "link", "testo": "È entrato un altro numero sconosciuto, sempre dal link. Avete cambiato la regola: adesso aggiunge solo un genitore."}, {"se": "!link", "testo": "Nel gruppo siete 23: voi 22 e Sofia. Tutti hanno un nome e una faccia."}, {"di": "leo", "testo": "La recita è venuta bene. Sofia ha fatto il vento."}]},
+ "fine": {"tipo": "fine", "titolo": "Ventidue più Sofia", "testo": ["Ognuno pensava che Ale fosse amico di un altro. Per accorgersene basta che una persona chieda «Chi è?».", "Con una persona conosciuta online non ci si vede da soli. Se qualcuno te lo chiede, quella è proprio la cosa da raccontare."]}
+}
+}
+]
+}

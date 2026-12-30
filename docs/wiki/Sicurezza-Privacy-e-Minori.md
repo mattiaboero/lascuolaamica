@@ -2,6 +2,8 @@
 
 Il sito è progettato per bambini tra i 7 e i 10 anni. Questa pagina descrive le scelte tecniche fatte per rispettare quella responsabilità.
 
+`/cortile` si rivolge anche a ragazzi, genitori e nonni. Il percorso Bambini va dagli 8 ai 10 anni con un adulto accanto. Nessun episodio contiene immagini o parole esplicite, e i contatti di aiuto veri restano raggiungibili in ogni schermata. Le regole di sicurezza dei testi sono in `docs/PIANO-FINTO-SOCIAL.md`, il controllo automatico in `scripts/check_cortile.js`.
+
 ---
 
 ## Principi fondamentali

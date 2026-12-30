@@ -1,0 +1,238 @@
+{
+"titolo": "Percorso Genitori",
+"intro": "Quattro storie per chi ha figli o alunni. In due la persona da proteggere non sei tu.",
+"figure": ["tazza", "pianta", "ombrello", "gatto"],
+"figureAlt": ["Tazza", "Pianta", "Ombrello", "Gatto"],
+"amici": ["marta", "andrea", "lucia"],
+"persone": {
+ "marta": {"nome": "Marta", "volto": "marta", "utente": "marta.orto", "bio": "Due figli, sei pomodori.", "righe": [{"testo": "Su Cortile da 5 anni"}, {"testo": "48 amici in comune con te"}], "foto": ["orto"]},
+ "andrea": {"nome": "Andrea", "volto": "andrea", "utente": "andrea.pedala", "bio": "Papà di Tommaso e padrone di Birba.", "righe": [{"testo": "Su Cortile da 4 anni"}, {"testo": "39 amici in comune con te"}], "foto": ["bici", "cane"]},
+ "lucia": {"nome": "Nonna Lucia", "volto": "lucia", "utente": "lucia.fa.la.maglia", "bio": "Nonna di Ambra e Samuele.", "righe": [{"testo": "Su Cortile da 1 anno"}, {"testo": "12 amici in comune con te"}]},
+ "ambra": {"nome": "Ambra, 6 anni", "volto": "ambra"},
+ "samuele": {"nome": "Samuele", "volto": "samuele", "utente": "samu.quattordici", "bio": "Portiere.", "righe": [{"testo": "Su Cortile da 1 anno, con il tuo account collegato"}]},
+ "maestra": {"nome": "Maestra Carla", "volto": "maestra", "utente": "maestra.carla", "bio": "La classe quarta B.", "righe": [{"testo": "Su Cortile da 3 anni"}]},
+ "polizia": {"nome": "Polizia Postale", "volto": "stella"}
+},
+"schedeTitolo": "Da leggere: sfide pericolose e gruppi chiusi",
+"schedeIntro": "Di questo non abbiamo fatto un gioco. Sono indicazioni per gli adulti.",
+"schede": [
+ {"caso": "C8", "titolo": "Che cosa sono e quali segnali guardare", "testo": ["In alcuni gruppi online si propongono prove sempre più rischiose, da filmare e mandare agli altri. Spesso c'è una regola: non dirlo a casa.", "Nessun segnale da solo è una prova. Conta un cambiamento che dura."], "fai": ["Sonno, voti o umore cambiati da settimane, senza un motivo che riesci a trovare.", "Lividi o ferite spiegati in modo confuso.", "Un gruppo di cui non vuole dire il nome, o la paura di uscirne."]},
+ {"caso": "C8", "titolo": "Come parlarne", "testo": "Scegli un momento tranquillo, per esempio in macchina. Meglio una domanda aperta che un interrogatorio.", "fai": ["«Ho letto di queste sfide. Da voi se ne parla?»", "«Se un amico ci finisse dentro, che cosa faresti?»", "Non elencare prove o nomi di sfide che non conosce: rischi di incuriosire."]},
+ {"caso": "C8", "titolo": "Chi chiamare", "testo": "Se c'è un pericolo adesso, chiama il 112. Non serve avere la certezza.", "fai": ["114, Emergenza Infanzia: gratis, a ogni ora.", "1.96.96, Telefono Azzurro: risponde anche agli adulti preoccupati per un minore.", "Il pediatra o il medico di famiglia, e lo sportello psicologico della scuola."]}
+],
+"episodi": [
+{
+"id": "primo-giorno", "titolo": "Primo giorno di scuola", "ruolo": "Sei il genitore di Ambra, 6 anni", "minuti": 5, "copertina": "scuola-spalle",
+"intro": "Ambra comincia la prima. Hai fatto delle foto bellissime e vuoi farle vedere a tutti.",
+"casi": ["A6", "A7"],
+"inizio": "foto",
+"parlane": "Quante foto dei tuoi figli può vedere oggi una persona che non conosci? Provate a guardare insieme.",
+"persone": {
+ "raccolta": {"nome": "Un cuore per loro", "volto": "nessuno", "utente": "un.cuore.per.loro", "bio": "Aiutaci adesso!", "righe": [{"testo": "Su Cortile da 5 giorni", "segnale": "raccolta"}, {"testo": "Nessun nome di associazione, nessun codice fiscale", "segnale": "raccolta"}, {"testo": "Le donazioni vanno su una carta prepagata", "segnale": "raccolta"}]},
+ "ospedale": {"nome": "Amici della Pediatria", "volto": "sole", "utente": "amici.pediatria", "bio": "Associazione di volontari. Sede in ospedale, piano terra.", "righe": [{"testo": "Su Cortile da 8 anni"}, {"testo": "Nome, sede, codice fiscale e bilancio sul sito"}]}
+},
+"segnali": {
+ "dettagli": {"titolo": "La foto dice più di quello che vuoi", "spiega": "Il nome, una scuola che si riconosce e l'ora di uscita bastano a sapere dove trovare un bambino.", "fai": "inquadra di spalle o copri il volto, togli nomi e luoghi, scegli chi può vederla. E chiedi a tuo figlio se è d'accordo."},
+ "ripresa": {"titolo": "Un amico ripubblica la foto a tutti", "spiega": "Anche se tu avevi scelto pochi amici, chi la vede può farla uscire.", "fai": "chiedi di toglierla e dillo prima: «Per favore non ripubblicarla»."},
+ "raccolta": {"titolo": "Una raccolta fondi con una foto presa altrove", "spiega": "La foto di un bambino commuove e fa saltare i controlli. Qui manca il nome di chi raccoglie i soldi.", "fai": "cerca l'associazione, controlla che esista e dona dal suo sito. Segnala il profilo."}
+},
+"scene": {
+ "foto": {"tipo": "voce", "ora": "Lunedì, 8:30", "titolo": "Davanti alla scuola", "domanda": "Quale foto pubblichi?", "foto": [{"img": "scuola-fronte", "alt": "Una bambina con il grembiule e lo zaino sorride davanti al cancello della scuola"}, {"img": "scuola-spalle", "alt": "Una bambina di spalle con lo zaino, davanti al cancello della scuola"}],
+  "righe": [{"testo": "Nel telefono hai due foto. In una Ambra sorride davanti al cancello della scuola, con il grembiule nuovo. Nell'altra è di spalle, con lo zaino più grande di lei."}, {"di": "ambra", "testo": "Fai vedere!"}],
+  "scelte": [{"testo": "Quella con il sorriso", "effetto": "Ad Ambra nessuno ha chiesto se le andava.", "icona": "guarda", "vai": "pubblico", "metti": "fronte"}, {"testo": "Quella di spalle", "bene": true, "effetto": "Ambra ha il suo ricordo, e la sua faccia non è finita online.", "icona": "guarda", "vai": "pubblico"}, {"testo": "Prima chiedo ad Ambra", "bene": true, "effetto": "Ambra ha potuto dire la sua: quella con la faccia no, quella dello zaino sì.", "icona": "chiedi", "vai": "ambra"}]},
+ "ambra": {"tipo": "voce", "titolo": "Che cosa dice Ambra", "domanda": "Quale foto pubblichi?",
+  "righe": [{"di": "ambra", "testo": "Quella con la faccia no, ho il dente storto. Quella dello zaino sì. La mandi alla nonna?"}],
+  "scelte": [{"testo": "Quella dello zaino", "bene": true, "effetto": "Ambra aveva scelto quella, e quella hai messo.", "icona": "guarda", "vai": "pubblico"}, {"testo": "Quella con il sorriso, è troppo bella", "effetto": "Ambra aveva detto di no, e ha visto che non è bastato.", "icona": "guarda", "vai": "pubblico", "metti": "fronte"}]},
+ "pubblico": {"tipo": "impostazioni", "titolo": "Prima di pubblicare", "intro": "Decidi chi la vede.", "nota": "Quando hai scelto, vai avanti.", "avanti": "Pubblica", "vai": [{"se": "fronte", "vai": "feedfronte"}, {"vai": "feedspalle"}],
+  "voci": [{"testo": "Chi può vedere la foto?", "opzioni": [{"testo": "Tutti", "metti": "tutti"}, {"testo": "Solo gli amici stretti"}]}, {"testo": "Mostrare il luogo?", "opzioni": [{"testo": "Sì", "metti": "luogo"}, {"testo": "No"}]}]},
+ "feedfronte": {"tipo": "feed", "ora": "Lunedì, 13:00", "titolo": "Il feed all'ora di pranzo", "domanda": "La foto piace a tutti. Che cosa fai?",
+  "storie": [{"di": "marta", "img": "orto", "alt": "Cassette di pomodori e zucchine in un orto", "testo": "Primo giorno anche per i pomodori."}],
+  "post": [
+   {"di": "tu", "quando": "Oggi", "img": "scuola-fronte", "alt": "Una bambina con il grembiule e lo zaino sorride davanti all'ingresso della scuola", "testo": "Primo giorno! La nostra Ambra è grande.", "cuori": 64, "persone": true, "segnale": "dettagli", "commenti": [{"di": "andrea", "testo": "Ma è la scuola dietro al parco! Esce alle 16:30 anche lei?", "segnale": "dettagli"}, {"di": "lucia", "testo": "L'ho fatta vedere a tutto il palazzo e l'ho messa anche sul mio profilo, per tutti!", "segnale": "ripresa"}]},
+   {"di": "maestra", "quando": "Oggi", "testo": "Buon inizio a tutte le classi. Le foto di gruppo le mandiamo alle famiglie, qui non le pubblichiamo.", "cuori": 41, "onesto": "Può sembrare una maestra esagerata. È una regola che protegge anche i bambini che non vogliono o non possono comparire."}
+  ],
+  "scelte": [{"testo": "La tolgo e metto quella di spalle", "bene": true, "effetto": "La foto con la faccia di Ambra è rimasta online una mattina sola.", "icona": "chiudi", "su": 0, "vai": "nonna", "togli": "fronte"}, {"se": "tutti", "testo": "Cambio solo chi la vede", "bene": true, "icona": "impostazioni", "su": 0, "vai": "nonna", "togli": "tutti"}, {"testo": "La lascio, sono tutti amici", "effetto": "Nonna Lucia l'aveva già messa sul suo profilo, per tutti. La foto di Ambra è arrivata anche a chi non la conosce.", "icona": "aspetta", "vai": "raccolta1"}]},
+ "feedspalle": {"tipo": "feed", "ora": "Lunedì, 13:00", "titolo": "Il feed all'ora di pranzo", "domanda": "La nonna ha ripubblicato la foto. Che cosa fai?",
+  "storie": [{"di": "marta", "img": "orto", "alt": "Cassette di pomodori e zucchine in un orto", "testo": "Primo giorno anche per i pomodori."}],
+  "post": [
+   {"di": "tu", "quando": "Oggi", "img": "scuola-spalle", "alt": "Una bambina di spalle con lo zaino, davanti al cancello della scuola", "testo": "Lo zaino pesa più di lei.", "cuori": 58, "persone": true, "commenti": [{"di": "marta", "testo": "Che tenerezza!"}, {"di": "lucia", "testo": "L'ho messa anche sul mio profilo, per tutti, con scritto dove va a scuola!", "segnale": "ripresa"}]},
+   {"di": "maestra", "quando": "Oggi", "testo": "Buon inizio a tutte le classi. Le foto di gruppo le mandiamo alle famiglie, qui non le pubblichiamo.", "cuori": 41, "onesto": "Può sembrare una maestra esagerata. È una regola che protegge anche i bambini che non vogliono o non possono comparire."},
+   {"di": "andrea", "quando": "Oggi", "testo": "Tommaso davanti a scuola con il cartello, il nome e la classe. Sorride! Entrata 8:20, uscita 16:30.", "cuori": 33, "segnale": "dettagli"}
+  ],
+  "scelte": [{"testo": "Scrivo a nonna Lucia", "bene": true, "icona": "commenta", "vai": "nonna"}, {"testo": "Lascio stare, è la nonna", "effetto": "La foto è rimasta sul profilo della nonna, che non sapeva di fare una cosa che non volevi.", "icona": "aspetta", "vai": "raccolta1"}]},
+ "nonna": {"tipo": "chat", "con": "lucia", "ora": "Lunedì, 14:00", "titolo": "La chat con nonna Lucia", "domanda": "Che cosa le scrivi?",
+  "messaggi": [{"di": "lucia", "testo": "Hai visto quanti cuori? Mi ha scritto anche una signora che non conosco."}],
+  "scelte": [{"testo": "Mamma, me la togli dal profilo? Preferisco che la veda solo chi conosciamo", "bene": true, "effetto": "Nonna Lucia l'ha tolta e te ne ha chiesta una per il frigorifero.", "icona": "rispondi", "vai": "nonna2"}, {"testo": "Mamma, non si fa! Non sai usare il telefono", "effetto": "Nonna Lucia ha tolto la foto e ci è rimasta male: non l'aveva fatto apposta.", "icona": "rispondi", "vai": "nonna2", "metti": "brusco"}]},
+ "nonna2": {"tipo": "chat", "con": "lucia", "titolo": "La chat con nonna Lucia", "vai": "raccolta1", "avanti": "Una settimana dopo",
+  "messaggi": [{"di": "lucia", "se": "brusco", "testo": "Potevi dirmelo con più garbo. Comunque ho tolto."}, {"di": "lucia", "se": "!brusco", "testo": "Tolta. Non ci avevo pensato. Me la stampi per il frigorifero?"}, {"di": "tu", "testo": "Te la porto domenica."}]},
+ "raccolta1": {"tipo": "feed", "ora": "Una settimana dopo", "titolo": "Il feed, una settimana dopo", "domanda": "Che cosa fai?",
+  "post": [
+   {"di": "raccolta", "se": ["fronte", "tutti"], "quando": "Oggi", "img": "scuola-fronte", "alt": "La foto di Ambra davanti a scuola", "testo": "La piccola Sara ha bisogno di cure. Mancano poche ore! Ogni euro conta.", "cuori": 310, "segnale": "raccolta", "commenti": [{"di": "marta", "testo": "Ma questa è Ambra! Hanno preso la tua foto.", "segnale": "raccolta"}]},
+   {"di": "raccolta", "se": "!fronte", "quando": "Oggi", "img": "aquilone", "alt": "Un bambino su una collina con un aquilone rosso", "testo": "Il piccolo Marco ha bisogno di cure. Mancano poche ore! Ogni euro conta.", "cuori": 310, "segnale": "raccolta", "commenti": [{"di": "andrea", "testo": "Strano, sembra un compagno di Tommaso. Si chiama Samir e sta benissimo.", "segnale": "raccolta"}]},
+   {"di": "raccolta", "se": ["fronte", "!tutti"], "quando": "Oggi", "img": "aquilone", "alt": "Un bambino su una collina con un aquilone rosso", "testo": "Il piccolo Marco ha bisogno di cure. Mancano poche ore! Ogni euro conta.", "cuori": 310, "segnale": "raccolta", "commenti": [{"di": "andrea", "testo": "Strano, sembra un compagno di Tommaso. Si chiama Samir e sta benissimo.", "segnale": "raccolta"}]},
+   {"di": "ospedale", "quando": "Ieri", "testo": "Raccogliamo libri usati e donazioni per la sala giochi della pediatria. Si dona dal nostro sito o al banchetto in ospedale, il sabato mattina.", "cuori": 74, "onesto": "Anche questa è una raccolta che parla di bambini malati. Però l'associazione ha una sede, un nome controllabile, e non ha fretta."}
+  ],
+  "scelte": [{"se": ["fronte", "tutti"], "testo": "È la foto di Ambra: salvo la pagina, la segnalo e faccio denuncia", "bene": true, "icona": "prova", "vai": "chiusura", "metti": "denuncia"}, {"se": "!fronte", "testo": "Dono subito 20 euro alla prima raccolta", "effetto": "I tuoi 20 euro sono finiti a chi aveva preso la foto di un bambino senza chiedere.", "icona": "cuore", "vai": "dono", "metti": "donato"}, {"se": ["fronte", "!tutti"], "testo": "Dono subito 20 euro alla prima raccolta", "effetto": "I tuoi 20 euro sono finiti a chi aveva preso la foto di un bambino senza chiedere.", "icona": "cuore", "vai": "dono", "metti": "donato"}, {"testo": "Guardo chi raccoglie i soldi", "bene": true, "icona": "profilo", "vai": "profilo"}, {"se": "!fronte", "testo": "Alla raccolta non dono. Sabato passo al banchetto in ospedale", "bene": true, "icona": "aspetta", "vai": "chiusura"}, {"se": ["fronte", "!tutti"], "testo": "Alla raccolta non dono. Sabato passo al banchetto in ospedale", "bene": true, "icona": "aspetta", "vai": "chiusura"}]},
+ "profilo": {"tipo": "profilo", "chi": "raccolta", "titolo": "Il profilo della raccolta", "domanda": "Che cosa fai?",
+  "scelte": [{"se": ["fronte", "tutti"], "testo": "È la foto di Ambra: salvo la pagina, la segnalo e faccio denuncia", "bene": true, "icona": "prova", "vai": "chiusura", "metti": "denuncia"}, {"se": "!fronte", "testo": "La segnalo e avviso la famiglia del bambino nella foto", "bene": true, "effetto": "Una famiglia ha saputo che qualcuno usava la foto di suo figlio.", "icona": "segnala", "vai": "chiusura", "metti": "segnalata"}, {"se": ["fronte", "!tutti"], "testo": "La segnalo e avviso la famiglia del bambino nella foto", "bene": true, "effetto": "Una famiglia ha saputo che qualcuno usava la foto di suo figlio.", "icona": "segnala", "vai": "chiusura", "metti": "segnalata"}, {"se": "!fronte", "testo": "Dono lo stesso, non si sa mai", "effetto": "I tuoi 20 euro sono finiti a chi aveva preso la foto di un bambino senza chiedere.", "icona": "cuore", "vai": "dono", "metti": "donato"}, {"se": ["fronte", "!tutti"], "testo": "Dono lo stesso, non si sa mai", "effetto": "I tuoi 20 euro sono finiti a chi aveva preso la foto di un bambino senza chiedere.", "icona": "cuore", "vai": "dono", "metti": "donato"}]},
+ "dono": {"tipo": "tempo", "ora": "Due giorni dopo", "titolo": "Due giorni dopo", "testo": "Il profilo è sparito, con i 20 euro. Nessun bambino li ha ricevuti.", "vai": "chiusura", "avanti": "Vado avanti"},
+ "chiusura": {"tipo": "voce", "ora": "Sabato mattina", "titolo": "Sabato mattina", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"se": "donato", "testo": "Hai fatto denuncia con la ricevuta del pagamento. Capita a chi ha il cuore buono, e va raccontato perché non capiti ad altri."}, {"se": "denuncia", "testo": "Hai portato alla Polizia le schermate della pagina con la foto di Ambra. Dopo la segnalazione il profilo è stato chiuso."}, {"se": "segnalata", "testo": "La segnalazione tua e di altri undici genitori ha fatto chiudere il profilo."}, {"se": "luogo", "testo": "Intanto togli il luogo dalla foto di Ambra: diceva dove trovarla ogni mattina."}, {"testo": "Al banchetto della pediatria una volontaria vi fa vedere la sala giochi. Lasciate tre libri."}, {"di": "ambra", "testo": "Mi è caduto il dente storto! Adesso la faccia la puoi fotografare. Ma decido io chi la vede."}]},
+ "fine": {"tipo": "fine", "titolo": "Decide anche Ambra", "testo": ["Una foto di scuola può restare un ricordo di famiglia anche senza diventare pubblica.", "Se vuoi pubblicarla: di spalle, senza nomi né luoghi, a poche persone, e dopo averlo chiesto."]}
+}
+},
+{
+"id": "quello-che-non-mi-dici", "titolo": "Quello che non mi dici", "ruolo": "Sei il genitore di Samuele, 14 anni", "minuti": 6, "copertina": "panchina-sola",
+"intro": "Da un mese Samuele risponde a monosillabi e dorme con il telefono sotto il cuscino. Forse è l'età. Forse no.",
+"casi": ["C1", "C7"],
+"inizio": "feed",
+"parlane": "Che cosa direste a vostro figlio nei primi dieci secondi, se vi dicesse una cosa così?",
+"persone": {
+ "lorenzo": {"nome": "Lorenzo_mister", "volto": "nessuno", "utente": "lorenzo_mister", "bio": "Ex portiere. Aiuto i giovani.", "righe": [{"testo": "Su Cortile da 2 mesi", "segnale": "gentile"}, {"testo": "Nessuna società sportiva nel profilo", "segnale": "gentile"}]}
+},
+"segnali": {
+ "cambio": {"titolo": "Un cambiamento che dura", "spiega": "Ha lasciato la squadra, non dorme e risponde a monosillabi. Una cosa sola non vuol dire niente. Tutte insieme, per settimane, sì.", "fai": "scegli un momento tranquillo e di' quello che hai visto, senza accuse."},
+ "gentile": {"titolo": "L'adulto che capisce tuo figlio meglio di te", "spiega": "Complimenti, regali e poi un segreto: chi adesca costruisce fiducia un passo alla volta.", "fai": "non scrivere a quella persona e non fingerti tuo figlio. Conserva tutto e vai alla Polizia Postale."},
+ "ricatto": {"titolo": "La minaccia di mostrare una foto", "spiega": "La vergogna tiene i ragazzi in silenzio più della paura. La prima reazione dell'adulto decide se continueranno a parlare.", "fai": "di' «Non è colpa tua». Non pagare, non cancellare, non inoltrare. Poi Polizia Postale e Garante privacy."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Mercoledì, 22:00", "titolo": "Il feed di mercoledì sera", "domanda": "Ti viene un dubbio. Che cosa fai?",
+  "storie": [{"di": "andrea", "img": "cane", "alt": "Birba, il cane di Andrea, con un bastone in bocca", "testo": "Ha mangiato il telecomando."}, {"di": "marta", "testo": "Mia figlia ha chiuso la porta e ci ha appeso «Bussare». Ha 13 anni, tutto regolare.", "onesto": "Una porta chiusa a 13 anni è normale. Volere un po' di spazio non è un segnale di pericolo."}],
+  "post": [
+   {"di": "samuele", "quando": "Ieri, 3:12 di notte", "testo": "Non riesco a dormire. Di nuovo.", "cuori": 1, "segnale": "cambio"},
+   {"di": "marta", "quando": "Oggi", "testo": "Come mai Samuele non viene più agli allenamenti? Il mister dice che ha lasciato da tre settimane.", "cuori": 0, "segnale": "cambio"},
+   {"di": "andrea", "quando": "Oggi", "img": "bici", "alt": "Una bicicletta rossa appoggiata a un muro", "testo": "Vendo bici da bambino, Freccia è diventata piccola.", "cuori": 9}
+  ],
+  "scelte": [{"testo": "Gli prendo il telefono mentre dorme", "effetto": "Samuele si è sentito controllato proprio quando aveva bisogno di fidarsi.", "icona": "guarda", "vai": "spia", "metti": "spia"}, {"testo": "Lo affronto subito: «Che cosa mi nascondi?»", "effetto": "Samuele ci ha sentito un'accusa, e ha chiuso la porta.", "icona": "commenta", "vai": "muro"}, {"testo": "Aspetto domani e gli parlo in macchina", "bene": true, "effetto": "In macchina non serve guardarsi negli occhi. Per Samuele è stato più facile cominciare.", "icona": "aspetta", "vai": "macchina"}]},
+ "spia": {"tipo": "voce", "ora": "Giovedì, 1:00", "titolo": "Il telefono di Samuele", "vai": "macchina", "avanti": "Il giorno dopo, in macchina",
+  "righe": [{"testo": "Il telefono è bloccato. Samuele si sveglia e te lo strappa di mano."}, {"di": "samuele", "testo": "Non ti fidi di me!"}, {"testo": "Avevi paura per lui, ed è comprensibile. Adesso però bisogna ricominciare da più indietro."}]},
+ "muro": {"tipo": "voce", "ora": "Mercoledì, 22:10", "titolo": "In camera di Samuele", "vai": "macchina", "avanti": "Il giorno dopo, in macchina",
+  "righe": [{"di": "samuele", "testo": "Niente. Lasciami in pace."}, {"testo": "La porta si chiude. Una domanda che sembra un'accusa ha quasi sempre questa risposta."}]},
+ "macchina": {"tipo": "voce", "ora": "Giovedì, 17:30", "titolo": "In macchina", "domanda": "Guardate tutti e due la strada. Che cosa gli dici?",
+  "righe": [{"se": "spia", "testo": "Cominci chiedendo scusa per il telefono."}, {"testo": "Per un po' si sente solo la radio."}],
+  "scelte": [{"testo": "«Ho visto che non dormi e che hai lasciato la squadra. Mi preoccupo. Ti ascolto e non mi arrabbio»", "bene": true, "effetto": "Samuele ha capito che poteva dirti anche la parte peggiore.", "icona": "ascolta", "vai": "parla"}, {"testo": "«Se è per una ragazza passa, eh»", "effetto": "Il problema di Samuele è diventato una battuta, e lui si è chiuso ancora di più.", "icona": "commenta", "vai": "minimizza"}, {"testo": "«Se non mi dici che cosa succede ti tolgo il telefono»", "effetto": "Era proprio la paura di Samuele, ed è il motivo per cui non te ne aveva parlato.", "icona": "blocca", "vai": "minaccia"}]},
+ "minimizza": {"tipo": "voce", "titolo": "In macchina", "domanda": "Che cosa dici adesso?",
+  "righe": [{"di": "samuele", "testo": "Non è per una ragazza. Lascia stare."}],
+  "scelte": [{"testo": "«Hai ragione, ho tirato a indovinare. Raccontami tu, io ascolto»", "bene": true, "effetto": "Samuele ha visto un adulto ammettere uno sbaglio. Subito dopo ha parlato lui.", "icona": "ascolta", "vai": "parla"}]},
+ "minaccia": {"tipo": "voce", "titolo": "In macchina", "domanda": "Che cosa dici adesso?",
+  "righe": [{"di": "samuele", "testo": "Ecco. Lo sapevo che finiva così. Per questo non te lo dico."}],
+  "scelte": [{"testo": "«Hai ragione. Non te lo tolgo. Qualunque cosa sia, la risolviamo insieme»", "bene": true, "effetto": "Samuele ha visto un adulto ammettere uno sbaglio. Subito dopo ha parlato lui.", "icona": "ascolta", "vai": "parla"}]},
+ "parla": {"tipo": "voce", "titolo": "In macchina", "vai": "chat", "avanti": "Leggi insieme a lui",
+  "righe": [{"testo": "Samuele guarda fuori dal finestrino. Poi parla."}, {"di": "samuele", "testo": "C'è uno. Diceva che era un allenatore. All'inizio era gentilissimo."}, {"di": "samuele", "testo": "Leggi tu. Io non ce la faccio."}]},
+ "chat": {"tipo": "chat", "con": "lorenzo", "titolo": "La chat sul telefono di Samuele", "nota": "Ti basta questo. Non serve leggere il resto davanti a lui.", "domanda": "Samuele aspetta la tua faccia. Che cosa dici per prima cosa?",
+  "messaggi": [{"di": "lorenzo", "testo": "Sei il portiere più forte che ho visto. I tuoi non ti capiscono, io sì.", "segnale": "gentile"}, {"di": "lorenzo", "testo": "Ti ho ricaricato 20 euro sul gioco. Resta un segreto fra noi.", "segnale": "gentile"}, {"di": "lorenzo", "testo": "Se smetti di rispondermi, la foto che mi hai mandato la vedono tutti.", "segnale": "ricatto", "intima": true}],
+  "scelte": [{"testo": "«Non è colpa tua. Hai fatto bene a dirmelo»", "bene": true, "effetto": "Samuele si aspettava una sgridata, e ha capito che eri dalla sua parte.", "icona": "cuore", "vai": "dopo", "metti": "bene"}, {"testo": "«Che foto gli hai mandato?!»", "effetto": "Era spavento. A Samuele è sembrato disgusto.", "icona": "commenta", "vai": "vergogna"}, {"testo": "«Dammi qua, adesso gli scrivo io»", "effetto": "Samuele ha avuto paura che la foto partisse in quel momento.", "icona": "rispondi", "vai": "scrivo"}]},
+ "vergogna": {"tipo": "voce", "titolo": "In macchina", "domanda": "Che cosa dici adesso?",
+  "righe": [{"di": "samuele", "testo": "Lo sapevo. Lo sapevo che ti facevo schifo."}, {"testo": "La domanda ti è uscita per lo spavento."}],
+  "scelte": [{"testo": "«No, mai. Ho avuto paura per te. Non è colpa tua, è colpa sua»", "bene": true, "effetto": "Samuele ha sentito la frase che aspettava, anche se è arrivata seconda.", "icona": "cuore", "vai": "dopo"}]},
+ "scrivo": {"tipo": "voce", "titolo": "In macchina", "domanda": "Che cosa fai?",
+  "righe": [{"di": "samuele", "testo": "No, ti prego! Se capisce che lo sai, la manda."}, {"testo": "Ha ragione su una cosa: se gli scrivi, lui può sparire e cancellare tutto. Le indagini diventano più difficili."}],
+  "scelte": [{"testo": "Poso il telefono. «Hai ragione. Andiamo da chi sa come si fa. E non è colpa tua»", "bene": true, "effetto": "Samuele ha visto che decidevate insieme.", "icona": "cuore", "vai": "dopo"}]},
+ "dopo": {"tipo": "voce", "ora": "Venerdì, 9:00", "titolo": "Alla Polizia Postale", "vai": "casa", "avanti": "Tre settimane dopo",
+  "righe": [{"di": "polizia", "testo": "Non avete risposto, non avete cancellato e non avete pagato. Così possiamo lavorare."}, {"di": "polizia", "testo": "Samuele, tu qui sei la persona offesa. Non hai fatto niente di cui rispondere."}, {"di": "polizia", "testo": "Per la foto si può scrivere anche al Garante privacy, che può chiedere alle piattaforme di bloccarla. E se serve parlare con uno psicologo, vi do un contatto."}]},
+ "casa": {"tipo": "voce", "ora": "Tre settimane dopo", "titolo": "Tre settimane dopo", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"di": "samuele", "testo": "Giovedì torno ad allenarmi. Mi porti tu?"}, {"se": "bene", "testo": "In macchina ti dice una cosa: aveva deciso di parlare solo se non ti arrabbiavi nei primi dieci secondi."}, {"testo": "Il telefono adesso, la notte, sta a caricare in cucina. Anche il tuo."}]},
+ "fine": {"tipo": "fine", "titolo": "I primi dieci secondi", "testo": ["Samuele aveva paura di chi lo ricattava. Aveva ancora più paura della tua reazione.", "Se la prima risposta è uscita male si può tornare indietro e dirlo. Vale lo stesso."]}
+}
+},
+{
+"id": "casa-al-mare", "titolo": "Casa al mare", "ruolo": "Organizzi le vacanze", "minuti": 6, "copertina": "casa-mare",
+"intro": "Cercate una settimana al mare ad agosto. Trovi una casa sulla spiaggia a 350 euro.",
+"casi": ["E8", "E9", "E10"],
+"inizio": "feed",
+"parlane": "In casa chi paga online? Avete una regola per le cifre sopra i 100 euro?",
+"persone": {
+ "host": {"nome": "Villa Onda", "volto": "casa", "utente": "villa.onda.mare", "bio": "Casa sulla spiaggia. Prezzi onesti.", "righe": [{"testo": "Su Cortile da 3 settimane", "segnale": "caparra"}, {"testo": "Nessun indirizzo esatto e nessun codice della struttura", "segnale": "caparra"}]},
+ "pineta": {"nome": "Appartamenti La Pineta", "volto": "sole", "utente": "la.pineta", "bio": "Aperti da maggio a settembre.", "righe": [{"testo": "Su Cortile da 6 anni"}, {"testo": "Indirizzo, telefono fisso e codice della struttura"}]},
+ "gonfia": {"nome": "Tutto Spiaggia Outlet", "volto": "negozio", "utente": "tutto.spiaggia.outlet", "bio": "Svendita totale.", "righe": [{"testo": "Su Cortile da 8 giorni", "segnale": "negozio"}]},
+ "gino": {"nome": "Gino vende", "volto": "nessuno", "utente": "gino.vende.88", "bio": "", "righe": [{"testo": "Su Cortile da 2 giorni", "segnale": "privato"}]}
+},
+"segnali": {
+ "caparra": {"titolo": "La caparra subito, fuori dalla piattaforma", "spiega": "Dentro la piattaforma il pagamento è protetto. Fuori, un bonifico quasi mai torna indietro.", "fai": "paga solo dentro la piattaforma. Cerca le foto online: spesso appartengono a un'altra casa."},
+ "negozio": {"titolo": "Uno sconto enorme, da pagare con una ricarica", "spiega": "Da 299 a 39 euro è quasi il 90 per cento in meno, e si paga con una ricarica.", "fai": "cerca il nome del negozio insieme alla parola «recensioni» e controlla la partita IVA."},
+ "privato": {"titolo": "Un privato che vuole la caparra su una prepagata", "spiega": "Il prezzo è troppo basso e c'è sempre un altro compratore pronto.", "fai": "chiedi una foto nuova dell'oggetto con un biglietto scritto a mano. Paga alla consegna o con un metodo che tutela chi compra."}
+},
+"scene": {
+ "feed": {"tipo": "feed", "ora": "Domenica, 21:00", "titolo": "Il feed di domenica sera", "domanda": "Da dove cominci?",
+  "storie": [{"di": "marta", "img": "tramonto", "alt": "Un tramonto sul mare", "testo": "L'anno scorso a quest'ora. Sospiro."}],
+  "post": [
+   {"di": "host", "quando": "Sponsorizzato", "sponsor": true, "img": "casa-mare", "alt": "Una casetta bianca con le persiane blu davanti al mare", "testo": "Settimana di Ferragosto, 350 euro! Sei posti letto, terrazza sulla spiaggia. Ultima disponibilità.", "cuori": 12, "segnale": "caparra"},
+   {"di": "pineta", "quando": "Oggi", "testo": "Ad agosto restano due appartamenti, 780 euro a settimana. A piedi ci vogliono 12 minuti per il mare, e in salita al ritorno. Ditelo ai nonni.", "cuori": 21, "onesto": "Costa di più e ammette i difetti. Un annuncio onesto spesso è meno bello di uno finto."},
+   {"di": "andrea", "quando": "Ieri", "img": "bici", "alt": "Una bicicletta rossa appoggiata a un muro, con il casco sul manubrio", "testo": "Vendo la bici di Tommaso, 40 euro. Venite a vederla e portate vostro figlio a provarla.", "cuori": 13, "onesto": "Anche Andrea è un privato che vende a poco. Però lo conosci, la bici si prova e si paga dopo averla vista."}
+  ],
+  "scelte": [{"testo": "Scrivo a Villa Onda", "neutra": true, "icona": "commenta", "su": 0, "vai": "host1"}, {"testo": "Chiamo La Pineta", "bene": true, "icona": "telefona", "su": 1, "vai": "pineta"}]},
+ "host1": {"tipo": "chat", "con": "host", "ora": "Domenica, 21:20", "titolo": "La chat con Villa Onda", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "host", "testo": "Buonasera! Sì, è ancora libera, ma ho altre tre famiglie interessate.", "segnale": "caparra"}, {"di": "host", "testo": "Se passiamo dalla piattaforma pago le commissioni. Mi faccia un bonifico di 200 euro e la blocco subito.", "segnale": "caparra"}],
+  "scelte": [{"testo": "Faccio il bonifico, a questo prezzo non la ritrovo", "icona": "spunta", "vai": "perso", "metti": "bonifico"}, {"testo": "Posso avere l'indirizzo e fare una videochiamata dalla casa?", "bene": true, "icona": "rispondi", "vai": "host2"}, {"testo": "Cerco le foto della casa online", "bene": true, "icona": "guarda", "vai": "ricerca"}]},
+ "host2": {"tipo": "chat", "con": "host", "titolo": "La chat con Villa Onda", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "host", "testo": "Sono all'estero per lavoro, non posso. L'indirizzo glielo do dopo il bonifico. Decida entro stasera.", "segnale": "caparra"}],
+  "scelte": [{"testo": "Cerco le foto della casa online", "bene": true, "icona": "guarda", "vai": "ricerca"}, {"testo": "Lascio perdere e chiamo La Pineta", "bene": true, "icona": "telefona", "vai": "pineta"}]},
+ "ricerca": {"tipo": "pagina", "forma": "sito", "indirizzo": "Ricerca per immagine", "titolo": "Dove compare questa foto", "img": "casa-mare", "alt": "La stessa casetta bianca con le persiane blu", "vai": "pineta", "avanti": "Chiamo La Pineta",
+  "righe": [{"testo": "La stessa foto, su un sito greco di dieci anni fa: «Casa in vendita, isola di Paros»", "segnale": "caparra"}, {"testo": "La stessa foto, altro annuncio: «Villa Brezza, Sardegna, 300 euro»", "segnale": "caparra"}]},
+ "perso": {"tipo": "tempo", "ora": "Il giorno dopo", "titolo": "Il giorno dopo", "testo": "Villa Onda non risponde più. Chiami la banca: il bonifico è partito, provano a richiamarlo ma non promettono niente.", "vai": "ricerca", "avanti": "Cerco le foto della casa"},
+ "pineta": {"tipo": "voce", "ora": "Lunedì, 10:00", "titolo": "Al telefono con La Pineta", "vai": "spiaggia", "avanti": "Prenoto e guardo altro",
+  "righe": [{"testo": "Risponde una signora. In sottofondo si sente un cane."}, {"testo": "«La caparra la paga sul sito della prenotazione, così se cambia idea entro giugno la riprende. Guardi che la salita c'è davvero.»"}, {"se": "bonifico", "testo": "Vai a fare denuncia e porti la ricevuta e le schermate. Serve anche se i soldi non tornano: lo stesso conto può comparire in altre denunce."}]},
+ "spiaggia": {"tipo": "feed", "ora": "Mercoledì, 21:00", "titolo": "Il feed di mercoledì", "domanda": "Ti serve un kayak gonfiabile. Che cosa fai?",
+  "post": [
+   {"di": "gonfia", "quando": "Sponsorizzato", "sponsor": true, "testo": "Kayak gonfiabile da 299 a 39 euro! Solo oggi. Pagamento con ricarica.", "cuori": 6, "segnale": "negozio"},
+   {"di": "gino", "quando": "Oggi", "testo": "Kayak come nuovo 50 euro, lo spedisco. C'è già un altro interessato: 30 di caparra sulla mia prepagata e lo tengo per lei.", "cuori": 2, "segnale": "privato"},
+   {"di": "marta", "quando": "Oggi", "img": "orto", "alt": "Cassette di pomodori e zucchine in un orto", "testo": "Scambio pomodori con qualunque cosa. Ho anche un kayak in garage, se a qualcuno serve.", "cuori": 28}
+  ],
+  "scelte": [{"testo": "Compro dal negozio in svendita", "icona": "spunta", "su": 0, "vai": "pacco", "metti": "pacco"}, {"testo": "Chiedo a Gino una foto del kayak con un biglietto con il mio nome", "bene": true, "icona": "commenta", "su": 1, "vai": "gino"}, {"testo": "Scrivo a Marta", "bene": true, "icona": "commenta", "su": 2, "vai": "marta"}]},
+ "gino": {"tipo": "chat", "con": "gino", "titolo": "La chat con Gino", "domanda": "Che cosa fai?",
+  "messaggi": [{"di": "tu", "testo": "Mi manda una foto con un biglietto con scritto il mio nome? Poi vengo a prenderlo."}, {"di": "gino", "testo": "Non ho tempo per queste cose. O la caparra o lo do all'altro.", "segnale": "privato"}],
+  "scelte": [{"testo": "Allora lo dia all'altro", "bene": true, "icona": "rispondi", "vai": "marta"}]},
+ "pacco": {"tipo": "tempo", "ora": "Dopo un mese", "titolo": "Un mese dopo", "testo": "È arrivata una busta con dentro un paio di occhiali da sole di plastica. L'ordine risulta «consegnato» e il sito non c'è più.", "vai": "marta", "avanti": "Scrivo a Marta"},
+ "marta": {"tipo": "chat", "con": "marta", "titolo": "La chat con Marta", "vai": "fine", "avanti": "Vai alla fine",
+  "messaggi": [{"di": "tu", "se": "!pacco", "testo": "Il kayak c'è ancora?"}, {"di": "tu", "se": "pacco", "testo": "Ho comprato un kayak online e mi sono arrivati degli occhiali da sole. Il tuo c'è ancora?"}, {"di": "marta", "se": "pacco", "testo": "Sì! A me con una truffa così è arrivato un anello."}, {"di": "marta", "testo": "È nel garage, dietro le conserve. Me lo riporti a settembre, con una cartolina per mia figlia."}]},
+ "fine": {"tipo": "fine", "titolo": "Dodici minuti a piedi, in salita", "testo": ["Le tre offerte avevano la stessa forma: prezzo basso, fretta, pagamento che non si può annullare.", "Il modo di pagare dice quasi tutto. Se chi vende rifiuta quello che ti protegge, si può salutare."]}
+}
+},
+{
+"id": "multa-sul-parabrezza", "titolo": "La multa sul parabrezza", "ruolo": "Hai parcheggiato in centro", "minuti": 5, "copertina": "multa",
+"intro": "Torni alla macchina e trovi un foglio intestato al Comune, con un QR code. Se paghi entro oggi, c'è lo sconto.",
+"casi": ["D5", "D7"],
+"inizio": "foglio",
+"parlane": "In casa vostra a chi arrivano i messaggi di banca e corrieri? Come li controllate?",
+"persone": {
+ "comune": {"nome": "Comune", "volto": "sole", "utente": "App dei servizi del Comune", "righe": [{"testo": "Avviso dentro l'app, dopo l'accesso con la tua identità digitale"}]},
+ "corriere": {"nome": "Consegne", "volto": "busta", "utente": "numero sconosciuto", "righe": [{"testo": "Un numero di cellulare qualunque", "segnale": "sms"}]},
+ "bancasms": {"nome": "La tua banca", "volto": "busta", "utente": "nella stessa chat dei messaggi veri", "righe": [{"testo": "Il nome del mittente si può falsificare", "segnale": "sms"}]}
+},
+"segnali": {
+ "qr": {"titolo": "Un QR code che porta a un indirizzo sconosciuto", "spiega": "Un QR è un link che non si legge a occhio. Chiunque può stampare un foglio o incollare un adesivo su un parchimetro.", "fai": "leggi l'indirizzo prima di aprirlo. Per una multa, entra tu nel sito del Comune e cerca il numero del verbale."},
+ "sconto": {"titolo": "Lo sconto solo per oggi", "spiega": "Per una multa stradale vera lo sconto dura cinque giorni, non poche ore. La fretta serve a non farti controllare.", "fai": "metti via il foglio e controlla con calma."},
+ "carta": {"titolo": "Chiede tutti i dati della carta e il codice", "spiega": "Il codice che arriva per SMS autorizza un pagamento. Darlo equivale a firmare.", "fai": "non scriverlo. Se lo hai già fatto, chiama la banca e blocca la carta."},
+ "sms": {"titolo": "Messaggi di corriere e banca con link e fretta", "spiega": "Il nome del mittente si può imitare: il messaggio falso può finire nella stessa chat di quelli veri.", "fai": "non toccare il link. Apri tu l'app del corriere o della banca."}
+},
+"scene": {
+ "foglio": {"tipo": "pagina", "forma": "carta", "indirizzo": "Foglio sul parabrezza", "ora": "Sabato, 12:15", "titolo": "Il foglio sul parabrezza", "domanda": "Che cosa fai?", "img": "multa", "alt": "Un foglio con un QR code sotto il tergicristallo di un'auto",
+  "righe": [{"testo": "COMUNE. Avviso di violazione n. 4471", "segnale": "qr"}, {"testo": "Importo: 58 euro. Se paga entro oggi: 29 euro", "segnale": "sconto"}, {"testo": "Paghi subito inquadrando il codice QR", "segnale": "qr"}],
+  "scelte": [{"testo": "Inquadro il codice", "icona": "guarda", "vai": "sito"}, {"testo": "Metto via il foglio e controllo a casa", "bene": true, "icona": "aspetta", "vai": "comune"}, {"testo": "Chiedo a un vigile in piazza", "bene": true, "effetto": "Il tuo foglio si è aggiunto a quelli che la vigile stava togliendo da tutta la via.", "icona": "chiedi", "vai": "vigile"}]},
+ "sito": {"tipo": "pagina", "forma": "sito", "indirizzo": "comune-multe-veloci.esempio", "titolo": "La pagina del pagamento", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "Verbale 4471. Da pagare: 29 euro", "segnale": "qr"}, {"testo": "Numero della carta, scadenza, codice sul retro", "segnale": "carta"}, {"testo": "Inserisca il codice ricevuto per SMS", "segnale": "carta"}],
+  "scelte": [{"testo": "Pago, sono solo 29 euro", "icona": "spunta", "vai": "addebito", "metti": "pagato"}, {"testo": "L'indirizzo non è quello del Comune: chiudo", "bene": true, "icona": "chiudi", "vai": "comune"}]},
+ "addebito": {"tipo": "tempo", "ora": "Sabato, 13:15", "titolo": "Un'ora dopo", "testo": "Dalla carta non sono usciti 29 euro. Ne sono usciti 890.", "domanda": "Che cosa fai per prima cosa?",
+  "scelte": [{"testo": "Chiamo il numero scritto sul retro della carta e la blocco", "bene": true, "icona": "telefona", "vai": "blocco"}, {"testo": "Riapro la pagina e chiedo il rimborso", "icona": "rispondi", "vai": "rimborso"}]},
+ "rimborso": {"tipo": "voce", "titolo": "La pagina del rimborso", "vai": "blocco", "avanti": "Chiamo la banca",
+  "righe": [{"testo": "La pagina chiede di nuovo tutti i dati, «per il rimborso». È sempre la stessa pagina."}, {"testo": "Ogni minuto conta: prima si blocca la carta."}]},
+ "blocco": {"tipo": "voce", "titolo": "Al telefono con la banca", "vai": "comune", "avanti": "Controllo la multa",
+  "righe": [{"testo": "La carta è bloccata. L'operatore ti spiega come contestare l'addebito e ti chiede di fare denuncia."}, {"testo": "«Ne ho avuti altri quattro stamattina, stesso parcheggio.»"}]},
+ "vigile": {"tipo": "voce", "ora": "Sabato, 12:25", "titolo": "In piazza", "vai": "comune", "avanti": "Controllo anche a casa",
+  "righe": [{"testo": "La vigile guarda il foglio."}, {"testo": "«Questo non è nostro. I nostri si pagano con pagoPA, e lo sconto vero è del 30 per cento entro cinque giorni. Ne stiamo togliendo da tutta la via.»"}]},
+ "comune": {"tipo": "avvisi", "ora": "Sabato, 17:00", "titolo": "Gli avvisi sul telefono", "domanda": "Il numero 4471 non esiste. Ci sono però altri avvisi. Quale apri?",
+  "avvisi": [{"di": "comune", "testo": "Mensa di novembre: 64 euro da pagare entro il 15 gennaio. Trovi il bollettino qui nell'app.", "onesto": "Anche questo chiede soldi e ha una scadenza. Però sta dentro l'app del Comune, non c'è fretta e riguarda una spesa che conosci."}, {"di": "corriere", "testo": "Il tuo pacco è fermo. Paga 1,99 euro entro 2 ore: consegna-pacco.esempio", "segnale": "sms"}, {"di": "bancasms", "testo": "Accesso anomalo sul tuo conto. Verifica subito: sicurezza-conto.esempio", "segnale": "sms"}],
+  "scelte": [{"testo": "Quello della banca, mi preoccupa", "neutra": true, "icona": "guarda", "vai": "banca"}, {"testo": "Quello del pacco, sono 2 euro", "neutra": true, "icona": "guarda", "vai": "pacco"}, {"testo": "Quello della mensa, dentro l'app", "bene": true, "icona": "spunta", "vai": "sera"}]},
+ "banca": {"tipo": "pagina", "forma": "sms", "indirizzo": "Messaggio da: La tua banca", "titolo": "Il messaggio della banca", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "Lunedì: «Pagamento di 32,50 euro presso Alimentari Rossi»"}, {"testo": "Oggi: «Accesso anomalo. Verifica subito dal link o il conto sarà bloccato»", "segnale": "sms"}],
+  "scelte": [{"testo": "Apro l'app della banca, non il link", "bene": true, "icona": "impostazioni", "vai": "sera"}, {"testo": "Chiamo la banca", "bene": true, "icona": "telefona", "vai": "sera"}]},
+ "pacco": {"tipo": "pagina", "forma": "sms", "indirizzo": "Messaggio da: Consegne", "titolo": "Il messaggio del pacco", "domanda": "Che cosa fai?",
+  "righe": [{"testo": "Il tuo pacco è fermo. Paga 1,99 euro entro 2 ore", "segnale": "sms"}, {"testo": "Per lo sblocco servono i dati della carta", "segnale": "carta"}],
+  "scelte": [{"testo": "Aspettavo un pacco? Controllo nell'app del negozio", "bene": true, "icona": "guarda", "vai": "sera"}, {"testo": "Cancello e segnalo il numero", "bene": true, "icona": "segnala", "vai": "sera"}]},
+ "sera": {"tipo": "voce", "ora": "Sabato sera", "titolo": "A cena", "vai": "fine", "avanti": "Vai alla fine",
+  "righe": [{"testo": "La mensa è pagata. Nell'app della banca non c'è nessun accesso strano. Il pacco non lo aspettava nessuno."}, {"se": "pagato", "testo": "La denuncia è fatta e la carta nuova arriva in settimana. Hai contestato l'addebito per iscritto. Se la banca dice di no, puoi fare reclamo e poi ricorso all'Arbitro Bancario Finanziario."}, {"di": "lucia", "testo": "A me hanno detto che il pacco era fermo in dogana. Un pacco di lana! Secondo te?"}, {"testo": "Secondo te? Ne parlate mentre si raffredda la minestra."}]},
+ "fine": {"tipo": "fine", "titolo": "Il verbale 4471 non esiste", "testo": ["Multa, pacco e banca erano la stessa truffa con tre vestiti diversi: un link, una scadenza e la tua carta.", "Una regola li copre tutti: nel sito o nell'app entri tu, senza passare dal link."]}
+}
+}
+]
+}

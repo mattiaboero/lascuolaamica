@@ -2,7 +2,7 @@
 > Piattaforma educativa gratuita per la scuola primaria italiana (classi 2ª-5ª, matematica anche 1ª).
 > Offre quiz interattivi su 8 materie, senza registrazione e senza raccolta di dati personali.
 > Funziona offline come Progressive Web App per le pagine già aperte.
-> Versione corrente: 4.35.5.
+> Versione corrente: 4.36.0.
 
 ## Identità
 - Nome: La Scuola Amica
@@ -43,6 +43,7 @@ Le 8 materie coperte dai quiz:
 - [Il Bosco delle Lettere](https://lascuolaamica.it/bosco) — gioco di ortografia per la 2ª e la 3ª. Si esplora una radura e si porta al tabellone il cartello con il gruppo di lettere giusto, in due modi: completare la parola bucata (dal suono al segno) oppure trovare la parola che contiene un gruppo dato (dal segno al suono). Banco di 129 parole su 10 famiglie ortografiche (GN, GLI, SCE/SCI, CHE/CHI, GHE/GHI, QU, CQU, doppie, accento, vocale interna), con ripasso più frequente delle famiglie più deboli e sintesi vocale.
 - [Maple Farm](https://lascuolaamica.it/maple-farm/) — gioco di inglese per le classi 2ª-5ª. Si coltiva una fattoria (scavare, seminare, annaffiare, raccogliere, vendere) e ogni azione porta una parola o una frase inglese. Per classe: 48 esercizi, 6 frasi da ascoltare o leggere, 8 lettere e 8 ricerche con indizi. Voci sintetiche registrate, partita salvata solo nel browser.
 - [Nina e le isole del vento](https://lascuolaamica.it/gioco-tabelline) — gioco platform per allenare le tabelline dal 2 al 9. Nove isole, una tabellina per isola e un ripasso misto nell'ultima; davanti a ogni porta due moltiplicazioni a cui si risponde saltando sotto il numero giusto. Modalità Avventura (un errore fa ricominciare l'isola) e Allenamento (si riprova). Progressi solo nel browser.
+- [Cortile, il social finto](https://lascuolaamica.it/cortile) — simulazione di un social inventato per usare i social con consapevolezza: che effetto ha sugli altri quello che si pubblica, e come riconoscere foto rubate, cyberbullismo, adescamento, ricatti con immagini, furto di dati e truffe economiche. 25 episodi in quattro percorsi: bambini dagli 8 ai 10 anni con un adulto accanto (6), ragazzi dagli 11 ai 17 (9), genitori (4), nonni (6). Si segnano i contenuti sospetti con una bandierina. Alla fine si rivedono gli indizi e l'effetto delle proprie scelte sulle altre persone. Persone, profili e siti sono inventati; il browser salva solo l'elenco degli episodi finiti.
 
 ## Canale YouTube
 - Nome: La Scuola Amica
@@ -60,7 +61,7 @@ Le 8 materie coperte dai quiz:
 - Domande totali: 9.926 (solo quelle attive, ognuna riletta da due revisori indipendenti; revisione di tutte le materie chiusa il 9 ottobre 2026).
 - Materie: 8.
 - Classi coperte: 2ª-5ª scuola primaria (matematica anche 1ª).
-- Versione corrente: 4.35.5.
+- Versione corrente: 4.36.0.
 
 ## Caratteristiche principali
 - Gratuito, senza abbonamenti e senza pubblicità.

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lascuolaamica.it/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/matematica</loc>
@@ -201,16 +201,20 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://lascuolaamica.it/cortile</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://lascuolaamica.it/chi-siamo</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/per-insegnanti</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/per-genitori</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/guida-compiti</loc>
@@ -218,7 +222,7 @@
   </url>
   <url>
     <loc>https://lascuolaamica.it/ai-info</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/faq</loc>
@@ -230,7 +234,7 @@
   </url>
   <url>
     <loc>https://lascuolaamica.it/accessibilita</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://lascuolaamica.it/supporta</loc>
@@ -242,6 +246,6 @@
   </url>
   <url>
     <loc>https://lascuolaamica.it/cookie</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
