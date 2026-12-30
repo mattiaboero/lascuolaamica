@@ -1,5 +1,15 @@
 # Changelog Repo
 
+## 4.35.7 - 2026-12-30
+
+**Link a `/maple-farm/` da `/inglese` e `/per-insegnanti`.**
+
+### Changed
+- `/inglese`: Maple Farm è la prima voce di «Esplora altre materie», come il
+  Bosco delle Lettere in `/italiano`.
+- `/per-insegnanti`: Maple Farm è fra i giochi per il ripasso.
+- Prima, fra le pagine del sito, solo la home portava al gioco.
+
 ## 4.35.6 - 2026-12-30
 
 **Testi per adulti più grandi e larghi quanto il riquadro.**
