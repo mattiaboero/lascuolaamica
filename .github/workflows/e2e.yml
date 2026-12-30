@@ -147,6 +147,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run test:e2e:gioco-tabelline
 
+      - name: E2E Cortile (ogni episodio in tre modi, regole di layout e axe)
+        if: ${{ !cancelled() }}
+        run: npm run test:e2e:cortile
+
       - name: E2E quiz su smartphone (risposte e Avanti nella finestra)
         if: ${{ !cancelled() }}
         run: npm run test:e2e:viewport

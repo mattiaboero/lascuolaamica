@@ -18,7 +18,7 @@ sé e agli altri.**
 - `check:cortile`, dentro `verify`: percorre ogni strada di ogni episodio e
   controlla scene, segnali, casi coperti, testi alternativi e immagini.
 - `test:e2e:cortile`: gioca tutti gli episodi nel browser, in tre modi e a tre
-  larghezze, con axe a ogni schermata.
+  larghezze, con axe a ogni schermata. Gira in CI nel job `smoke`.
 - Scheda in home e link in Per genitori, Per insegnanti, Cookie, Informazioni
   AI, `llms.txt` e sitemap.
 
