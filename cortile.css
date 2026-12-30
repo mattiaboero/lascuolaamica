@@ -109,8 +109,22 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
   color: var(--tinta);
 }
 
+/* Corpo e misura di .text nelle pagine informative. max(): il percorso Nonni
+   parte gia' da un testo piu' grande. */
+.c-ingresso > p,
+.c-percorso-testa p,
+.c-schede > p {
+  max-width: 68ch;
+}
+
+.c-ingresso > p,
+.c-percorso-testa p,
+.c-schede > p,
+.c-scheda {
+  font-size: max(1em, clamp(1rem, 3.8vw, 1.15rem));
+}
+
 .c-ingresso > p {
-  max-width: 62ch;
   margin-top: 8px;
 }
 
@@ -281,7 +295,6 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 }
 
 .c-percorso-testa p {
-  max-width: 62ch;
   margin-top: 6px;
 }
 
@@ -398,7 +411,6 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 }
 
 .c-schede > p {
-  max-width: 62ch;
   margin: 6px 0 12px;
 }
 
@@ -418,12 +430,65 @@ html[data-palette="okabe-ito"] :is(.cortile, .c-finestra)[data-percorso="nonni"]
 
 .c-scheda p,
 .c-scheda ul {
-  max-width: 62ch;
+  max-width: 68ch;
   margin: 0 0 10px;
 }
 
 .c-scheda ul {
   padding-left: 20px;
+}
+
+/* ---------- Riquadri per gli adulti ---------- */
+
+/* Sotto gli altri giochi sono note in piccolo; qui li legge chi decide se far
+   giocare: corpo e misura delle pagine informative (info-pages.css). */
+main > .seo-static {
+  padding: clamp(18px, 4vw, 36px);
+}
+
+.seo-static :is(p, li) {
+  max-width: 68ch;
+}
+
+.seo-static p:not(.seo-etichetta) {
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.seo-static ul {
+  font-size: clamp(1rem, 3.8vw, 1.1rem);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.seo-static li + li {
+  margin-top: 8px;
+}
+
+.seo-static h2 {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.seo-static h3 {
+  font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+}
+
+.seo-faq-item summary {
+  font-size: clamp(1rem, 3.8vw, 1.1rem);
+}
+
+@media (min-width: 900px) {
+  .seo-static ul,
+  .c-affiancate {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 36px;
+  }
+
+  .seo-static li + li {
+    margin-top: 0;
+  }
 }
 
 /* ---------- Il telefono ---------- */
