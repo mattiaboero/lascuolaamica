@@ -1,6 +1,6 @@
 # Contenuti e domande
 
-Il dataset conta **9.926 domande** su 8 materie, per classi dalla 2ª alla 5ª. Questa pagina descrive come sono strutturate, come vengono generate e come mantenerle.
+Il dataset conta **9.926 domande** su 8 materie, per classi dalla 2ª alla 5ª. Questa pagina descrive come sono strutturate e come si controllano.
 
 ---
 
@@ -57,7 +57,7 @@ Per inglese il dataset include anche metadata opzionali usati dal core:
 
 **Distrattori.** Plausibili (errori comuni, misconcezioni tipiche), ma chiaramente sbagliati a riflessione. Non trabocchetti inutilmente sottili.
 
-**Coerenza con le Indicazioni Nazionali.** I contenuti devono corrispondere al curricolo italiano della scuola primaria per la classe indicata. Dall’a.s. 2026/27 valgono le nuove Indicazioni ([DM 9 dicembre 2025, n. 221](https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED)); le domande esistenti sono costruite su quelle del 2012 (D.M. 254/2012) e la revisione è in corso. Il confronto per materia e classe parte da `reports/indicazioni-2025/temi-per-materia-classe.csv`.
+**Coerenza con le Indicazioni Nazionali.** I contenuti devono corrispondere al curricolo italiano della scuola primaria per la classe indicata. Dall’a.s. 2026/27 valgono le nuove Indicazioni ([DM 9 dicembre 2025, n. 221](https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED)); le domande esistenti sono costruite su quelle del 2012 (D.M. 254/2012) e la revisione è in corso.
 
 **Qualità linguistica.** Controllare sempre:
 
@@ -76,31 +76,3 @@ Ogni domanda attiva va riletta prima di andare online. L'impronta del testo veri
 - `npm run check:revisione` controlla che ogni domanda attiva abbia l'impronta giusta e che le opzioni numeriche in serie non facciano indovinare la risposta.
 - `npm run check:leggibilita` controlla che enunciati, opzioni e spiegazioni abbiano una lunghezza adatta alla classe.
 - `npm run verify` li comprende entrambi.
-
----
-
-## Anti-duplicati
-
-Il generatore parametrico include controllo anti-duplicati su ID e firma domanda. Eseguire sempre con seed configurabile per riproducibilità.
-
-Per verificare la copertura senza modificare i dataset:
-
-```bash
-python3 scripts/append_parametric_pilot.py --report-only
-```
-
-Il report CSV viene salvato nell’area report del progetto.
-
----
-
-## Aggiungere domande manualmente (flusso riservato)
-
-Per collaboratori con accesso al flusso editoriale riservato:
-
-1. Apri l’ambiente editoriale condiviso dal team
-2. Seleziona materia e classe
-3. Inserisci la domanda — l’ID viene calcolato automaticamente
-4. Genera ed esporta il JSON parziale
-5. Invia il file per l’integrazione nel dataset principale
-
-I dettagli operativi dell’accesso non sono documentati nella wiki pubblica.

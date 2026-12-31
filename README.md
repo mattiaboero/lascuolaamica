@@ -209,14 +209,6 @@ npm run export
 
 Costruisce `export/` a partire dai file tracciati da git, con una **lista di inclusione**: pagine, stili, script del sito, `js/`, `json/`, immagini, `_headers` e `_redirects`. Tutto il resto — `scripts/`, `docs/`, `package.json`, i file `.md` — resta fuori. Le domande disattivate non vengono spedite, e JS e CSS vengono minificati con esbuild a versione fissata (−27% in transito anche dopo Brotli). Alla fine `scripts/check_export.js` verifica che non manchi niente di ciò che il sito usa (URL del service worker, riferimenti nelle pagine, sitemap, sintassi dei JS minificati, conteggio delle domande) e che non ci sia niente di interno. È l'ultimo passo di `npm run verify`.
 
-**Backup deploy fuori repo** (default: `../export-backup`):
-
-```bash
-bash scripts/export_backup_outside_repo.sh
-# Oppure con path specifico:
-bash scripts/export_backup_outside_repo.sh "/percorso/assoluto/export-backup"
-```
-
 **Pubblicazione consigliata:**
 
 - Repository GitHub collegata a una piattaforma di hosting statico
@@ -225,13 +217,12 @@ bash scripts/export_backup_outside_repo.sh "/percorso/assoluto/export-backup"
 - Variabile d'ambiente `NODE_VERSION`: `24` (o superiore, come in `engines`), impostata sia in Production sia in Preview
 
 L'output directory deve essere `export`: con un altro valore verrebbe pubblicata la radice del repo.
-- Regole di sicurezza e instradamento gestite nella configurazione di hosting del progetto
 
 ---
 
 ## Come contribuire
 
-Le contribuzioni più utili sono nuove domande: vedi [CONTRIBUTING.md](CONTRIBUTING.md) per la pipeline completa, dalle convenzioni editoriali al flusso di integrazione dei contenuti.
+Le contribuzioni più utili sono nuove domande: vedi [CONTRIBUTING.md](CONTRIBUTING.md) per come proporle e per le regole di scrittura.
 
 Per bug report e segnalazioni tecniche, apri una issue. Per PR, segui il flusso in CONTRIBUTING.md.
 
@@ -245,7 +236,6 @@ La documentazione tecnica dettagliata è in `docs/wiki/`:
 - [Installazione e deploy](docs/wiki/Installazione-e-Deploy.md)
 - [Contenuti e domande](docs/wiki/Contenuti-e-Domande.md)
 - [Sicurezza, privacy e minori](docs/wiki/Sicurezza-Privacy-e-Minori.md)
-- [Runbook release](docs/wiki/Runbook-Release.md)
 
 ---
 
