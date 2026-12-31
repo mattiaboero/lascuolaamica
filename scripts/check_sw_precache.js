@@ -8,8 +8,7 @@
 // devono stare nel precache. Senza, una pagina salvata offline si apre senza
 // stile o senza script (successo con /link e link.css).
 //
-// Le pagine invece no, tranne '/': precachate erano 25 richieste di pagina a
-// ogni install e a ogni versione, contate da Cloudflare come visualizzazioni.
+// Le pagine invece no, tranne '/'.
 // Una pagina va offline quando viene aperta (sw.js, carryVisitedHtml).
 
 const fs = require('fs');

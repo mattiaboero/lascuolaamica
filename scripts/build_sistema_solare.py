@@ -264,7 +264,7 @@ def main():
         fasce.append({'id': f['id'], 'da': f['da_ua'], 'a': f['a_ua'], 'spessoreGradi': f.get('spessore_gradi', 10),
                       'punti': f.get('punti', 1500)})
 
-    # Audio registrati (ElevenLabs): solo se il file esiste e il testo non e'
+    # Audio registrati: solo se il file esiste e il testo non e'
     # cambiato da quando e' stato scritto audio-testi.json.
     import hashlib
     audio = {}

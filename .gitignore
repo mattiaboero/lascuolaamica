@@ -1,49 +1,21 @@
-# macOS
 .DS_Store
 node_modules/
-
-# Editor
 .vscode/
 .idea/
 *.swp
-# Config locale di Claude Code: launch.json del server di anteprima,
-# preferenze e worktree temporanei. Nulla di condivisibile.
 .claude/
-
-# Python
 __pycache__/
 *.pyc
-
-# Local temp
 *.log
 .tmp/
-
-# Storico operativo locale - non versionato, serve solo per continuita tra sessioni
 project_history.md
-
-# Build/export artifacts (non versionati)
 export/
 .lighthouseci/
-
-# Generated reports (track only latest snapshot)
-reports/questions_coverage_[0-9]*.csv
-reports/questions_coverage_summary_[0-9]*.csv
-
-# Appunti
 /[0-9][0-9]-*
 /templates/
 .obsidian/
-
-# Output del tool graphify: non è codice del sito e fa fallire il check dei pattern pericolosi
 graphify-out/
 docs/graphify-out/
-
-# Materiale di lavoro locale
-lascuolaamica.it-audit/
-
-# Lotti di lavoro della revisione delle domande (transitori)
-reports/revisione-lotti/
-
-# Report dei test E2E (test:e2e:cls): artifact in CI, non in git
 test-results/
 .lighthouseci-locale/
+reports/

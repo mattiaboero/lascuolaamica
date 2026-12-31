@@ -1,11 +1,6 @@
 #!/usr/bin/env node
-// Le spiegazioni dei problemi mostrano il calcolo passo per passo, e finora
-// nessuno lo verificava. Il lotto 15 ne ha trovati 28 sbagliati: nove sconti
-// del 25% troncati ("770 x 25/100 = 192", che fa 192,50), un resto calcolato
-// male, dieci divisioni con gli operandi invertiti ("8 / 400 = 50" per una
-// classe di 8 alunni che raccoglie 400 euro) e otto sottrazioni presentate
-// come divisioni. Un calcolo sbagliato in una spiegazione insegna il metodo
-// sbagliato, quindi vale un controllo a ogni build.
+// Le spiegazioni dei problemi mostrano il calcolo passo per passo: qui
+// si verifica che i conti tornino.
 //
 // Il controllo e' volutamente stretto: verifica solo le uguaglianze isolate
 // "a OP b = c". Restano fuori, perche' sono forme corrette che un parser
@@ -83,11 +78,6 @@ function main() {
         sbagliate += 1;
         trovati.forEach((p) => errori.push(`  [${q.id}] "${p.espressione}" — il risultato e' ${p.atteso}`));
       }
-      // Dal lotto 34: i problemi sui giorni della settimana non contengono
-      // nessuna uguaglianza, quindi il controllo aritmetico non li guardava.
-      // pro-4-problemi-9077 chiedeva che giorno e' 18 giorni dopo giovedi' e
-      // dava per buono martedi': 18 diviso 7 da' resto 4, e giovedi' piu' 4
-      // e' lunedi'.
       const giorno = String(q.question || '')
         .match(/oggi è (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica).*?dopo (\d+) giorn/i);
       if (giorno) {

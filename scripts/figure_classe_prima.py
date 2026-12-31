@@ -5,15 +5,13 @@ L'id della figura contiene tutti i parametri: il generatore costruisce il
 disegno leggendo solo l'id. Stesso id, stesso file, byte per byte.
 
   python3 scripts/figure_classe_prima.py c1-conta-mele-7 c1-confronto-5-8
-  python3 scripts/figure_classe_prima.py --shard reports/generated/matematica-c1-xxx.jsonl
 
 Scrive assets/figure/<id>.svg e aggiorna scripts/data/figure-classe-prima.json
 (modello, fatti veri della figura, testo alternativo). Con --shard genera ogni
 figura c1-* citata nello shard e ne scrive il figureAlt nella riga.
 
-Un file gia' tracciato da git non si riscrive mai: /assets/* e' "immutable"
-(docs/figure-nel-quiz.md). Se il disegno di un id pubblicato deve cambiare,
-serve un id nuovo. Il controllo indipendente e' verifica_figure_classe_prima.py.
+Un file gia' tracciato da git non si riscrive mai: /assets/* e' "immutable".
+Se il disegno di un id pubblicato deve cambiare, serve un id nuovo. Il controllo indipendente e' verifica_figure_classe_prima.py.
 
 Modelli (id -> disegno):
   c1-conta-<oggetto>-<n>            n oggetti (1-20) in file da 5; oggetto: mele, palline, stelle, cubi

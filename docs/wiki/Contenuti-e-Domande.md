@@ -1,6 +1,6 @@
 # Contenuti e domande
 
-Il dataset conta **9.926 domande** su 8 materie, per classi dalla 2ª alla 5ª. Questa pagina descrive come sono strutturate, come vengono generate e come mantenerle.
+Il dataset conta **9.926 domande** su 8 materie, per classi dalla 2ª alla 5ª. Questa pagina descrive come sono strutturate e come si controllano.
 
 ---
 
@@ -57,7 +57,7 @@ Per inglese il dataset include anche metadata opzionali usati dal core:
 
 **Distrattori.** Plausibili (errori comuni, misconcezioni tipiche), ma chiaramente sbagliati a riflessione. Non trabocchetti inutilmente sottili.
 
-**Coerenza con le Indicazioni Nazionali.** I contenuti devono corrispondere al curricolo italiano della scuola primaria per la classe indicata. Dall’a.s. 2026/27 valgono le nuove Indicazioni ([DM 9 dicembre 2025, n. 221](https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED)); le domande esistenti sono costruite su quelle del 2012 (D.M. 254/2012) e la revisione è in corso. Il confronto per materia e classe parte da `reports/indicazioni-2025/temi-per-materia-classe.csv`.
+**Coerenza con le Indicazioni Nazionali.** I contenuti devono corrispondere al curricolo italiano della scuola primaria per la classe indicata. Dall’a.s. 2026/27 valgono le nuove Indicazioni ([DM 9 dicembre 2025, n. 221](https://www.normattiva.it/eli/id/2026/01/27//26G00021/CONSOLIDATED)); le domande esistenti sono costruite su quelle del 2012 (D.M. 254/2012) e la revisione è in corso.
 
 **Qualità linguistica.** Controllare sempre:
 
@@ -69,68 +69,10 @@ Per inglese il dataset include anche metadata opzionali usati dal core:
 
 ---
 
-## Pipeline aggiornamento domande
+## Prima di pubblicare una domanda
 
-1. Genera le domande in JSONL in `reports/generated/<subject>-c*.jsonl`
-2. Ingest nel dataset materia: `python3 scripts/ingest_generated.py --subject <materia>` (o `--all`)
-3. Per domande parametriche: `python3 scripts/append_parametric_pilot.py --profile extended`
-4. Le domande nuove entrano con `active: false`. Si accendono solo dopo la revisione a tre ruoli (vedi sotto)
-5. Esegui i controlli: `npm run verify` (include audit JSON, lint contenuti, `check:revisione`, `check:leggibilita`, freshness sitemap/JSON-LD)
-6. Verifica manuale su almeno 2 classi per materia toccata
-7. Merge su `main` → pubblicazione automatica
+Ogni domanda attiva va riletta prima di andare online. L'impronta del testo verificato (classe, enunciato, opzioni, risposta giusta e spiegazione) sta in `scripts/data/domande-verificate.json`: se il testo cambia, la domanda va riletta e l'impronta aggiornata.
 
-### Nessuna domanda attiva senza verdetto
-
-Dalla revisione dell'ottobre 2026 ogni domanda attiva deve avere in `reports/revisione-qualita.json` un verdetto (`ok` o `riscritta`) sull'impronta del testo corrente: classe, enunciato, opzioni, risposta giusta e spiegazione. `npm run check:revisione` lo controlla ed è dentro `npm run verify`, quindi dentro il check `prepublish` richiesto su `main`.
-
-- Chi ritocca anche una virgola di una domanda attiva ne cambia l'impronta: la domanda va riletta (`node scripts/revisione_domande.js lotto --ids <id>`) prima del merge.
-- Il verdetto nasce da tre ruoli separati: un risolutore alla cieca che non vede la soluzione, un revisore che applica la rubrica, uno scrittore che riscrive le bocciate. Chi riscrive non approva. Alla terza bocciatura la domanda viene spenta.
-- `check:revisione` blocca anche le **opzioni in serie**: se in una materia e classe più del 40% delle domande con quattro numeri consecutivi come opzioni ha la risposta giusta sul più grande (o sul più piccolo), si indovina senza fare il conto.
-- `npm run check:leggibilita` blocca enunciati, opzioni e spiegazioni oltre la lunghezza adatta alla classe.
-
-Dalla 4.12.45 `ingest_generated.py` è idempotente: salta le domande il cui testo è già presente nel dataset (confronto normalizzato: spazi compattati, minuscole) e, a fine ingest reale, sposta gli shard processati in `reports/generated/ingested/`. Il conteggio finale riporta anche quanti duplicati ha saltato. Prima ogni riga riceveva un id nuovo da `next_id()`, quindi rilanciare lo script sullo stesso shard duplicava le domande in silenzio.
-
----
-
-## Script manuali (non in CI)
-
-Strumenti one-shot, da lanciare a mano quando serve. Non sono in `package.json` né nei workflow: nessuno li esegue automaticamente.
-
-| Script | Cosa fa | Quando serve |
-| --- | --- | --- |
-| `dedup_questions.py` | Rimuove domande duplicate dai dataset materia | Dopo un ingest sospetto, o come bonifica una tantum |
-| `derive_math_difficulty.py` | Ricalcola `difficulty` di matematica dalle caratteristiche intrinseche della domanda | Se la difficoltà risulta collassata sulla classe (era il caso prima del suo primo uso: la difficoltà adattiva richiede varianza dentro la classe, non fra classi) |
-| `fill_math_subarea.py` | Riempie le `subarea` vuote di matematica in modo deterministico | Dopo un import che lascia `subarea` vuota |
-| `normalize_difficulty.py` | Normalizza i valori di `difficulty` su tutte le materie | Bonifica di dataset importati con difficoltà fuori scala. Nota: inferisce dalla classe, quindi su matematica va seguito da `derive_math_difficulty.py` |
-| `retag_problemi_areas.py` | Riassegna le aree delle domande di `problemi` | Dopo un cambio della tassonomia delle aree |
-| `update_total_questions.py` | Riallinea `totalQuestions` e `stats.rows` nei JSON materia | Se un'edit manuale ha lasciato i contatori disallineati |
-
-Prima di lanciarne uno: commit pulito, perché scrivono direttamente sui `json/*.json` e la rete di sicurezza è solo git.
-
----
-
-## Anti-duplicati
-
-Il generatore parametrico include controllo anti-duplicati su ID e firma domanda. Eseguire sempre con seed configurabile per riproducibilità.
-
-Per verificare la copertura senza modificare i dataset:
-
-```bash
-python3 scripts/append_parametric_pilot.py --report-only
-```
-
-Il report CSV viene salvato nell’area report del progetto.
-
----
-
-## Aggiungere domande manualmente (flusso riservato)
-
-Per collaboratori con accesso al flusso editoriale riservato:
-
-1. Apri l’ambiente editoriale condiviso dal team
-2. Seleziona materia e classe
-3. Inserisci la domanda — l’ID viene calcolato automaticamente
-4. Genera ed esporta il JSON parziale
-5. Invia il file per l’integrazione nel dataset principale
-
-I dettagli operativi dell’accesso non sono documentati nella wiki pubblica.
+- `npm run check:revisione` controlla che ogni domanda attiva abbia l'impronta giusta e che le opzioni numeriche in serie non facciano indovinare la risposta.
+- `npm run check:leggibilita` controlla che enunciati, opzioni e spiegazioni abbiano una lunghezza adatta alla classe.
+- `npm run verify` li comprende entrambi.

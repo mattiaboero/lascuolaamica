@@ -61,14 +61,6 @@ Questo significa che un deploy in sottocartella o su GitHub Pages non e un targe
 
 Quando cambiano risorse servite in precache o cache-first, bisogna aggiornare `APP_VERSION` in [`app-version.js`](../../app-version.js). Il controllo prepublish blocca le modifiche rilevanti se la versione non viene incrementata.
 
-**Backup manuale fuori repo:**
-
-```bash
-bash scripts/export_backup_outside_repo.sh
-# Con path specifico:
-bash scripts/export_backup_outside_repo.sh "/percorso/assoluto/export-backup"
-```
-
 ---
 
 ## Pubblicazione automatica

@@ -306,8 +306,8 @@
       ];
     }
 
-    // Etichette leggibili per le chiavi dei dati delle schede. Le chiavi tecniche
-    // (note per il revisore, valori usati solo nei calcoli) non si mostrano.
+    // Etichette leggibili per le chiavi dei dati delle schede. Le chiavi
+    // senza etichetta non si mostrano.
     const ETICHETTE_DATI = {
       distanza_interna_UA: 'Comincia a', distanza_esterna_UA: 'Finisce a',
       bordo_interno_UA: 'Comincia a', fine_regione_principale_UA: 'La parte principale finisce a',

@@ -1,7 +1,6 @@
-// Controlli di scripts/lint_content.js: campi presenti e tipi, testo del generatore, riferimenti ad altre domande, opzioni, risposta, difficoltà e area.
+// Controlli di scripts/lint_content.js: campi presenti e tipi, testo tecnico, riferimenti ad altre domande, opzioni, risposta, difficoltà e area.
 // checkQuestion chiama questa funzione con i campi della domanda e la lista
-// errors da riempire; i controlli sono quelli che stavano in checkQuestion,
-// identici e nello stesso ordine relativo.
+// errors da riempire.
 
 const { GENERATOR_META, SELF_CONTRADICTION, DANGLING_REFERENCE } = require('./regole');
 
@@ -11,7 +10,6 @@ module.exports = function controlliBase(subject, classNum, area, question, optio
     errors.push({ level: 'error', field: 'question', msg: 'question is empty' });
   }
 
-  // F3 QA red flags — these are blocking because they signal broken or leaked content.
   const fullText = `${question || ''} ${explanation || ''} ${(options || []).join(' ')}`;
   if (GENERATOR_META.test(fullText)) {
     errors.push({ level: 'error', field: 'text', msg: 'generator meta-text leaked into content' });

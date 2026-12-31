@@ -10,9 +10,8 @@ Documentazione tecnica del progetto [lascuolaamica.it](https://lascuolaamica.it)
 |---|---|
 | [Architettura](Architettura) | Struttura frontend, quiz engine unificato, gestione dati |
 | [Installazione e deploy](Installazione-e-Deploy) | Avvio locale, build e pubblicazione |
-| [Contenuti e domande](Contenuti-e-Domande) | Pipeline editoriale, regole qualità, formato JSON |
+| [Contenuti e domande](Contenuti-e-Domande) | Formato JSON, regole di scrittura, controlli |
 | [Sicurezza, privacy e minori](Sicurezza-Privacy-e-Minori) | Privacy-by-design, tutela minori e controlli di sicurezza |
-| [Runbook release](Runbook-Release) | Checklist pre-merge, deploy, rollback |
 
 ---
 
@@ -38,4 +37,4 @@ Principi tecnici fondamentali:
 - **Repo:** GitHub (branch `main`)
 - **Hosting:** piattaforma statica con pubblicazione automatica da `main`
 - **Build:** `bash scripts/export_for_cloudflare.sh` → directory `export/`
-- **Sicurezza:** gestita a livello infrastrutturale con regole e controlli dedicati
+- **Sicurezza:** regole in `_headers` e controlli automatici

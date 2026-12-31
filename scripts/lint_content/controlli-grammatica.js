@@ -1,17 +1,10 @@
 // Controlli di scripts/lint_content.js: accordi, elisioni, d eufonica, articoli, modi verbali e regole di GRAMMATICA.
 // checkQuestion chiama questa funzione con i campi della domanda e la lista
-// errors da riempire; i controlli sono quelli che stavano in checkQuestion,
-// identici e nello stesso ordine relativo.
+// errors da riempire.
 
 const { ANOMALOUS_ACCENT, NOMI_MASCHILI, NOMI_PERSONA_F, NOMI_PERSONA_M, GRAMMATICA } = require('./regole');
 
 module.exports = function controlliGrammatica(subject, classNum, area, question, options, answer, explanation, difficulty, active, errors) {
-  // Dal lotto 8: 151 domande di civica chiedevano "cosa fai?" e offrivano
-  // risposte all'infinito ("alzare la mano"). In italiano quella domanda vuole
-  // un verbo di seconda persona; con l'infinito la consegna giusta e' "cosa e'
-  // meglio fare?". Serve confrontare domanda e opzioni, quindi non e' una regex
-  // di GRAMMATICA. Le domande con opzioni gia' alla seconda persona ("Lo chiudi
-  // bene") restano valide e non scattano.
   if (subject !== 'inglese' && /cosa fai\?\s*$/i.test(question || '')) {
     const opts = (options || []).filter((o) => typeof o === 'string' && o.trim());
     const infinito = (o) => /^(?:non\s+|mai\s+)?[a-zà-ù']+(?:are|ere|ire|urre|orre)(?:l[oaie]|gli|gliel[oaie]|ne|si|ti|mi|ci|vi|tene|sene)?\b/i.test(o.trim());
@@ -20,9 +13,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 105: elenco di una domanda sulla successione che mescola nomi e
-  // verbi coniugati alla prima persona ("nascita, primi passi, inizio la
-  // scuola"): le voci devono essere tutte dello stesso tipo.
   {
     const d = (question || '').trim();
     const m = /(?:successione|sequenza)[^:?]*:\s*([^?]+)\?/i.exec(d);
@@ -42,10 +32,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 100: consegna "Che cosa <verbo coniugato>...?" con un'opzione
-  // che e' l'infinito dello stesso verbo ("Che cosa mettono a disposizione i
-  // volontari?" / "mettere tempo ed energie a disposizione"): l'opzione
-  // ripete la domanda invece di rispondere.
   {
     const m = /^(?:Che cosa|Cosa)\s+([a-zà-ù]{3,})(?![a-zà-ù])/.exec((question || '').trim());
     if (m) {
@@ -60,9 +46,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 11: un solo distrattore all'indicativo dentro un elenco di
-  // infiniti ("cercare dialogo | umiliare l'altro | vince il piu' forte").
-  // Serve confrontare le opzioni fra loro, quindi non e' una regex di GRAMMATICA.
   if (subject !== 'inglese') {
     const opts = (options || []).filter((o) => typeof o === 'string' && o.trim());
     const inf = (o) => /^(?:non\s+|mai\s+)?[a-zà-ù']+(?:are|ere|ire|urre|orre)(?:l[oaie]|gli|ne|si|ti|mi|ci|vi|tene|sene)?\b/i.test(o.trim());
@@ -74,12 +57,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 26: lo stem finisce con un articolo elidibile ("Il suono si
-  // propaga meglio nell'...", "La latitudine misura la distanza dall'...") e
-  // una sola opzione comincia per vocale. L'apostrofo esclude le altre tre,
-  // quindi la domanda si indovina senza saperne niente. In sci-5-fisica-008
-  // nascondeva anche un errore di fisica: la risposta suggerita era "aria",
-  // ma il suono viaggia piu' veloce nei solidi.
   if (subject !== 'inglese' && Array.isArray(options)
       && /\b(?:nell|dell|all|sull|dall|coll|l|un|quest|bell|grand)'\s*\.{2,}\s*$/.test(question || '')) {
     const vocaliche = options.filter((o) => typeof o === 'string' && /^\s*[haeiouàèéìòù]/i.test(o));
@@ -88,13 +65,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 25: manca la d eufonica davanti a una parola che inizia per e
-  // ("Sardegna e Elba", "indici e elenchi", "15 biscotti e Elena"). Il corpus
-  // usava gia' "ed" 82 volte contro 13: qui era rimasta indietro la minoranza.
-  // Servono almeno due lettere dopo la e, perche' "davanti a I e E" elenca due
-  // lettere dell'alfabeto, non due parole, e li' la d non va. Il controllo
-  // guarda anche le opzioni: meta' dei casi stava li' ("Sardegna e Elba"), e
-  // le regex di GRAMMATICA vedono solo domanda e spiegazione.
   if (subject !== 'inglese') {
     const tutti = [question, explanation, answer].concat(options || []).filter((v) => typeof v === 'string');
     const trovato = tutti.join(' | ').match(/(?<![a-zà-ùA-ZÀ-Ù])e\s+[eE][a-zà-ùA-ZÀ-Ù]\w*/);
@@ -103,12 +73,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 55: nome di mestiere al maschile con un nome proprio femminile
-  // ("Il contadino Irene ha piantato..."). Il template incollava sempre "Il
-  // contadino" davanti al nome estratto, e in sei problemi su dodici quel
-  // nome era femminile. Le liste dei nomi sono le stesse usate per il
-  // pronome, e il meta-controllo verifica a ogni build che restino allineate
-  // al corpus.
   if (subject !== 'inglese') {
     const tutti = [question, explanation].filter((v) => typeof v === 'string').join(' | ');
     const sbagliato = tutti.match(new RegExp(`\\b(?:Il|Un)\\s+[a-zà-ù]+o\\s+(?:${NOMI_PERSONA_F})\\b`))
@@ -118,11 +82,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 47: nelle domande sul soggetto la risposta deve comprendere
-  // l'articolo, perche' e' quello che il corpus insegna altrove
-  // ("Il soggetto include l'articolo: 'Il treno'"). ita-2-grammatica-9215
-  // citava "La bambina gioca" e dava per giusta "bambina" da sola, con "La"
-  // come opzione a se'.
   if (subject !== 'inglese' && /\bsoggetto\b|chi compie/i.test(question || '') && typeof answer === 'string') {
     const citata = String(question).match(/'([^']+)'/);
     const conArticolo = citata && citata[1].match(/^(?:Il|Lo|La|I|Gli|Le|Un|Una)\s+([a-zà-ù]+)/);
@@ -131,12 +90,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 45: lo stem finisce con una preposizione e l'opzione la ripete
-  // ("Il Po scorre principalmente nel..." con "solo nelle isole", "dipende
-  // da..." con "solo dalla Luna"). Letti insieme danno "nel solo nelle
-  // isole". In tutti e dieci i casi trovati la risposta giusta era l'unica a
-  // combaciare, quindi il difetto era anche un indizio. La soluzione adottata
-  // e' spostare la preposizione dentro tutte e quattro le opzioni.
   if (subject !== 'inglese' && Array.isArray(options)) {
     const BASI = {
       a: 'a|ad|al|allo|alla|ai|agli|alle',
@@ -159,10 +112,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
         if (doppia) {
           errors.push({ level: 'error', field: 'options', msg: `preposizione ripetuta fra la domanda ("${fine[1]}...") e l'opzione ("${doppia}")` });
         }
-        // Dal lotto 56: variante opposta. "La Svizzera confina con l'Italia
-        // a..." aveva fra le opzioni "solo con le isole": la preposizione
-        // dell'opzione non ripete quella dello stem, la contraddice, e letta
-        // di seguito da' "a solo con le isole".
         const discorde = options.filter((o) => typeof o === 'string')
           .find((o) => { const b = testa(o); return b && b !== base; });
         if (discorde) {
@@ -172,11 +121,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 64: stem che finisce con "c'e'..." o "ci sono..." e opzioni che
-  // cominciano per preposizione, cioe' complementi che dopo quel verbo non
-  // stanno: "dove e' piu' sicuro pedalare quando c'e'..." con "Sulla pista
-  // ciclabile". La stessa forma con opzioni che sono sintagmi nominali va
-  // bene ("dove ci sono... trasporti, energia e manodopera") e resta fuori.
   if (subject !== 'inglese' && Array.isArray(options)) {
     const sospeso = /(?<![a-zà-ùA-ZÀ-Ù])(?:c'è|ci sono)\s*\.\.\.$/i.test(String(question || '').trim());
     if (sospeso) {
@@ -189,10 +133,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 60: lo stem chiede un comportamento o una scelta, cioe' un
-  // nome, e le opzioni sono all'imperativo ("Cammina sul lato sinistro").
-  // Uniformate all'infinito, come nelle altre centinaia di domande di questa
-  // forma.
   if (subject !== 'inglese' && Array.isArray(options)) {
     const chiedeNome = /Quale (?:comportamento|scelta)|modo giusto di comportarsi/i.test(String(question || ''));
     const IMPERATIVI = 'Cammina|Corri|Chiedi|Aspetta|Rispondi|Vai|Fai|Metti|Usa|Guarda|Chiudi|Apri|Butta|Prendi|Lascia|Spegni|Accendi|Scrivi|Leggi|Dai|Vieni';
@@ -203,10 +143,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 59: stem sospeso con un avverbio di grado ("Roma controllo'
-  // territori molto...") e opzioni che dopo quell'avverbio non stanno in
-  // piedi: "molto solo italiani", "molto temporanea di un solo giorno". Due
-  // casi, risolti togliendo l'avverbio dallo stem.
   if (subject !== 'inglese' && Array.isArray(options)) {
     const grado = String(question || '').trim()
       .match(/(?<![a-zà-ùA-ZÀ-Ù])(molto|assai|piuttosto|parecchio)\s*\.\.\.$/i);
@@ -219,9 +155,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 58: l'accordo sbagliato stava in un'opzione ("Per mimetizzarsi
-  // tra la neve e la ghiaccio"), e le regex di GRAMMATICA vedono solo domanda
-  // e spiegazione. Stessa regola, applicata alle opzioni.
   if (subject !== 'inglese' && Array.isArray(options)) {
     const femminile = new RegExp(`(?<![a-zà-ùA-ZÀ-Ù])(?:la|una|della|nella|alla|dalla|sulla)\\s+(?:${NOMI_MASCHILI})(?![a-zà-ùA-ZÀ-Ù])`, 'i');
     const sbagliata = options.filter((o) => typeof o === 'string').find((o) => femminile.test(o));
@@ -230,12 +163,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 57: variante con i puntini della regola del lotto 53. Lo stem
-  // finisce con un articolo eliso ("Il mare che bagna Venezia e' l'...") e fra
-  // le opzioni ce n'e' almeno una che comincia per consonante: quelle non
-  // possono seguire l'elisione, quindi la domanda ne scarta due o tre prima
-  // ancora di essere capita. Otto casi, risolti riscrivendo lo stem come
-  // domanda diretta ("Quale mare bagna Venezia?").
   if (subject !== 'inglese' && Array.isArray(options)) {
     const eliso = String(question || '').trim()
       .match(/(?<=\s)(un|l|dell|nell|all|sull|dall|quest)['’]\s*\.\.\.$/);
@@ -248,16 +175,11 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 56: la stessa congiunzione ripetuta dentro una domanda sola,
-  // segno di due stesure sovrapposte ("Quale scelta e' piu' responsabile
-  // quando cammini quando e' buio?", tre casi in civ-3-str). Le citazioni fra
-  // apici vanno tolte prima: "Leggi: 'Quando il sole tramonto'...' Quando
-  // accade?" e' corretta.
   if (subject !== 'inglese') {
     const senzaCitazioni = String(question || '').replace(/'[^']*'|"[^"]*"|«[^»]*»/g, ' ');
     // "come" e "se" sono esclusi: la prima occorrenza e' interrogativa e la
     // seconda comparativa o completiva ("Come dobbiamo comportarci con i beni
-    // comuni, come una panchina?"), nove casi tutti legittimi.
+    // comuni, come una panchina?").
     const ripetuta = ['quando', 'dove', 'perche', 'mentre']
       .find((c) => {
         const forma = c === 'perche' ? 'perch[ée]' : c;
@@ -268,10 +190,6 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
     }
   }
 
-  // Dal lotto 33: articolo o preposizione articolata non elisa davanti a
-  // vocale ("il ospedale", "nel albero"), prodotta dal template che incolla
-  // "il" davanti a qualsiasi nome. Le domande che chiedono quale forma sia
-  // corretta restano fuori: li' la forma sbagliata e' il distrattore.
   if (subject !== 'inglese' && !/corrett|sbagliat|giust[ao]\b/i.test(question || '')) {
     const tutti = [question, explanation, answer].concat(options || []).filter((v) => typeof v === 'string');
     const trovato = tutti.join(' | ').match(/(?<![a-zà-ù'])\b(?:il|nel|del|al|dal|sul|col)\s+[aeiouàèéìòù][a-zà-ù]{2,}/i);
@@ -284,18 +202,9 @@ module.exports = function controlliGrammatica(subject, classNum, area, question,
   if (isItalianText) {
     const testoIt = `${question || ''} ${explanation || ''}`;
     for (const regola of GRAMMATICA) {
-      // Le regole sulla frase sospesa valgono solo sul testo della domanda: in
-      // una spiegazione "molti dei", "contiene GLI" o "tre A." sono corretti.
-      // soloDomanda / soloSpiegazione: alcune regole valgono su un campo solo.
-      // Sul testo concatenato la punteggiatura dell'altro campo interferisce —
-      // i puntini di una domanda sospesa spezzano un pattern ancorato a inizio
-      // frase — e certe forme sono corrette in un campo e sbagliate nell'altro.
       const bersaglio = regola.soloDomanda ? (question || '')
         : regola.soloSpiegazione ? (explanation || '')
         : testoIt;
-      // Alcune regole non si esauriscono nella forma: "larga 24 m e lunga 16 m"
-      // e' sbagliata solo perche' 24 > 16, e un confronto fra numeri una regex
-      // non lo sa fare. Quelle regole portano un `controllo` che riceve il match.
       const m = bersaglio.match(regola.pattern);
       if (m && (!regola.controllo || regola.controllo(m))) {
         errors.push({ level: 'error', field: 'text', msg: `grammatica — ${regola.msg}` });

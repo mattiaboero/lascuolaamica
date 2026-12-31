@@ -1,15 +1,3 @@
-#!/usr/bin/env node
-// Le regole di accordo grammaticale di lint_content.js (in
-// scripts/lint_content/regole.js) sono regex, e una regex
-// puo' smettere di funzionare senza che nessuno se ne accorga: e' successo con
-// "Gatto è un essere", dove il \b dopo "è" non fa mai match perche' in
-// JavaScript le lettere accentate non sono caratteri di parola, e la regola
-// sembrava attiva mentre non intercettava niente.
-//
-// Questo controllo verifica due cose a ogni build: che ogni regola scatti sul
-// suo esempio sbagliato, e che nessuna scatti sulle frasi corrette insidiose
-// (i "tre caffè", "il moto di rivoluzione", "3 sale", "gli zuccheri" che
-// avevano prodotto falsi positivi durante la revisione del corpus).
 
 const fs = require('fs');
 const path = require('path');
@@ -258,11 +246,6 @@ function caricaRegole() {
 }
 
 
-// Le due liste di nomi propri in lint_content/regole.js sono l'unico modo di sapere il
-// genere del referente, e sono gia' rimaste indietro due volte mentre il corpus
-// cresceva (lotto 5 e lotto 7): la regola sembrava attiva e lasciava passare
-// "Irene ... gli applicano". Qui il corpus viene riletto a ogni build e ogni
-// nome che fa da soggetto va classificato, altrimenti il controllo fallisce.
 const NON_NOMI = new Set(['Conti', 'Forse', 'Neri', 'Grecia', 'Neolitico', 'Oggi', 
   'Cosa', 'Chi', 'Come', 'Dove', 'Quando', 'Quanto', 'Quanta', 'Quanti', 'Quante',
   'Quale', 'Quali', 'Ognuno', 'Ognuna', 'Nessuno', 'Poi', 'Una', 'Uno', 'Studiare',
@@ -294,15 +277,6 @@ function controllaNomiClassificati(sorgente) {
   return [...sconosciuti].sort();
 }
 
-// Dal lotto 30: refusi che nessuna regex puo' descrivere, perche' la parola
-// sbagliata e' plausibile ("Terrazamento", "Aerogramma"). Il segnale e'
-// statistico: una parola quasi assente nel corpus a un passo da una molto
-// piu' frequente. Le aree di ortografia, lessico e grammatica restano fuori
-// perche' li' le grafie sbagliate sono i distrattori, e sono volute.
-// Parole rare ma corrette, che il controllo statistico sui refusi scambia per
-// vicine di una parola frequente. Sono cresciute scrivendo le spiegazioni: un
-// testo con lessico piu' ricco incontra piu' spesso questo caso, e ogni voce
-// qui e' stata verificata a mano prima di entrare.
 const PAROLE_LEGITTIME = new Set(['contrae', 'copia', 'rubano', 'spessa', 'camini', 'latitudini', 'impresse', 'presso', 'spesse', 'mesos', 'publica', 'contato', 'cassetta', 'copri', 'parto', 'sedete', 'piovve', 'camino', 'carpa', 'casuale', 'concerto', 'stese', 'steso', 'copro', 'esatte', 'persi', 'casette', 'perse', 'spessi', 'speso']);
 
 function controllaRefusi() {
@@ -333,9 +307,6 @@ function controllaRefusi() {
     const candidati = [];
     for (let i = 1; i < w.length; i += 1) {
       if ('bcdfglmnprstvz'.includes(w[i])) candidati.push(w.slice(0, i) + w[i] + w.slice(i));
-      // Dal lotto 36: anche la direzione opposta, una doppia di troppo
-      // ("starrebbero" per "starebbero"). Serve la simmetria, perche' il
-      // difetto nasce nello stesso modo.
       if (w[i] === w[i - 1] && 'bcdfglmnprstvz'.includes(w[i])) candidati.push(w.slice(0, i) + w.slice(i + 1));
       candidati.push(w.slice(0, i - 1) + w[i] + w[i - 1] + w.slice(i + 1));
     }
@@ -349,10 +320,6 @@ function controllaRefusi() {
   return sospetti.sort();
 }
 
-// Una regola puo' portare un `controllo` sui gruppi del match: "larga 24 m e
-// lunga 16 m" e' sbagliata solo perche' 24 > 16, e la regex da sola non lo sa.
-// Senza questo, il meta-check segnalerebbe come falso positivo anche la frase
-// giusta, che la regex la matcha ma il controllo la scarta.
 function scatta(regola, testo) {
   const m = testo.match(regola.pattern);
   return Boolean(m) && (!regola.controllo || regola.controllo(m));

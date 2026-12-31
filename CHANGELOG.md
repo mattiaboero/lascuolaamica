@@ -2,6 +2,10 @@
 
 Le novità del sito, giornata per giornata: le stesse del pannello «Ultimi aggiornamenti».
 
+## 4.35.9 - 2026-12-31
+
+- Lavori interni: nel progetto restano solo i file che servono al sito e ai suoi controlli automatici. Per chi gioca non cambia niente.
+
 ## 4.35.8 - 2026-12-30
 
 - In home, nelle materie e nei giochi i testi per i grandi sono più facili da leggere: le scritte sono più grandi e occupano tutto il riquadro.
@@ -501,7 +505,6 @@ Versioni dalla 4.12.0 alla 4.12.5.
 Versioni dalla 4.10.0 alla 4.10.1.
 
 - Aggiunto un controllo automatico Lighthouse sulle pull request e ogni giorno, per verificare prestazioni, accessibilità e SEO del sito. Nessuna release può abbassare la qualità misurata sotto i valori attuali.
-- Pulizia interna: rimossi file di gestione progetto pubblicati per errore. Nessun impatto sulle funzionalità del sito.
 
 ## 4.9.5 - 2026-05-26
 

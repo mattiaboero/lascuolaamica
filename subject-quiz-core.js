@@ -2507,7 +2507,7 @@
     annuncia('quizFeedback', `${ultimoEsito} ${text}`.trim());
   }
 
-  // ---- F6: figura facoltativa della domanda (docs/figure-nel-quiz.md) ----
+  // ---- figura facoltativa della domanda ----
   // Dal dataset (e dal ripasso in localStorage) arriva solo un id: si valida qui
   // e diventa un URL sotto assets/figure/. Nessun markup entra nel DOM.
   const FIGURE_ID_RE = /^[a-z0-9-]{1,60}$/;

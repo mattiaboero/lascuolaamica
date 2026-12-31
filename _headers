@@ -1,22 +1,9 @@
 # Questo file e' l'unica fonte degli header di risposta del sito. Non duplicarli
 # in regole di zona Cloudflare: una regola di zona vince su questo file senza
 # che dal repo si veda.
-#
-# Se in console ricompare su ogni pagina un errore CSP ("Executing inline script
-# violates ... script-src 'self'") per uno script che carica
-# /cdn-cgi/challenge-platform/scripts/jsd/main.js, non riguarda codice di questo
-# repo: e' lo script anti-bot che Cloudflare inietta all'edge (JavaScript
-# Detections).
-#
-# Non aggiungere un hash per farlo passare: lo script contiene il ray id della
-# richiesta (r:'a384b1...'), quindi il suo hash cambia a ogni caricamento e
-# nessun valore statico puo' corrispondere. E comunque il sito promette ai
-# genitori che non usa strumenti di analisi o tracciamento.
-#
-# Va spento nelle impostazioni della zona.
 
-# Cloudflare Pages aggiunge Access-Control-Allow-Origin: * a ogni risposta
-# (c'e' anche su lascuolaamica.pages.dev). Il sito non chiede niente da altre
+# Cloudflare Pages aggiunge Access-Control-Allow-Origin: * a ogni risposta.
+# Il sito non chiede niente da altre
 # origini a se stesso, e nessuna pagina deve essere leggibile via CORS da un
 # altro sito: "! Access-Control-Allow-Origin" lo toglie ovunque. Se un file
 # dovesse servire a un'altra origine, lo si riaggiunge solo su quel percorso.
@@ -90,9 +77,6 @@
 /json/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
   Cache-Control: public, max-age=0, must-revalidate
-
-/reports/*
-  X-Robots-Tag: noindex, nofollow, noarchive, noai, noimageai
 
 # I file di queste tre cartelle non hanno un hash nel nome: "immutable" e' un
 # contratto sul nome, non una proprieta' del contenuto. Per sostituirne uno va

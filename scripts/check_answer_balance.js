@@ -1,11 +1,6 @@
 #!/usr/bin/env node
-// Dal lotto 5 delle istanze. La posizione della risposta non era casuale: in
-// geografia il 79% delle domande aveva la risposta in prima posizione, in
-// italiano il 46% in seconda, e la quarta valeva il 13% contro il 25% atteso.
-// Chi toccava sempre il primo pulsante passava geografia senza saperne nulla,
-// ed e' lo stesso difetto trovato nella campagna inglese, dove la risposta si
-// riconosceva perche' era l'unica al plurale: la domanda si risolve senza
-// sapere la materia.
+// La posizione della risposta giusta deve essere distribuita: nessun pulsante
+// deve valere piu' degli altri.
 //
 // Il controllo guarda solo le domande servite (active !== false) e lascia un
 // margine: con 4 opzioni l'atteso e' 25%, qui si accetta 18-33% per materia.
