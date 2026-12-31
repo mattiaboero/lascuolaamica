@@ -12,8 +12,6 @@
 # richiesta (r:'a384b1...'), quindi il suo hash cambia a ogni caricamento e
 # nessun valore statico puo' corrispondere. E comunque il sito promette ai
 # genitori che non usa strumenti di analisi o tracciamento.
-#
-# Va spento nelle impostazioni della zona.
 
 # Cloudflare Pages aggiunge Access-Control-Allow-Origin: * a ogni risposta
 # (c'e' anche su lascuolaamica.pages.dev). Il sito non chiede niente da altre
@@ -90,9 +88,6 @@
 /json/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
   Cache-Control: public, max-age=0, must-revalidate
-
-/reports/*
-  X-Robots-Tag: noindex, nofollow, noarchive, noai, noimageai
 
 # I file di queste tre cartelle non hanno un hash nel nome: "immutable" e' un
 # contratto sul nome, non una proprieta' del contenuto. Per sostituirne uno va

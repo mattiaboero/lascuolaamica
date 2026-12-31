@@ -33,8 +33,8 @@
     // aggiunte allo stesso insieme con un prefisso: gli id delle domande non
     // iniziano mai per "sig:", quindi i due spazi di nomi non si sovrappongono.
     // Serve perche' la firma e' hash(domanda|risposta): due domande diverse per
-    // id ma identiche nel testo e nella risposta potevano uscire entrambe nella
-    // stessa partita, e nel banco ce ne sono (sei coppie nella stessa classe).
+    // id ma identiche nel testo e nella risposta non devono uscire entrambe
+    // nella stessa partita.
     function sigKey(q) {
       return `sig:${q && q._sig}`;
     }

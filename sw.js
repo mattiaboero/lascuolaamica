@@ -94,8 +94,7 @@ const CORE_PRECACHE_URLS = [
 // Restano cacheable via isSameOriginStaticAsset (estensione .json) quindi
 // vengono comunque salvati offline al primo fetch reale della materia, e
 // refetchOpenedJson li riporta nella cache nuova a ogni cambio di versione.
-// Le pagine HTML non ci sono: precachate erano 25 richieste di pagina a ogni
-// install e a ogni versione, contate da Cloudflare come visualizzazioni. Una
+// Le pagine HTML non ci sono: una
 // pagina entra in cache quando viene aperta (networkFirstWithFallback) e
 // carryVisitedHtml la porta nella cache nuova. Restano qui CSS e JS delle
 // pagine, perche' una pagina salvata funzioni offline.

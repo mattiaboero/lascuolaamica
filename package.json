@@ -1,6 +1,6 @@
 {
   "name": "lascuolaamica",
-  "version": "4.35.8",
+  "version": "4.35.9",
   "private": true,
   "description": "Piattaforma quiz primaria italiana",
   "scripts": {
@@ -15,9 +15,6 @@
     "audit:csp": "python3 scripts/sync_csp_hashes.py --check",
     "freshness": "python3 scripts/build_tabelline.py && python3 scripts/build_tabelline_pagine.py && python3 scripts/build_json_classi.py && python3 scripts/sync_question_counts.py && python3 scripts/refresh_structured_data.py && python3 scripts/generate_sitemap.py && python3 scripts/sync_csp_hashes.py",
     "lint:content": "node scripts/lint_content.js",
-    "ingest": "python3 scripts/ingest_generated.py",
-    "ingest:dry": "python3 scripts/ingest_generated.py --dry-run",
-    "coverage": "node scripts/coverage_report.js",
     "test:harness": "node scripts/subject_quiz_test_harness.js",
     "sync:wiki": "bash scripts/sync_github_wiki.sh",
     "check:prepublish": "bash prepublish-check.sh",
@@ -67,8 +64,8 @@
     "check:css-critico": "node scripts/build_css_critico.js --check",
     "css:critico": "node scripts/build_css_critico.js",
     "check:balance": "node scripts/check_answer_balance.js",
-    "check:revisione": "node scripts/revisione_domande.js check",
-    "check:leggibilita": "node scripts/revisione_domande.js leggibilita",
+    "check:revisione": "node scripts/check_domande.js revisione",
+    "check:leggibilita": "node scripts/check_domande.js leggibilita",
     "check:export-canale": "node scripts/check_export_canale.js",
     "check:materialized": "node scripts/check_files_materialized.js",
     "export": "bash scripts/export_for_cloudflare.sh",

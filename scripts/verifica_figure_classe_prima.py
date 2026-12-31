@@ -8,7 +8,7 @@ poligono, linea chiusa o aperta, ...) e li confronta con quelli dichiarati in
 scripts/data/figure-classe-prima.json. Dell'id usa solo il nome del modello
 (c1-<modello>-...) per scegliere quale lettura fare.
 
-Controlla anche le regole di docs/figure-nel-quiz.md (peso, radice, niente
+Controlla anche le regole delle figure (peso, radice, niente
 style/script/link, cartoncino, colori della palette, testo >= 16 unita', tutto
 dentro il viewBox, etichette che non si sovrappongono) e che ogni domanda di
 json/matematica.json con una figura c1-* abbia il figureAlt del manifest.

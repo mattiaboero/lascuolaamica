@@ -107,8 +107,8 @@
       else parla(id, testoParlato(tipo, id), null, tipo);
     }
 
-    // Il testo letto per un corpo, uno sciame o una scheda. Lo stesso testo va
-    // nel file per ElevenLabs (scripts/testi_audio_sistema_solare.py).
+    // Il testo letto per un corpo, uno sciame o una scheda. Per gli
+    // audio registrati fa fede docs/sistema-solare/audio-testi.json.
     function testoParlato(tipo, id) {
       if (tipo === 'f') {
         const ch = DATI.film && DATI.film.capitoli.find((x) => 'film-' + x.id === id);

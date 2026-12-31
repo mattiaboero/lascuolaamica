@@ -2,7 +2,7 @@
 // Prova scripts/lib/percorso_sicuro.js, l'helper dei server statici dei test,
 // con richieste HTTP vere: una cartella temporanea «sito» con accanto
 // «sito-backup», lo stesso prefisso che faceva passare il vecchio
-// `file.startsWith(ROOT)` (avviso CodeQL #4).
+// `file.startsWith(ROOT)`.
 //
 // Uso: node scripts/check_percorso_sicuro.js   (gira in npm run verify)
 

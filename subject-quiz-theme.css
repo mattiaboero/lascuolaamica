@@ -1358,11 +1358,8 @@ html[data-classe="1"][data-screen="screenGame"] .progress-dots {
   }
 }
 
-/* Sugli schermi bassi (360x740) il footer fisso occupa 169px - tre righe di
-   link, misurate anche in produzione - e la figura a 211px finiva sotto per 84
-   delle 203 domande di 1a. Qui si rimpicciolisce invece di finire coperta:
-   160px di altezza, 4:3, cioe' 213px di larghezza, la misura di lettura di
-   docs/figure-nel-quiz.md. Solo misure, nessun colore. */
+/* Sugli schermi bassi (360x740) la figura si rimpicciolisce per non finire
+   sotto il footer fisso: 160px di altezza, 4:3, cioe' 213px di larghezza. */
 @media (max-height: 760px) {
   html[data-classe="1"][data-screen="screenGame"] .q-figure,
   html[data-classe="1"][data-screen="screenBonusQuestion"] .q-figure {
@@ -1384,7 +1381,7 @@ html[data-classe="1"] #qMeta {
   white-space: nowrap;
 }
 
-/* F6: figura facoltativa (docs/figure-nel-quiz.md). Il colore sta nell'SVG, qui solo misure:
+/* Figura facoltativa. Il colore sta nell'SVG, qui solo misure:
    width/height dell'img danno le proporzioni 4:3 prima del caricamento, niente CLS. */
 .q-figure {
   display: block;

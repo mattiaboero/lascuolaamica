@@ -9,7 +9,7 @@
 //
 // Il segno e' la differenza fra quanto dichiara stat() e quanto si riesce a
 // leggere. Non si usa il flag "dataless" del filesystem: Node non lo espone, e
-// soprattutto il difetto che ci ha morso era la lettura vuota, non il flag.
+// quello che conta e' la lettura vuota, non il flag.
 
 const { execFileSync } = require('child_process');
 const fs = require('fs');

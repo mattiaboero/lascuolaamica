@@ -80,8 +80,8 @@ export function parseNum(s) {
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// ponytail: pipeline note texts (military.json rules, disasters.json volcanoes.rule) still quote English tier keys and
-// the word "null". Translated here at display time; drop once the pipeline writes Italian (handoff-frontend-qa).
+// Alcune note dei dati citano ancora chiavi inglesi e la parola "null": si
+// traducono qui, al momento di mostrarle.
 const NOTE_WORDS = [
   [/'major'/g, "'principale'"], [/'base'/g, "'base'"], [/'fortress'/g, "'Fortezza'"], [/'garrison'/g, "'Guarnigione'"],
   [/'naval'/g, "'navale'"], [/'curated'/g, "'scelte dal progetto'"], [/valori null/g, "valori non disponibili"],

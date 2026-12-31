@@ -15,8 +15,7 @@
    "https://www.imo.net/ShCal27s.pdf",
    "https://www.esa.int/",
    "https://arxiv.org/"
-  ],
-  "revisione": "Rivisto il 15/10/2026 da due revisori indipendenti (revisione-A.json, revisione-B.json): 35 correzioni applicate; dubbi risolti con la formulazione più prudente (Giove: volume 1321 volte la Terra da NSSDC invece di '1000 Terre'; Grande Macchia Rossa seguita dal 1831; periodi di Eris e Makemake dagli elementi JPL; Schiaparelli 1866; Fobos come nome italiano)."
+  ]
  },
  "corpi": [
   {

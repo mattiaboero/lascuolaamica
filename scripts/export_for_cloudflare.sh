@@ -5,29 +5,12 @@
 #
 # Uso: bash scripts/export_for_cloudflare.sh [cartella]   (default: export/)
 #
-# Tre scelte, tutte nate da cio' che si e' visto in produzione il 10/09/2026:
-#
-# 1. LISTA DI INCLUSIONE, NON DI ESCLUSIONE. Si parte dai file tracciati da git
-#    e si tiene solo cio' che corrisponde a INCLUDI. Prima era il contrario: una
-#    lista di esclusioni che non conteneva node_modules/ (201 MB copiati nel
-#    sito) e che escludeva _headers e _redirects, senza i quali Cloudflare perde
-#    CSP, HSTS e regole di cache. Con l'inclusione una cartella nuova non finisce
-#    online per dimenticanza: per pubblicarla bisogna nominarla qui.
-#
-# 2. COPIA PURA, NIENTE RIGENERATO. Sitemap e dati strutturati si aggiornano con
-#    `npm run freshness` prima del rilascio e vengono verificati da `npm run
-#    verify`. Rigenerarli qui voleva dire pubblicare file diversi da quelli
-#    verificati — e su Cloudflare, dove il clone puo' non avere la storia git,
-#    le date sarebbero uscite sbagliate.
-#
-# 3. MINIFICAZIONE CON UNA VERSIONE FISSATA. Prima si usava `npx --yes esbuild`,
-#    cioe' scaricando a ogni build l'ultima versione di un pacchetto non fissato:
-#    una dipendenza che cambia da sola in produzione. Ora esbuild e' una
-#    devDependency a versione esatta, installata dal lockfile. Non era mai girata
-#    davvero (in produzione i JS erano identici ai sorgenti), e vale la pena:
-#    misurato il 10/09/2026, JS e CSS passano da 150 a 110 KB in transito anche
-#    dopo il Brotli di Cloudflare, -27%. Se esbuild manca la build si ferma: una
-#    minificazione saltata in silenzio e' lo stesso difetto di un controllo muto.
+# 1. Lista di inclusione: si parte dai file tracciati da git e si tiene solo
+#    cio' che corrisponde a INCLUDI. Per pubblicare una cartella nuova bisogna
+#    nominarla qui.
+# 2. Copia pura: sitemap e dati strutturati si aggiornano prima, con
+#    `npm run freshness`.
+# 3. esbuild a versione fissata dal lockfile. Se manca, la build si ferma.
 #
 # Due trasformazioni. I dataset: le domande disattivate (active: false)
 # restano nel repo come archivio ma non vengono spedite, perche' nessuna pagina

@@ -207,7 +207,7 @@ Incatena i controlli che devono passare prima di ogni pubblicazione:
 npm run export
 ```
 
-Costruisce `export/` a partire dai file tracciati da git, con una **lista di inclusione**: pagine, stili, script del sito, `js/`, `json/`, immagini, `_headers` e `_redirects`. Tutto il resto — `scripts/`, `docs/`, `reports/`, `package.json`, i file `.md` — resta fuori. Le domande disattivate non vengono spedite, e JS e CSS vengono minificati con esbuild a versione fissata (−27% in transito anche dopo Brotli). Alla fine `scripts/check_export.js` verifica che non manchi niente di ciò che il sito usa (URL del service worker, riferimenti nelle pagine, sitemap, sintassi dei JS minificati, conteggio delle domande) e che non ci sia niente di interno. È l'ultimo passo di `npm run verify`.
+Costruisce `export/` a partire dai file tracciati da git, con una **lista di inclusione**: pagine, stili, script del sito, `js/`, `json/`, immagini, `_headers` e `_redirects`. Tutto il resto — `scripts/`, `docs/`, `package.json`, i file `.md` — resta fuori. Le domande disattivate non vengono spedite, e JS e CSS vengono minificati con esbuild a versione fissata (−27% in transito anche dopo Brotli). Alla fine `scripts/check_export.js` verifica che non manchi niente di ciò che il sito usa (URL del service worker, riferimenti nelle pagine, sitemap, sintassi dei JS minificati, conteggio delle domande) e che non ci sia niente di interno. È l'ultimo passo di `npm run verify`.
 
 **Backup deploy fuori repo** (default: `../export-backup`):
 

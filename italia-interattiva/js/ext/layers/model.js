@@ -167,7 +167,7 @@ const angDist = (a, b) => {
 
 // Hexes a site should not stand on: city tiles, big metros' spill tiles, and the two hexes above a sizeable city where
 // its banner plate sits (banners are drawn over the map every frame, so a site there would be hidden).
-const BANNER_POP = 1.5e5; // Italian SLL are smaller than US metros (handoff-integrator §6 item 9)
+const BANNER_POP = 1.5e5; // Italian SLL are smaller than US metros
 function blockedCells(w) {
   const out = new Set(w.cityByCell.keys());
   try { for (const c of metroSpill(w).keys()) out.add(c); } catch { /* no spill art: city tiles only */ }

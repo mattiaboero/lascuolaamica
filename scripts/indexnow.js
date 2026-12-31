@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 // IndexNow: segnala a Bing (e ai motori che condividono il protocollo) gli URL
-// cambiati, invece di aspettare il prossimo crawl. Voce 19 dell'audit
-// dell'11/09/2026.
+// cambiati, invece di aspettare il prossimo crawl.
 //
 // Il protocollo chiede di segnalare solo gli URL aggiunti, modificati o tolti:
-// mandare ogni volta tutta la sitemap faceva registrare a Bing centinaia di
-// URL "cambiati" che non lo erano. La data di ogni pagina e' il <lastmod> della
+// la data di ogni pagina e' il <lastmod> della
 // sitemap (scripts/generate_sitemap.py: la piu' recente fra l'HTML e le sue
 // dipendenze proprie), l'unica fonte.
 //
@@ -22,9 +20,6 @@
 // Prima di inviare (anche con --dry) lo script verifica la produzione:
 // 1. https://lascuolaamica.it/app-version.js deve servire la APP_VERSION del
 //    repo; se no riprova ogni 30 s per 15 minuti, poi esce con 1 senza inviare.
-//    Il 19/12/2026 IndexNow e' partito 9 minuti prima del deploy della 4.31.0:
-//    Bing ha letto la 404 di /cellula-umana/ (noindex da _headers) e l'ha
-//    segnata come non indicizzabile.
 // 2. ogni URL deve rispondere 200 senza redirect verso altro, senza noindex
 //    (header X-Robots-Tag, meta robots o bingbot) e con canonical uguale all'URL. Gli
 //    URL che non passano restano fuori: si inviano gli altri e si esce con 1.

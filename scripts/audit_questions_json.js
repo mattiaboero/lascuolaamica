@@ -12,8 +12,7 @@ const files = fs.readdirSync(JSON_DIR)
 
 const TECHNICAL_TEXT = /\(\s*ambito\b|\bvariante\s+\d+\b|\b(TODO|FIXME|placeholder|undefined|null|NaN|lorem ipsum)\b|\$\{[^}]+\}|\{[^}]+\}|\b(di la|di il|di lo|a il|a la)\b|depenendo/i;
 const PROBLEMI_BAD_PATTERNS = [
-  // "lamponi" e' maschile: stava per errore fra i nomi femminili e faceva
-  // fallire l'audit sulla forma corretta "Quanti lamponi" (lotto 78).
+// "lamponi" e' maschile: non va in questo elenco.
   /\bQuanti\s+(api|arance|banane|capre|caramelle|carote|ciliegie|ciliegine|coccinelle|farfalle|figurine|fragole|galline|gomme|lumache|matite|mele|merendine|nocciole|palline|pesche|squadre|uva)\b/i,
   /\bQuante\s+(\w+)\s+sono rimasti\?/i,
   /\bQuante\s+(figurine|matite|gomme|squadre)\s+restano inutilizzati\?/i,
@@ -35,7 +34,7 @@ const SCIENZE_BAD_PATTERNS = [
 
 const issues = [];
 
-// F6 — figure nelle domande (docs/figure-nel-quiz.md). Il dataset porta solo un
+// Figure nelle domande. Il dataset porta solo un
 // id; qui si controlla che il file esista e che l'SVG resti un disegno statico
 // nel formato unico 320x240. Niente <style> o style="": Cloudflare manda la CSP
 // anche sulla risposta .svg e li bloccherebbe (in locale non si vedrebbe).

@@ -2,8 +2,8 @@
 // check_static_grids, build_css_critico): l'URL richiesto -> il file da
 // servire, solo se sta dentro ROOT.
 //
-// `file.startsWith(ROOT)` non bastava: path.join(ROOT, '../files-backup/x')
-// comincia con ROOT e passava (avviso CodeQL #4, js/path-injection). Qui si
+// `file.startsWith(ROOT)` non bastava: path.join(ROOT, '../sito-backup/x')
+// comincia con ROOT e passava. Qui si
 // confronta il percorso relativo: niente '..' in testa, niente assoluti.
 // URL non decodificabili e byte nulli: null (404), non un'eccezione.
 //

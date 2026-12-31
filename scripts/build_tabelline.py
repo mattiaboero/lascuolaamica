@@ -11,8 +11,8 @@ Scrive fra i marcatori <!-- TABELLINE-11-100:INIZIO --> e
 
 PAGINE_SINGOLE: le tabelline che hanno anche una pagina propria
 (/tabellina-del-27, scritta da build_tabelline_pagine.py). Qui la riga
-porta alla pagina e non ripete i multipli: dal 05/11/2026 Google mostrava
-questa pagina al posto di 14 delle 25 per «tabellina del N». L'elenco lo leggono anche il generatore delle pagine e
+porta alla pagina e non ripete i multipli. L'elenco lo leggono anche il
+generatore delle pagine e
 generate_sitemap.py. Per aggiungere una pagina basta un numero qui.
 """
 
