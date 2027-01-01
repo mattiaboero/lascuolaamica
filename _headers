@@ -102,6 +102,14 @@
 /questions-build-report.json
   X-Robots-Tag: noindex, nofollow, noai, noimageai
 
+# Le licenze restano accessibili agli utenti, ma non devono
+# comparire nei risultati dei motori di ricerca.
+
+/:cartella/LICENSE.txt
+  X-Robots-Tag: noindex
+
+/assets/gioco-tabelline/fonts/OFL.txt
+  X-Robots-Tag: noindex
 
 /404.html
   X-Robots-Tag: noindex, nofollow
